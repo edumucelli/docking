@@ -88,3 +88,16 @@ detections invalidate the timing from that trial and keep its trace available.
 See the [performance workflow](../../docs/PERFORMANCE_WORKFLOW.md) for taking an
 experiment through to a PR and the [research note](../../docs/BENCHMARKING_RESEARCH.md)
 for measurement boundaries and public reporting.
+
+## Sway
+
+Use Sway, Grim, the GTK Layer Shell GI bindings, and the `wayland` Python
+extra for the headless Wayland pilot. It uses a private D-Bus session, Sway's
+headless output, and the visual harness's virtual pointer. Compare Sway
+runs on the same machine and compositor version. The experiment records
+first dock pixels, D-Bus readiness, pointer-to-observed zoom, and visible idle.
+
+```sh
+.venv/bin/python -m tools.benchmarks.wayland --host secondary \
+  --target /path/to/docking --output artifacts/benchmarks/sway
+```
