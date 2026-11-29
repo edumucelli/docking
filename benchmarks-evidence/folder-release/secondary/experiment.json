@@ -1,0 +1,20 @@
+{
+  "host": "secondary",
+  "topic": "files",
+  "suite": "components",
+  "quick": false,
+  "idle_seconds": null,
+  "harness_commit": "e0eb0458d0733ca09fceab2ff34f21b235d320f9",
+  "baseline": "6544fed733eb6305e40eec101b0cb536d68f38e8",
+  "candidate": "ca2aa49827db42b4131cc02b023571ddfda41e8d",
+  "run_order": [
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ]
+  ]
+}

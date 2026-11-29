@@ -47,7 +47,9 @@ two selected hover and layout screenshots passed their stored comparisons.
 One GitHub Actions GNOME X11 run reported missing pixels for a launcher
 tooltip. The complete seven-case GNOME lane passed twice per revision in
 alternating order on `6544fed7` and `c8b1a275` in the pinned CI container.
-[Hosted visual check](https://github.com/edumucelli/docking/actions/runs/46279698167/job/141401139649)
+The hosted retry passed on the same candidate revision.
+[Initial check](https://github.com/edumucelli/docking/actions/runs/46279698167/job/141401139649) ·
+[Passing retry](https://github.com/edumucelli/docking/actions/runs/46279698167/job/141423684239)
 
 [Primary popup control](primary/popup-control/comparison.md) ·
 [Primary tooltip](primary/tooltip/comparison.md) ·
@@ -93,11 +95,17 @@ by a paired median of 44.8% on primary and 49.4% on secondary. It was faster
 in all six paired runs. The median cold enumeration change was +0.15 ms and
 +0.10 ms, respectively. Native stack paint varied within the controls.
 
+The exact PR revision `ca2aa498` repeated the warm improvement against
+`6544fed7`, with median savings of 46.0% on primary and 52.1% on secondary
+across two further pairs per host. Cold enumeration moved by −0.1% and +0.1%.
+
 [PR #595](https://github.com/edumucelli/docking/pull/595) ·
 [Primary files control](primary/files-control/comparison.md) ·
 [Primary files candidate](primary/files/comparison.md) ·
 [Secondary files control](secondary/files-control/comparison.md) ·
-[Secondary files candidate](secondary/files/comparison.md)
+[Secondary files candidate](secondary/files/comparison.md) ·
+[Primary confirmation](../folder-release/primary/comparison.md) ·
+[Secondary confirmation](../folder-release/secondary/comparison.md)
 
 ## Applets and tray
 
