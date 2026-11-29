@@ -34,14 +34,16 @@ def test_legacy_x11_polls_reuse_binding_and_read_current_owner(monkeypatch, requ
     lib.XInternAtom.return_value = 4
     lib.XGetSelectionOwner.side_effect = [23, 0, 24]
     lib.XFetchName.return_value = False
-    load = Mock(return_value=lib)
+    load = Mock(side_effect=[OSError(), lib])
     monkeypatch.setattr(backend, "load_library", load)
     backend._legacy_tray_xlib.cache_clear()
     request.addfinalizer(backend._legacy_tray_xlib.cache_clear)
 
+    assert backend.legacy_tray_owner_name() == ""
     assert [backend.legacy_tray_owner_name() for _ in range(3)] == ["0x17", "", "0x18"]
 
-    load.assert_called_once_with("X11", "libX11.so.6")
+    assert load.call_count == 2
+    load.assert_called_with("X11", "libX11.so.6")
     assert [row.args[0] for row in lib.XCloseDisplay.call_args_list] == [1, 2, 3]
 
 

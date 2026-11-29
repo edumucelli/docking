@@ -744,35 +744,33 @@ def _argb_to_rgba(argb: bytes) -> bytes:
 
 
 @cache
-def _legacy_tray_xlib() -> ctypes.CDLL | None:
+def _legacy_tray_xlib() -> ctypes.CDLL:
     """Bind the X11 functions once for repeated tray polls."""
-    try:
-        lib = load_library("X11", "libX11.so.6")
-        lib.XOpenDisplay.argtypes = [ctypes.c_char_p]
-        lib.XOpenDisplay.restype = ctypes.c_void_p
-        lib.XDefaultScreen.argtypes = [ctypes.c_void_p]
-        lib.XDefaultScreen.restype = ctypes.c_int
-        lib.XInternAtom.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
-        lib.XInternAtom.restype = ctypes.c_ulong
-        lib.XGetSelectionOwner.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
-        lib.XGetSelectionOwner.restype = ctypes.c_ulong
-        lib.XFetchName.argtypes = [
-            ctypes.c_void_p,
-            ctypes.c_ulong,
-            ctypes.POINTER(ctypes.c_char_p),
-        ]
-        lib.XFetchName.restype = ctypes.c_int
-        lib.XFree.argtypes = [ctypes.c_void_p]
-        lib.XCloseDisplay.argtypes = [ctypes.c_void_p]
-    except (AttributeError, OSError):
-        return None
+    lib = load_library("X11", "libX11.so.6")
+    lib.XOpenDisplay.argtypes = [ctypes.c_char_p]
+    lib.XOpenDisplay.restype = ctypes.c_void_p
+    lib.XDefaultScreen.argtypes = [ctypes.c_void_p]
+    lib.XDefaultScreen.restype = ctypes.c_int
+    lib.XInternAtom.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+    lib.XInternAtom.restype = ctypes.c_ulong
+    lib.XGetSelectionOwner.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+    lib.XGetSelectionOwner.restype = ctypes.c_ulong
+    lib.XFetchName.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.POINTER(ctypes.c_char_p),
+    ]
+    lib.XFetchName.restype = ctypes.c_int
+    lib.XFree.argtypes = [ctypes.c_void_p]
+    lib.XCloseDisplay.argtypes = [ctypes.c_void_p]
     return lib
 
 
 def legacy_tray_owner_name() -> str:
     """Return the XEmbed system tray selection owner name on X11, if any."""
-    lib = _legacy_tray_xlib()
-    if lib is None:
+    try:
+        lib = _legacy_tray_xlib()
+    except (AttributeError, OSError):
         return ""
 
     display = lib.XOpenDisplay(None)
