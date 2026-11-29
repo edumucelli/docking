@@ -400,14 +400,12 @@ class TooltipManager:
         # Content rebuilds are the expensive branch. Coalesce them through an
         # idle callback so rapid hover churn across adjacent items only shows
         # the final stable item instead of briefly flashing stale tooltips.
-        widget = item.tooltip_builder() if item.tooltip_builder else None
         self._schedule_show(
             item=item,
             text=display_text,
             pos=pos,
             anchor_x=anchor_x,
             anchor_y=anchor_y,
-            widget=widget,
         )
 
     def _schedule_show(
@@ -418,7 +416,6 @@ class TooltipManager:
         pos: Position,
         anchor_x: float,
         anchor_y: float,
-        widget: Gtk.Widget | None,
     ) -> None:
         self._cancel_pending_show()
 
@@ -427,6 +424,7 @@ class TooltipManager:
             if self._popup_visible():
                 self.hide()
                 return False
+            widget = item.tooltip_builder() if item.tooltip_builder else None
             self._last_item = item
             self._last_name = text
             self._show_tooltip(

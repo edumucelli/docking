@@ -600,6 +600,8 @@ class TestTooltipContentCoalescing:
         tooltip = _make_tooltip()
         item_a = _make_item("Caja")
         item_b = _make_item("Terminator")
+        item_a.tooltip_builder = MagicMock()
+        item_b.tooltip_builder = MagicMock()
         frame_a = _frame_for_item(item_a, anchor_x=20.0, anchor_y=10.0)
         frame_b = _frame_for_item(item_b, anchor_x=60.0, anchor_y=10.0)
         callbacks: dict[int, Callable[[], bool]] = {}
@@ -625,12 +627,16 @@ class TestTooltipContentCoalescing:
         tooltip.update(item_b, frame_b)
 
         show_tooltip.assert_not_called()
+        item_a.tooltip_builder.assert_not_called()
+        item_b.tooltip_builder.assert_not_called()
         assert removed == [1]
         assert tooltip._pending_show_source == 2
 
         callbacks[2]()
 
         show_tooltip.assert_called_once()
+        item_a.tooltip_builder.assert_not_called()
+        item_b.tooltip_builder.assert_called_once_with()
         kwargs = show_tooltip.call_args.kwargs
         assert kwargs["text"] == "Terminator"
         assert kwargs["anchor_x"] == 60.0
