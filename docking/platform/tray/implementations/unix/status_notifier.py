@@ -16,8 +16,8 @@
 from __future__ import annotations
 
 import ctypes
-import ctypes.util
 from dataclasses import dataclass
+from functools import cache
 from typing import TYPE_CHECKING, Any
 
 import gi
@@ -28,6 +28,7 @@ from gi.repository import Gio, GLib
 
 from docking.i18n import _
 from docking.log import get_logger, with_context
+from docking.platform.libraries import load_library
 from docking.platform.tray.implementations.unix.dbusmenu import (
     unbox_variant,
     unpack_variant,
@@ -742,29 +743,33 @@ def _argb_to_rgba(argb: bytes) -> bytes:
     return bytes(rgba)
 
 
+@cache
+def _legacy_tray_xlib() -> ctypes.CDLL:
+    """Bind the X11 functions once for repeated tray polls."""
+    lib = load_library("X11", "libX11.so.6")
+    lib.XOpenDisplay.argtypes = [ctypes.c_char_p]
+    lib.XOpenDisplay.restype = ctypes.c_void_p
+    lib.XDefaultScreen.argtypes = [ctypes.c_void_p]
+    lib.XDefaultScreen.restype = ctypes.c_int
+    lib.XInternAtom.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+    lib.XInternAtom.restype = ctypes.c_ulong
+    lib.XGetSelectionOwner.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+    lib.XGetSelectionOwner.restype = ctypes.c_ulong
+    lib.XFetchName.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_ulong,
+        ctypes.POINTER(ctypes.c_char_p),
+    ]
+    lib.XFetchName.restype = ctypes.c_int
+    lib.XFree.argtypes = [ctypes.c_void_p]
+    lib.XCloseDisplay.argtypes = [ctypes.c_void_p]
+    return lib
+
+
 def legacy_tray_owner_name() -> str:
     """Return the XEmbed system tray selection owner name on X11, if any."""
-    x11 = ctypes.util.find_library("X11")
-    if not x11:
-        return ""
-
     try:
-        lib = ctypes.CDLL(x11)
-        lib.XOpenDisplay.restype = ctypes.c_void_p
-        lib.XDefaultScreen.argtypes = [ctypes.c_void_p]
-        lib.XDefaultScreen.restype = ctypes.c_int
-        lib.XInternAtom.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
-        lib.XInternAtom.restype = ctypes.c_ulong
-        lib.XGetSelectionOwner.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
-        lib.XGetSelectionOwner.restype = ctypes.c_ulong
-        lib.XFetchName.argtypes = [
-            ctypes.c_void_p,
-            ctypes.c_ulong,
-            ctypes.POINTER(ctypes.c_char_p),
-        ]
-        lib.XFetchName.restype = ctypes.c_int
-        lib.XFree.argtypes = [ctypes.c_void_p]
-        lib.XCloseDisplay.argtypes = [ctypes.c_void_p]
+        lib = _legacy_tray_xlib()
     except (AttributeError, OSError):
         return ""
 
