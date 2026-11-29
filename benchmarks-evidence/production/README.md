@@ -49,6 +49,21 @@ matches the final tested pull request head.
 [Primary comparison](596/primary/comparison.md) ·
 [Secondary comparison](596/secondary/comparison.md)
 
+## Expanded benchmark tooling
+
+The final tooling merge `502949c9` has the same tree as its tested PR head.
+Its primary X11 smoke completed 26 component cases and 727 native observations
+across 39 native workloads, including X11 first-use Global Search. The
+secondary Sway smoke completed two trials with ten observations. The separate
+Chrome smoke completed one trial per preview mode against guest revision
+`f2f6665b` and recorded all four guest asset hashes. Every smoke report pins
+`502949c9` as its harness revision.
+
+[Merged PR #597](https://github.com/edumucelli/docking/pull/597) ·
+[X11 smoke](597/x11/native.json) ·
+[Sway smoke](597/sway/native.json) ·
+[Browser smoke](597/browser/browser.json)
+
 ## CI on merged commits
 
 The benchmark tooling commit `6544fed7` passed its complete push CI after
@@ -74,3 +89,9 @@ local container runs, including eight with a one-CPU limit. The hosted retry
 passed on the same commit.
 [Tooltip push CI](https://github.com/edumucelli/docking/actions/runs/46300674809) ·
 [Tooltip native visuals](https://github.com/edumucelli/docking/actions/runs/46300674717)
+
+The tray commit `8604b80e` passed all push workflows on the first attempt,
+including the full native visual matrix.
+[Tray push CI](https://github.com/edumucelli/docking/actions/runs/46308136696) ·
+[Tray Security](https://github.com/edumucelli/docking/actions/runs/46308136644) ·
+[Tray native visuals](https://github.com/edumucelli/docking/actions/runs/46308136661)

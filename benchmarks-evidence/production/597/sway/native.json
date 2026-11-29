@@ -1,0 +1,107 @@
+{
+  "environment": {
+    "host": "secondary",
+    "backend": "sway",
+    "renderer": "pixman",
+    "capture": "Grim output pixels",
+    "idle_seconds": 3.0,
+    "display": [
+      1280,
+      800
+    ],
+    "compositor": "sway version 1.11"
+  },
+  "observations": [
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "lifecycle.startup",
+      "metric": "first_dock_pixels",
+      "value": 2383.185798,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "lifecycle.startup",
+      "metric": "functional_readiness",
+      "value": 2384.399557,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "hover.zoom",
+      "metric": "first_change",
+      "value": 60.485176,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "idle.visible",
+      "metric": "dock_cpu_per_second",
+      "value": 0.0,
+      "unit": "ms/s",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "idle.visible",
+      "metric": "resident_memory",
+      "value": 85.1875,
+      "unit": "MiB",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "lifecycle.startup",
+      "metric": "first_dock_pixels",
+      "value": 897.697437,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "lifecycle.startup",
+      "metric": "functional_readiness",
+      "value": 898.663399,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "hover.zoom",
+      "metric": "first_change",
+      "value": 46.576467,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "idle.visible",
+      "metric": "dock_cpu_per_second",
+      "value": 0.0,
+      "unit": "ms/s",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "idle.visible",
+      "metric": "resident_memory",
+      "value": 83.9453125,
+      "unit": "MiB",
+      "status": "ok"
+    }
+  ],
+  "complete": true
+}

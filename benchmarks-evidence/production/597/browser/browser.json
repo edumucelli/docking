@@ -1,0 +1,41 @@
+{
+  "complete": true,
+  "environment": {
+    "host": "primary",
+    "target": "f2f6665beee6f36431c7980108da7812274b4a91",
+    "harness": "502949c9a3001d79afa789d303fbf66001cf7692",
+    "image": "docking-2.35.0-aarch64-compact-r13.erofs",
+    "playwright": "1.65.0",
+    "viewport": {
+      "width": 1440,
+      "height": 1020
+    },
+    "browser": "158.0.8127.88",
+    "assetSha256": {
+      "docking-2.35.0-aarch64-compact-r13.erofs": "9e3ac13e850d7c56b182e3d51e7b947be2bbaac76700f49afebdb6599e6076a7",
+      "docking-2.35.0-aarch64-compact-r13.erofs.snapshot.gz": "ec2b36c1ba15565d58d0f13fdef44caf8d6754692ffc4a0a78e53a5cfd6b1ab0",
+      "docking-2.35.0-aarch64-compact-r13.erofs.motion.snapshot.gz": "dc3c25951b5e11e70a455065f83f75beb0aa56b10d97b8106a759511d0bf0230",
+      "docking-2.35.0-aarch64-compact-r13.erofs.motion.f32": "222ea139e25ea76b1fd39439a1c2c220bba1adc58fee2264e7ee7ba9548d335a"
+    }
+  },
+  "observations": [
+    {
+      "mode": "motion",
+      "trial": 0,
+      "firstFramebufferMs": 4479.5,
+      "hoverMs": 65.09000000357628,
+      "resetFramebufferMs": 10535.97499999404,
+      "firstImageResponseBytes": 14155777,
+      "resetImageResponseBytes": 14155777
+    },
+    {
+      "mode": "native",
+      "trial": 0,
+      "firstFramebufferMs": 2320.765000000596,
+      "hoverMs": 80.50499999523163,
+      "resetFramebufferMs": 2085.6949999928474,
+      "firstImageResponseBytes": 3407873,
+      "resetImageResponseBytes": 3407873
+    }
+  ]
+}
