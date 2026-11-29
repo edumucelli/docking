@@ -88,15 +88,13 @@ def observe(
         try:
             bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
 
-            def remote(
-                name: str, signature: str = "()", values: tuple[object, ...] = ()
-            ):
+            def item_count():
                 return bus.call_sync(
                     "org.docking.Docking",
                     "/org/docking/Docking",
                     "org.docking.Docking.Items1",
-                    name,
-                    GLib.Variant(signature, values),
+                    "GetCount",
+                    GLib.Variant("()", ()),
                     None,
                     Gio.DBusCallFlags.NO_AUTO_START,
                     100,
@@ -163,7 +161,7 @@ def observe(
                             pixels = (time.perf_counter_ns() - started) / 1e6
                         if ready is None:
                             with suppress(GLib.Error):
-                                if remote("GetCount") == (len(config["pinned"]),):
+                                if item_count() == (len(config["pinned"]),):
                                     ready = (time.perf_counter_ns() - started) / 1e6
                         if pixels is not None and ready is not None:
                             break
@@ -172,13 +170,18 @@ def observe(
                     record(trial, "lifecycle.startup", "functional_readiness", ready)
                     if pixels is None or ready is None:
                         raise RuntimeError(log.read_text(errors="replace"))
-                    found, x, y, _ = remote(
-                        "GetHoverAnchor", "(s)", ("bsd-beta.desktop",)
-                    )
-                    assert found
                     before = capture()
+                    rows, columns = np.nonzero(
+                        np.all(before == fixtures.FIXTURE_ICON_RGB, axis=2)
+                    )
+                    if not columns.size:
+                        raise RuntimeError(
+                            "Dock fixture icons disappeared before hover"
+                        )
+                    x = int(np.median(columns))
+                    y = fixtures.HEIGHT - 90 + int(np.median(rows))
                     started = time.perf_counter_ns()
-                    move(x + 24, y + 24)
+                    move(x, y)
                     latency = None
                     while time.perf_counter_ns() - started < 2_000_000_000:
                         changed = np.count_nonzero(np.any(before != capture(), axis=2))
