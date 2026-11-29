@@ -47,11 +47,20 @@ focused experiment for each proposed runtime change. [Benchmark commands](../too
 
 ## Experiment record
 
-Record the topic, hypothesis, pinned baseline and candidate SHAs, harness SHA,
-fixture and host labels, primary metric, minimum gain and guard measurements.
-Link the host's same-revision control, paired candidate report, raw samples and
-correctness results. Close the record with the decision and the PR link when
-there is a qualifying change. Use a separate record for each hypothesis.
+Copy this record for each hypothesis. Fill in the decision after reviewing the
+raw samples and correctness checks.
+
+```markdown
+## Topic and hypothesis
+
+- Workload and expected gain
+- Primary metric, minimum worthwhile gain, and behavior and timing checks
+- Baseline, candidate, and harness commits
+- Fixtures, host labels, and reproduction commands
+- Same-revision controls and candidate results per host
+- Correctness checks and raw artifacts
+- Decision and pull request link when applicable
+```
 
 The first hover experiment tests the renderer change from `perf/live-preview`
 that bypasses extra slide animation during pointer-driven zoom. Its practical

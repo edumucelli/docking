@@ -376,28 +376,20 @@ class Desktop:
                     pixels = self.capture()
                     captured = time.perf_counter_ns()
                     red, green, blue = pixels.transpose(2, 0, 1)
-                    r, g, b = TRACKED_RGB
-                    mask = (
-                        (red >= r - 24)
-                        & (red <= r + 24)
-                        & (green >= g - 24)
-                        & (green <= g + 24)
-                        & (blue >= b - 24)
-                        & (blue <= b + 24)
-                    )
+                    # Hover lightening increases all three channels additively.
+                    mask = (red >= 192) & (green <= 49) & (blue >= 158)
                     rows, columns = np.nonzero(mask)
-                    if columns.size >= 100:
-                        frames.append(
-                            (
-                                captured,
-                                (
-                                    int(columns.min()),
-                                    int(rows.min()),
-                                    int(columns.max()),
-                                    int(rows.max()),
-                                ),
-                            )
+                    box = (
+                        (
+                            int(columns.min()),
+                            int(rows.min()),
+                            int(columns.max()),
+                            int(rows.max()),
                         )
+                        if columns.size >= 100
+                        else None
+                    )
+                    frames.append((captured, box))
                     time.sleep(POLL_SECONDS)
                 output, _ = sender.communicate(timeout=3)
                 if sender.returncode != 0:
@@ -420,8 +412,19 @@ class Desktop:
             }
         )
         workload = "hover.continuous"
-        for metric, value in motion_metrics(inputs, frames).items():
-            self.record(workload, metric, "ms", value)
+        valid_frames = [(stamp, box) for stamp, box in frames if box is not None]
+        self.record(
+            workload, "missed_icon_detections", "count", len(frames) - len(valid_frames)
+        )
+        if not valid_frames:
+            raise RuntimeError("The tracked icon was missing for the entire sweep")
+        for metric, value in motion_metrics(inputs, valid_frames).items():
+            self.record(
+                workload,
+                metric,
+                "ms",
+                value if len(valid_frames) == len(frames) else None,
+            )
         for before, after in itertools.pairwise(inputs):
             self.record(workload, "input_interval", "ms", (after[0] - before[0]) / 1e6)
         for before, after in itertools.pairwise(frames):

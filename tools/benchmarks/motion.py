@@ -12,7 +12,7 @@ from itertools import pairwise
 RATE_HZ = 60
 SWEEP_STEPS = 72
 SETTLE_NS = 300_000_000
-TRACKED_RGB = (221, 90, 46)
+TRACKED_RGB = (206, 24, 173)
 Box = tuple[int, int, int, int]
 Sample = tuple[int, Box]
 Input = tuple[int, int, int]

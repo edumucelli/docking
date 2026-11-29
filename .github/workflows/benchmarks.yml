@@ -11,6 +11,20 @@ on:
       candidate:
         description: Candidate branch, tag, or commit (defaults to the workflow revision)
         type: string
+      topic:
+        description: Benchmark topic
+        default: all
+        type: choice
+        options:
+          - all
+          - hover
+          - startup
+          - idle
+          - popups
+          - search
+          - catalog
+          - files
+          - applets
 
 permissions:
   contents: read
@@ -19,6 +33,8 @@ jobs:
   benchmark:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      DOCKING_BENCHMARK_TOPIC: ${{ inputs.topic || 'all' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -54,21 +70,21 @@ jobs:
         id: baseline
         continue-on-error: true
         run: |
-          .venv/bin/python -m tools.benchmarks run --host ci \
+          .venv/bin/python -m tools.benchmarks run --host ci --topic "$DOCKING_BENCHMARK_TOPIC" \
             --target benchmark-sources/baseline --output artifacts/benchmarks/baseline
 
       - name: Benchmark candidate
         id: candidate
         continue-on-error: true
         run: |
-          .venv/bin/python -m tools.benchmarks run --host ci \
+          .venv/bin/python -m tools.benchmarks run --host ci --topic "$DOCKING_BENCHMARK_TOPIC" \
             --target benchmark-sources/candidate --output artifacts/benchmarks/candidate
 
       - name: Repeat baseline
         id: repeat
         continue-on-error: true
         run: |
-          .venv/bin/python -m tools.benchmarks run --host ci \
+          .venv/bin/python -m tools.benchmarks run --host ci --topic "$DOCKING_BENCHMARK_TOPIC" \
             --target benchmark-sources/baseline --output artifacts/benchmarks/baseline-repeat
 
       - name: Compare runs

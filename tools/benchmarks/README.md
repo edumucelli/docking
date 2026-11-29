@@ -33,7 +33,8 @@ against a second run of the baseline and report the observed shift. Repeat the
 candidate comparison with the run order reversed. Repeat the procedure on the
 second machine using `--host secondary` and keep the two comparisons separate.
 The on-demand **Benchmarks** workflow runs the baseline, candidate and baseline
-repeat on a hosted runner and publishes the results as an artifact.
+repeat on a hosted runner and publishes the results as an artifact. Set its
+`topic` input for a focused report or leave it at `all` for the full suite.
 
 ## Focused experiments
 
