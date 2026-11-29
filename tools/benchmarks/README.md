@@ -53,6 +53,8 @@ pairs. Omit `--candidate` to run a same-revision control.
 The run order and revisions are in `experiment.json`. `pairs.json` and
 `comparison.md` show each pair's delta. The original samples remain in the
 pair directories. Repeat on the secondary host with its own output directory.
+Use `python -m pyperf check path/to/components.json` to inspect component
+stability and evaluate paired changes separately for each host.
 The `startup` and `idle` topics run native cases only. The focused idle run
 uses 10-second observation windows and one idle observation per fresh session
 and profile when running in pairs.
@@ -69,7 +71,8 @@ damage from redraws that leave the captured pixels unchanged. The stepped hover
 sweep records gaps over its 33 ms budget. The continuous sweep feeds 60 Hz
 pointer motion from a separate XTest process and records actual input times and
 tracked icon bounds relative to sweep start in `native.json`. It reports gaps
-during motion and settling after the final input separately.
+during motion and settling after the final input separately. Missing icon
+detections invalidate the timing from that trial and keep its trace available.
 
 See the [performance workflow](../../docs/PERFORMANCE_WORKFLOW.md) for taking an
 experiment through to a PR and the [research note](../../docs/BENCHMARKING_RESEARCH.md)
