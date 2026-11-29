@@ -1,0 +1,77 @@
+{
+  "complete": true,
+  "environment": {
+    "host": "primary",
+    "target": "f2f6665beee6f36431c7980108da7812274b4a91",
+    "harness": "e0eb0458d0733ca09fceab2ff34f21b235d320f9",
+    "image": "docking-2.35.0-aarch64-compact-r13.erofs",
+    "playwright": "1.65.0",
+    "viewport": {
+      "width": 1440,
+      "height": 1020
+    },
+    "browser": "158.0.8127.88",
+    "assetSha256": {
+      "docking-2.35.0-aarch64-compact-r13.erofs": "9e3ac13e850d7c56b182e3d51e7b947be2bbaac76700f49afebdb6599e6076a7",
+      "docking-2.35.0-aarch64-compact-r13.erofs.snapshot.gz": "ec2b36c1ba15565d58d0f13fdef44caf8d6754692ffc4a0a78e53a5cfd6b1ab0",
+      "docking-2.35.0-aarch64-compact-r13.erofs.motion.snapshot.gz": "dc3c25951b5e11e70a455065f83f75beb0aa56b10d97b8106a759511d0bf0230",
+      "docking-2.35.0-aarch64-compact-r13.erofs.motion.f32": "222ea139e25ea76b1fd39439a1c2c220bba1adc58fee2264e7ee7ba9548d335a"
+    }
+  },
+  "observations": [
+    {
+      "mode": "motion",
+      "trial": 0,
+      "firstFramebufferMs": 4432.125,
+      "hoverMs": 103.83500000834465,
+      "resetFramebufferMs": 4152.134999990463,
+      "firstImageResponseBytes": 14155777,
+      "resetImageResponseBytes": 14155777
+    },
+    {
+      "mode": "native",
+      "trial": 0,
+      "firstFramebufferMs": 2323.940000012517,
+      "hoverMs": 73.7199999988079,
+      "resetFramebufferMs": 2390.375,
+      "firstImageResponseBytes": 3407873,
+      "resetImageResponseBytes": 3407873
+    },
+    {
+      "mode": "native",
+      "trial": 1,
+      "firstFramebufferMs": 2244.7150000035763,
+      "hoverMs": 1816.969999998808,
+      "resetFramebufferMs": 2083.2900000065565,
+      "firstImageResponseBytes": 11272193,
+      "resetImageResponseBytes": 3932161
+    },
+    {
+      "mode": "motion",
+      "trial": 1,
+      "firstFramebufferMs": 4335.57500000298,
+      "hoverMs": 52.64000000059605,
+      "resetFramebufferMs": 3891.185000002384,
+      "firstImageResponseBytes": 14155777,
+      "resetImageResponseBytes": 14155777
+    },
+    {
+      "mode": "motion",
+      "trial": 2,
+      "firstFramebufferMs": 4408.914999991655,
+      "hoverMs": 2.655000001192093,
+      "resetFramebufferMs": 3892.3250000029802,
+      "firstImageResponseBytes": 14155777,
+      "resetImageResponseBytes": 14155777
+    },
+    {
+      "mode": "native",
+      "trial": 2,
+      "firstFramebufferMs": 2326.6350000053644,
+      "hoverMs": 1700.6700000017881,
+      "resetFramebufferMs": 2020.0600000023842,
+      "firstImageResponseBytes": 11010049,
+      "resetImageResponseBytes": 3932161
+    }
+  ]
+}

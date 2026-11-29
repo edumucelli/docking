@@ -44,6 +44,11 @@ The local stored screenshots differed from the untouched checkout for
 and untouched renderings were pixel-identical in that environment. The
 two selected hover and layout screenshots passed their stored comparisons.
 
+One GitHub Actions GNOME X11 run reported missing pixels for a launcher
+tooltip. The complete seven-case GNOME lane passed twice per revision in
+alternating order on `6544fed7` and `c8b1a275` in the pinned CI container.
+[Hosted visual check](https://github.com/edumucelli/docking/actions/runs/46279698167/job/141401139649)
+
 [Primary popup control](primary/popup-control/comparison.md) ·
 [Primary tooltip](primary/tooltip/comparison.md) ·
 [Primary stacks](primary/stack/comparison.md) ·

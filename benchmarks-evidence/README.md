@@ -13,6 +13,9 @@ and behavior checks.
 - [Browser preview baseline](browser/README.md)
 - [Additional benchmark tooling for X11, Sway, and the browser](https://github.com/edumucelli/docking/pull/597)
 
+The expanded tooling passed smoke runs in [X11](expansion-smoke/x11/native.json),
+[Sway](expansion-smoke/sway/native.json), and [Chrome](expansion-smoke/browser/browser.json).
+
 Each JSON manifest pins the Docking and harness revisions.
 [Published X11 measuring harness](https://github.com/edumucelli/docking/tree/41f212b9/tools/benchmarks)
 

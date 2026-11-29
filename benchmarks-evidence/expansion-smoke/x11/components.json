@@ -1,0 +1,409 @@
+{
+  "benchmarks": [
+    {
+      "metadata": {
+        "cpu_freq": "0=2774 MHz; 1=3012 MHz; 2=2732 MHz; 3=2802 MHz",
+        "date": "2026-11-29 17:01:24.524424",
+        "duration": 0.01168557399068959,
+        "name": "search.match.32"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0008187600033124909
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0-3=2694 MHz",
+        "date": "2026-11-29 17:01:25.465121",
+        "duration": 0.01205999800004065,
+        "name": "search.merge.32"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0005999010027153417
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=3244 MHz; 1=2694 MHz; 2=2962 MHz; 3=2695 MHz",
+        "date": "2026-11-29 17:01:26.942100",
+        "duration": 0.013344450009753928,
+        "name": "folder.enumerate.32"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0016688559990143403
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=3011 MHz; 1=2958 MHz; 2=3066 MHz; 3=2891 MHz",
+        "date": "2026-11-29 17:01:27.762075",
+        "duration": 0.013427352998405695,
+        "name": "folder.cached_listing.32"
+      },
+      "runs": [
+        {
+          "values": [
+            0.00032145099248737097
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=2694 MHz; 1=2703 MHz; 2=2874 MHz; 3=2786 MHz",
+        "date": "2026-11-29 17:01:28.712443",
+        "duration": 0.012083138994057663,
+        "name": "recent_files.filter.32"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0003024930047104135
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0-3=2694 MHz",
+        "date": "2026-11-29 17:01:29.614360",
+        "duration": 0.011016128002665937,
+        "name": "config.load.32"
+      },
+      "runs": [
+        {
+          "values": [
+            0.00030359599622897804
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=3056 MHz; 1=3190 MHz; 2=3001 MHz; 3=2994 MHz",
+        "date": "2026-11-29 17:01:30.515620",
+        "duration": 0.01221077200898435,
+        "name": "config.save.32"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0008873229962773621
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=2962 MHz; 1=2907 MHz; 2=2978 MHz; 3=2917 MHz",
+        "date": "2026-11-29 17:01:31.472160",
+        "duration": 0.0380337169917766,
+        "name": "applications.discover.32"
+      },
+      "runs": [
+        {
+          "values": [
+            0.024318978990777396
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=2760 MHz; 1=2928 MHz; 2=2994 MHz; 3=2725 MHz",
+        "date": "2026-11-29 17:01:32.375595",
+        "duration": 0.011898755008587614,
+        "name": "window_model.open_focus_close_batch.8"
+      },
+      "runs": [
+        {
+          "values": [
+            0.000130460990476422
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=3281 MHz; 1=2756 MHz; 2=3148 MHz; 3=2716 MHz",
+        "date": "2026-11-29 17:01:33.314341",
+        "duration": 0.01620214499416761,
+        "name": "search.match.256"
+      },
+      "runs": [
+        {
+          "values": [
+            0.005426431001978926
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=2761 MHz; 1=3273 MHz; 2=2755 MHz; 3=3210 MHz",
+        "date": "2026-11-29 17:01:34.366502",
+        "duration": 0.013549047987908125,
+        "name": "search.merge.256"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0016573309985687956
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0-3=2694 MHz",
+        "date": "2026-11-29 17:01:35.373301",
+        "duration": 0.024774113990133628,
+        "name": "folder.enumerate.256"
+      },
+      "runs": [
+        {
+          "values": [
+            0.01315998200152535
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0-1=2694 MHz; 2=2692 MHz; 3=2697 MHz",
+        "date": "2026-11-29 17:01:36.263424",
+        "duration": 0.012701239000307396,
+        "name": "folder.cached_listing.256"
+      },
+      "runs": [
+        {
+          "values": [
+            0.00045602399040944874
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=3267 MHz; 1=2993 MHz; 2=3257 MHz; 3=2995 MHz",
+        "date": "2026-11-29 17:01:37.129908",
+        "duration": 0.015910778995021246,
+        "name": "recent_files.filter.256"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0038362560007954016
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0,2=2993 MHz; 1=3048 MHz; 3=3165 MHz",
+        "date": "2026-11-29 17:01:38.073530",
+        "duration": 0.014912175000063144,
+        "name": "config.load.256"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0006420950085157529
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0,2=2694 MHz; 1=2715 MHz; 3=2743 MHz",
+        "date": "2026-11-29 17:01:39.023314",
+        "duration": 0.015114576992345974,
+        "name": "config.save.256"
+      },
+      "runs": [
+        {
+          "values": [
+            0.003230236005038023
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0-3=2694 MHz",
+        "date": "2026-11-29 17:01:40.507157",
+        "duration": 0.18585954399895854,
+        "name": "applications.discover.256"
+      },
+      "runs": [
+        {
+          "values": [
+            0.173801780998474
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0,2=2993 MHz; 1=3248 MHz; 3=2695 MHz",
+        "date": "2026-11-29 17:01:41.353467",
+        "duration": 0.010262798008625396,
+        "name": "window_model.open_focus_close_batch.24"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0001761049934430048
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=3287 MHz; 1=2995 MHz; 2=3267 MHz; 3=2994 MHz",
+        "date": "2026-11-29 17:01:42.374772",
+        "duration": 0.013834407000103965,
+        "name": "geometry.hover_sweep.6items.1x"
+      },
+      "runs": [
+        {
+          "values": [
+            0.002022833999944851
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=2958 MHz; 1=2872 MHz; 2=2899 MHz; 3=2695 MHz",
+        "date": "2026-11-29 17:01:43.298733",
+        "duration": 0.01763293800468091,
+        "name": "cairo.warm_hover_sweep.6items.1x"
+      },
+      "runs": [
+        {
+          "values": [
+            0.00552818100550212
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0,2=2694 MHz; 1=3106 MHz; 3=2798 MHz",
+        "date": "2026-11-29 17:01:44.224987",
+        "duration": 0.016834138994454406,
+        "name": "cairo.rebuild_hover_sweep.6items.1x"
+      },
+      "runs": [
+        {
+          "values": [
+            0.004806158001883887
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=3266 MHz; 1=2917 MHz; 2=2771 MHz; 3=2906 MHz",
+        "date": "2026-11-29 17:01:45.216488",
+        "duration": 0.020811959999264218,
+        "name": "geometry.hover_sweep.20items.2x"
+      },
+      "runs": [
+        {
+          "values": [
+            0.00852897200093139
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=3191 MHz; 1,3=2993 MHz; 2=3080 MHz",
+        "date": "2026-11-29 17:01:46.179967",
+        "duration": 0.03635918500367552,
+        "name": "cairo.warm_hover_sweep.20items.2x"
+      },
+      "runs": [
+        {
+          "values": [
+            0.024359629009268247
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=3052 MHz; 1,3=2993 MHz; 2=3283 MHz",
+        "date": "2026-11-29 17:01:47.125474",
+        "duration": 0.03221346699865535,
+        "name": "cairo.rebuild_hover_sweep.20items.2x"
+      },
+      "runs": [
+        {
+          "values": [
+            0.02182107999396976
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0=2866 MHz; 1=3050 MHz; 2=2758 MHz; 3=2972 MHz",
+        "date": "2026-11-29 17:01:48.119612",
+        "duration": 0.01747635799983982,
+        "name": "applet.system_monitor.update"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0006480490119429305
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "cpu_freq": "0,2=2993 MHz; 1=3157 MHz; 3=3027 MHz",
+        "date": "2026-11-29 17:01:49.071475",
+        "duration": 0.011815063000540249,
+        "name": "tray.status_notifier.icon_burst"
+      },
+      "runs": [
+        {
+          "values": [
+            0.0018817430100170895
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "aslr": "Full randomization",
+    "cpu_config": "0-3=driver:intel_cpufreq, governor:schedutil; idle:intel_idle",
+    "cpu_count": 4,
+    "cpu_model_name": "Intel(R) Core(TM) i7-4600U CPU @ 2.10GHz",
+    "loops": 1,
+    "perf_version": "2.10.0",
+    "platform": "Linux-6.12.116+deb13-amd64-x86_64-with-glibc2.41",
+    "python_compiler": "GCC 14.2.0",
+    "python_implementation": "cpython",
+    "python_version": "3.13.5 (64-bit)",
+    "timer": "clock_gettime(CLOCK_MONOTONIC), resolution: 1.00 ns",
+    "unit": "second"
+  },
+  "version": "1.0"
+}
