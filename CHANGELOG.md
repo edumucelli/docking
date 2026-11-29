@@ -4,6 +4,7 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Reduced redundant rich-tooltip work during rapid hover.
 - Fixed pin removal after a cancelled drag, incorrect insertion after drag
   re-entry, and pinning apps that already have a running or recent dock item.
 - Fixed duplicate auto-hide timers, stale folder contents and window previews,
