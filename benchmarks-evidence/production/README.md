@@ -95,3 +95,9 @@ including the full native visual matrix.
 [Tray push CI](https://github.com/edumucelli/docking/actions/runs/46308136696) ·
 [Tray Security](https://github.com/edumucelli/docking/actions/runs/46308136644) ·
 [Tray native visuals](https://github.com/edumucelli/docking/actions/runs/46308136661)
+
+The final tooling commit `502949c9` passed all push workflows on the first
+attempt, including Windows input, the full native visual matrix, and Security.
+[Final push CI](https://github.com/edumucelli/docking/actions/runs/46313660058) ·
+[Final Security](https://github.com/edumucelli/docking/actions/runs/46313659980) ·
+[Final native visuals](https://github.com/edumucelli/docking/actions/runs/46313660030)
