@@ -33,8 +33,14 @@ focused experiment for each proposed runtime change. [Benchmark commands](../too
    runtime change, relevant correctness tests, pinned revisions, and a short
    results table. Include the paired control and candidate results, the exact
    commands, and sanitized raw artifacts. Use Docking's ordinary review and
-   CI before merging. Recheck the improvement against the next upstream
-   baseline and keep the experiment reference so it can be rerun.
+   CI before merging. Verify the push workflows on the actual `master` commit
+   before landing the next performance PR. Recheck the improvement against the
+   next upstream baseline and keep the experiment reference so it can be rerun.
+
+Inspect a failed job's evidence before retrying it. When retrying the same
+workflow for different `master` commits, let the first run and its dependent
+jobs finish. GitHub Actions can cancel an active run on that branch when a
+retry starts.
 
 Run the affected desktop behavior checks for runtime changes involving
 rendering or input. [Visual and native suites](../tests/visual/README.md)
