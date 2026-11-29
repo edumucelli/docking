@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import shutil
 import statistics
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -129,31 +131,41 @@ def compare(baseline: Path, candidate: Path, repeat: Path | None = None) -> str:
         )
     component_paths = [directory / "components.json" for directory in directories]
     if all(path.is_file() for path in component_paths):
-        result = subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "pyperf",
-                "compare_to",
-                "--table",
-                "--table-format=md",
-                *map(str, component_paths),
-            ],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
+        names = ["baseline.json", "candidate.json"]
+        if repeat is not None:
+            names.append("baseline-repeat.json")
+        with tempfile.TemporaryDirectory(
+            prefix="docking-benchmark-report-"
+        ) as directory:
+            for path, name in zip(component_paths, names, strict=True):
+                shutil.copyfile(path, Path(directory) / name)
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "pyperf",
+                    "compare_to",
+                    "--table",
+                    "--table-format=md",
+                    *names,
+                ],
+                cwd=directory,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            stability = subprocess.run(
+                [sys.executable, "-m", "pyperf", "check", *names],
+                cwd=directory,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
         sections.extend(("## Component timings", result.stdout.strip()))
-        stability = subprocess.run(
-            [sys.executable, "-m", "pyperf", "check", *map(str, component_paths)],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
         sections.extend(
             (
                 "## Component stability",
-                "\x60\x60\x60text\n" + stability.stdout.strip() + "\n\x60\x60\x60",
+                "```text\n" + stability.stdout.strip() + "\n```",
             )
         )
     native_paths = [directory / "native.json" for directory in directories]
