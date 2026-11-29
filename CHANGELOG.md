@@ -41,6 +41,7 @@ Docking versions are listed in descending version order. Dates are in UTC.
 - Clarified how to preserve other repositories when resolving setup conflicts.
 - Added APT release checks for Linux Mint 22.3 with Cinnamon, MATE, and Xfce.
 - Added **Previous Headline** to the Hacker News applet's right-click menu.
+- Reduced repeated X11 legacy tray lookup work.
 - Completed the gettext catalogs for all 74 supported locales and repaired plural rules.
 
 ## [2.35.0](https://github.com/edumucelli/docking/releases/tag/v2.35.0) (2026-11-24)
