@@ -1,0 +1,20 @@
+{
+  "host": "primary",
+  "topic": "popups",
+  "suite": "native",
+  "quick": false,
+  "idle_seconds": null,
+  "harness_commit": "e0eb0458d0733ca09fceab2ff34f21b235d320f9",
+  "baseline": "c2898835400c872022e105498a5ef9fc46e55f40",
+  "candidate": "53b30023d4caafd5a98465b730570078b12f9ddf",
+  "run_order": [
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ]
+  ]
+}

@@ -17,3 +17,36 @@ using harness `e0eb0458`.
 [Merged PR #595](https://github.com/edumucelli/docking/pull/595) ·
 [Primary comparison](595/primary/comparison.md) ·
 [Secondary comparison](595/secondary/comparison.md)
+
+## Rich tooltip bursts
+
+Both hosts completed two fresh X11 popup pairs on the merge commit `53b30023`
+against its parent `c2898835` using harness `e0eb0458`. The merge has the same
+tree as the final tested pull request head.
+
+| Busy rich-tooltip burst | Primary median paired change | Secondary median paired change |
+| --- | ---: | ---: |
+| GTK dispatch | −0.81 ms | −1.16 ms |
+| Time to latest tooltip draw | −0.54 ms | −1.22 ms |
+| Widgets built per burst | 8 → 1 | 8 → 1 |
+
+[Merged PR #592](https://github.com/edumucelli/docking/pull/592) ·
+[Primary comparison](592/primary/comparison.md) ·
+[Secondary comparison](592/secondary/comparison.md)
+
+## CI on merged commits
+
+The benchmark tooling commit `6544fed7` passed its complete push CI after
+a targeted Windows rerun. The first attempt lost track of the dock window
+during a test screenshot after the keyboard input check verified the expected
+text. The retry passed on the same commit.
+[Tooling push CI](https://github.com/edumucelli/docking/actions/runs/46278189977) ·
+[Passing Windows job](https://github.com/edumucelli/docking/actions/runs/46278189977/job/141439409574)
+
+The folder commit `c2898835` passed its complete push CI and native visual
+workflow. The older Windows rerun canceled the active folder Windows job
+through the shared `master` concurrency group. Rerunning the jobs sequentially
+restored both Windows checks. The folder build's Cinnamon visual retry also
+passed on the same commit after an initial hover preview timeout.
+[Folder push CI](https://github.com/edumucelli/docking/actions/runs/46289802891) ·
+[Folder native visuals](https://github.com/edumucelli/docking/actions/runs/46289802758)
