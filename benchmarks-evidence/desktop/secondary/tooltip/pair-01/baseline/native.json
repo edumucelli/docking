@@ -1,0 +1,1682 @@
+{
+  "environment": {
+    "host": "secondary",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "architecture": "x86_64",
+    "memory_bytes": 33603739648,
+    "logical_cpus": 4,
+    "backend": "x11",
+    "display": [
+      1280,
+      800
+    ],
+    "capture": "X11 root pixels",
+    "topic": "popups",
+    "poll_interval_ms": 8.0,
+    "hover_gap_budget_ms": 33.0,
+    "continuous_input_hz": 60,
+    "idle_seconds": 2.0,
+    "gtk": [
+      3,
+      24,
+      52
+    ],
+    "glib": [
+      2,
+      88,
+      0
+    ],
+    "window_manager": "Metacity"
+  },
+  "observations": [
+    {
+      "workload": "tooltip.launcher.open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 25.834005
+    },
+    {
+      "workload": "tooltip.applet.open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 22.909999
+    },
+    {
+      "workload": "tooltip.sweep.reference",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.539383
+    },
+    {
+      "workload": "tooltip.sweep.initial",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 26.378816
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 25.918039
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "small",
+      "trial": 0,
+      "metric": "expected_content",
+      "unit": "ms",
+      "status": "ok",
+      "value": 25.918039
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 39.052928
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 39.052928
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 43.104203
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 43.104203
+    },
+    {
+      "workload": "menu.context",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 35.777891
+    },
+    {
+      "workload": "window.launch",
+      "profile": "small",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 271.496561
+    },
+    {
+      "workload": "window.minimize",
+      "profile": "small",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 8.687888
+    },
+    {
+      "workload": "window.restore",
+      "profile": "small",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.130363
+    },
+    {
+      "workload": "window_preview.1_windows",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 418.923529
+    },
+    {
+      "workload": "window_preview.1_windows",
+      "profile": "small",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 418.923529
+    },
+    {
+      "workload": "tooltip.rich_applet.open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_first_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 25.676247
+    },
+    {
+      "workload": "tooltip.reposition",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_moved",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.580623
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_dispatch",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1.236969
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_last_tooltip_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.332511
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "small",
+      "trial": 0,
+      "metric": "tooltip_builds",
+      "unit": "count",
+      "status": "ok",
+      "value": 3
+    },
+    {
+      "workload": "applet_stack.first_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 21.855611
+    },
+    {
+      "workload": "applet_stack.repeat_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.981653
+    },
+    {
+      "workload": "applet_stack.prewarm",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_layout",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.589226
+    },
+    {
+      "workload": "applet_stack.prewarmed_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.83136
+    },
+    {
+      "workload": "applet_stack.refresh",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_reconcile",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.213719
+    },
+    {
+      "workload": "window_preview.build",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.682613
+    },
+    {
+      "workload": "window_preview.reopen",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.241882
+    },
+    {
+      "workload": "window_preview.update",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.423311
+    },
+    {
+      "workload": "window_preview.fallback",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.075804
+    },
+    {
+      "workload": "tooltip.launcher.open",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.385629
+    },
+    {
+      "workload": "tooltip.applet.open",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.858044
+    },
+    {
+      "workload": "tooltip.sweep.reference",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.696566
+    },
+    {
+      "workload": "tooltip.sweep.initial",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 32.672669
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 28.150142
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "small",
+      "trial": 1,
+      "metric": "expected_content",
+      "unit": "ms",
+      "status": "ok",
+      "value": 28.150142
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 35.65406
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "small",
+      "trial": 1,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 35.65406
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 39.153455
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "small",
+      "trial": 1,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 39.153455
+    },
+    {
+      "workload": "menu.context",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.490902
+    },
+    {
+      "workload": "window.launch",
+      "profile": "small",
+      "trial": 1,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 223.976829
+    },
+    {
+      "workload": "window.minimize",
+      "profile": "small",
+      "trial": 1,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 8.911882
+    },
+    {
+      "workload": "window.restore",
+      "profile": "small",
+      "trial": 1,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.04649
+    },
+    {
+      "workload": "window_preview.1_windows",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 423.502364
+    },
+    {
+      "workload": "window_preview.1_windows",
+      "profile": "small",
+      "trial": 1,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 423.502364
+    },
+    {
+      "workload": "tooltip.rich_applet.open",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_first_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.664262
+    },
+    {
+      "workload": "tooltip.reposition",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_moved",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.459567
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_dispatch",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1.109725
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_last_tooltip_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.154824
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "small",
+      "trial": 1,
+      "metric": "tooltip_builds",
+      "unit": "count",
+      "status": "ok",
+      "value": 3
+    },
+    {
+      "workload": "applet_stack.first_open",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 7.16407
+    },
+    {
+      "workload": "applet_stack.repeat_open",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.604902
+    },
+    {
+      "workload": "applet_stack.prewarm",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_layout",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.565408
+    },
+    {
+      "workload": "applet_stack.prewarmed_open",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.440382
+    },
+    {
+      "workload": "applet_stack.refresh",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_reconcile",
+      "unit": "ms",
+      "status": "ok",
+      "value": 3.404231
+    },
+    {
+      "workload": "window_preview.build",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 3.751883
+    },
+    {
+      "workload": "window_preview.reopen",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.415518
+    },
+    {
+      "workload": "window_preview.update",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 3.447494
+    },
+    {
+      "workload": "window_preview.fallback",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.802852
+    },
+    {
+      "workload": "tooltip.launcher.open",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.835225
+    },
+    {
+      "workload": "tooltip.applet.open",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.351555
+    },
+    {
+      "workload": "tooltip.sweep.reference",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.315641
+    },
+    {
+      "workload": "tooltip.sweep.initial",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.49912
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 26.127156
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "small",
+      "trial": 2,
+      "metric": "expected_content",
+      "unit": "ms",
+      "status": "ok",
+      "value": 26.127156
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 40.203861
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "small",
+      "trial": 2,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 40.203861
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 42.433168
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "small",
+      "trial": 2,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 42.433168
+    },
+    {
+      "workload": "menu.context",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 40.970141
+    },
+    {
+      "workload": "window.launch",
+      "profile": "small",
+      "trial": 2,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 328.202307
+    },
+    {
+      "workload": "window.minimize",
+      "profile": "small",
+      "trial": 2,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 8.53488
+    },
+    {
+      "workload": "window.restore",
+      "profile": "small",
+      "trial": 2,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.567418
+    },
+    {
+      "workload": "window_preview.1_windows",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 426.98787
+    },
+    {
+      "workload": "window_preview.1_windows",
+      "profile": "small",
+      "trial": 2,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 426.98787
+    },
+    {
+      "workload": "tooltip.rich_applet.open",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_first_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.317249
+    },
+    {
+      "workload": "tooltip.reposition",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_moved",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.241555
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_dispatch",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1.168477
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_last_tooltip_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.466231
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "small",
+      "trial": 2,
+      "metric": "tooltip_builds",
+      "unit": "count",
+      "status": "ok",
+      "value": 3
+    },
+    {
+      "workload": "applet_stack.first_open",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.259178
+    },
+    {
+      "workload": "applet_stack.repeat_open",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.706104
+    },
+    {
+      "workload": "applet_stack.prewarm",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_layout",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.50497
+    },
+    {
+      "workload": "applet_stack.prewarmed_open",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.827165
+    },
+    {
+      "workload": "applet_stack.refresh",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_reconcile",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.710958
+    },
+    {
+      "workload": "window_preview.build",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.581433
+    },
+    {
+      "workload": "window_preview.reopen",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.385908
+    },
+    {
+      "workload": "window_preview.update",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.113975
+    },
+    {
+      "workload": "window_preview.fallback",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.506036
+    },
+    {
+      "workload": "tooltip.launcher.open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 21.582324
+    },
+    {
+      "workload": "tooltip.applet.open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.000658
+    },
+    {
+      "workload": "tooltip.sweep.reference",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 56.295473
+    },
+    {
+      "workload": "tooltip.sweep.initial",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 53.687508
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 69.392564
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "expected_content",
+      "unit": "ms",
+      "status": "ok",
+      "value": 69.392564
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 39.534392
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 39.534392
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 37.946612
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 37.946612
+    },
+    {
+      "workload": "menu.context",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 62.10711
+    },
+    {
+      "workload": "window.launch",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 330.228252
+    },
+    {
+      "workload": "window.minimize",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.20008
+    },
+    {
+      "workload": "window.restore",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.334844
+    },
+    {
+      "workload": "window_preview.2_windows",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 423.331314
+    },
+    {
+      "workload": "window_preview.2_windows",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 423.331314
+    },
+    {
+      "workload": "tooltip.rich_applet.open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_first_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 22.799685
+    },
+    {
+      "workload": "tooltip.reposition",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_moved",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.357196
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_dispatch",
+      "unit": "ms",
+      "status": "ok",
+      "value": 3.509172
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_last_tooltip_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 24.961682
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "tooltip_builds",
+      "unit": "count",
+      "status": "ok",
+      "value": 8
+    },
+    {
+      "workload": "applet_stack.first_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.498001
+    },
+    {
+      "workload": "applet_stack.repeat_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.263553
+    },
+    {
+      "workload": "applet_stack.prewarm",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_layout",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1.984128
+    },
+    {
+      "workload": "applet_stack.prewarmed_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.112802
+    },
+    {
+      "workload": "applet_stack.scroll",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_scrolled_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.014842
+    },
+    {
+      "workload": "applet_stack.refresh",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_reconcile",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.628033
+    },
+    {
+      "workload": "window_preview.build",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 8.802544
+    },
+    {
+      "workload": "window_preview.reopen",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.166511
+    },
+    {
+      "workload": "window_preview.update",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.465899
+    },
+    {
+      "workload": "window_preview.fallback",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 3.525839
+    },
+    {
+      "workload": "tooltip.launcher.open",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 109.782736
+    },
+    {
+      "workload": "tooltip.applet.open",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.596403
+    },
+    {
+      "workload": "tooltip.sweep.reference",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.324811
+    },
+    {
+      "workload": "tooltip.sweep.initial",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.177467
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 25.275302
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "expected_content",
+      "unit": "ms",
+      "status": "ok",
+      "value": 49.687466
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 38.74128
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 38.74128
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1.517338
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1.517338
+    },
+    {
+      "workload": "menu.context",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 36.221826
+    },
+    {
+      "workload": "window.launch",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 303.805273
+    },
+    {
+      "workload": "window.minimize",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 8.718293
+    },
+    {
+      "workload": "window.restore",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 23.010851
+    },
+    {
+      "workload": "window_preview.2_windows",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 457.431017
+    },
+    {
+      "workload": "window_preview.2_windows",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 457.431017
+    },
+    {
+      "workload": "tooltip.rich_applet.open",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_first_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.31712
+    },
+    {
+      "workload": "tooltip.reposition",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_moved",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.313168
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_dispatch",
+      "unit": "ms",
+      "status": "ok",
+      "value": 2.542768
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_last_tooltip_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.781496
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "tooltip_builds",
+      "unit": "count",
+      "status": "ok",
+      "value": 8
+    },
+    {
+      "workload": "applet_stack.first_open",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 8.323255
+    },
+    {
+      "workload": "applet_stack.repeat_open",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.057137
+    },
+    {
+      "workload": "applet_stack.prewarm",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_layout",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.897469
+    },
+    {
+      "workload": "applet_stack.prewarmed_open",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.039133
+    },
+    {
+      "workload": "applet_stack.scroll",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_scrolled_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.416975
+    },
+    {
+      "workload": "applet_stack.refresh",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_reconcile",
+      "unit": "ms",
+      "status": "ok",
+      "value": 3.658104
+    },
+    {
+      "workload": "window_preview.build",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 65.75395
+    },
+    {
+      "workload": "window_preview.reopen",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 22.85301
+    },
+    {
+      "workload": "window_preview.update",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 8.846431
+    },
+    {
+      "workload": "window_preview.fallback",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 7.224127
+    },
+    {
+      "workload": "tooltip.launcher.open",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.426981
+    },
+    {
+      "workload": "tooltip.applet.open",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.312154
+    },
+    {
+      "workload": "tooltip.sweep.reference",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.665331
+    },
+    {
+      "workload": "tooltip.sweep.initial",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.303683
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 31.727091
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "expected_content",
+      "unit": "ms",
+      "status": "ok",
+      "value": 31.727091
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 54.036161
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 54.036161
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 50.331727
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 50.331727
+    },
+    {
+      "workload": "menu.context",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 76.134983
+    },
+    {
+      "workload": "window.launch",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 365.197015
+    },
+    {
+      "workload": "window.minimize",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.959764
+    },
+    {
+      "workload": "window.restore",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.918341
+    },
+    {
+      "workload": "window_preview.2_windows",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 443.056347
+    },
+    {
+      "workload": "window_preview.2_windows",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 443.056347
+    },
+    {
+      "workload": "tooltip.rich_applet.open",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_first_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.287777
+    },
+    {
+      "workload": "tooltip.reposition",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_moved",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.445828
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_dispatch",
+      "unit": "ms",
+      "status": "ok",
+      "value": 3.400201
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_last_tooltip_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.29029
+    },
+    {
+      "workload": "tooltip.rich_applet.burst",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "tooltip_builds",
+      "unit": "count",
+      "status": "ok",
+      "value": 8
+    },
+    {
+      "workload": "applet_stack.first_open",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.85302
+    },
+    {
+      "workload": "applet_stack.repeat_open",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.969761
+    },
+    {
+      "workload": "applet_stack.prewarm",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_layout",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.792886
+    },
+    {
+      "workload": "applet_stack.prewarmed_open",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.693473
+    },
+    {
+      "workload": "applet_stack.scroll",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_scrolled_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.407976
+    },
+    {
+      "workload": "applet_stack.refresh",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_reconcile",
+      "unit": "ms",
+      "status": "ok",
+      "value": 6.35263
+    },
+    {
+      "workload": "window_preview.build",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.19677
+    },
+    {
+      "workload": "window_preview.reopen",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.92268
+    },
+    {
+      "workload": "window_preview.update",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.915093
+    },
+    {
+      "workload": "window_preview.fallback",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.730063
+    }
+  ],
+  "motion_traces": []
+}

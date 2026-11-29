@@ -1,0 +1,467 @@
+{
+  "environment": {
+    "host": "primary",
+    "os": "Linux-6.12.116+deb13-amd64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "memory_bytes": 16677781504,
+    "logical_cpus": 4,
+    "backend": "x11",
+    "display": [
+      1280,
+      800
+    ],
+    "capture": "X11 root pixels",
+    "topic": "startup",
+    "poll_interval_ms": 8.0,
+    "hover_gap_budget_ms": 33.0,
+    "continuous_input_hz": 60,
+    "idle_seconds": 2.0,
+    "gtk": [
+      3,
+      24,
+      49
+    ],
+    "glib": [
+      2,
+      84,
+      4
+    ],
+    "window_manager": "Metacity"
+  },
+  "observations": [
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1630.790176
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1632.45292
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "small",
+      "trial": 0,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 116.101066
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1736.44449
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1868.92677
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 46.124085
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 225.910356
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 299.75275
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1480.388297
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1492.252104
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "small",
+      "trial": 1,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 167.108322
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 2042.199196
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 2216.788279
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 35.571381
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 208.366281
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 257.498601
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1731.63335
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1741.588003
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "small",
+      "trial": 2,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 114.104331
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1734.054239
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1860.056116
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 36.2183
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 233.169416
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 289.601883
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1622.637
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1648.82993
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 216.945162
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1649.404822
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1835.605644
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 35.096284
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 226.424557
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 279.509188
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1716.583306
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1754.301254
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 164.59406
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1595.157444
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1744.099322
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 28.244151
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 213.692276
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 253.358866
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1961.88526
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1991.488373
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 166.459881
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1464.763789
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1719.184045
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 28.213278
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 309.501175
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 356.360137
+    }
+  ],
+  "motion_traces": []
+}

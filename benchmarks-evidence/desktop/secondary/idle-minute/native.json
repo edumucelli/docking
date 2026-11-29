@@ -1,0 +1,251 @@
+{
+  "environment": {
+    "host": "secondary",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "architecture": "x86_64",
+    "memory_bytes": 33603739648,
+    "logical_cpus": 4,
+    "backend": "x11",
+    "display": [
+      1280,
+      800
+    ],
+    "capture": "X11 root pixels",
+    "topic": "idle",
+    "poll_interval_ms": 8.0,
+    "hover_gap_budget_ms": 33.0,
+    "continuous_input_hz": 60,
+    "idle_seconds": 65.0,
+    "gtk": [
+      3,
+      24,
+      52
+    ],
+    "glib": [
+      2,
+      88,
+      0
+    ],
+    "window_manager": "Metacity"
+  },
+  "observations": [
+    {
+      "workload": "idle.visible",
+      "profile": "small",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 1.9989565210472362
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "small",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 83.3125
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.015376588623440279
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "small",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.030753177246880557
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "small",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 1.3843332745322119
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "small",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 82.30859375
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "small",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "small",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 1.6911428895439664
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "small",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 83.22265625
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "small",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.030748052537163062
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 1.8457104507352786
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 84.39453125
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.015380920422793988
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.030761840845587977
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 1.3836667822849937
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 82.7578125
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 1.8460048184973654
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 84.48046875
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.030766746974956117
+    }
+  ],
+  "motion_traces": []
+}

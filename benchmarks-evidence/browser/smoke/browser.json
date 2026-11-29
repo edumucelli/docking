@@ -1,0 +1,33 @@
+{
+  "environment": {
+    "host": "primary",
+    "target": "f2f6665beee6f36431c7980108da7812274b4a91",
+    "image": "docking-2.35.0-aarch64-compact-r13.erofs",
+    "playwright": "1.65.0",
+    "viewport": {
+      "width": 1440,
+      "height": 1020
+    },
+    "browser": "158.0.8127.88"
+  },
+  "observations": [
+    {
+      "mode": "motion",
+      "trial": 0,
+      "firstFramebufferMs": 10829.515000000596,
+      "hoverMs": 537.484999999404,
+      "resetFramebufferMs": 20939.384999997914,
+      "firstImageResponseBytes": 14155777,
+      "resetImageResponseBytes": 14155777
+    },
+    {
+      "mode": "native",
+      "trial": 0,
+      "firstFramebufferMs": 5073.929999999702,
+      "hoverMs": 4879.385000005364,
+      "resetFramebufferMs": 2943.445000000298,
+      "firstImageResponseBytes": 13631489,
+      "resetImageResponseBytes": 3407873
+    }
+  ]
+}

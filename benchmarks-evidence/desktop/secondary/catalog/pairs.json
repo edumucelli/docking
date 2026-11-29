@@ -1,0 +1,106 @@
+[
+  {
+    "metric": [
+      "component",
+      "applications.discover.256",
+      "",
+      "mean",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 136.4037675424091,
+        "candidate": 179.75706537617953,
+        "delta": 43.35329783377043
+      },
+      {
+        "baseline": 201.32322421462354,
+        "candidate": 176.3950584184689,
+        "delta": -24.928165796154644
+      },
+      {
+        "baseline": 138.07980916923648,
+        "candidate": 142.69476866684272,
+        "delta": 4.614959497606236
+      }
+    ]
+  },
+  {
+    "metric": [
+      "component",
+      "applications.discover.32",
+      "",
+      "mean",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 21.513312140238366,
+        "candidate": 15.741526338236628,
+        "delta": -5.771785802001737
+      },
+      {
+        "baseline": 24.231244083087706,
+        "candidate": 20.010539156373852,
+        "delta": -4.220704926713854
+      },
+      {
+        "baseline": 21.843464530775236,
+        "candidate": 16.09563192217441,
+        "delta": -5.747832608600827
+      }
+    ]
+  },
+  {
+    "metric": [
+      "component",
+      "window_model.open_focus_close_batch.24",
+      "",
+      "mean",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 0.1785349282646583,
+        "candidate": 0.2424003651455564,
+        "delta": 0.0638654368808981
+      },
+      {
+        "baseline": 0.261608005775571,
+        "candidate": 0.22724480119507007,
+        "delta": -0.034363204580500906
+      },
+      {
+        "baseline": 0.17135858655118832,
+        "candidate": 0.21581366894452003,
+        "delta": 0.04445508239333171
+      }
+    ]
+  },
+  {
+    "metric": [
+      "component",
+      "window_model.open_focus_close_batch.8",
+      "",
+      "mean",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 0.0584707703670991,
+        "candidate": 0.07230145172136086,
+        "delta": 0.013830681354261763
+      },
+      {
+        "baseline": 0.07352583846002385,
+        "candidate": 0.07228201928614435,
+        "delta": -0.0012438191738795012
+      },
+      {
+        "baseline": 0.05293476070100667,
+        "candidate": 0.055412645568371964,
+        "delta": 0.0024778848673652973
+      }
+    ]
+  }
+]

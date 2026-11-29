@@ -1,0 +1,89 @@
+{
+  "environment": {
+    "host": "secondary",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "architecture": "x86_64",
+    "memory_bytes": 33603739648,
+    "logical_cpus": 4,
+    "backend": "x11",
+    "display": [
+      1280,
+      800
+    ],
+    "capture": "X11 root pixels",
+    "topic": "applets",
+    "poll_interval_ms": 8.0,
+    "hover_gap_budget_ms": 33.0,
+    "continuous_input_hz": 60,
+    "idle_seconds": 2.0,
+    "gtk": [
+      3,
+      24,
+      52
+    ],
+    "glib": [
+      2,
+      88,
+      0
+    ],
+    "window_manager": "Metacity"
+  },
+  "observations": [
+    {
+      "workload": "tray.x11_legacy_owner",
+      "profile": "small",
+      "trial": 0,
+      "metric": "mean_lookup",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.28748095
+    },
+    {
+      "workload": "tray.x11_legacy_owner",
+      "profile": "small",
+      "trial": 1,
+      "metric": "mean_lookup",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.83428705
+    },
+    {
+      "workload": "tray.x11_legacy_owner",
+      "profile": "small",
+      "trial": 2,
+      "metric": "mean_lookup",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.95690335
+    },
+    {
+      "workload": "tray.x11_legacy_owner",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "mean_lookup",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.66429575
+    },
+    {
+      "workload": "tray.x11_legacy_owner",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "mean_lookup",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.24717755
+    },
+    {
+      "workload": "tray.x11_legacy_owner",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "mean_lookup",
+      "unit": "ms",
+      "status": "ok",
+      "value": 5.4082841
+    }
+  ],
+  "motion_traces": []
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "metric": [
+      "component",
+      "applet.system_monitor.update",
+      "",
+      "mean",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 0.7238910488354122,
+        "candidate": 0.5622466233745627,
+        "delta": -0.16164442546084956
+      },
+      {
+        "baseline": 0.4780484303476366,
+        "candidate": 0.5279895628262921,
+        "delta": 0.04994113247865545
+      }
+    ]
+  },
+  {
+    "metric": [
+      "component",
+      "tray.status_notifier.icon_burst",
+      "",
+      "mean",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 2.0421127180725307,
+        "candidate": 1.987106764981187,
+        "delta": -0.055005953091343596
+      },
+      {
+        "baseline": 1.8294601413231248,
+        "candidate": 2.244601553419064,
+        "delta": 0.41514141209593935
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "tray.x11_legacy_owner",
+      "busy",
+      "mean_lookup",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 5.39305085,
+        "candidate": 5.4637736,
+        "delta": 0.07072274999999983
+      },
+      {
+        "baseline": 5.077964,
+        "candidate": 5.48728085,
+        "delta": 0.4093168500000006
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "tray.x11_legacy_owner",
+      "small",
+      "mean_lookup",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 5.52917985,
+        "candidate": 6.3727648,
+        "delta": 0.8435849499999994
+      },
+      {
+        "baseline": 5.49780065,
+        "candidate": 5.7064339,
+        "delta": 0.2086332500000001
+      }
+    ]
+  }
+]

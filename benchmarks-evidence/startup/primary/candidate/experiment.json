@@ -1,0 +1,27 @@
+{
+  "host": "primary",
+  "topic": "startup",
+  "suite": "all",
+  "quick": false,
+  "harness_commit": "a13ad1e7100a810f22cbd476781308f0505def99",
+  "baseline": "013d1fc891a4bb91990a082c8df11b62caa80177",
+  "candidate": "f88fea01328a47d3b5a7113ad70c9ce3e04befbe",
+  "run_order": [
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ],
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ]
+  ]
+}

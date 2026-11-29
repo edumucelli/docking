@@ -1,0 +1,106 @@
+[
+  {
+    "metric": [
+      "component",
+      "applet.system_monitor.update",
+      "",
+      "mean",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 0.5045990265036456,
+        "candidate": 0.481337167149339,
+        "delta": -0.023261859354306635
+      },
+      {
+        "baseline": 0.4567674287206576,
+        "candidate": 0.46987990854556,
+        "delta": 0.013112479824902379
+      },
+      {
+        "baseline": 0.4646510442635569,
+        "candidate": 0.45621546062098634,
+        "delta": -0.008435583642570577
+      }
+    ]
+  },
+  {
+    "metric": [
+      "component",
+      "tray.status_notifier.icon_burst",
+      "",
+      "mean",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 1.9036527753920989,
+        "candidate": 1.7980492656306524,
+        "delta": -0.1056035097614465
+      },
+      {
+        "baseline": 1.875791769521129,
+        "candidate": 1.7509007923308673,
+        "delta": -0.12489097719026176
+      },
+      {
+        "baseline": 1.7573015201340543,
+        "candidate": 1.8036703932580167,
+        "delta": 0.04636887312396243
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "tray.x11_legacy_owner",
+      "busy",
+      "mean_lookup",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 5.9501462,
+        "candidate": 0.21138725,
+        "delta": -5.73875895
+      },
+      {
+        "baseline": 5.64788925,
+        "candidate": 0.2347834,
+        "delta": -5.41310585
+      },
+      {
+        "baseline": 5.3564736,
+        "candidate": 0.2160646,
+        "delta": -5.140409
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "tray.x11_legacy_owner",
+      "small",
+      "mean_lookup",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 5.5822236,
+        "candidate": 0.20715365,
+        "delta": -5.375069949999999
+      },
+      {
+        "baseline": 5.05623415,
+        "candidate": 0.24928555,
+        "delta": -4.8069486
+      },
+      {
+        "baseline": 5.1434397,
+        "candidate": 0.1847633,
+        "delta": -4.9586764
+      }
+    ]
+  }
+]

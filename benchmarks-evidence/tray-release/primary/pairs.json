@@ -1,0 +1,44 @@
+[
+  {
+    "metric": [
+      "native",
+      "tray.x11_legacy_owner",
+      "busy",
+      "mean_lookup",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 4.556228,
+        "candidate": 0.29488975,
+        "delta": -4.26133825
+      },
+      {
+        "baseline": 4.46901855,
+        "candidate": 0.2051856,
+        "delta": -4.26383295
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "tray.x11_legacy_owner",
+      "small",
+      "mean_lookup",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 5.3933952,
+        "candidate": 0.23012765,
+        "delta": -5.16326755
+      },
+      {
+        "baseline": 4.73262685,
+        "candidate": 0.23372235,
+        "delta": -4.4989045
+      }
+    ]
+  }
+]
