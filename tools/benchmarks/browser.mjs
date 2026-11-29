@@ -34,6 +34,7 @@ const server = websiteServer();
 await new Promise((resolve, reject) => server.once("error", reject).listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const results = {
+  complete: false,
   environment: {
     host: values.host,
     target: execFileSync("git", ["-C", target, "rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
@@ -162,6 +163,7 @@ try {
     }
     results.environment.assetSha256[name] = hash.digest("hex");
   }
+  results.complete = true;
   await writeFile(path.join(output, "browser.json"), JSON.stringify(results, null, 2) + "\n");
 } finally {
   await browser?.close();

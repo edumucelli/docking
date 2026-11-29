@@ -21,6 +21,7 @@ from PIL import Image
 
 from tests.visual.backends.x11 import run as fixtures
 from tests.visual.shared.linux.probes.input_probe import connect_pointer
+from tools.benchmarks.report import native_complete
 from tools.benchmarks.runner import ROOT, revision
 
 
@@ -280,13 +281,18 @@ def main() -> int:
         "display": [fixtures.WIDTH, fixtures.HEIGHT],
     }
     observations: list[dict[str, object]] = []
+    result = {
+        "environment": environment,
+        "observations": observations,
+        "complete": False,
+    }
     try:
         with tempfile.TemporaryDirectory(prefix="docking-benchmark-sway-") as directory:
             observe(args, Path(directory), environment, observations)
+        result["complete"] = native_complete({"observations": observations})
     finally:
-        result = {"environment": environment, "observations": observations}
         (args.output / "native.json").write_text(json.dumps(result, indent=2) + "\n")
-    return int(not observations or any(row["status"] != "ok" for row in observations))
+    return int(not result["complete"])
 
 
 if __name__ == "__main__":
