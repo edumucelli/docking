@@ -1,0 +1,80 @@
+# Docking benchmarks
+
+Run from the source checkout that holds the benchmark suite. Set up the
+[development environment](../../docs/DEVELOPMENT.md#source-setup) with system
+GTK 3, Cairo and the dev extra, then install the pinned pyperf version.
+
+```sh
+.venv/bin/python -m pip install -r tools/benchmarks/requirements.txt
+.venv/bin/python -m tools.benchmarks run --host primary --quick \
+  --output artifacts/benchmarks/smoke
+```
+
+The desktop workloads need Linux, Xvfb, Metacity, D-Bus, Wnck GI bindings,
+XTest and psutil. The runner starts the desktop services in a private session.
+Use `--suite components` for a display-free run or `--suite native` for just the
+desktop scenarios. `--quick` exercises the cases with a single sample or
+trial. Use regular runs for comparisons.
+
+Use a clean checkout or worktree for each Docking revision. Keep both runs
+on the same machine and launch them from the same benchmark checkout.
+
+```sh
+.venv/bin/python -m tools.benchmarks run --host primary \
+  --target /path/to/baseline --output artifacts/benchmarks/baseline
+.venv/bin/python -m tools.benchmarks run --host primary \
+  --target /path/to/candidate --output artifacts/benchmarks/candidate
+.venv/bin/python -m tools.benchmarks compare \
+  artifacts/benchmarks/baseline artifacts/benchmarks/candidate
+```
+
+Use a new output directory for each run. Pass `--baseline-repeat` to compare
+against a second run of the baseline and report the observed shift. Repeat the
+candidate comparison with the run order reversed. Repeat the procedure on the
+second machine using `--host secondary` and keep the two comparisons separate.
+The on-demand **Benchmarks** workflow runs the baseline, candidate and baseline
+repeat on a hosted runner and publishes the results as an artifact. Set its
+`topic` input for a focused report or leave it at `all` for the full suite.
+
+## Focused experiments
+
+Use `--topic` to run just the workloads relevant to a change. Use `experiment`
+to start a fresh run for each side of a pair and alternate the order of the
+pairs. Omit `--candidate` to run a same-revision control.
+
+```sh
+.venv/bin/python -m tools.benchmarks experiment --topic hover --host primary \
+  --baseline /path/to/baseline --output artifacts/benchmarks/hover-control
+.venv/bin/python -m tools.benchmarks experiment --topic hover --host primary \
+  --baseline /path/to/baseline --candidate /path/to/candidate \
+  --output artifacts/benchmarks/hover-candidate
+```
+
+The run order and revisions are in `experiment.json`. `pairs.json` and
+`comparison.md` show each pair's delta. The original samples remain in the
+pair directories. Repeat on the secondary host with its own output directory.
+Use `python -m pyperf check path/to/components.json` to inspect component
+stability and evaluate paired changes separately for each host.
+The `startup` and `idle` topics run native cases only. The focused idle run
+uses 10-second observation windows and one idle observation per fresh session
+and profile when running in pairs.
+
+`manifest.json` identifies the revisions and host. `components.json` contains
+pyperf samples with public metadata. `native.json` contains individual
+desktop observations, timeouts and the capture environment. Native sampling
+records elapsed time in the isolated X11 session. Metrics prefixed with `gtk_`
+measure stages inside the GTK fixture. A native run with incomplete observations
+returns a failure status and retains the collected samples.
+Its paired native deltas stay unavailable whenever a native run is incomplete.
+
+Idle reports include XDamage notifications for the dock window, which can count
+damage from redraws that leave the captured pixels unchanged. The stepped hover
+sweep records gaps over its 33 ms budget. The continuous sweep feeds 60 Hz
+pointer motion from a separate XTest process and records actual input times and
+tracked icon bounds relative to sweep start in `native.json`. It reports gaps
+during motion and settling after the final input separately. Missing icon
+detections invalidate the timing from that trial and keep its trace available.
+
+See the [performance workflow](../../docs/PERFORMANCE_WORKFLOW.md) for taking an
+experiment through to a PR and the [research note](../../docs/BENCHMARKING_RESEARCH.md)
+for measurement boundaries and public reporting.

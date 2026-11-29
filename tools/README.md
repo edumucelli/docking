@@ -6,6 +6,7 @@ platform-specific tools live under the corresponding platform directory.
 | Location | Purpose |
 | --- | --- |
 | [`../tests/visual/`](../tests/visual/README.md) | All renderer and native desktop visual suites, adapters, probes, fixtures and baselines. |
+| [`benchmarks/`](benchmarks/README.md) | Calibrated component timings and isolated X11 desktop benchmarks. |
 | `linux/` | Linux integration utilities and the pinned software-GPU VM controller. |
 | [`linux/tours/`](linux/tours/) | Record the Overview, Applets, Preferences, and Search tours as MP4s from a private X11 desktop. Add `--gif` for GIFs alongside the MP4s. |
 | `bsd/` | BSD VM/package setup, checksum pins and installed acceptance orchestration. |

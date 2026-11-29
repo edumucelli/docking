@@ -32,6 +32,8 @@ from tests.visual.backends.x11.pixels import Frame, placement
 
 ROOT = Path(__file__).resolve().parents[4]
 WIDTH, HEIGHT = 1280, 800
+FIXTURE_ICON_RGB = (30, 190, 220)
+FIXTURE_WINDOW_RGB = (191, 38, 38)
 
 DESKTOPS = {
     "xfce": ("xfce4-session", "XFCE", "Xfwm4"),
@@ -277,11 +279,15 @@ class Observer:
         self.screen = None
         self.handle = None
 
-    def capture(self, name: str) -> Frame:
+    def capture_pixels(self, rectangle: tuple[int, int, int, int]):
         root = self.Gdk.get_default_root_window()
-        image = self.Gdk.pixbuf_get_from_window(root, 0, 0, WIDTH, HEIGHT)
+        image = self.Gdk.pixbuf_get_from_window(root, *rectangle)
         if image is None:
             raise RuntimeError("Root screenshot unavailable")
+        return image
+
+    def capture(self, name: str) -> Frame:
+        image = self.capture_pixels((0, 0, WIDTH, HEIGHT))
         image.savev(str(self.output / f"{name}.png"), "png", [], [])
         return Frame(
             WIDTH,
@@ -315,11 +321,14 @@ class Observer:
             None,
         ).unpack()
 
-    def hover(self, app: str = "beta"):
-        found, x, y, _ = self.remote("GetHoverAnchor", "(s)", (f"bsd-{app}.desktop",))
+    def item_center(self, desktop_id: str) -> tuple[int, int]:
+        found, x, y, _ = self.remote("GetHoverAnchor", "(s)", (desktop_id,))
         if not found:
             raise AssertionError("Dock did not provide an input target")
-        self.pointer.move(x + 24, y + 24)
+        return int(x + 24), int(y + 24)
+
+    def hover(self, app: str = "beta"):
+        self.pointer.move(*self.item_center(f"bsd-{app}.desktop"))
         time.sleep(0.2)
 
     def client(self):
@@ -336,7 +345,7 @@ def seed(env: dict[str, str]):
     icon = applications / "fixture.png"
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 64, 64)
     cr = cairo.Context(surface)
-    cr.set_source_rgb(30 / 255, 190 / 255, 220 / 255)
+    cr.set_source_rgb(*(channel / 255 for channel in FIXTURE_ICON_RGB))
     cr.rectangle(4, 4, 56, 56)
     cr.fill()
     surface.write_to_png(str(icon))
@@ -364,7 +373,7 @@ def fixture_client():
     area = Gtk.DrawingArea()
 
     def draw(_widget, cr):
-        cr.set_source_rgb(0.75, 0.15, 0.15)
+        cr.set_source_rgb(*(channel / 255 for channel in FIXTURE_WINDOW_RGB))
         cr.paint()
 
     area.connect("draw", draw)
@@ -418,9 +427,8 @@ def desktop_client():
     Gtk.main()
 
 
-@contextmanager
-def dock_case(observer: Observer, env: dict[str, str], name: str, overrides: dict):
-    config = {
+def dock_config(overrides: dict) -> dict:
+    return {
         "pinned": [f"bsd-{n}.desktop" for n in ("alpha", "beta", "gamma")],
         "icon_size": 48,
         "position": "bottom",
@@ -435,9 +443,18 @@ def dock_case(observer: Observer, env: dict[str, str], name: str, overrides: dic
         "dock_item_click_effects_enabled": False,
         **overrides,
     }
+
+
+def write_dock_config(env: dict[str, str], config: dict) -> None:
     config_path = Path(env["XDG_CONFIG_HOME"]) / "docking" / "dock.json"
     config_path.parent.mkdir(parents=True, exist_ok=True)
     config_path.write_text(json.dumps(config))
+
+
+@contextmanager
+def dock_case(observer: Observer, env: dict[str, str], name: str, overrides: dict):
+    config = dock_config(overrides)
+    write_dock_config(env, config)
     (observer.output / f"{name}.config.json").write_text(json.dumps(config, indent=2))
     log = observer.output / f"{name}.log"
     # Let the previous dock's strut removal settle before sampling native workarea.
@@ -1026,6 +1043,11 @@ def session(args):
 
                 if not args.minimum:
                     wait_for(desktop_ready, "Desktop fixture never mapped", timeout=30)
+                if args.observer_command:
+                    with process(
+                        shlex.split(args.observer_command), output / "observer.log", env
+                    ) as child:
+                        return child.wait(timeout=900)
                 with process(
                     [
                         sys.executable,
@@ -1114,6 +1136,7 @@ def main():
         help="Run only a named case (repeatable).",
     )
     parser.add_argument("--observe", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--observer-command", help=argparse.SUPPRESS)
     parser.add_argument("--dock-command", help="Exercise an installed Docking command.")
     parser.add_argument("--session", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--client", action="store_true", help=argparse.SUPPRESS)
@@ -1193,6 +1216,11 @@ def main():
                 *(["--minimum"] if args.minimum else []),
                 *(["--pytest"] if args.pytest else []),
                 *(["--dock-command", args.dock_command] if args.dock_command else []),
+                *(
+                    ["--observer-command", args.observer_command]
+                    if args.observer_command
+                    else []
+                ),
                 *[argument for name in args.case for argument in ("--case", name)],
             ],
             cwd=ROOT,
@@ -1203,6 +1231,8 @@ def main():
                 status = bus.wait()
             finally:
                 stop_process_group(bus)
+        if args.observer_command:
+            return status
         print(
             f"Visual report: {args.output / 'index.html'} (session exit {status})",
             flush=True,
