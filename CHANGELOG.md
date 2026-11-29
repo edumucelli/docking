@@ -6,10 +6,12 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 - Added developer benchmarks for desktop Docking and an on-demand workflow
   that publishes advisory comparisons.
+- Reduced redundant rich-tooltip work during rapid hover.
 - Fixed pin removal after a cancelled drag, incorrect insertion after drag
   re-entry, and pinning apps that already have a running or recent dock item.
 - Fixed duplicate auto-hide timers, stale folder contents and window previews,
   and incomplete urgent bounces in custom themes.
+- Reused sorted folder listings for faster repeat opens.
 - Fixed **Close Focused** closing inactive windows and **Most Recent Window**
   leaving a focused Windows app active.
 - Fixed **Current Workspace Only** and **Cycle Windows** on GNOME, Hyprland,
