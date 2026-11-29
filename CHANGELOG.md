@@ -4,6 +4,8 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Added developer benchmarks for desktop Docking and an on-demand workflow
+  that publishes advisory comparisons.
 - Fixed pin removal after a cancelled drag, incorrect insertion after drag
   re-entry, and pinning apps that already have a running or recent dock item.
 - Fixed duplicate auto-hide timers, stale folder contents and window previews,

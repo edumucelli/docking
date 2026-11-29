@@ -8,7 +8,7 @@ updates:
       default-days: 7
 
   - package-ecosystem: "pip"
-    directories: ["/", "/tools/windows"]
+    directories: ["/", "/tools/windows", "/tools/benchmarks"]
     schedule:
       interval: "daily"
     cooldown:

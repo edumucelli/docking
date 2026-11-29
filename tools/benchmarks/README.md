@@ -1,0 +1,51 @@
+# Docking benchmarks
+
+Run from the source checkout that holds the benchmark suite. Set up the
+[development environment](../../docs/DEVELOPMENT.md#source-setup) with system
+GTK 3, Cairo and the dev extra, then install the pinned pyperf version.
+
+```sh
+.venv/bin/python -m pip install -r tools/benchmarks/requirements.txt
+.venv/bin/python -m tools.benchmarks run --host primary --quick \
+  --output artifacts/benchmarks/smoke
+```
+
+The desktop workloads need Linux, Xvfb, Metacity, D-Bus, Wnck GI bindings,
+XTest and psutil. The runner starts the desktop services in a private session.
+Use
+`--suite components` for a display-free run or `--suite native` for just the
+desktop scenarios. `--quick` exercises the cases with a single sample or
+trial. Use regular runs for comparisons.
+
+Use a clean checkout or worktree for each Docking revision. Keep both runs
+on the same machine and launch them from the same benchmark checkout.
+
+```sh
+.venv/bin/python -m tools.benchmarks run --host primary \
+  --target /path/to/baseline --output artifacts/benchmarks/baseline
+.venv/bin/python -m tools.benchmarks run --host primary \
+  --target /path/to/candidate --output artifacts/benchmarks/candidate
+.venv/bin/python -m tools.benchmarks compare \
+  artifacts/benchmarks/baseline artifacts/benchmarks/candidate
+```
+
+Use a new output directory for each run. Pass `--baseline-repeat` to compare
+against a second run of the baseline and report the observed shift. Repeat the
+candidate comparison with the run order reversed. Repeat the procedure on the
+second machine using `--host secondary` and keep the two comparisons separate.
+The on-demand **Benchmarks** workflow runs the baseline, candidate and baseline
+repeat on a hosted runner and publishes the results as an artifact.
+
+`manifest.json` identifies the revisions and host. `components.json` contains
+pyperf samples with public metadata. `native.json` contains individual
+desktop observations, timeouts and the capture environment. Native sampling
+records elapsed time in the isolated X11 session. Metrics prefixed with `gtk_`
+measure stages inside the GTK fixture. A native run with incomplete observations
+returns a failure status and retains the collected samples.
+
+Idle reports include XDamage notifications for the dock window, which can count
+damage from redraws that leave the captured pixels unchanged. The hover workload
+records effective capture intervals and gaps over the 33 ms scenario budget.
+
+See the [research and scenario plan](../../docs/BENCHMARKING_RESEARCH.md) for
+measurement boundaries, the first baseline coverage and public reporting.
