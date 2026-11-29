@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import NamedTuple, cast
 
 import gi
@@ -255,12 +256,12 @@ def popup_workarea(
         return Rect(0, 0, screen.get_width(), screen.get_height())
     geometry = monitor.get_geometry()
     bounds = Rect(geometry.x, geometry.y, geometry.width, geometry.height)
-    workarea = monitor.get_workarea()
-    area = Rect(workarea.x, workarea.y, workarea.width, workarea.height)
     surface = surface_service
     if surface is None:
         parent = popup.get_transient_for()
         surface = window_surface_service(parent) if parent is not None else None
+    snapshot = None
+    area = None
     if surface is not None:
         index = next(
             (
@@ -273,17 +274,24 @@ def popup_workarea(
         snapshot = MonitorSnapshot(
             index=index,
             geometry=bounds,
-            workarea=area,
             scale=monitor.get_scale_factor(),
             primary=monitor == display.get_primary_monitor(),
+            connector=monitor_connector(display, index),
         )
-        resolved = (
-            surface.monitor_workarea(snapshot)
-            if surface_service is not None
-            else surface.external_workarea(snapshot)
-        )
-        if resolved is not None:
-            area = resolved
+        if surface_service is None:
+            area = surface.cached_external_workarea(snapshot)
+    if area is None:
+        workarea = monitor.get_workarea()
+        area = Rect(workarea.x, workarea.y, workarea.width, workarea.height)
+        if surface is not None and snapshot is not None:
+            snapshot = replace(snapshot, workarea=area)
+            resolved = (
+                surface.monitor_workarea(snapshot)
+                if surface_service is not None
+                else surface.external_workarea(snapshot)
+            )
+            if resolved is not None:
+                area = resolved
     left, top = max(bounds.x, area.x), max(bounds.y, area.y)
     right, bottom = min(bounds.right, area.right), min(bounds.bottom, area.bottom)
     if right <= left or bottom <= top:

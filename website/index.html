@@ -156,7 +156,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" crossorigin>
 
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
@@ -271,21 +271,36 @@
           </div>
         </div>
 
-        <!-- Hero dock preview -->
-        <div class="reveal mx-auto max-w-6xl px-6 pb-14 lg:px-8">
-          <div class="relative flex items-center justify-center">
-            <!-- Soft ambient glow -->
-            <div class="absolute inset-x-24 -bottom-4 h-28 rounded-full blur-[80px]"></div>
-            <div class="absolute -left-12 top-1/2 h-36 w-36 -translate-y-1/2 rounded-full bg-accent/10 blur-[70px]"></div>
-            <div class="absolute right-0 top-1/2 h-36 w-36 sm:-right-12 -translate-y-1/2 rounded-full bg-skyline/10 blur-[70px]"></div>
-            <div class="relative w-full max-w-[960px] transition duration-500 hover:scale-[1.008]">
-              <picture>
+        <section id="try-docking" aria-labelledby="try-docking-heading" class="mx-auto max-w-6xl px-6 pb-14 lg:px-8">
+          <div class="mx-auto max-w-[960px]">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <h2 id="try-docking-heading" class="text-2xl font-bold text-white">Try Docking</h2>
+              <div class="flex flex-wrap items-center gap-3 text-sm">
+                <div data-demo-modes hidden role="group" aria-label="Preview mode" class="inline-flex gap-1 rounded-xl border border-white/15 p-1">
+                  <button type="button" data-demo-gif aria-pressed="true" class="rounded-lg px-3 py-1.5 text-slate-300 hover:bg-white/10 aria-pressed:bg-white/15 aria-pressed:text-white">GIF</button>
+                  <button type="button" data-demo-start aria-pressed="false" class="rounded-lg px-3 py-1.5 text-slate-300 hover:bg-white/10 aria-pressed:bg-white/15 aria-pressed:text-white">Live demo</button>
+                </div>
+                <a href="/tours/overview.mp4" class="text-slate-300 underline underline-offset-4 hover:text-white">Watch the tour</a>
+                <button type="button" data-demo-reset hidden class="rounded-full border border-white/20 px-3 py-1.5 text-white hover:bg-white/10">Reset</button>
+              </div>
+            </div>
+            <div class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-[0_24px_68px_rgba(15,23,42,0.28),0_12px_36px_rgba(245,158,11,0.10)]">
+              <picture data-demo-preview class="absolute inset-0 block">
                 <source srcset="/hero-still.webp" media="(prefers-reduced-motion: reduce)">
-                <img src="/hero.gif" fetchpriority="high" alt="Docking demo with applets and menus" width="960" height="540" class="w-full rounded-[1.4rem] border border-white/[0.06] shadow-[0_24px_68px_rgba(15,23,42,0.28),0_12px_36px_rgba(245,158,11,0.10)]">
+                <source srcset="/hero-still.webp" media="not all" data-demo-still>
+                <img src="/hero.gif" fetchpriority="high" alt="Docking demo with applets and menus" width="960" height="540" class="h-full w-full">
               </picture>
+              <div data-demo-screen class="invisible absolute inset-0" aria-label="Interactive Docking desktop"></div>
+            </div>
+            <div data-demo-status role="status" aria-live="polite" class="mt-3 min-h-5 text-sm text-slate-300">
+              <p data-demo-message="idle">The live desktop runs in your browser.</p>
+              <p data-demo-message="loading" hidden>Starting the live desktop…</p>
+              <p id="docking-demo-help" data-demo-message="ready" hidden>Click inside to use Docking. Press Shift+Esc to leave the desktop.</p>
+              <p data-demo-message="unsupported" hidden>This browser cannot run the live desktop. You can still watch the tour.</p>
+              <p data-demo-message="failed" hidden>The live desktop could not start. Try again or watch the tour.</p>
             </div>
           </div>
-        </div>
+        </section>
 
         <!-- Marquee -->
         <div class="mx-auto max-w-7xl px-6 pb-10 lg:px-8">

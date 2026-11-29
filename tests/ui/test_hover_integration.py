@@ -296,9 +296,11 @@ class TestHoverTimers:
         assert removed == [9]
         assert hover._preview_timer_id == 0
 
-    def test_start_anim_pump_ticks_and_stops(self, monkeypatch):
+    def test_start_anim_pump_stops_after_a_delayed_tick(self, monkeypatch):
         # Given
         hover, window, _model, _config, _tooltip, _frame = _make_hover()
+        now_us = 0
+        monkeypatch.setattr(hover_mod.GLib, "get_monotonic_time", lambda: now_us)
         callbacks = []
         monkeypatch.setattr(
             hover_mod.GLib,
@@ -311,10 +313,11 @@ class TestHoverTimers:
         # Then
         assert callbacks
         tick = callbacks[0]
+        now_us = 16_000
         assert tick() is True
-        assert tick() is True
+        now_us = 200_000
         assert tick() is False
-        assert window.drawing_area.queue_draw.call_count == 3
+        assert window.drawing_area.queue_draw.call_count == 2
         assert hover._anim_timer_id == 0
 
     def test_start_anim_pump_cancels_previous_timer(self, monkeypatch):
@@ -350,6 +353,8 @@ class TestHoverTimers:
     ):
         # Given
         hover, window, _model, _config, _tooltip, _frame = _make_hover()
+        now_us = 0
+        monkeypatch.setattr(hover_mod.GLib, "get_monotonic_time", lambda: now_us)
         callbacks = []
         monkeypatch.setattr(
             hover_mod.GLib,
@@ -363,6 +368,7 @@ class TestHoverTimers:
         interval_ms, tick = callbacks[0]
         assert interval_ms == 16
         for frame in range(1, ticks + 1):
+            now_us = frame * interval_ms * 1000
             assert tick() is (frame < ticks)
             assert window.drawing_area.queue_draw.call_count == frame
         assert ticks * interval_ms >= duration_ms
@@ -425,6 +431,8 @@ class TestHoverTimers:
         self, monkeypatch
     ):
         hover, window, model, _config, _tooltip, _frame = _make_hover()
+        now_us = 0
+        monkeypatch.setattr(hover_mod.GLib, "get_monotonic_time", lambda: now_us)
         hover._theme.urgent_bounce_time_ms = 2000
         model.visible_items.return_value = [
             DockItem(desktop_id="u.desktop", is_urgent=True, last_urgent=123)
@@ -436,10 +444,12 @@ class TestHoverTimers:
         monkeypatch.setattr(hover_mod.GLib, "source_remove", lambda _sid: True)
 
         hover.on_model_changed()
+        now_us = 16_000
         assert callbacks[0]() is True
         hover.start_anim_pump(duration_ms=350)
 
         for frame in range(2, 126):
+            now_us = frame * 16_000
             assert callbacks[1]() is (frame < 125)
         assert window.drawing_area.queue_draw.call_count == 125
 

@@ -164,15 +164,17 @@ def show_wrapped_popup(
     gap_px: int = DEFAULT_POPUP_CURSOR_GAP_PX,
     anchor: PopupAnchor | None = None,
 ) -> None:
-    """Replace popup content, show it, and place it near the applet anchor."""
+    """Show popup content near the applet anchor, reusing its frame when possible."""
     child = window.get_child()
-    if child:
+    same_content = isinstance(child, Gtk.Frame) and child.get_child() is content
+    if child is not None and not same_content:
         window.remove(child)
 
     if anchor is not None and anchor.parent is not None:
         window.set_transient_for(anchor.parent)
         window.set_attached_to(anchor.parent)
-    window.add(wrap_popup(content))
+    if not same_content:
+        window.add(wrap_popup(content))
     window.show_all()
     if anchor is not None:
         position_popup_near_anchor(window=window, anchor=anchor, gap_px=gap_px)

@@ -3,12 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npm run build && python3 -m http.server 8000 --bind 127.0.0.1 --directory dist",
+    "dev": "npm run build && node serve.mjs",
     "build": "node build.mjs && tailwindcss -i styles.css -o dist/styles.css --minify",
     "pretest": "npm run build",
     "test": "node --test test/*.test.mjs",
     "pretest:browser": "npm run build",
-    "test:browser": "node --test test/browser.mjs"
+    "test:browser": "node --test test/browser.mjs",
+    "test:live": "npm run build && node test/live.mjs",
+    "snapshot:live": "node --experimental-wasm-jspi live/capture.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -18,5 +20,9 @@
     "parse5": "8.1.0",
     "playwright": "1.65.0",
     "tailwindcss": "4.3.5"
+  },
+  "dependencies": {
+    "@novnc/novnc": "1.7.0",
+    "unkernel": "0.2.0-261128-df6d726"
   }
 }

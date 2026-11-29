@@ -6,7 +6,7 @@ the hide/show lifecycle that prevents spurious crossing events.
 
 from collections.abc import Callable
 from types import SimpleNamespace
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, call
 
 import pytest
 
@@ -600,6 +600,8 @@ class TestTooltipContentCoalescing:
         tooltip = _make_tooltip()
         item_a = _make_item("Caja")
         item_b = _make_item("Terminator")
+        item_a.tooltip_builder = MagicMock()
+        item_b.tooltip_builder = MagicMock()
         frame_a = _frame_for_item(item_a, anchor_x=20.0, anchor_y=10.0)
         frame_b = _frame_for_item(item_b, anchor_x=60.0, anchor_y=10.0)
         callbacks: dict[int, Callable[[], bool]] = {}
@@ -625,12 +627,16 @@ class TestTooltipContentCoalescing:
         tooltip.update(item_b, frame_b)
 
         show_tooltip.assert_not_called()
+        item_a.tooltip_builder.assert_not_called()
+        item_b.tooltip_builder.assert_not_called()
         assert removed == [1]
         assert tooltip._pending_show_source == 2
 
         callbacks[2]()
 
         show_tooltip.assert_called_once()
+        item_a.tooltip_builder.assert_not_called()
+        item_b.tooltip_builder.assert_called_once_with()
         kwargs = show_tooltip.call_args.kwargs
         assert kwargs["text"] == "Terminator"
         assert kwargs["anchor_x"] == 60.0
@@ -732,8 +738,10 @@ class _FakeTooltipWindow:
         surface = window.surface_service
         if isinstance(surface, MagicMock):
             surface.external_workarea.return_value = None
+            surface.cached_external_workarea.return_value = None
         else:
             surface.external_workarea = lambda _monitor: None
+            surface.cached_external_workarea = lambda _monitor: None
 
     def get_transient_for(self):
         return self._transient_for
@@ -777,6 +785,7 @@ class _FakeTooltipWindow:
             get_scale_factor=lambda: 1,
         )
         return SimpleNamespace(
+            get_default_screen=lambda: None,
             get_monitor_at_point=lambda x, y: monitor,
             get_n_monitors=lambda: 1,
             get_monitor=lambda index: monitor,
@@ -928,6 +937,38 @@ class TestTooltipIntegrationBranches:
 
         # Then
         assert existing._removed == 0
+
+    def test_reposition_visible_tooltip_without_showing_or_restacking_it(
+        self, monkeypatch
+    ):
+        monkeypatch.setattr(tooltip_mod, "Gtk", _FakeGtk)
+        monkeypatch.setattr(tooltip_mod, "Gdk", _FakeGdk)
+        tooltip = TooltipManager(
+            MagicMock(),
+            SimpleNamespace(icon_size=48),
+            MagicMock(),
+            SimpleNamespace(launch_bounce_height=0.0),
+        )
+        existing = _FakeTooltipWindow()
+        existing._visible = True
+        tooltip._tooltip_window = existing
+        move = MagicMock(wraps=existing.move)
+        show = MagicMock(wraps=existing.show_all)
+        monkeypatch.setattr(existing, "move", move)
+        monkeypatch.setattr(existing, "show_all", show)
+
+        for anchor_x in (100, 100, 110):
+            tooltip._show_tooltip(
+                text="Same",
+                pos=Position.TOP,
+                anchor_x=anchor_x,
+                anchor_y=20.0,
+                content_changed=False,
+            )
+
+        assert move.call_args_list == [call(40, 30), call(50, 30)]
+        show.assert_not_called()
+        existing._surface.restack.assert_not_called()
 
     def test_show_tooltip_draw_callback_builds_rounded_background(self, monkeypatch):
         class FakeCairo:

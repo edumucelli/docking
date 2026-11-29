@@ -1,0 +1,156 @@
+diff --git a/docking/ui/hover.py b/docking/ui/hover.py
+index 269e9d15..51a88bfb 100644
+--- a/docking/ui/hover.py
++++ b/docking/ui/hover.py
+@@ -192,6 +192,7 @@ if TYPE_CHECKING:
+     from docking.core.items import DockItem
+     from docking.core.theme import Theme
+     from docking.platform.model import DockModel
++    from docking.ui.display import ScreenPosition
+     from docking.ui.dock_window import DockWindow
+     from docking.ui.preview import PreviewPopup
+     from docking.ui.tooltip import TooltipManager
+@@ -242,7 +243,11 @@ class HoverManager:
+         self._theme = theme
+ 
+     def update(
+-        self, cursor_main: float, frame: DockGeometryFrame | None = None
++        self,
++        cursor_main: float,
++        frame: DockGeometryFrame | None = None,
++        *,
++        window_pos: ScreenPosition | None = None,
+     ) -> None:
+         """Detect which item the cursor is over and manage preview timer."""
+         frame = frame or self._geometry_builder.build_frame()
+@@ -274,7 +279,10 @@ class HoverManager:
+         else:
+             # Always refresh tooltip when allowed (item.name may change while
+             # hovered)
+-            self._tooltip.update(item, frame)
++            if window_pos is None:
++                self._tooltip.update(item, frame)
++            else:
++                self._tooltip.update(item, frame, window_pos=window_pos)
+ 
+         item_changed = item is not self.hovered_item
+         if item_changed:
+diff --git a/docking/ui/input_controller.py b/docking/ui/input_controller.py
+index f4958471..0219f961 100644
+--- a/docking/ui/input_controller.py
++++ b/docking/ui/input_controller.py
+@@ -35,7 +35,7 @@ from docking.core.position import is_horizontal
+ from docking.log import get_logger
+ from docking.platform.environment import is_x11_backend
+ from docking.ui.autohide import HideState
+-from docking.ui.display import window_screen_position
++from docking.ui.display import ScreenPosition, window_screen_position
+ from docking.ui.dnd import DnDHandler
+ from docking.ui.dock_interactions import DockInteractions, StackAnchor
+ from docking.ui.renderer import RenderState
+@@ -267,7 +267,20 @@ class DockInputController:
+                 if is_horizontal(pos=window.config.pos)
+                 else window.cursor_y
+             )
+-            window.hover.update(cursor_main, frame=frame)
++            root_x = getattr(event, "x_root", None)
++            root_y = getattr(event, "y_root", None)
++            if (
++                root_x is not None
++                and root_y is not None
++                and is_x11_backend(display=window.get_display())
++            ):
++                # The X11 event already has the dock's origin in root coordinates.
++                window_pos = ScreenPosition(
++                    round(root_x - event.x), round(root_y - event.y)
++                )
++                window.hover.update(cursor_main, frame=frame, window_pos=window_pos)
++            else:
++                window.hover.update(cursor_main, frame=frame)
+             if hovered_item is not None and hovered_item.kind == FOLDER_KIND:
+                 self._interactions.prewarm_folder_stack(hovered_item)
+             if (
+diff --git a/docking/ui/tooltip.py b/docking/ui/tooltip.py
+index 87ef092c..5fb53b9a 100644
+--- a/docking/ui/tooltip.py
++++ b/docking/ui/tooltip.py
+@@ -249,6 +249,7 @@ if TYPE_CHECKING:
+     from docking.core.items import DockItem
+     from docking.core.theme import Theme
+     from docking.platform.model import DockModel
++    from docking.ui.display import ScreenPosition
+ 
+ 
+ TOOLTIP_BASE_GAP = 10  # base gap between icon and tooltip
+@@ -325,6 +326,7 @@ class TooltipManager:
+         # dynamically (e.g. clippy updates the tooltip on scroll).
+         self._last_item: DockItem | None = None
+         self._last_name: str = ""
++        self._last_position: tuple[int, int] | None = None
+         self._pending_show_source: int = 0
+         self._popup_visible: Callable[[], bool] = lambda: False
+ 
+@@ -340,6 +342,8 @@ class TooltipManager:
+         self,
+         item: DockItem | None,
+         geometry: DockGeometryFrame | None = None,
++        *,
++        window_pos: ScreenPosition | None = None,
+     ) -> None:
+         """Show or reposition tooltip for the hovered icon.
+ 
+@@ -382,7 +386,8 @@ class TooltipManager:
+             self.hide()
+             return
+         pos = self._config.pos
+-        window_pos = window_screen_position(self._window)
++        if window_pos is None:
++            window_pos = window_screen_position(self._window)
+         anchor_x = window_pos.x + item_geometry.anchor_x
+         anchor_y = window_pos.y + item_geometry.anchor_y
+ 
+@@ -400,14 +405,12 @@ class TooltipManager:
+         # Content rebuilds are the expensive branch. Coalesce them through an
+         # idle callback so rapid hover churn across adjacent items only shows
+         # the final stable item instead of briefly flashing stale tooltips.
+-        widget = item.tooltip_builder() if item.tooltip_builder else None
+         self._schedule_show(
+             item=item,
+             text=display_text,
+             pos=pos,
+             anchor_x=anchor_x,
+             anchor_y=anchor_y,
+-            widget=widget,
+         )
+ 
+     def _schedule_show(
+@@ -418,7 +421,6 @@ class TooltipManager:
+         pos: Position,
+         anchor_x: float,
+         anchor_y: float,
+-        widget: Gtk.Widget | None,
+     ) -> None:
+         self._cancel_pending_show()
+ 
+@@ -429,6 +431,7 @@ class TooltipManager:
+                 return False
+             self._last_item = item
+             self._last_name = text
++            widget = item.tooltip_builder() if item.tooltip_builder else None
+             self._show_tooltip(
+                 text=text,
+                 pos=pos,
+@@ -559,7 +562,12 @@ class TooltipManager:
+             th,
+             content_changed,
+         )
+-        self._tooltip_window.move(tx, ty)
++        already_visible = not content_changed and self._tooltip_window.get_visible()
++        if not already_visible or self._last_position != (tx, ty):
++            self._tooltip_window.move(tx, ty)
++            self._last_position = (tx, ty)
++        if already_visible:
++            return
+         self._tooltip_window.show_all()
+ 
+         tooltip_surface = self._tooltip_window.get_window()

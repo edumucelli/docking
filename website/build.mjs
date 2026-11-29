@@ -1,8 +1,9 @@
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { access, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { defaultTreeAdapter, parse, serialize } from "parse5";
 import { applets, renderAppletCards } from "./applets.mjs";
+import { imageName, motionSnapshotName, poseTableName, snapshotName } from "./live/asset.mjs";
 
 export const languages = { en: "", pt: "pt/", fr: "fr/", es: "es/" };
 const origin = "https://docking.cc/";
@@ -119,6 +120,61 @@ export async function build() {
   await mkdir(path.join(output, "tours"));
   for (const video of ["overview.mp4", "applets.mp4", "search.mp4", "preferences.mp4"]) {
     await cp(path.join(source, "tours", video), path.join(output, "tours", video));
+  }
+  const live = path.join(output, "live");
+  await mkdir(live);
+  for (const file of ["asset.mjs", "demo.mjs", "desktop.mjs", "session.sh", "shelf.mjs", "shelf-sprites.mjs", "shelf-svg.mjs"]) {
+    await cp(path.join(source, "live", file), path.join(live, file));
+  }
+  const unkernel = path.join(source, "node_modules/unkernel");
+  for (const file of ["web.mjs", "_chunks/core.mjs", "unkernel.wasm"]) {
+    await cp(path.join(unkernel, "dist", file), path.join(live, "unkernel", file));
+  }
+  for (const file of ["LICENSE", "LICENSE-MIT", "THIRD-PARTY.md"]) {
+    await cp(path.join(unkernel, file), path.join(live, "unkernel", file));
+  }
+  const novnc = path.join(source, "node_modules/@novnc/novnc");
+  for (const entry of ["core", "vendor", "LICENSE.txt"]) {
+    await cp(path.join(novnc, entry), path.join(live, "novnc", entry), { recursive: true });
+  }
+  // Give the guest more time to paint between Firefox hover events. Keep
+  // noVNC's original cadence while a button is held.
+  const rfbPath = path.join(live, "novnc", "core", "rfb.js");
+  let rfb = await readFile(rfbPath, "utf8");
+  for (const [original, replacement] of [
+    [
+      "const MOUSE_MOVE_DELAY = 17;",
+      '$&\nconst HOVER_MOVE_DELAY = navigator.userAgent.includes("Firefox/") ? 33 : MOUSE_MOVE_DELAY;',
+    ],
+    [
+      "    _handleMouseMove(x, y) {",
+      "$&\n        const moveDelay = this._mouseButtonMask === 0 ? HOVER_MOVE_DELAY : MOUSE_MOVE_DELAY;",
+    ],
+    ["timeSinceLastMove > MOUSE_MOVE_DELAY", "timeSinceLastMove > moveDelay"],
+    ["MOUSE_MOVE_DELAY - timeSinceLastMove", "moveDelay - timeSinceLastMove"],
+  ]) {
+    if (!rfb.includes(original)) throw new Error(`Update the noVNC hover timing for ${original}`);
+    rfb = rfb.replace(original, replacement);
+  }
+  await writeFile(rfbPath, rfb);
+  const localImage = path.join(source, "../artifacts/live", imageName);
+  const demoImage = process.env.DOCKING_LIVE_DEMO_IMAGE ||
+    await access(localImage).then(() => localImage, () => null);
+  if (demoImage) {
+    await cp(demoImage, path.join(live, imageName));
+    const sidecar = demoImage + ".snapshot.gz";
+    const snapshot = process.env.DOCKING_LIVE_DEMO_SNAPSHOT ||
+      await access(sidecar).then(() => sidecar, () => null);
+    if (snapshot) await cp(snapshot, path.join(live, snapshotName));
+    const motion = demoImage + ".motion.snapshot.gz";
+    const poses = demoImage + ".motion.f32";
+    if (await Promise.all([motion, poses].map(file => access(file))).then(() => true, () => false)) {
+      await cp(motion, path.join(live, motionSnapshotName));
+      await cp(poses, path.join(live, poseTableName));
+      const manifest = path.join(live, "asset.mjs");
+      const assets = await readFile(manifest, "utf8");
+      await writeFile(manifest, assets.replace("motionAvailable = false", "motionAvailable = true"));
+    }
   }
   await cp(path.join(source, "../docking/assets/icons/applets"), path.join(output, "icons"), { recursive: true });
   for (const [size, name] of [[48, "favicon"], [256, "logo"]]) {

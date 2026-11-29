@@ -162,6 +162,9 @@ class X11SurfaceService(SurfaceService):
         """Return space excluding mapped foreign X11 struts."""
         return self._workarea.workarea_for(monitor)
 
+    def cached_external_workarea(self, monitor: MonitorSnapshot) -> Rect | None:
+        return self._workarea.workarea_for(monitor, cached_only=True)
+
     def set_external_workarea_changed_handler(
         self, callback: Callable[[], None] | None
     ) -> None:

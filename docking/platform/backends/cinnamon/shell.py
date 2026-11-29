@@ -680,6 +680,10 @@ class CinnamonX11SurfaceService(X11SurfaceService):
     def external_workarea(self, monitor: MonitorSnapshot) -> Rect | None:
         return self._chrome.external_workarea(monitor)
 
+    def cached_external_workarea(self, monitor: MonitorSnapshot) -> Rect | None:
+        # Muffin owns the work area used for placement on this backend.
+        return None
+
     def set_reservation(self, request: ReservationRequest) -> None:
         self._chrome.set_reservation(request)
 

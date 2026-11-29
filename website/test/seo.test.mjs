@@ -112,7 +112,10 @@ for (const [lang, route] of Object.entries(languages)) {
     assert.equal(attribute(image, "width").value, "960");
     assert.equal(attribute(image, "height").value, "540");
     const picture = byTag(document, "picture")[0];
-    assert.ok(byTag(picture, "source").every((node) => attribute(node, "media")?.value === "(prefers-reduced-motion: reduce)"));
+    const sources = byTag(picture, "source");
+    assert.ok(sources.some((node) => attribute(node, "media")?.value === "(prefers-reduced-motion: reduce)"));
+    const offscreen = sources.find((node) => attribute(node, "data-demo-still"));
+    assert.equal(attribute(offscreen, "media")?.value, "not all");
   });
 
   test(`${lang}: structured data matches the visible page and FAQ`, async () => {
@@ -176,6 +179,14 @@ test("sitemap includes every canonical language URL and robots allows crawling",
   assert.ok(robots.includes("Sitemap: https://docking.cc/sitemap.xml"));
   assert.ok(!/^Disallow:\s*\/$/m.test(robots));
   assert.deepEqual(await readFile(path.join(dist, "hero.gif")), await readFile(path.join(root, "hero.gif")));
+});
+
+test("the live preview publishes only the runtime files it uses", async () => {
+  const runtime = path.join(dist, "live", "unkernel");
+  assert.deepEqual((await readdir(runtime)).sort(), [
+    "LICENSE", "LICENSE-MIT", "THIRD-PARTY.md", "_chunks", "unkernel.wasm", "web.mjs",
+  ]);
+  assert.deepEqual(await readdir(path.join(runtime, "_chunks")), ["core.mjs"]);
 });
 
 test("all four tour videos are published unchanged", async () => {

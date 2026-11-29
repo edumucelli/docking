@@ -4,6 +4,43 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Added a GIF and live desktop switch to the website preview. The live demo
+  starts on demand with an 11-item shelf, the Overview tour’s display width,
+  and a reset control.
+- Paused page animations while the live desktop is visible and limited its
+  display updates to changed regions. Reduced X11 tooltip work during pointer
+  motion and loaded applet menu icons as categories open.
+- Skip building tooltip widgets for items the pointer passes before the
+  tooltip can appear.
+- Avoid hover stalls from hide timers for hidden window previews and pointer
+  queries when dock autohide is off.
+- Skip monitor work-area queries when an applet refresh leaves the dock’s
+  reserved span unchanged.
+- Reuse X11 pointer coordinates when an applet refresh updates its tooltip.
+- Reuse the input geometry when refreshing hover after dock items change.
+- Reuse tracked X11 work areas when positioning dock popups.
+- Reuse the X11 library binding across tray polls to avoid hover stalls.
+- Queue dock redraws directly on pointer motion and reuse X11 button-event
+  coordinates for applet popups.
+- Reduce geometry and icon cache work when the dock redraws during pointer motion.
+- Keep hover zoom from starting extra slide animations when icon order stays the same.
+- Reuse the calendar widget when reopening the Calendar and Clock popups.
+- Deliver native popup updates sooner in the accelerated website preview.
+- Reduce X11 round trips and server-side drawing when opening native popups
+  in the accelerated website preview.
+- Avoid a redundant X11 wait after the accelerated website preview releases
+  a pointer grab.
+- Coalesce Firefox hover events to reduce pauses in the live demo.
+- Copy only painted shelf regions when presenting live demo frames.
+- Use Docking's native hover positions to animate the shelf in the website's
+  shared-memory live demo.
+- Ease the shelf icons to a stop after pointer motion in Chromium.
+- Draw the live shelf on a canvas sized to its painted strip.
+- Stop click and urgency redraw timers when the animation runs out of time.
+- Updated the live demo's Unkernel runtime to reduce pauses during hover.
+- Reduced the live demo download by keeping Mesa's software OpenGL renderer
+  out of the ready snapshot and compressing that snapshot more tightly.
+
 - Fixed pin removal after a cancelled drag, incorrect insertion after drag
   re-entry, and pinning apps that already have a running or recent dock item.
 - Fixed duplicate auto-hide timers, stale folder contents and window previews,

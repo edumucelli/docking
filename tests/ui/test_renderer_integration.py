@@ -235,6 +235,53 @@ class TestRendererContentFlow:
                 assert math.floor(call.kwargs["x"]) == geometry.draw_rect.x
                 assert math.floor(call.kwargs["y"]) == geometry.draw_rect.y
 
+    def test_centered_hover_moves_icons_without_restarting_reorder_slide(
+        self, monotonic_clock
+    ):
+        renderer = renderer_mod.DockRenderer()
+        renderer._draw_icon = MagicMock()
+        theme = Theme.load("default", 48)
+        config = Config(position="bottom", zoom_enabled=True, zoom_percent=1.75)
+        items = [DockItem(desktop_id=f"app-{i}.desktop") for i in range(5)]
+        monotonic_clock.now_us = 1_000_000
+
+        def paint(cursor):
+            frame = build_geometry_frame(
+                items=items,
+                config=config,
+                theme=theme,
+                window_w=420,
+                window_h=187,
+                cursor_main=cursor,
+                autohide_state=None,
+            )
+            renderer._draw_content(
+                cr=_surface_context(420, 187),
+                frame=frame,
+                config=config,
+                theme=theme,
+                state=RenderState(cursor_main=cursor),
+            )
+            return frame
+
+        paint(170.0)
+        frame = paint(220.0)
+        assert not renderer.slide_offsets
+        for call, geometry in zip(
+            renderer._draw_icon.call_args_list[-len(items) :],
+            frame.item_geometries,
+            strict=True,
+        ):
+            assert math.floor(call.kwargs["x"]) == geometry.draw_rect.x
+
+        items[1], items[2] = items[2], items[1]
+        paint(220.0)
+        assert renderer.slide_offsets
+        starts = renderer._slide_starts.copy()
+        monotonic_clock.now_us += renderer_mod.SLIDE_DURATION_US // 2
+        paint(170.0)
+        assert renderer._slide_starts == starts
+
     def test_fully_collapsed_item_is_not_drawn(self, monkeypatch):
         renderer = renderer_mod.DockRenderer()
         theme = Theme.load("default", 48)
@@ -1228,19 +1275,22 @@ class TestRendererHelpers:
         first_icon = SimpleNamespace(get_width=lambda: 64, get_height=lambda: 64)
         second_icon = SimpleNamespace(get_width=lambda: 64, get_height=lambda: 64)
         item.icon = first_icon
-        created_surfaces = [object(), object()]
+        created_surfaces = [object(), object(), object()]
         pixbuf_surface = MagicMock(side_effect=created_surfaces)
         monkeypatch.setattr(renderer, "_pixbuf_surface", pixbuf_surface)
 
         first = renderer._icon_surface_for_item(item=item)
         second = renderer._icon_surface_for_item(item=item)
+        first_icon.get_width = lambda: 80
+        resized = renderer._icon_surface_for_item(item=item)
         item.icon = second_icon
         third = renderer._icon_surface_for_item(item=item)
 
         assert first is created_surfaces[0]
         assert second is first
-        assert third is created_surfaces[1]
-        assert pixbuf_surface.call_count == 2
+        assert resized is created_surfaces[1]
+        assert third is created_surfaces[2]
+        assert pixbuf_surface.call_count == 3
 
     def test_draw_icon_idle_path_uses_source_surface_without_temp_allocation(
         self, monkeypatch

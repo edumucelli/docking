@@ -42,8 +42,10 @@ def _popup(
     display.get_primary_monitor.return_value = primary
     display.get_n_monitors.return_value = 2
     display.get_monitor.side_effect = [primary, monitor]
+    display.get_default_screen().get_monitor_plug_name.return_value = "DP-2"
     surface = MagicMock(spec=SurfaceService)
     surface.external_workarea.return_value = external
+    surface.cached_external_workarea.return_value = None
     surface.popups_use_parent_relative_coordinates = relative
     surface.get_surface_position.return_value = (-1280, 637)
     popup = MagicMock()
@@ -60,6 +62,20 @@ def test_anchor_monitor_uses_external_area_in_logical_coordinates():
     assert snapshot.index == 1
     assert snapshot.scale == 2
     assert snapshot.primary is False
+
+
+def test_popup_reuses_tracked_external_area_without_gdk_round_trip():
+    popup, surface = _popup()
+    area = Rect(-1280, 28, 1280, 772)
+    surface.cached_external_workarea.return_value = area
+
+    assert popup_workarea(popup, -1240, 760) == area
+
+    snapshot = surface.cached_external_workarea.call_args.args[0]
+    assert snapshot.connector == "DP-2"
+    assert snapshot.workarea is None
+    popup.get_display().get_monitor_at_point.return_value.get_workarea.assert_not_called()
+    surface.external_workarea.assert_not_called()
 
 
 @pytest.mark.parametrize(
@@ -80,6 +96,7 @@ def test_explicit_surface_keeps_owned_reservations_and_fallbacks(workarea, expec
     snapshot = surface.monitor_workarea.call_args.args[0]
     assert snapshot.index == 1 and snapshot.scale == 2 and not snapshot.primary
     surface.monitor_workarea.assert_called_once()
+    surface.cached_external_workarea.assert_not_called()
     surface.external_workarea.assert_not_called()
     parent_surface.external_workarea.assert_not_called()
 

@@ -16,8 +16,8 @@
 from __future__ import annotations
 
 import ctypes
-import ctypes.util
 from dataclasses import dataclass
+from functools import cache
 from typing import TYPE_CHECKING, Any
 
 import gi
@@ -28,6 +28,7 @@ from gi.repository import Gio, GLib
 
 from docking.i18n import _
 from docking.log import get_logger, with_context
+from docking.platform.libraries import load_library
 from docking.platform.tray.implementations.unix.dbusmenu import (
     unbox_variant,
     unpack_variant,
@@ -742,14 +743,12 @@ def _argb_to_rgba(argb: bytes) -> bytes:
     return bytes(rgba)
 
 
-def legacy_tray_owner_name() -> str:
-    """Return the XEmbed system tray selection owner name on X11, if any."""
-    x11 = ctypes.util.find_library("X11")
-    if not x11:
-        return ""
-
+@cache
+def _legacy_tray_xlib() -> ctypes.CDLL | None:
+    """Bind the X11 functions once for repeated tray polls."""
     try:
-        lib = ctypes.CDLL(x11)
+        lib = load_library("X11", "libX11.so.6")
+        lib.XOpenDisplay.argtypes = [ctypes.c_char_p]
         lib.XOpenDisplay.restype = ctypes.c_void_p
         lib.XDefaultScreen.argtypes = [ctypes.c_void_p]
         lib.XDefaultScreen.restype = ctypes.c_int
@@ -766,6 +765,14 @@ def legacy_tray_owner_name() -> str:
         lib.XFree.argtypes = [ctypes.c_void_p]
         lib.XCloseDisplay.argtypes = [ctypes.c_void_p]
     except (AttributeError, OSError):
+        return None
+    return lib
+
+
+def legacy_tray_owner_name() -> str:
+    """Return the XEmbed system tray selection owner name on X11, if any."""
+    lib = _legacy_tray_xlib()
+    if lib is None:
         return ""
 
     display = lib.XOpenDisplay(None)

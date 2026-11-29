@@ -1,0 +1,78 @@
+diff --git a/docking/ui/renderer.py b/docking/ui/renderer.py
+index 63f414b4..b2643ce0 100644
+--- a/docking/ui/renderer.py
++++ b/docking/ui/renderer.py
+@@ -201,7 +201,7 @@ from docking.ui.shelf import clip_shelf_background, draw_shelf_background, round
+ 
+ if TYPE_CHECKING:
+     from docking.core.config import Config
+-    from docking.core.items import DockItem
++    from docking.core.items import DockItem, IconPixmapLike
+     from docking.core.layout import LayoutItem
+     from docking.core.theme import Theme
+     from docking.platform.model import DockModel
+@@ -245,40 +245,20 @@ class RenderState:
+     input_region_alpha: float = 0.0
+ 
+ 
+-@dataclass(frozen=True)
+-class _IconSurfaceCacheKey:
+-    """Identity for a rendered icon source surface.
+-
+-    The cache key follows the icon object that the item currently exposes plus
+-    its raster size. Docking replaces `item.icon` when the underlying pixbuf
+-    changes, so this is enough to invalidate stale source surfaces without
+-    coupling the cache to GTK-specific pixbuf internals.
+-    """
+-
+-    icon_id: int
+-    width: int
+-    height: int
+-
+-    @classmethod
+-    def from_item(cls, item: DockItem) -> _IconSurfaceCacheKey | None:
+-        if item.icon is None:
+-            return None
+-        return cls(
+-            icon_id=id(item.icon),
+-            width=item.icon.get_width(),
+-            height=item.icon.get_height(),
+-        )
+-
+-
+ @dataclass
+ class _IconSurfaceCacheEntry:
+     """Cached Cairo surface produced from an item's pixbuf-like icon."""
+ 
+-    key: _IconSurfaceCacheKey
++    icon: IconPixmapLike
++    size: tuple[int, int]
+     surface: cairo.ImageSurface
+ 
+     def matches(self, *, item: DockItem) -> bool:
+-        return self.key == _IconSurfaceCacheKey.from_item(item)
++        # GdkPixbuf dimensions stay constant for the lifetime of the object.
++        return self.icon is item.icon and (
++            isinstance(self.icon, GdkPixbuf.Pixbuf)
++            or self.size == (self.icon.get_width(), self.icon.get_height())
++        )
+ 
+ 
+ @dataclass
+@@ -323,12 +303,13 @@ class _RendererCache:
+         surface: cairo.ImageSurface,
+     ) -> cairo.ImageSurface | None:
+         """Store a newly built icon surface under the item's current key."""
+-        key = _IconSurfaceCacheKey.from_item(item)
+-        if key is None:
++        icon = item.icon
++        if icon is None:
+             self.icon_surfaces.pop(item.desktop_id, None)
+             return None
+         self.icon_surfaces[item.desktop_id] = _IconSurfaceCacheEntry(
+-            key=key,
++            icon=icon,
++            size=(icon.get_width(), icon.get_height()),
+             surface=surface,
+         )
+         return surface

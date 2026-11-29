@@ -35,7 +35,7 @@ from docking.core.position import is_horizontal
 from docking.log import get_logger
 from docking.platform.environment import is_x11_backend
 from docking.ui.autohide import HideState
-from docking.ui.display import window_screen_position
+from docking.ui.display import ScreenPosition, window_screen_position
 from docking.ui.dnd import DnDHandler
 from docking.ui.dock_interactions import DockInteractions, StackAnchor
 from docking.ui.renderer import RenderState
@@ -61,6 +61,21 @@ MOUSE_MIDDLE = 2
 MOUSE_RIGHT = 3
 
 
+def _x11_event_window_position(
+    window: DockWindow, event: Gdk.EventMotion | Gdk.EventButton | Gdk.EventCrossing
+) -> ScreenPosition | None:
+    """Use the X11 event to locate the dock without querying the server."""
+    root_x = getattr(event, "x_root", None)
+    root_y = getattr(event, "y_root", None)
+    if (
+        root_x is None
+        or root_y is None
+        or not is_x11_backend(display=window.get_display())
+    ):
+        return None
+    return ScreenPosition(round(root_x - event.x), round(root_y - event.y))
+
+
 class DockInputController:
     """Own raw GTK event routing for a dock window."""
 
@@ -80,6 +95,7 @@ class DockInputController:
         self._click_x: float = -1.0
         self._click_y: float = -1.0
         self._click_button: int = 0
+        self._hover_window_position: ScreenPosition | None = None
         self.dnd = dnd
         self._started = False
         self._signal_handlers: list[tuple[Gtk.Widget, int]] = []
@@ -105,6 +121,7 @@ class DockInputController:
             return
         self._disconnect_signals()
         self._disconnect_model()
+        self._hover_window_position = None
         self._started = False
 
     def _connect_signals(self) -> None:
@@ -117,6 +134,9 @@ class DockInputController:
             (drawing_area, "leave-notify-event", self._on_leave),
             (drawing_area, "enter-notify-event", self._on_enter),
             (drawing_area, "scroll-event", self._on_scroll),
+            (self._window, "configure-event", self._forget_hover_window_position),
+            (self._window, "notify::scale-factor", self._forget_hover_window_position),
+            (self._window, "unrealize", self._forget_hover_window_position),
             (self._window, "destroy", self._on_destroy),
         ):
             handler_id = obj.connect(signal, callback)
@@ -137,6 +157,10 @@ class DockInputController:
 
     def _on_destroy(self, _window: Gtk.Window) -> None:
         self.stop()
+
+    def _forget_hover_window_position(self, *_args: object) -> bool:
+        self._hover_window_position = None
+        return False
 
     def _on_draw(self, widget: Gtk.DrawingArea, cr: cairo.Context) -> bool:
         window = self._window
@@ -257,7 +281,8 @@ class DockInputController:
         window.cursor_y = event.y
         frame = window.build_and_store_geometry_frame()
         window.update_input_region(frame=frame)
-        window.schedule_redraw()
+        # GTK already coalesces invalidations into its next frame.
+        widget.queue_draw()
         hovered_item = frame.item_at_point(event.x, event.y)
         if frame.cursor_rect.contains(event.x, event.y):
             self._interactions.close_stack_unless_target(hovered_item)
@@ -267,7 +292,12 @@ class DockInputController:
                 if is_horizontal(pos=window.config.pos)
                 else window.cursor_y
             )
-            window.hover.update(cursor_main, frame=frame)
+            window_pos = _x11_event_window_position(window, event)
+            self._hover_window_position = window_pos
+            if window_pos is not None:
+                window.hover.update(cursor_main, frame=frame, window_pos=window_pos)
+            else:
+                window.hover.update(cursor_main, frame=frame)
             if hovered_item is not None and hovered_item.kind == FOLDER_KIND:
                 self._interactions.prewarm_folder_stack(hovered_item)
             if (
@@ -356,13 +386,15 @@ class DockInputController:
         frame: DockGeometryFrame,
         fallback_x: float,
         fallback_y: float,
+        window_pos: ScreenPosition | None = None,
     ) -> StackAnchor:
         """Build the stack-specific edge anchor independently of PopupAnchor."""
         window = self._window
         item_geometry = frame.geometry_for_item(item)
-        if item_geometry is not None:
+        if window_pos is None:
             window_pos = window_screen_position(window)
-            win_x, win_y = window_pos.x, window_pos.y
+        win_x, win_y = window_pos.x, window_pos.y
+        if item_geometry is not None:
             anchor_x, anchor_y = item_geometry.anchor_point(
                 win_x=win_x,
                 win_y=win_y,
@@ -370,8 +402,6 @@ class DockInputController:
             )
             icon_w = int(item_geometry.draw_rect.w)
         else:
-            window_pos = window_screen_position(window)
-            win_x, win_y = window_pos.x, window_pos.y
             anchor_x = win_x + int(fallback_x)
             anchor_y = win_y + int(fallback_y)
             icon_w = int(window.config.icon_size)
@@ -412,7 +442,13 @@ class DockInputController:
             if item is not None and is_applet(desktop_id=item.desktop_id):
                 applet = window.model.get_applet(item.desktop_id)
                 if applet is not None:
-                    applet.set_popup_anchor(window.popup_anchor_for_item(item, frame))
+                    applet.set_popup_anchor(
+                        window.popup_anchor_for_item(
+                            item,
+                            frame,
+                            window_pos=_x11_event_window_position(window, event),
+                        )
+                    )
             self._interactions.show_context_menu(
                 event=event,
                 cursor_main=cursor_main,
@@ -436,7 +472,10 @@ class DockInputController:
             if is_applet(desktop_id=item.desktop_id):
                 applet = window.model.get_applet(item.desktop_id)
                 if applet:
-                    anchor = window.popup_anchor_for_item(item, frame)
+                    window_pos = _x11_event_window_position(window, event)
+                    anchor = window.popup_anchor_for_item(
+                        item, frame, window_pos=window_pos
+                    )
                     applet.set_popup_anchor(anchor)
                     if event.button == MOUSE_LEFT:
                         stack_anchor = self._stack_anchor_for_item(
@@ -444,6 +483,7 @@ class DockInputController:
                             frame=frame,
                             fallback_x=event.x,
                             fallback_y=event.y,
+                            window_pos=window_pos,
                         )
                         if self._interactions.show_applet_stack(
                             applet=applet,
@@ -454,7 +494,7 @@ class DockInputController:
                             window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
                             return True
                     applet.on_clicked()
-                    window.tooltip.update(item, frame)
+                    window.tooltip.update(item, frame, window_pos=window_pos)
                     window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
                     return True
 
@@ -581,14 +621,20 @@ class DockInputController:
             # A native crossing can arrive without a following motion event.
             # Resolve the item now, so a stationary pointer gets its tooltip.
             cursor_main = event.x if is_horizontal(pos=window.config.pos) else event.y
-            window.hover.update(cursor_main, frame=frame)
+            window_pos = _x11_event_window_position(window, event)
+            self._hover_window_position = window_pos
+            if window_pos is not None:
+                window.hover.update(cursor_main, frame=frame, window_pos=window_pos)
+            else:
+                window.hover.update(cursor_main, frame=frame)
         return True
 
     def _on_model_changed(self) -> None:
         window = self._window
         window.invalidate_current_geometry_frame()
-        window.placement.set_struts()
-        window.update_input_region()
+        window.placement.set_struts(only_if_extent_changed=True)
+        frame = window.current_or_build_geometry_frame()
+        window.update_input_region(frame=frame)
         window.hover.on_model_changed()
         self._interactions.prewarm_visible_folder_stacks(window.model.visible_items())
         stack_owner_id = self._interactions.open_stack_owner_id()
@@ -598,12 +644,17 @@ class DockInputController:
         ):
             self._interactions.refresh_open_applet_stack(None)
         if window.hover.hovered_item is not None:
+            if window.autohide.enabled:
+                # Closing a preview or stack can change the autohide geometry.
+                frame = window.current_or_build_geometry_frame()
             cursor_main = (
                 window.cursor_x
                 if is_horizontal(pos=window.config.pos)
                 else window.cursor_y
             )
-            window.hover.update(cursor_main)
+            window.hover.update(
+                cursor_main, frame=frame, window_pos=self._hover_window_position
+            )
         window.schedule_redraw()
 
     def _on_applet_changed(self, desktop_id: str) -> None:

@@ -779,6 +779,7 @@ class MenuHandler:
             for category in non_empty_categories:
                 category_item = Gtk.MenuItem(label=_(category.value))
                 category_menu = Gtk.Menu()
+                pending_icons: list[tuple[Gtk.MenuItem, str, str]] = []
                 for did, entry in sorted(
                     grouped[category], key=lambda item: item[1].name.lower()
                 ):
@@ -786,18 +787,12 @@ class MenuHandler:
                     if not entry.available_on_host:
                         item.set_sensitive(False)
                         item.set_tooltip_text(_("Unavailable on this desktop"))
-                    pixbuf: GdkPixbuf.Pixbuf | None = load_catalog_icon(
-                        applet_id=did,
-                        size=APPLET_MENU_ICON_PX,
-                    )
-                    _set_menu_item_icon(
-                        item=item,
-                        label=entry.name,
-                        pixbuf=pixbuf,
-                        icon_px=APPLET_MENU_ICON_PX,
-                    )
                     item.connect("activate", self._on_add_applet_activate, str(did))
                     category_menu.append(item)
+                    pending_icons.append((item, did, entry.name))
+                category_item.connect(
+                    "select", self._load_applet_menu_icons, category_menu, pending_icons
+                )
                 category_item.set_submenu(category_menu)
                 add_applet_menu.append(category_item)
         else:
@@ -840,6 +835,24 @@ class MenuHandler:
         quit_item = Gtk.MenuItem(label=_("Quit"))
         quit_item.connect("activate", lambda _: self._runtime.quit())
         menu.append(quit_item)
+
+    @staticmethod
+    def _load_applet_menu_icons(
+        _category: Gtk.MenuItem,
+        submenu: Gtk.Menu,
+        pending: list[tuple[Gtk.MenuItem, str, str]],
+    ) -> None:
+        if not pending:
+            return
+        for item, applet_id, name in pending:
+            _set_menu_item_icon(
+                item=item,
+                label=name,
+                pixbuf=load_catalog_icon(applet_id=applet_id, size=APPLET_MENU_ICON_PX),
+                icon_px=APPLET_MENU_ICON_PX,
+            )
+        pending.clear()
+        submenu.show_all()
 
     def _append_desktop_actions(self, menu: Gtk.Menu, desktop_id: str) -> None:
         """Append desktop actions (quicklists) from .desktop file, if any."""

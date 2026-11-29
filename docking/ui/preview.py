@@ -632,6 +632,8 @@ class PreviewPopup(Gtk.Window):
     def _schedule_hide(self) -> None:
         """Hide after a grace period (lets user move mouse to popup)."""
         self._cancel_hide_timer()
+        if not self.get_visible():
+            return
         log.debug("preview: scheduling hide in %sms", PREVIEW_HIDE_DELAY_MS)
         self._hide_timer_id = GLib.timeout_add(PREVIEW_HIDE_DELAY_MS, self._do_hide)
 
@@ -733,7 +735,7 @@ class PreviewPopup(Gtk.Window):
         checks whether the pointer is already back on the dock; if it is not,
         autohide is allowed to continue.
         """
-        if not self._autohide:
+        if not self._autohide or not self._autohide.enabled:
             return
         if self._pointer_inside_dock and self._pointer_inside_dock():
             return

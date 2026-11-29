@@ -1570,7 +1570,8 @@ class TestDockMenu:
     ):
         menu = FakeMenu()
         handler._model.pinned_items = [DockItem(desktop_id="applet://clock")]
-        monkeypatch.setattr(menu_mod, "load_catalog_icon", lambda applet_id, size: None)
+        load_icon = MagicMock(return_value=None)
+        monkeypatch.setattr(menu_mod, "load_catalog_icon", load_icon)
         monkeypatch.setattr(
             menu_mod,
             "get_applet_catalog",
@@ -1624,6 +1625,14 @@ class TestDockMenu:
         assert _labels(category_items[0].get_submenu()) == ["Applications"]
         assert _labels(category_items[1].get_submenu()) == ["Alarm", "Calendar"]
         assert _labels(category_items[2].get_submenu()) == ["Devices"]
+        load_icon.assert_not_called()
+
+        category_items[1].emit("select")
+        category_items[1].emit("select")
+        assert [entry.kwargs["applet_id"] for entry in load_icon.call_args_list] == [
+            "alarm",
+            "calendar",
+        ]
 
     def test_show_builds_background_menu_and_pops_at_pointer(
         self, handler, monkeypatch

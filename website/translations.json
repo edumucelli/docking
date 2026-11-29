@@ -1868,5 +1868,65 @@
     "pt": "na pasta de transferências.",
     "fr": "depuis le dossier de téléchargement.",
     "es": "desde la carpeta de descargas."
+  },
+  "Try Docking": {
+    "pt": "Experimentar o Docking",
+    "fr": "Essayer Docking",
+    "es": "Probar Docking"
+  },
+  "Watch the tour": {
+    "pt": "Ver a apresentação",
+    "fr": "Voir la présentation",
+    "es": "Ver la demostración"
+  },
+  "Preview mode": {
+    "pt": "Modo de pré-visualização",
+    "fr": "Mode de prévisualisation",
+    "es": "Modo de vista previa"
+  },
+  "GIF": {
+    "pt": "GIF",
+    "fr": "GIF",
+    "es": "GIF"
+  },
+  "Live demo": {
+    "pt": "Demonstração interativa",
+    "fr": "Démo interactive",
+    "es": "Demostración interactiva"
+  },
+  "Reset": {
+    "pt": "Repor",
+    "fr": "Réinitialiser",
+    "es": "Restablecer"
+  },
+  "Interactive Docking desktop": {
+    "pt": "Ambiente de trabalho interativo do Docking",
+    "fr": "Bureau interactif Docking",
+    "es": "Escritorio interactivo de Docking"
+  },
+  "The live desktop runs in your browser.": {
+    "pt": "O ambiente de trabalho interativo funciona no navegador.",
+    "fr": "Le bureau interactif s’exécute dans votre navigateur.",
+    "es": "El escritorio interactivo se ejecuta en tu navegador."
+  },
+  "Starting the live desktop…": {
+    "pt": "A iniciar o ambiente de trabalho…",
+    "fr": "Démarrage du bureau interactif…",
+    "es": "Iniciando el escritorio interactivo…"
+  },
+  "Click inside to use Docking. Press Shift+Esc to leave the desktop.": {
+    "pt": "Clique no ambiente de trabalho para usar o Docking. Prima Shift+Esc para sair.",
+    "fr": "Cliquez dans le bureau pour utiliser Docking. Appuyez sur Maj+Échap pour en sortir.",
+    "es": "Haz clic en el escritorio para usar Docking. Pulsa Mayús+Esc para salir."
+  },
+  "This browser cannot run the live desktop. You can still watch the tour.": {
+    "pt": "Este navegador não consegue executar o ambiente de trabalho. Pode ver a apresentação.",
+    "fr": "Ce navigateur ne peut pas exécuter le bureau interactif. Vous pouvez voir la présentation.",
+    "es": "Este navegador no puede ejecutar el escritorio interactivo. Puedes ver la demostración."
+  },
+  "The live desktop could not start. Try again or watch the tour.": {
+    "pt": "Não foi possível iniciar o ambiente de trabalho. Tente novamente ou veja a apresentação.",
+    "fr": "Le bureau interactif n’a pas démarré. Réessayez ou regardez la présentation.",
+    "es": "No se pudo iniciar el escritorio interactivo. Inténtalo de nuevo o mira la demostración."
   }
 }

@@ -249,6 +249,7 @@ if TYPE_CHECKING:
     from docking.core.items import DockItem
     from docking.core.theme import Theme
     from docking.platform.model import DockModel
+    from docking.ui.display import ScreenPosition
 
 
 TOOLTIP_BASE_GAP = 10  # base gap between icon and tooltip
@@ -325,6 +326,7 @@ class TooltipManager:
         # dynamically (e.g. clippy updates the tooltip on scroll).
         self._last_item: DockItem | None = None
         self._last_name: str = ""
+        self._last_position: tuple[int, int] | None = None
         self._pending_show_source: int = 0
         self._popup_visible: Callable[[], bool] = lambda: False
 
@@ -340,6 +342,8 @@ class TooltipManager:
         self,
         item: DockItem | None,
         geometry: DockGeometryFrame | None = None,
+        *,
+        window_pos: ScreenPosition | None = None,
     ) -> None:
         """Show or reposition tooltip for the hovered icon.
 
@@ -382,7 +386,8 @@ class TooltipManager:
             self.hide()
             return
         pos = self._config.pos
-        window_pos = window_screen_position(self._window)
+        if window_pos is None:
+            window_pos = window_screen_position(self._window)
         anchor_x = window_pos.x + item_geometry.anchor_x
         anchor_y = window_pos.y + item_geometry.anchor_y
 
@@ -400,14 +405,12 @@ class TooltipManager:
         # Content rebuilds are the expensive branch. Coalesce them through an
         # idle callback so rapid hover churn across adjacent items only shows
         # the final stable item instead of briefly flashing stale tooltips.
-        widget = item.tooltip_builder() if item.tooltip_builder else None
         self._schedule_show(
             item=item,
             text=display_text,
             pos=pos,
             anchor_x=anchor_x,
             anchor_y=anchor_y,
-            widget=widget,
         )
 
     def _schedule_show(
@@ -418,7 +421,6 @@ class TooltipManager:
         pos: Position,
         anchor_x: float,
         anchor_y: float,
-        widget: Gtk.Widget | None,
     ) -> None:
         self._cancel_pending_show()
 
@@ -429,6 +431,7 @@ class TooltipManager:
                 return False
             self._last_item = item
             self._last_name = text
+            widget = item.tooltip_builder() if item.tooltip_builder else None
             self._show_tooltip(
                 text=text,
                 pos=pos,
@@ -559,7 +562,12 @@ class TooltipManager:
             th,
             content_changed,
         )
-        self._tooltip_window.move(tx, ty)
+        already_visible = not content_changed and self._tooltip_window.get_visible()
+        if not already_visible or self._last_position != (tx, ty):
+            self._tooltip_window.move(tx, ty)
+            self._last_position = (tx, ty)
+        if already_visible:
+            return
         self._tooltip_window.show_all()
 
         tooltip_surface = self._tooltip_window.get_window()

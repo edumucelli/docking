@@ -1,29 +1,10 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import http from "node:http";
-import path from "node:path";
 import { after, before, test } from "node:test";
-import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { imageName } from "../live/asset.mjs";
+import { websiteServer } from "../serve.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../dist");
-const types = {
-  ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
-  ".png": "image/png", ".jpg": "image/jpeg", ".gif": "image/gif",
-  ".webp": "image/webp", ".xml": "application/xml",
-};
-const server = http.createServer(async (request, response) => {
-  const { pathname } = new URL(request.url, "http://localhost");
-  const file = path.join(root, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
-  try {
-    const data = await readFile(file);
-    response.setHeader("Content-Type", types[path.extname(file)] || "text/plain");
-    response.end(data);
-  } catch {
-    response.statusCode = 404;
-    response.end("Not found");
-  }
-});
+const server = websiteServer();
 let browser;
 let origin;
 
@@ -42,6 +23,7 @@ async function newContext(options) {
   // Tests must not depend on fonts, release APIs, or any other remote service.
   await context.route("**/*", (route) => route.request().url().startsWith(origin)
     ? route.continue() : route.abort());
+  await context.route("**/" + imageName, (route) => route.fulfill({ status: 404 }));
   return context;
 }
 
@@ -207,4 +189,96 @@ test("blocked storage and reduced motion preserve navigation and content", async
   await page.locator("#applet-search").fill("clock");
   assert.equal(await page.locator("[data-applet-card]:visible").count(), 1);
   assert.equal(await page.locator(".animate-marquee").evaluate((el) => getComputedStyle(el).animationName), "none");
+});
+
+test("the GIF starts without a guest and switching back cancels loading", async (t) => {
+  const context = await newContext({ viewport: { width: 1440, height: 1020 } });
+  const resumeRequest = Promise.withResolvers();
+  const routeFinished = Promise.withResolvers();
+  t.after(() => {
+    resumeRequest.resolve();
+    return context.close();
+  });
+  let imageRequests = 0;
+  await context.route("**/" + imageName, async (route) => {
+    imageRequests++;
+    await resumeRequest.promise;
+    await route.abort().catch(() => {});
+    routeFinished.resolve();
+  });
+  const page = await context.newPage();
+  await page.goto(origin + "/#try-docking");
+  const demo = page.locator("#try-docking");
+  const gif = demo.locator("[data-demo-gif]");
+  const live = demo.locator("[data-demo-start]");
+  assert.equal(await gif.count(), 1);
+  const motion = (live) => page.waitForFunction((live) => {
+    const image = document.querySelector('[data-demo-preview] img');
+    const marquee = document.querySelector(".animate-marquee");
+    return image.currentSrc && new URL(image.currentSrc).pathname === (live ? "/hero-still.webp" : "/hero.gif") &&
+      (marquee.style.animationPlayState === "paused") === live;
+  }, live);
+  await motion(false);
+  assert.equal(await gif.getAttribute("aria-pressed"), "true");
+  assert.equal(imageRequests, 0);
+  const requested = page.waitForRequest("**/" + imageName);
+  await live.click();
+  await requested;
+  await motion(true);
+  assert.equal(await live.getAttribute("aria-pressed"), "true");
+  await gif.click();
+  await motion(false);
+  assert.equal(await demo.getAttribute("data-demo-state"), "idle");
+  assert.equal(await demo.locator("canvas").count(), 0);
+  assert.equal(imageRequests, 1);
+  resumeRequest.resolve();
+  await routeFinished.promise;
+});
+
+test("live demo keeps its poster and recovery controls after an image failure", async (t) => {
+  const context = await newContext({ viewport: { width: 1365, height: 900 } });
+  t.after(() => context.close());
+  await context.route("**/" + imageName, (route) => route.fulfill({ status: 404 }));
+  const page = await context.newPage();
+  await page.goto(origin + "/");
+  const demo = page.locator("#try-docking");
+  await demo.locator("[data-demo-start]").click();
+  await page.locator('#try-docking[data-demo-state="failed"]').waitFor();
+  assert.equal(await demo.locator("[data-demo-preview]").isVisible(), true);
+  assert.equal(await demo.locator("[data-demo-start]").isVisible(), true);
+  assert.equal(await demo.locator('a[href="/tours/overview.mp4"]').isVisible(), true);
+});
+
+test("live demo honors reduced data usage and allows a manual start", async (t) => {
+  const context = await newContext({ viewport: { width: 1365, height: 900 } });
+  t.after(() => context.close());
+  await context.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } }));
+  let imageRequests = 0;
+  await context.route("**/" + imageName, (route) => {
+    imageRequests++;
+    return route.fulfill({ status: 404 });
+  });
+  const page = await context.newPage();
+  await page.goto(origin + "/");
+  const demo = page.locator("#try-docking");
+  await demo.scrollIntoViewIfNeeded();
+  await page.locator('#try-docking[data-demo-state="idle"]').waitFor();
+  assert.equal(imageRequests, 0);
+  await demo.locator("[data-demo-start]").click();
+  await page.locator('#try-docking[data-demo-state="failed"]').waitFor();
+  assert.equal(imageRequests, 1);
+});
+
+test("live demo offers the tour when JSPI is unavailable", async (t) => {
+  const context = await newContext({ viewport: { width: 1365, height: 900 } });
+  t.after(() => context.close());
+  await context.addInitScript(() => Object.defineProperty(WebAssembly, "Suspending", { value: undefined }));
+  const page = await context.newPage();
+  await page.goto(origin + "/fr/");
+  const fallback = page.locator('#try-docking[data-demo-state="unsupported"]');
+  await fallback.waitFor();
+  assert.equal(await fallback.locator("[data-demo-preview]").isVisible(), true);
+  assert.equal(await fallback.locator("[data-demo-start]").isVisible(), false);
+  assert.equal(await fallback.locator("[data-demo-message=unsupported]").textContent(),
+    "Ce navigateur ne peut pas exécuter le bureau interactif. Vous pouvez voir la présentation.");
 });

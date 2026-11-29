@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from datetime import date
 from typing import TYPE_CHECKING
 
 import gi
@@ -47,12 +48,29 @@ def show_calendar_popup(
     """Show the shared calendar popup and return its window."""
     if popup is None:
         popup = create_popup_window()
+        frame = None
+    else:
+        frame = popup.get_child()
 
-    calendar = Gtk.Calendar()
-    calendar.set_margin_start(CALENDAR_POPUP_PADDING_PX)
-    calendar.set_margin_end(CALENDAR_POPUP_PADDING_PX)
-    calendar.set_margin_top(CALENDAR_POPUP_PADDING_PX)
-    calendar.set_margin_bottom(CALENDAR_POPUP_PADDING_PX)
+    calendar = (
+        frame.get_child()
+        if frame is not None and isinstance(frame, Gtk.Frame)
+        else None
+    )
+    if isinstance(calendar, Gtk.Calendar):
+        today = date.today()
+        year, month, day = calendar.get_date()
+        month_changed = (year, month) != (today.year, today.month - 1)
+        if month_changed:
+            calendar.select_month(today.month - 1, today.year)
+        if month_changed or day != today.day:
+            calendar.select_day(today.day)
+    else:
+        calendar = Gtk.Calendar()
+        calendar.set_margin_start(CALENDAR_POPUP_PADDING_PX)
+        calendar.set_margin_end(CALENDAR_POPUP_PADDING_PX)
+        calendar.set_margin_top(CALENDAR_POPUP_PADDING_PX)
+        calendar.set_margin_bottom(CALENDAR_POPUP_PADDING_PX)
     show_wrapped_popup(
         window=popup,
         content=calendar,

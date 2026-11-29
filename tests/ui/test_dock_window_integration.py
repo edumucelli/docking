@@ -116,6 +116,7 @@ def _controller(stub):
         _click_x=getattr(stub, "_click_x", -1.0),
         _click_y=getattr(stub, "_click_y", -1.0),
         _click_button=getattr(stub, "_click_button", 0),
+        _hover_window_position=None,
         dnd=getattr(
             stub,
             "dnd",
@@ -285,7 +286,9 @@ class TestButtonReleaseFlow:
         assert anchor.position == Position.BOTTOM
         assert anchor.parent is stub
         applet.on_clicked.assert_called_once()
-        stub.tooltip.update.assert_called_once_with(item, stub._test_geometry_frame)
+        stub.tooltip.update.assert_called_once_with(
+            item, stub._test_geometry_frame, window_pos=None
+        )
         stub.hover.start_anim_pump.assert_called_once_with(350)
 
     def test_left_click_opens_declarative_applet_stack(self, monkeypatch):
@@ -1210,24 +1213,53 @@ class TestUrgentGlow:
 
 
 class TestModelChangedFlow:
-    def test_model_changed_refresheshover_and_redraw(self, monkeypatch):
+    @pytest.mark.parametrize("position_known", [False, True])
+    def test_model_changed_refresheshover_and_redraw(self, monkeypatch, position_known):
         # Given
         stub, _item = _make_stub()
         timeout_add = MagicMock(return_value=55)
         monkeypatch.setattr(input_controller_mod.GLib, "timeout_add", timeout_add)
+        controller = _controller(stub)
+        position = input_controller_mod.ScreenPosition(-760, 485)
+        if position_known:
+            controller._hover_window_position = position
 
         # When
-        input_controller_mod.DockInputController._on_model_changed(_controller(stub))
+        input_controller_mod.DockInputController._on_model_changed(controller)
 
         # Then
-        stub.update_input_region.assert_called_once()
+        stub.placement.set_struts.assert_called_once_with(only_if_extent_changed=True)
+        stub.update_input_region.assert_called_once_with(
+            frame=stub._test_geometry_frame
+        )
         stub.hover.on_model_changed.assert_called_once()
         stub._interactions.prewarm_visible_folder_stacks.assert_called_once_with(
             stub.model.visible_items.return_value
         )
-        stub.hover.update.assert_called_once_with(12.0)
+        stub.hover.update.assert_called_once_with(
+            12.0,
+            frame=stub._test_geometry_frame,
+            window_pos=position if position_known else None,
+        )
         assert stub._redraw_source_id == 55
         timeout_add.assert_called_once()
+
+    def test_model_change_revalidates_hover_frame_if_autohide_moves(self):
+        stub, _item = _make_stub()
+        stub.autohide.enabled = True
+        before = stub._test_geometry_frame
+        after = object()
+        stub.geometry.build_frame = MagicMock(side_effect=[before, after])
+        stub.schedule_redraw = MagicMock()
+
+        def preview_closed():
+            stub.autohide.hide_offset = 12.0
+
+        stub.hover.on_model_changed.side_effect = preview_closed
+        input_controller_mod.DockInputController._on_model_changed(_controller(stub))
+
+        stub.update_input_region.assert_called_once_with(frame=before)
+        stub.hover.update.assert_called_once_with(12.0, frame=after, window_pos=None)
 
     def test_model_changed_skipshover_refresh_when_nothovering(self, monkeypatch):
         # Given
@@ -1240,7 +1272,9 @@ class TestModelChangedFlow:
         input_controller_mod.DockInputController._on_model_changed(_controller(stub))
 
         # Then
-        stub.update_input_region.assert_called_once()
+        stub.update_input_region.assert_called_once_with(
+            frame=stub._test_geometry_frame
+        )
         stub.hover.on_model_changed.assert_called_once()
         stub._interactions.prewarm_visible_folder_stacks.assert_called_once_with(
             stub.model.visible_items.return_value
@@ -2044,9 +2078,8 @@ class TestDockWindowDrawAndHelpers:
         assert stub.dock_hovered is True
         stub.update_input_region.assert_called_once()
         stub.hover.update.assert_called_once_with(7.0, frame=stub._test_geometry_frame)
-        assert stub._redraw_source_id == 77
-        widget.queue_draw.assert_not_called()
-        timeout_add.assert_called_once()
+        widget.queue_draw.assert_called_once_with()
+        timeout_add.assert_not_called()
         interactions.close_stack_unless_target.assert_called_once_with(None)
 
     def test_on_motion_closes_folder_stack_after_leaving_source_folder(self):

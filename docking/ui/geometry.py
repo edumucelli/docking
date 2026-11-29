@@ -236,7 +236,7 @@ from __future__ import annotations
 import math
 from bisect import bisect_left
 from collections.abc import Sequence
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from itertools import pairwise
 from typing import TYPE_CHECKING, NamedTuple
 
@@ -244,7 +244,6 @@ from docking.core.config import PULSE_MAX_SCALE, effective_edge_gap
 from docking.core.layout import (
     NO_CURSOR_SENTINEL,
     LayoutItem,
-    compute_item_widths,
     compute_layout,
     content_bounds,
 )
@@ -358,8 +357,7 @@ def anchor_from_draw_rect(
     return int(win_x + draw_rect.x), int(win_y + draw_rect.y)
 
 
-@dataclass(frozen=True)
-class ItemGeometry:
+class ItemGeometry(NamedTuple):
     """Geometry for a single item in the current dock frame."""
 
     item: DockItem
@@ -781,7 +779,6 @@ def _build_geometry_frame(
     )
 
     local_cursor_main = _local_cursor_main(
-        items=items,
         config=config,
         theme=theme,
         main_size=main_size,
@@ -861,8 +858,7 @@ def _build_geometry_frame(
         static_dock_rect = static_dock_rect.translated(dx, dy)
         background_rect = background_rect.translated(dx, dy)
         item_geometries = tuple(
-            replace(
-                geometry,
+            geometry._replace(
                 draw_rect=geometry.draw_rect.translated(dx, dy),
                 hover_rect=geometry.hover_rect.translated(dx, dy),
                 hit_rect=geometry.hit_rect.translated(dx, dy),
@@ -894,7 +890,6 @@ def _build_geometry_frame(
         for item_geometry in item_geometries:
             cursor_rect = cursor_rect.union(item_geometry.hover_rect)
 
-    horizontal = is_horizontal(pos=pos)
     shelf_cross_pos = float(background_rect.y if horizontal else background_rect.x)
     shelf_cross_extent = float(background_rect.h if horizontal else background_rect.w)
 
@@ -1047,7 +1042,6 @@ def _fitted_resting_shelf_bounds(
 
 def _local_cursor_main(
     *,
-    items: list[DockItem],
     config: Config,
     theme: Theme,
     main_size: int,
@@ -1060,8 +1054,7 @@ def _local_cursor_main(
     if cursor_main < 0:
         return NO_CURSOR_SENTINEL
     pad = theme.horizontal_padding + theme.item_padding / 2
-    widths = compute_item_widths(items, config.icon_size)
-    visible_widths = [width for width in widths if width > 0]
+    visible_widths = [item.width for item in resting_layout if item.width > 0]
     base_w = (
         pad * 2
         + sum(visible_widths)
@@ -1184,6 +1177,7 @@ def _build_item_geometries(
         tuple[DockItem, LayoutItem, Rect, float, float, float, float]
     ] = []
     hide_cross = hide_offset * cross_size
+    edge_padding = dock_edge_padding(theme=theme)
 
     for item, layout_item in zip(items, layout, strict=True):
         base_size = layout_item.width
@@ -1193,17 +1187,13 @@ def _build_item_geometries(
             pos=pos,
             main_pos=main_pos,
             cross_size=cross_size,
-            edge_padding=dock_edge_padding(theme=theme),
+            edge_padding=edge_padding,
             scaled_size=scaled_size,
             hide_cross=hide_cross,
             edge_origin=content_cross_origin,
         )
-        draw_rect = Rect(
-            math.floor(draw_x),
-            math.floor(draw_y),
-            max(0, math.ceil(scaled_size)),
-            max(0, math.ceil(scaled_size)),
-        )
+        draw_size = max(0, math.ceil(scaled_size))
+        draw_rect = Rect(math.floor(draw_x), math.floor(draw_y), draw_size, draw_size)
         anchor_x, anchor_y = _item_anchor(
             pos=pos, draw_x=draw_x, draw_y=draw_y, scaled_size=scaled_size
         )
@@ -1239,8 +1229,9 @@ def _build_item_geometries(
         background_rect=background_rect,
         theme=theme,
     )
-    hover_rects = [Rect(0, 0, 0, 0) for _ in partial_geometries]
-    hit_rects = [Rect(0, 0, 0, 0) for _ in partial_geometries]
+    empty_rect = Rect(0, 0, 0, 0)
+    hover_rects = [empty_rect] * len(partial_geometries)
+    hit_rects = [empty_rect] * len(partial_geometries)
     for (index, _), hover_rect, hit_rect in zip(
         expanded,
         expanded_hover_rects,
@@ -1269,8 +1260,7 @@ def _build_item_geometries(
                 draw_rect=draw_rect,
                 hover_rect=hover_rect,
                 hit_rect=hit_rect,
-                background_rect=hover_rect.intersection(background_rect)
-                or Rect(0, 0, 0, 0),
+                background_rect=hover_rect.intersection(background_rect) or empty_rect,
                 anchor_x=anchor_x,
                 anchor_y=anchor_y,
                 scaled_size=scaled_size,

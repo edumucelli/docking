@@ -815,10 +815,11 @@ class TestPlacementControllerStruts:
         window.config.dock_alignment = alignment
         window.model.visible_items = lambda: [SimpleNamespace(main_size=48)] * 2
         controller = _make_controller(window)
-        monitor = placement_mod.Rect(1920, 0, 1920, 1080)
         external = placement_mod.Rect(1960, 28, 1880, 1052)
         start, end = controller._reservation_span(
-            monitor=monitor, external=external, position=position
+            external=external,
+            position=position,
+            extent=controller._resting_reservation_extent(),
         )
         horizontal = position in (Position.TOP, Position.BOTTOM)
         available_start = external.x if horizontal else external.y
@@ -904,6 +905,39 @@ class TestPlacementControllerStruts:
 
         window.surface_service.set_reservation.assert_called_once()
 
+    def test_model_refresh_queries_workarea_when_reserved_extent_changes(self):
+        geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
+        monitor = _fake_monitor(geometry=geom)
+        monitor.get_workarea = MagicMock(return_value=geom)
+        display = FakeDisplay(
+            get_n_monitors=lambda: 1,
+            get_primary_monitor=lambda: monitor,
+            get_monitor=lambda _idx: monitor,
+        )
+        applet = DockItem("applet://hydration", main_size=48)
+        window = _make_window(get_display=lambda: display)
+        window.model.visible_items = lambda: [applet]
+        window.surface_service.external_workarea.return_value = placement_mod.Rect(
+            0, 0, 1920, 1080
+        )
+        controller = _make_controller(window)
+
+        controller.set_struts(only_if_extent_changed=True)
+        controller.set_struts(only_if_extent_changed=True)
+
+        monitor.get_workarea.assert_called_once()
+        window.surface_service.set_reservation.assert_called_once()
+
+        applet.main_size = 72
+        controller.set_struts(only_if_extent_changed=True)
+        assert monitor.get_workarea.call_count == 2
+        assert window.surface_service.set_reservation.call_count == 2
+
+        window.config.dock_alignment = 0
+        controller.set_struts()
+        assert monitor.get_workarea.call_count == 3
+        assert window.surface_service.set_reservation.call_args.args[0].span_start == 0
+
     def test_own_workarea_change_does_not_republish_same_reservation(self):
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         workarea = SimpleNamespace(x=0, y=0, width=1920, height=1080)
@@ -982,7 +1016,7 @@ class TestPlacementControllerStruts:
                 monitor_connector=None,
                 dock_alignment=0.5,
             ),
-            theme=SimpleNamespace(bottom_padding=8, distance_from_edge=0),
+            theme=Theme(bottom_padding=8, distance_from_edge=0, stroke_width=0),
             get_display=lambda: display,
         )
         controller = _make_controller(window)
@@ -1020,7 +1054,7 @@ class TestPlacementControllerStruts:
                 monitor_connector=None,
                 dock_alignment=0.5,
             ),
-            theme=SimpleNamespace(bottom_padding=4.8, distance_from_edge=0),
+            theme=Theme(bottom_padding=4.8, distance_from_edge=0, stroke_width=0),
             get_display=lambda: display,
         )
         controller = _make_controller(window)
@@ -1055,7 +1089,7 @@ class TestPlacementControllerStruts:
                 monitor_connector=None,
                 dock_alignment=0.5,
             ),
-            theme=SimpleNamespace(bottom_padding=8, distance_from_edge=0),
+            theme=Theme(bottom_padding=8, distance_from_edge=0, stroke_width=0),
             get_display=lambda: display,
         )
         controller = _make_controller(window)

@@ -257,6 +257,7 @@ class DockPlacementController:
         self._screen_signal_handlers: list[tuple[Gdk.Screen, int]] = []
         self._geometry_refresh_source: int = 0
         self._last_reservation_key: tuple[object, ...] | None = None
+        self._last_reserved_extent: int | None = None
         self._reservation_cleared = False
         self._surface.set_external_workarea_changed_handler(self.schedule_reposition)
 
@@ -481,7 +482,7 @@ class DockPlacementController:
 
         self.update_barrier()
 
-    def set_struts(self) -> None:
+    def set_struts(self, *, only_if_extent_changed: bool = False) -> None:
         """Reserve screen space for the dock via _NET_WM_STRUT_PARTIAL."""
         if not self._window.get_realized():
             return
@@ -489,9 +490,18 @@ class DockPlacementController:
             self.clear_struts()
             return
 
+        extent = self._resting_reservation_extent()
+        # Model notifications can repaint an applet without changing its size.
+        if (
+            only_if_extent_changed
+            and self._last_reservation_key is not None
+            and extent == self._last_reserved_extent
+        ):
+            return
         display = self._window.get_display()
         monitor = self._resolve_target_monitor(display=display)
         if monitor is None:
+            self._last_reserved_extent = None
             return
         monitor_idx = self._monitor_index(display=display, monitor=monitor)
         snapshot = self._monitor_snapshot(
@@ -534,9 +544,9 @@ class DockPlacementController:
             position=self._window.config.pos,
         )
         span_start, span_end = self._reservation_span(
-            monitor=snapshot.geometry,
             external=external,
             position=self._window.config.pos,
+            extent=extent,
         )
         request = ReservationRequest(
             monitor=snapshot,
@@ -547,10 +557,10 @@ class DockPlacementController:
             span_end=span_end,
         )
         key = self._reservation_key(request)
-        if key == self._last_reservation_key and not self._reservation_cleared:
-            return
-        self._surface.set_reservation(request)
+        if key != self._last_reservation_key or self._reservation_cleared:
+            self._surface.set_reservation(request)
         self._last_reservation_key = key
+        self._last_reserved_extent = extent
         self._reservation_cleared = False
 
     def update_barrier(self) -> None:
@@ -604,6 +614,7 @@ class DockPlacementController:
             return
         self._surface.clear_reservation()
         self._last_reservation_key = None
+        self._last_reserved_extent = None
         self._reservation_cleared = True
 
     def update_struts(self) -> None:
@@ -794,26 +805,25 @@ class DockPlacementController:
             }[position],
         )
 
+    def _resting_reservation_extent(self) -> int:
+        theme = self._window.theme
+        content_extent = resting_content_extent(
+            self._window.model.visible_items(),
+            self._window.config.icon_size,
+            float(theme.horizontal_padding) + 2 * max(0.0, float(theme.stroke_width)),
+            float(theme.item_padding),
+        )
+        return max(1, math.ceil(content_extent))
+
     def _reservation_span(
-        self,
-        *,
-        monitor: Rect,
-        external: Rect | None,
-        position: Position,
+        self, *, external: Rect | None, position: Position, extent: int
     ) -> tuple[int | None, int | None]:
         if external is None:
             return None, None
         horizontal = is_horizontal(pos=position)
         available_start = external.x if horizontal else external.y
         available_extent = external.width if horizontal else external.height
-        theme = self._window.theme
-        content_extent = resting_content_extent(
-            list(self._window.model.visible_items()),
-            self._window.config.icon_size,
-            float(theme.horizontal_padding) + 2 * max(0.0, float(theme.stroke_width)),
-            float(theme.item_padding),
-        )
-        reserved_extent = min(available_extent, max(1, math.ceil(content_extent)))
+        reserved_extent = min(available_extent, extent)
         span_start = math.floor(
             available_start
             + aligned_main_axis_start(

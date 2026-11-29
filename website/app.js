@@ -215,3 +215,10 @@ if (navigator.clipboard?.writeText) {
     }
   });
 })();
+
+const liveDemo = document.querySelector("#try-docking");
+if (liveDemo) {
+  import("/live/demo.mjs").then(({ mountDemo }) => mountDemo(liveDemo)).catch((error) => {
+    console.error("Docking demo:", error);
+  });
+}

@@ -1,0 +1,62 @@
+--- a/xcompmgr.c
++++ b/xcompmgr.c
+@@ -114,6 +114,8 @@
+ static Window		root;
+ static Picture		rootPicture;
+ static Picture		rootBuffer;
++static Pixmap		rootPixmap;
++static GC		rootGC;
+ static Picture		blackPicture;
+ static Picture		transBlackPicture;
+ static Picture		rootTile;
+@@ -927,17 +929,23 @@
+ #else
+     if (!rootBuffer)
+     {
+-	Pixmap	rootPixmap = XCreatePixmap (dpy, root, root_width, root_height,
+-					    DefaultDepth (dpy, scr));
++	rootPixmap = XCreatePixmap (dpy, root, root_width, root_height,
++				    DefaultDepth (dpy, scr));
+ 	rootBuffer = XRenderCreatePicture (dpy, rootPixmap,
+ 					   XRenderFindVisualFormat (dpy,
+ 								    DefaultVisual (dpy, scr)),
+ 					   0, NULL);
+-	XFreePixmap (dpy, rootPixmap);
++	if (!rootGC)
++	{
++	    XGCValues values = { .subwindow_mode = IncludeInferiors, .graphics_exposures = False };
++	    rootGC = XCreateGC (dpy, root, GCSubwindowMode | GCGraphicsExposures, &values);
++	}
+     }
++    /* Xvnc tracks the GC clip on CopyArea. Save it before subtracting windows. */
++    XFixesSetGCClipRegion (dpy, rootGC, 0, 0, region);
+ #endif
+-    XFixesSetPictureClipRegion (dpy, rootPicture, 0, 0, region);
+ #if MONITOR_REPAINT
++    XFixesSetPictureClipRegion (dpy, rootPicture, 0, 0, region);
+     XRenderComposite (dpy, PictOpSrc, blackPicture, None, rootPicture,
+ 		      0, 0, 0, 0, 0, 0, root_width, root_height);
+ #endif
+@@ -1123,11 +1131,7 @@
+     }
+     XFixesDestroyRegion (dpy, region);
+     if (rootBuffer != rootPicture)
+-    {
+-	XFixesSetPictureClipRegion (dpy, rootBuffer, 0, 0, None);
+-	XRenderComposite (dpy, PictOpSrc, rootBuffer, None, rootPicture,
+-			  0, 0, 0, 0, 0, 0, root_width, root_height);
+-    }
++	XCopyArea (dpy, rootPixmap, root, rootGC, 0, 0, root_width, root_height, 0, 0);
+ }
+ 
+ static void
+@@ -1539,6 +1543,9 @@
+ 	    if (rootBuffer)
+ 	    {
+ 		XRenderFreePicture (dpy, rootBuffer);
++		if (rootPixmap)
++		    XFreePixmap (dpy, rootPixmap);
++		rootPixmap = None;
+ 		rootBuffer = None;
+ 	    }
+ 	    root_width = ce->width;

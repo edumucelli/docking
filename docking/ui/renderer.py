@@ -201,7 +201,7 @@ from docking.ui.shelf import clip_shelf_background, draw_shelf_background, round
 
 if TYPE_CHECKING:
     from docking.core.config import Config
-    from docking.core.items import DockItem
+    from docking.core.items import DockItem, IconPixmapLike
     from docking.core.layout import LayoutItem
     from docking.core.theme import Theme
     from docking.platform.model import DockModel
@@ -245,40 +245,20 @@ class RenderState:
     input_region_alpha: float = 0.0
 
 
-@dataclass(frozen=True)
-class _IconSurfaceCacheKey:
-    """Identity for a rendered icon source surface.
-
-    The cache key follows the icon object that the item currently exposes plus
-    its raster size. Docking replaces `item.icon` when the underlying pixbuf
-    changes, so this is enough to invalidate stale source surfaces without
-    coupling the cache to GTK-specific pixbuf internals.
-    """
-
-    icon_id: int
-    width: int
-    height: int
-
-    @classmethod
-    def from_item(cls, item: DockItem) -> _IconSurfaceCacheKey | None:
-        if item.icon is None:
-            return None
-        return cls(
-            icon_id=id(item.icon),
-            width=item.icon.get_width(),
-            height=item.icon.get_height(),
-        )
-
-
 @dataclass
 class _IconSurfaceCacheEntry:
     """Cached Cairo surface produced from an item's pixbuf-like icon."""
 
-    key: _IconSurfaceCacheKey
+    icon: IconPixmapLike
+    size: tuple[int, int]
     surface: cairo.ImageSurface
 
     def matches(self, *, item: DockItem) -> bool:
-        return self.key == _IconSurfaceCacheKey.from_item(item)
+        # GdkPixbuf dimensions stay constant for the lifetime of the object.
+        return self.icon is item.icon and (
+            isinstance(self.icon, GdkPixbuf.Pixbuf)
+            or self.size == (self.icon.get_width(), self.icon.get_height())
+        )
 
 
 @dataclass
@@ -323,12 +303,13 @@ class _RendererCache:
         surface: cairo.ImageSurface,
     ) -> cairo.ImageSurface | None:
         """Store a newly built icon surface under the item's current key."""
-        key = _IconSurfaceCacheKey.from_item(item)
-        if key is None:
+        icon = item.icon
+        if icon is None:
             self.icon_surfaces.pop(item.desktop_id, None)
             return None
         self.icon_surfaces[item.desktop_id] = _IconSurfaceCacheEntry(
-            key=key,
+            icon=icon,
+            size=(icon.get_width(), icon.get_height()),
             surface=surface,
         )
         return surface
@@ -978,6 +959,14 @@ class DockRenderer:
             layout=layout,
             icon_offset=icon_offset,
             layout_context=layout_context,
+            follows_cursor=(
+                cursor_main >= 0
+                and config.zoom_enabled
+                and drag_index < 0
+                and drop_insert_index < 0
+                and not drop_target_id
+                and hide_offset == 0
+            ),
         )
 
         gap = icon_size + theme.item_padding if drop_insert_index >= 0 else 0
@@ -1326,6 +1315,7 @@ class DockRenderer:
         icon_offset: float,
         *,
         layout_context: tuple[object, ...],
+        follows_cursor: bool = False,
     ) -> None:
         """Detect items that changed position and set slide animation offsets."""
         new_positions: dict[str, float] = {}
@@ -1385,7 +1375,11 @@ class DockRenderer:
             else:
                 self.slide_offsets[desktop_id] = offset
 
-        for desktop_id, new_x in new_positions.items():
+        # The hover layout already moves icons around the pointer.
+        hover_only = follows_cursor and tuple(self.prev_positions) == tuple(
+            new_positions
+        )
+        for desktop_id, new_x in () if hover_only else new_positions.items():
             old_x = self.prev_positions.get(desktop_id)
             if old_x is not None and abs(old_x - new_x) > SLIDE_MOVE_THRESHOLD:
                 current_slide = self.slide_offsets.get(desktop_id, 0.0)

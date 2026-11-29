@@ -529,6 +529,10 @@ class SurfaceService(Service):
         """
         return None
 
+    def cached_external_workarea(self, monitor: MonitorSnapshot) -> Rect | None:
+        """Resolve external bounds when a fresh native work-area read is unnecessary."""
+        return None
+
     def set_external_workarea_changed_handler(
         self, callback: Callable[[], None] | None
     ) -> None:

@@ -371,6 +371,8 @@ Publish the built directory, not the source `website` directory. Build output
 and `node_modules` are ignored by Git. Tailwind runs at build time; visitors
 do not download a CSS compiler. Applet icons come from the repository, and the
 original `website/hero.gif` is copied without recompression.
+The inline desktop uses a separately built ARM64 guest image. See the
+[live demo build and hosting guide](../website/live/README.md).
 
 Edit the English template in `website/index.html`, applet cards in
 `website/applets.mjs`, and corresponding strings in `website/translations.json`.

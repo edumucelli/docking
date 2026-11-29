@@ -472,6 +472,7 @@ class TestPreviewPopupIntegration:
         # Given
         popup._hide_timer_id = 77
         popup.hide = MagicMock()
+        popup.get_visible = MagicMock(return_value=True)
         remove = MagicMock()
         monkeypatch.setattr(preview_mod.GLib, "source_remove", remove)
         schedule = MagicMock(return_value=88)
@@ -491,6 +492,32 @@ class TestPreviewPopupIntegration:
         assert result is False
         popup.hide.assert_called_once()
         popup._autohide.on_mouse_leave.assert_called_once()
+
+    def test_schedule_hide_skips_hidden_popup(self, monkeypatch):
+        popup = _make_popup()
+        popup.get_visible = MagicMock(return_value=False)
+        popup._hide_timer_id = 77
+        remove = MagicMock()
+        schedule = MagicMock()
+        monkeypatch.setattr(preview_mod.GLib, "source_remove", remove)
+        monkeypatch.setattr(preview_mod.GLib, "timeout_add", schedule)
+
+        popup.schedule_hide()
+
+        remove.assert_called_once_with(77)
+        schedule.assert_not_called()
+
+    def test_do_hide_skips_pointer_check_when_autohide_is_off(self):
+        popup = _make_popup()
+        popup._autohide = MagicMock(enabled=False)
+        popup._pointer_inside_dock = MagicMock()
+        popup.hide = MagicMock()
+
+        assert preview_mod.PreviewPopup._do_hide(popup) is False
+
+        popup.hide.assert_called_once()
+        popup._pointer_inside_dock.assert_not_called()
+        popup._autohide.on_mouse_leave.assert_not_called()
 
     def test_do_hide_keeps_dock_visible_when_pointer_returned_to_dock(self):
         popup = _make_popup()

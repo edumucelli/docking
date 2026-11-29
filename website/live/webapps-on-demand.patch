@@ -1,0 +1,14 @@
+--- a/docking/applets/webapp/applet.py
++++ b/docking/applets/webapp/applet.py
+@@ -74,10 +74,7 @@
+     def start(self, notify: Callable[[], None]) -> None:
+         super().start(notify=notify)
+         self._running = True
+-        self._startup_source_id = GLib.timeout_add_seconds(
+-            STARTUP_DELAY_S,
+-            self._start_browser,
+-        )
++        # The browser guest is offline. Start WebKit when the applet opens.
+ 
+     def stop(self) -> None:
+         self._running = False

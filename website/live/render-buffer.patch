@@ -1,0 +1,84 @@
+--- a/docking/ui/renderer.py
++++ b/docking/ui/renderer.py
+@@ -164,6 +164,7 @@
+ 
+ from __future__ import annotations
+ 
++import ctypes
+ import math
+ from dataclasses import dataclass
+ from typing import TYPE_CHECKING, cast
+@@ -217,6 +218,17 @@
+ HOVER_LIGHTEN_FRAME_MS = 16
+ 
+ log = get_logger("renderer")
++
++_ink_bounds = ctypes.CDLL("/usr/lib/docking-demo/ink-bounds.so").ink_bounds
++_ink_bounds.argtypes = [
++    ctypes.c_void_p,
++    ctypes.c_int,
++    ctypes.c_int,
++    ctypes.c_int,
++    ctypes.POINTER(ctypes.c_int),
++]
++_ink_bounds.restype = None
++
+ SEPARATOR_LINE_WIDTH_PX = 2.0
+ SEPARATOR_LINE_START_RATIO = 0.1
+ SEPARATOR_LINE_END_RATIO = 0.9
+@@ -343,11 +355,12 @@
+         cached = self.offscreen_surface
+         if cached is not None and cached.matches(width=width, height=height):
+             return cached.surface
+-        surface = cr.get_target().create_similar(
+-            cairo.Content.COLOR_ALPHA,
+-            width,
+-            height,
++        target = cr.get_target()
++        sx, sy = target.get_device_scale()
++        surface = target.create_similar_image(
++            cairo.Format.ARGB32, math.ceil(width * sx), math.ceil(height * sy)
+         )
++        surface.set_device_scale(sx, sy)
+         self.offscreen_surface = _OffscreenSurfaceCache(
+             width=width,
+             height=height,
+@@ -677,6 +690,8 @@
+         self.smooth_shelf_w: float = 0.0
+         self._hover_lighten: dict[str, float] = {}
+         self._cache = _RendererCache(icon_surfaces={}, icon_colors={})
++        self._ink = (ctypes.c_int * 4)()
++        self._last_ink: tuple[cairo.ImageSurface, tuple[int, ...]] | None = None
+ 
+     @staticmethod
+     def has_active_urgent_glow(
+@@ -776,6 +791,29 @@
+             ocr.rectangle(rect.x, rect.y, rect.w, rect.h)
+             ocr.fill()
+             ocr.restore()
++        if isinstance(
++            offscreen, cairo.ImageSurface
++        ) and offscreen.get_device_scale() == (1.0, 1.0):
++            offscreen.flush()
++            pixels = ctypes.c_char.from_buffer(offscreen.get_data())
++            _ink_bounds(
++                ctypes.addressof(pixels),
++                offscreen.get_stride() // 4,
++                width,
++                height,
++                self._ink,
++            )
++            current = tuple(self._ink)
++            previous = self._last_ink
++            self._last_ink = offscreen, current
++            if previous is not None and previous[0] is offscreen:
++                # Include the old pixels so moving or shrinking content clears them.
++                cr.new_path()
++                cr.set_fill_rule(cairo.FillRule.WINDING)
++                for left, top, right, bottom in (previous[1], current):
++                    if right > left:
++                        cr.rectangle(left, top, right - left, bottom - top)
++                cr.clip()
+         cr.set_operator(cairo.OPERATOR_SOURCE)
+         cr.set_source_surface(offscreen, 0, 0)
+         cr.paint()

@@ -83,6 +83,23 @@ def test_native_panel_combines_with_changing_foreign_struts():
     assert tracker._native_workareas == {}
 
 
+def test_cached_workarea_uses_current_struts_after_native_insets_are_known():
+    tracker = ExternalWorkareaTracker()
+    panel = _reservation(1, _partial(bottom=40))
+    tracker._snapshot = workarea_mod.ExternalStrutSnapshot(True, 1920, 1080, ())
+    geometry = Rect(0, 0, 1920, 1080)
+    monitor = MonitorSnapshot(1, geometry, connector="DP-2")
+
+    assert tracker.workarea_for(monitor, cached_only=True) is None
+    assert tracker._native_workareas == {}
+
+    area = Rect(0, 32, 1920, 1048)
+    assert tracker.workarea_for(replace(monitor, workarea=area)) == area
+    tracker._snapshot = workarea_mod.ExternalStrutSnapshot(True, 1920, 1080, (panel,))
+
+    assert tracker.workarea_for(monitor, cached_only=True) == Rect(0, 32, 1920, 1008)
+
+
 @pytest.mark.parametrize("native_top", [0, 32])
 @pytest.mark.parametrize("edge", ["left", "top", "right", "bottom"])
 @pytest.mark.parametrize("connector", [None, "DP-1"])

@@ -236,6 +236,7 @@ if TYPE_CHECKING:
     from docking.core.theme import Theme
     from docking.platform.backends.base import VisibilityMonitor
     from docking.platform.model import DockModel
+    from docking.ui.display import ScreenPosition
     from docking.ui.renderer import DockRenderer
 
 
@@ -600,12 +601,15 @@ class DockWindow(Gtk.Window):
         self,
         item: DockItem,
         frame: DockGeometryFrame,
+        *,
+        window_pos: ScreenPosition | None = None,
     ) -> PopupAnchor | None:
         """Build the current outer-center popup anchor for one dock item."""
         item_geometry = frame.geometry_for_item(item)
         if item_geometry is None:
             return None
-        window_pos = window_screen_position(self)
+        if window_pos is None:
+            window_pos = window_screen_position(self)
         anchor_x, anchor_y = item_geometry.anchor_point(
             win_x=window_pos.x,
             win_y=window_pos.y,

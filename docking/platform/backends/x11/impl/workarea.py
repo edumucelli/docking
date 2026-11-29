@@ -305,8 +305,13 @@ class ExternalWorkareaTracker:
     def set_change_handler(self, callback: Callable[[], None] | None) -> None:
         self._change_handler = callback
 
-    def workarea_for(self, monitor: MonitorSnapshot) -> Rect | None:
+    def workarea_for(
+        self, monitor: MonitorSnapshot, *, cached_only: bool = False
+    ) -> Rect | None:
         if not self._snapshot.available:
+            return None
+        key = monitor.connector or monitor.index
+        if cached_only and key not in self._native_workareas:
             return None
         external = compute_external_workarea(
             monitor=monitor.geometry,
@@ -315,7 +320,6 @@ class ExternalWorkareaTracker:
             scale=monitor.scale,
             reservations=self._snapshot.reservations,
         )
-        key = monitor.connector or monitor.index
         geometry = monitor.geometry
         if key not in self._native_workareas:
             # Sample WM-owned chrome before publishing our own reservation.

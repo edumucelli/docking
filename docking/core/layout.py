@@ -184,8 +184,7 @@ def compute_layout(
     zoom_progress: float = 1.0,
 ) -> list[LayoutItem]:
     """Compute dock item positions and scales for the current pointer state."""
-    num_items = len(items)
-    if num_items == 0:
+    if not items:
         return []
 
     icon_size = config.icon_size
@@ -194,22 +193,16 @@ def compute_layout(
     zoom_icon_size = icon_size * zoom_percent
 
     widths = compute_item_widths(items, icon_size)
-
-    rest_centers: list[float] = []
-    x = horizontal_padding
-    for w in widths:
-        pad = item_padding if w > 0 else 0
-        x += w / 2
-        rest_centers.append(x)
-        x += w / 2 + pad
-
+    apply_zoom = _has_cursor(cursor_x) and zoom_percent != 1.0
     result: list[LayoutItem] = []
-    for i in range(num_items):
-        center = rest_centers[i]
-        w = widths[i]
+    x = horizontal_padding
+    for item, w in zip(items, widths, strict=True):
+        half_width = w / 2
+        center = x + half_width
+        x = center + (half_width + (item_padding if w > 0 else 0))
 
-        if not _has_cursor(cursor_x):
-            result.append(LayoutItem(x=center - w / 2, scale=1.0, width=w))
+        if not apply_zoom:
+            result.append(LayoutItem(x=center - half_width, scale=1.0, width=w))
             continue
 
         offset = min(abs(cursor_x - center), zoom_icon_size)
@@ -226,7 +219,7 @@ def compute_layout(
 
         zoom = 1.0 - offset_pct**2
         scale = 1.0 + zoom * (zoom_percent - 1.0)
-        if not items[i].allow_zoom:
+        if not item.allow_zoom:
             scale = 1.0
 
         result.append(LayoutItem(x=center - w * scale / 2, scale=scale, width=w))

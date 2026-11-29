@@ -192,6 +192,7 @@ if TYPE_CHECKING:
     from docking.core.items import DockItem
     from docking.core.theme import Theme
     from docking.platform.model import DockModel
+    from docking.ui.display import ScreenPosition
     from docking.ui.dock_window import DockWindow
     from docking.ui.preview import PreviewPopup
     from docking.ui.tooltip import TooltipManager
@@ -231,7 +232,7 @@ class HoverManager:
         self.hovered_item: DockItem | None = None
         self._preview_timer_id: int = 0
         self._anim_timer_id: int = 0
-        self._anim_frames_left: int = 0
+        self._anim_deadline_us: int = 0
         self._last_animated_urgent_us: int = 0
 
     def set_preview(self, preview: PreviewPopup) -> None:
@@ -242,7 +243,11 @@ class HoverManager:
         self._theme = theme
 
     def update(
-        self, cursor_main: float, frame: DockGeometryFrame | None = None
+        self,
+        cursor_main: float,
+        frame: DockGeometryFrame | None = None,
+        *,
+        window_pos: ScreenPosition | None = None,
     ) -> None:
         """Detect which item the cursor is over and manage preview timer."""
         frame = frame or self._geometry_builder.build_frame()
@@ -274,7 +279,10 @@ class HoverManager:
         else:
             # Always refresh tooltip when allowed (item.name may change while
             # hovered)
-            self._tooltip.update(item, frame)
+            if window_pos is None:
+                self._tooltip.update(item, frame)
+            else:
+                self._tooltip.update(item, frame, window_pos=window_pos)
 
         item_changed = item is not self.hovered_item
         if item_changed:
@@ -344,20 +352,18 @@ class HoverManager:
         if self._anim_timer_id:
             GLib.source_remove(self._anim_timer_id)
 
-        self._anim_frames_left = max(
-            1,
-            self._anim_frames_left,
-            (duration_ms + ANIM_PUMP_FRAME_INTERVAL_MS - 1)
-            // ANIM_PUMP_FRAME_INTERVAL_MS,
+        self._anim_deadline_us = max(
+            self._anim_deadline_us,
+            GLib.get_monotonic_time() + duration_ms * 1000,
         )
 
         def tick() -> bool:
-            self._anim_frames_left -= 1
             self._window.drawing_area.queue_draw()
-            if self._anim_frames_left == 0:
-                self._anim_timer_id = 0
-                return False
-            return True
+            if GLib.get_monotonic_time() < self._anim_deadline_us:
+                return True
+            self._anim_timer_id = 0
+            self._anim_deadline_us = 0
+            return False
 
         self._anim_timer_id = GLib.timeout_add(ANIM_PUMP_FRAME_INTERVAL_MS, tick)
 

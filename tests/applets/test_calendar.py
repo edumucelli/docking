@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from datetime import date
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -243,6 +244,36 @@ class _FakePopupWindow:
 
 
 class TestCalendarPopup:
+    def test_reopening_reuses_calendar_and_selects_today(self, monkeypatch):
+        from gi.repository import Gdk, Gtk
+
+        if Gdk.Display.get_default() is None:
+            pytest.skip("Calendar popup requires a GTK display")
+
+        popup = calendar_applet_mod.show_calendar_popup(popup=None, anchor=None)
+        try:
+            frame = popup.get_child()
+            assert isinstance(frame, Gtk.Frame)
+            calendar = frame.get_child()
+            assert isinstance(calendar, Gtk.Calendar)
+            calendar.select_month(0, 2025)
+            calendar.select_day(20)
+            popup.hide()
+
+            monkeypatch.setattr(
+                calendar_applet_mod,
+                "date",
+                SimpleNamespace(today=lambda: date(2025, 2, 2)),
+            )
+            reopened = calendar_applet_mod.show_calendar_popup(popup=popup, anchor=None)
+
+            assert reopened is popup
+            assert popup.get_child() is frame
+            assert frame.get_child() is calendar
+            assert calendar.get_date() == (2025, 1, 2)
+        finally:
+            popup.destroy()
+
     def test_show_popup_creates_window_and_uses_shared_surface(self, monkeypatch):
         # Given
         applet = CalendarApplet(48, config=Config())
