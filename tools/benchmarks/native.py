@@ -205,7 +205,15 @@ class Desktop:
                     (time.perf_counter_ns() - stop_at) / 1e6,
                 )
 
-    def startup(self, child, started: int, count: int, *, record: bool = True) -> bool:
+    def startup(
+        self,
+        child,
+        started: int,
+        count: int,
+        *,
+        record: bool = True,
+        workload: str = "lifecycle.startup",
+    ) -> bool:
         def ready() -> bool:
             if child.poll() is not None:
                 raise RuntimeError("Docking exited before it became ready")
@@ -215,7 +223,7 @@ class Desktop:
 
         if record:
             return self.observe(
-                "lifecycle.startup",
+                workload,
                 started,
                 {
                     "first_dock_pixels": lambda: self.has_color(
@@ -622,15 +630,18 @@ class Desktop:
         return pinned, folder
 
     def run(self, trials: int, idle_seconds: float, topic: str) -> None:
-        from tools.benchmarks import widgets
+        from tools.benchmarks import search_desktop, widgets
 
         startup = topic in {"all", "startup"}
         idle = topic in {"all", "idle"}
         popups = topic in {"all", "popups"}
         hover = topic in {"all", "hover"}
+        search = topic in {"all", "search", "startup"}
         for busy in (False, True):
             self.profile = "busy" if busy else "small"
             pinned, folder = self.seed(busy)
+            if search:
+                search_desktop.seed(self)
             for trial in range(trials):
                 self.trial = trial
                 if startup or idle or popups:
@@ -682,8 +693,22 @@ class Desktop:
                     self.hover_and_visibility(
                         pinned, idle_seconds=idle_seconds if idle else None, hover=hover
                     )
-                if topic in {"all", "search"}:
-                    widgets.search(self, 40 if busy else 8)
+                if search:
+                    self.move_away()
+                    with self.dock(
+                        "search",
+                        {"pinned": pinned, "global_search_enabled": True},
+                    ) as (child, started, count):
+                        if not self.startup(
+                            child,
+                            started,
+                            count,
+                            workload="lifecycle.startup_search_enabled",
+                        ):
+                            continue
+                        search_desktop.first_use(self)
+                    if topic in {"all", "search"}:
+                        widgets.search(self, 40 if busy else 8)
 
 
 def main() -> int:
