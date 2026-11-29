@@ -715,16 +715,21 @@ def main() -> int:
         "idle_seconds": args.idle_seconds,
         **observer.versions,
     }
+    complete = False
     try:
         x11.wait_for(observer.composited, "Metacity compositing did not become ready")
         environment["window_manager"] = observer.window_manager()
         desktop.run(args.trials, args.idle_seconds, args.topic)
+        complete = bool(desktop.rows) and all(
+            row["status"] == "ok" for row in desktop.rows
+        )
     finally:
         observer.close()
         args.result.write_text(
             json.dumps(
                 {
                     "environment": environment,
+                    "complete": complete,
                     "observations": desktop.rows,
                     "motion_traces": desktop.motion_traces,
                 },
@@ -732,7 +737,7 @@ def main() -> int:
             )
             + "\n"
         )
-    return int(not desktop.rows or any(row["status"] != "ok" for row in desktop.rows))
+    return int(not complete)
 
 
 if __name__ == "__main__":

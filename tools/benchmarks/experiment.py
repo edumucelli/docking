@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 from typing import Any
 
-from tools.benchmarks.report import display, native_groups
+from tools.benchmarks.report import display, native_complete, native_groups
 from tools.benchmarks.runner import ROOT, revision, run
 
 Metric = tuple[str, str, str, str, str]
@@ -32,12 +32,14 @@ def measurements(directory: Path) -> dict[Metric, float | None]:
             results["component", benchmark.get_name(), "", "mean", unit] = value
     native = directory / "native.json"
     if native.is_file():
-        groups = native_groups(json.loads(native.read_text()))
+        payload = json.loads(native.read_text())
+        complete = native_complete(payload)
+        groups = native_groups(payload)
         for (workload, profile, metric, unit), samples in groups.items():
             completed = [value for value in samples if value is not None]
             results["native", workload, profile, metric, unit] = (
                 median(completed)
-                if completed and len(completed) == len(samples)
+                if complete and completed and len(completed) == len(samples)
                 else None
             )
     return results
@@ -77,7 +79,8 @@ def render_report(metadata: dict[str, Any], results: list[dict[str, Any]]) -> st
         "",
         (
             "Within each pair, the delta is candidate minus baseline. Component values "
-            "are run means. Native values are run medians."
+            "are run means. Native values are run medians. Incomplete native runs "
+            "leave their deltas unavailable."
         ),
         "",
         "| Suite | Workload | Profile | Metric | Unit | Pair deltas | Median delta |",

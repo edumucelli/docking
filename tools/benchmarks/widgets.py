@@ -11,6 +11,8 @@ from unittest.mock import MagicMock, patch
 
 from gi.repository import Gtk
 
+from tools.benchmarks.search_fixture import FixtureSearchProvider
+
 if TYPE_CHECKING:
     from tools.benchmarks.native import Desktop
 
@@ -43,7 +45,6 @@ def search(desktop: Desktop, count: int) -> None:
     from docking.search.matcher import match_text
     from docking.search.types import SearchBatch, SearchIdentity, SearchResult
     from docking.search.ui.window import SearchWindow
-    from tests.search.test_coordinator import _Provider
 
     results = tuple(
         SearchResult(identity=SearchIdentity("fixture", str(i)), title=f"Fixture {i}")
@@ -58,9 +59,8 @@ def search(desktop: Desktop, count: int) -> None:
         )
         return (SearchBatch.replace("fixture", request.generation, matched),)
 
-    coordinator = SearchCoordinator(
-        [_Provider("fixture", search_provider)], rank_adjuster=lambda _result, _query: 0
-    )
+    provider = FixtureSearchProvider("fixture", search_provider)
+    coordinator = SearchCoordinator([provider], rank_adjuster=lambda _result, _query: 0)
 
     def update(query):
         window.update(coordinator.run(query))

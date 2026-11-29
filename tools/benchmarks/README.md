@@ -65,6 +65,7 @@ desktop observations, timeouts and the capture environment. Native sampling
 records elapsed time in the isolated X11 session. Metrics prefixed with `gtk_`
 measure stages inside the GTK fixture. A native run with incomplete observations
 returns a failure status and retains the collected samples.
+Its paired native deltas stay unavailable whenever a native run is incomplete.
 
 Idle reports include XDamage notifications for the dock window, which can count
 damage from redraws that leave the captured pixels unchanged. The stepped hover

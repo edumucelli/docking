@@ -13,6 +13,8 @@ from typing import cast
 
 import pyperf
 
+from tools.benchmarks.search_fixture import FixtureSearchProvider
+
 
 def select_checkout(path: Path) -> None:
     import_module("tests")  # Keep fixture code on the harness revision.
@@ -27,7 +29,6 @@ def register_search(runner: pyperf.Runner, size: int) -> None:
     from docking.search.coordinator import SearchCoordinator
     from docking.search.matcher import match_text
     from docking.search.types import SearchBatch, SearchIdentity, SearchResult
-    from tests.search.test_coordinator import _Provider
 
     names = tuple(f"Fixture Image Editor {index:04d}" for index in range(size))
     queries = ("Fixture Image Editor 0001", "fie", "missing")
@@ -40,7 +41,7 @@ def register_search(runner: pyperf.Runner, size: int) -> None:
     assert match_text(queries[2], names[1]) is None
 
     coordinator = SearchCoordinator(
-        (_Provider(provider) for provider in ("apps", "files")),
+        (FixtureSearchProvider(provider) for provider in ("apps", "files")),
         rank_adjuster=lambda _result, _query: 0,
     )
     batches = {

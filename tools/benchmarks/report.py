@@ -15,6 +15,15 @@ from typing import Any
 ObservationGroup = tuple[str, str, str, str]
 
 
+def native_complete(payload: dict[str, Any]) -> bool:
+    rows = payload["observations"]
+    return bool(
+        payload.get("complete", True)
+        and rows
+        and all(row["status"] == "ok" for row in rows)
+    )
+
+
 def native_groups(
     payload: dict[str, Any],
 ) -> dict[ObservationGroup, list[float | None]]:
@@ -50,11 +59,13 @@ def compare_native(baseline: Path, candidate: Path, repeat: Path | None) -> str:
         raise ValueError("Native runs use different benchmark environments")
     old_groups = native_groups(before)
     new_groups = native_groups(after)
+    complete = native_complete(before) and native_complete(after)
     repeat_groups = None
     if repeat is not None:
         repeated = json.loads(repeat.read_text())
         if repeated["environment"] != before["environment"]:
             raise ValueError("Baseline repeat uses a different native environment")
+        complete = complete and native_complete(repeated)
         repeat_groups = native_groups(repeated)
     rows = [
         "## Native observations",
@@ -96,7 +107,9 @@ def compare_native(baseline: Path, candidate: Path, repeat: Path | None) -> str:
                         if abs(delta) <= noise
                         else "Exceeds repeat shift"
                     )
-        if old_incomplete or new_incomplete or not old or not new:
+        if not complete:
+            assessment = "Incomplete run"
+        elif old_incomplete or new_incomplete or not old or not new:
             assessment = "Incomplete"
         rows.append(
             f"| {' | '.join(key)} | {display(old_median)} | {display(new_median)} | "

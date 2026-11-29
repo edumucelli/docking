@@ -4,7 +4,7 @@ import json
 import subprocess
 import sys
 
-from tools.benchmarks.experiment import pair_order, paired_results
+from tools.benchmarks.experiment import measurements, pair_order, paired_results
 from tools.benchmarks.motion import motion_metrics
 from tools.benchmarks.runner import public_pyperf
 
@@ -54,6 +54,24 @@ def test_compare_reports_native_timeouts_and_median_change(tmp_path):
         "| tooltip.open | small | latency | ms | 200 | 120 | -40.0% | 0/3 | 1/3 |"
         in (result.stdout)
     )
+    assert "| Incomplete run |" in result.stdout
+
+
+def test_paired_native_metrics_are_unavailable_after_an_interrupted_trial(tmp_path):
+    metric = ("native", "tooltip.open", "small", "latency", "ms")
+    row = {
+        "workload": "tooltip.open",
+        "profile": "small",
+        "metric": "latency",
+        "unit": "ms",
+        "status": "ok",
+        "value": 18.0,
+    }
+    (tmp_path / "native.json").write_text(
+        json.dumps({"complete": False, "observations": [row]})
+    )
+
+    assert measurements(tmp_path) == {metric: None}
 
 
 def test_public_pyperf_keeps_samples_and_removes_private_metadata(tmp_path):
