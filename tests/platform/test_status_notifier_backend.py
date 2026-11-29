@@ -27,6 +27,24 @@ from docking.platform.tray.implementations.unix.status_notifier import (
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_legacy_x11_polls_reuse_binding_and_read_current_owner(monkeypatch, request):
+    lib = Mock()
+    lib.XOpenDisplay.side_effect = [1, 2, 3]
+    lib.XDefaultScreen.return_value = 0
+    lib.XInternAtom.return_value = 4
+    lib.XGetSelectionOwner.side_effect = [23, 0, 24]
+    lib.XFetchName.return_value = False
+    load = Mock(return_value=lib)
+    monkeypatch.setattr(backend, "load_library", load)
+    backend._legacy_tray_xlib.cache_clear()
+    request.addfinalizer(backend._legacy_tray_xlib.cache_clear)
+
+    assert [backend.legacy_tray_owner_name() for _ in range(3)] == ["0x17", "", "0x18"]
+
+    load.assert_called_once_with("X11", "libX11.so.6")
+    assert [row.args[0] for row in lib.XCloseDisplay.call_args_list] == [1, 2, 3]
+
+
 class TestWatcherIdentifiers:
     @pytest.mark.parametrize("service", [":1.74", "org.example.Tray"])
     def test_gnome_identifier(self, service):
