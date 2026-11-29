@@ -10,6 +10,7 @@ Docking versions are listed in descending version order. Dates are in UTC.
   re-entry, and pinning apps that already have a running or recent dock item.
 - Fixed duplicate auto-hide timers, stale folder contents and window previews,
   and incomplete urgent bounces in custom themes.
+- Reused sorted folder listings for faster repeat opens.
 - Fixed **Close Focused** closing inactive windows and **Most Recent Window**
   leaving a focused Windows app active.
 - Fixed **Current Workspace Only** and **Cycle Windows** on GNOME, Hyprland,
