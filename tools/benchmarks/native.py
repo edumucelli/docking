@@ -80,7 +80,7 @@ class Desktop:
         )
         system_data = scratch / "system-data"
         system_data.mkdir()
-        for name in ("icons", "mime"):
+        for name in ("icons", "mime", "glycin-loaders"):
             source = Path("/usr/share") / name
             if source.is_dir():
                 (system_data / name).symlink_to(source, target_is_directory=True)
