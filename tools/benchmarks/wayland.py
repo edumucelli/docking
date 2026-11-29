@@ -71,17 +71,30 @@ def observe(
     ) as sway:
         runtime = Path(env["XDG_RUNTIME_DIR"])
 
-        def compositor_socket():
+        def compositor_socket(pattern: str):
             if sway.poll() is not None:
                 raise RuntimeError((scratch / "sway.log").read_text(errors="replace"))
             return next(
-                (path for path in runtime.glob("wayland-*") if path.is_socket()), None
+                (path for path in runtime.glob(pattern) if path.is_socket()), None
             )
 
         display_path = fixtures.wait_for(
-            compositor_socket, "Sway socket did not appear"
+            lambda: compositor_socket("wayland-*"), "Sway display socket did not appear"
         )
         env["WAYLAND_DISPLAY"] = display_path.name
+        env["SWAYSOCK"] = str(
+            fixtures.wait_for(
+                lambda: compositor_socket("sway-ipc.*.sock"),
+                "Sway IPC socket did not appear",
+            )
+        )
+        subprocess.run(
+            ["swaymsg", "-t", "get_outputs"],
+            env=env,
+            check=True,
+            stdout=subprocess.DEVNULL,
+            timeout=4,
+        )
         os.environ.update(
             XDG_RUNTIME_DIR=env["XDG_RUNTIME_DIR"], WAYLAND_DISPLAY=display_path.name
         )
