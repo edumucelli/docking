@@ -9,6 +9,7 @@ and behavior checks.
 
 - [Startup and first-use Search](startup/README.md)
 - [Desktop candidate experiments](desktop/README.md)
+- [Verification on merged master commits](production/README.md)
 - [Wayland baseline](wayland/README.md)
 - [Browser preview baseline](browser/README.md)
 - [Additional benchmark tooling for X11, Sway, and the browser](https://github.com/edumucelli/docking/pull/597)
