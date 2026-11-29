@@ -99,7 +99,8 @@ first dock pixels, D-Bus readiness, pointer-to-observed zoom, and visible idle.
 
 ```sh
 .venv/bin/python -m tools.benchmarks.wayland --host secondary \
-  --target /path/to/docking --output artifacts/benchmarks/sway
+  --target /path/to/docking --trials 6 --idle-seconds 5 \
+  --output artifacts/benchmarks/sway
 ```
 
 ## Browser preview
@@ -109,6 +110,8 @@ the same guest image and snapshot sidecars for every comparison. The script
 uses the checkout's Playwright browser and Range-enabled local server. It
 alternates fresh browser contexts with motion enabled and reduced motion,
 then measures first framebuffer pixels, observed hover response, and reset.
+Set `CHROME_PATH` to use an installed Chromium binary. The result records the
+actual browser version and SHA-256 hashes for the guest image and sidecars.
 
 ```sh
 DOCKING_LIVE_DEMO_IMAGE=/path/to/demo.erofs npm --prefix /path/to/preview/website run build
