@@ -59,6 +59,11 @@ The `startup` and `idle` topics run native cases only. The focused idle run
 uses 10-second observation windows and one idle observation per fresh session
 and profile when running in pairs.
 
+Startup reports fresh processes with Search enabled and disabled. The enabled
+case also sends the real X11 shortcut, waits for keyboard focus, types a
+seeded query, and checks the first visible result pixels. The report includes
+shortcut-to-focus, query-to-results, and the combined first-use time.
+
 `manifest.json` identifies the revisions and host. `components.json` contains
 pyperf samples with public metadata. `native.json` contains individual
 desktop observations, timeouts and the capture environment. Native sampling
