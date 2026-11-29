@@ -59,6 +59,16 @@ The `startup` and `idle` topics run native cases only. The focused idle run
 uses 10-second observation windows and one idle observation per fresh session
 and profile when running in pairs.
 
+Startup reports fresh processes with Search enabled and disabled. The enabled
+case also sends the real X11 shortcut, waits for keyboard focus, types a
+seeded query, and checks the first visible result pixels. The report includes
+shortcut-to-focus, query-to-results, and the combined first-use time.
+
+Use `--idle-seconds 65` on the `idle` topic to follow activity through a full
+minute. An explicit duration records one observation per mode and profile
+in each fresh session. The `applets` topic also measures the lookup of the
+legacy tray owner in a private X11 session.
+
 `manifest.json` identifies the revisions and host. `components.json` contains
 pyperf samples with public metadata. `native.json` contains individual
 desktop observations, timeouts and the capture environment. Native sampling
@@ -78,3 +88,33 @@ detections invalidate the timing from that trial and keep its trace available.
 See the [performance workflow](../../docs/PERFORMANCE_WORKFLOW.md) for taking an
 experiment through to a PR and the [research note](../../docs/BENCHMARKING_RESEARCH.md)
 for measurement boundaries and public reporting.
+
+## Sway
+
+Use Sway, Grim, the GTK Layer Shell GI bindings, and the `wayland` Python
+extra for the headless Wayland pilot. It uses a private D-Bus session, Sway's
+headless output, and the visual harness's virtual pointer. Compare Sway
+runs on the same machine and compositor version. The experiment records
+first dock pixels, D-Bus readiness, pointer-to-observed zoom, and visible idle.
+
+```sh
+.venv/bin/python -m tools.benchmarks.wayland --host secondary \
+  --target /path/to/docking --trials 6 --idle-seconds 5 \
+  --output artifacts/benchmarks/sway
+```
+
+## Browser preview
+
+Supply a checkout that includes the live website preview. Build the site with
+the same guest image and snapshot sidecars for every comparison. The script
+uses the checkout's Playwright browser and Range-enabled local server. It
+alternates fresh browser contexts with motion enabled and reduced motion,
+then measures first framebuffer pixels, observed hover response, and reset.
+Set `CHROME_PATH` to use an installed Chromium binary. The result records the
+actual browser version and SHA-256 hashes for the guest image and sidecars.
+
+```sh
+DOCKING_LIVE_DEMO_IMAGE=/path/to/demo.erofs npm --prefix /path/to/preview/website run build
+node tools/benchmarks/browser.mjs --host primary --target /path/to/preview \
+  --output artifacts/benchmarks/browser
+```

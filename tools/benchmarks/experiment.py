@@ -108,6 +108,8 @@ def experiment(
     pairs: int,
     quick: bool,
     suite: str = "all",
+    *,
+    idle_seconds: float | None = None,
 ) -> int:
     if pairs < 2:
         raise ValueError(
@@ -125,6 +127,7 @@ def experiment(
         "topic": topic,
         "suite": suite,
         "quick": quick,
+        "idle_seconds": idle_seconds,
         "harness_commit": revision(ROOT),
         "baseline": revision(baseline),
         "candidate": revision(target),
@@ -139,7 +142,14 @@ def experiment(
             destination = output / f"pair-{index + 1:02d}" / role
             print(f"Pair {index + 1}/{pairs} · {role}", flush=True)
             status |= run(
-                targets[role], destination, host, suite, quick, topic, paired=True
+                targets[role],
+                destination,
+                host,
+                suite,
+                quick,
+                topic,
+                paired=True,
+                idle_seconds=idle_seconds,
             )
             destinations[role] = measurements(destination)
         measures.append(destinations)

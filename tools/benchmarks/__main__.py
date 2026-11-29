@@ -38,6 +38,9 @@ def main() -> int:
         command.add_argument(
             "--quick", action="store_true", help="Smoke-check each workload."
         )
+        command.add_argument(
+            "--idle-seconds", type=float, help="Override each idle window."
+        )
     comparison = commands.add_parser("compare", help="Compare two run directories.")
     comparison.add_argument("baseline", type=Path)
     comparison.add_argument("candidate", type=Path)
@@ -46,7 +49,13 @@ def main() -> int:
     try:
         if args.command == "run":
             return run(
-                args.target, args.output, args.host, args.suite, args.quick, args.topic
+                args.target,
+                args.output,
+                args.host,
+                args.suite,
+                args.quick,
+                args.topic,
+                idle_seconds=args.idle_seconds,
             )
         if args.command == "experiment":
             return experiment(
@@ -58,6 +67,7 @@ def main() -> int:
                 args.pairs,
                 args.quick,
                 args.suite,
+                idle_seconds=args.idle_seconds,
             )
         print(compare(args.baseline, args.candidate, args.baseline_repeat))
     except (ValueError, RuntimeError, subprocess.CalledProcessError) as error:
