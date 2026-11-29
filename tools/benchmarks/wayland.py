@@ -213,11 +213,8 @@ def observe(
                     time.sleep(args.idle_seconds)
                     stop_cpu = process.cpu_times()
                     elapsed = time.perf_counter() - began
-                    cpu = (
-                        stop_cpu.user
-                        + stop_cpu.system
-                        - start_cpu.user
-                        - start_cpu.system
+                    cpu = (stop_cpu.user + stop_cpu.system) - (
+                        start_cpu.user + start_cpu.system
                     )
                     record(
                         trial,
