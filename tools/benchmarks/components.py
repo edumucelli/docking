@@ -364,23 +364,29 @@ def main() -> None:
     gi.require_version("Gdk", "3.0")
 
     def worker_args(command: list[str], args) -> None:
-        command.extend(("--target", str(args.target)))
+        command.extend(("--target", str(args.target), "--topic", args.topic))
 
     runner = pyperf.Runner(
         program_args=("-m", "tools.benchmarks.components"), add_cmdline_args=worker_args
     )
     runner.argparser.add_argument("--target", type=Path, required=True)
+    runner.argparser.add_argument("--topic", default="all")
     args = runner.parse_args()
     select_checkout(args.target)
     with tempfile.TemporaryDirectory(prefix="docking-component-bench-") as directory:
         root = Path(directory)
         for count in (32, 256):
-            register_search(runner, count)
-            register_files(runner, root, count)
-            register_catalog(runner, root, count)
-        for count, scale in ((6, 1), (20, 2)):
-            register_rendering(runner, count, scale)
-        register_applets(runner)
+            if args.topic in {"all", "search"}:
+                register_search(runner, count)
+            if args.topic in {"all", "files"}:
+                register_files(runner, root, count)
+            if args.topic in {"all", "catalog"}:
+                register_catalog(runner, root, count)
+        if args.topic in {"all", "hover"}:
+            for count, scale in ((6, 1), (20, 2)):
+                register_rendering(runner, count, scale)
+        if args.topic in {"all", "applets"}:
+            register_applets(runner)
 
 
 if __name__ == "__main__":

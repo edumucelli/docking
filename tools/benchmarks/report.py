@@ -115,7 +115,16 @@ def compare(baseline: Path, candidate: Path, repeat: Path | None = None) -> str:
     manifests = [path / "manifest.json" for path in directories]
     if all(path.is_file() for path in manifests):
         before, after, *repeats = (json.loads(path.read_text()) for path in manifests)
-        identity = ("host", "quick", "architecture", "os", "python", "harness_commit")
+        identity = (
+            "host",
+            "quick",
+            "topic",
+            "native_trials",
+            "architecture",
+            "os",
+            "python",
+            "harness_commit",
+        )
         if any(before.get(key) != after.get(key) for key in identity):
             raise ValueError(
                 "Runs use different hosts, harness revisions, or environments"

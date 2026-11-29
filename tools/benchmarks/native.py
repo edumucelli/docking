@@ -11,6 +11,7 @@ import os
 import platform
 import shutil
 import signal
+import subprocess
 import sys
 import time
 from collections.abc import Callable, Generator
@@ -22,6 +23,13 @@ import numpy as np
 import psutil
 
 from tests.visual.backends.x11 import run as x11
+from tools.benchmarks.motion import (
+    RATE_HZ,
+    SETTLE_NS,
+    SWEEP_STEPS,
+    TRACKED_RGB,
+    motion_metrics,
+)
 
 POLL_SECONDS = 0.008
 TIMEOUT_SECONDS = 4.0
@@ -73,6 +81,7 @@ class Desktop:
         self.target = target
         self.scratch = scratch
         self.rows: list[dict[str, Any]] = []
+        self.motion_traces: list[dict[str, Any]] = []
         self.profile = "small"
         self.trial = 0
         self.env = dict(
@@ -248,7 +257,9 @@ class Desktop:
         self.record(label, "visible_changes_per_second", "changes/s", changes / elapsed)
         self.record(label, "drawable_damage_per_second", "events/s", damages / elapsed)
 
-    def hover_and_visibility(self, pinned: list[str], seconds: float) -> None:
+    def hover_and_visibility(
+        self, pinned: list[str], *, idle_seconds: float | None, hover: bool
+    ) -> None:
         self.move_away()
         with self.dock(
             "autohide",
@@ -266,7 +277,10 @@ class Desktop:
                 "Dock did not hide",
             )
             time.sleep(0.35)
-            self.idle(child, "idle.hidden", seconds)
+            if idle_seconds is not None:
+                self.idle(child, "idle.hidden", idle_seconds)
+            if not hover:
+                return
             start = time.perf_counter_ns()
             self.observer.pointer.move(x11.WIDTH // 2, x11.HEIGHT - 1)
             if not self.observe(
@@ -330,6 +344,89 @@ class Desktop:
                 "gaps_over_budget",
                 "count",
                 sum(gap > HOVER_GAP_BUDGET_MS for gap in gaps),
+            )
+            self.continuous_hover(coords[0], coords[-1])
+
+    def continuous_hover(self, first: tuple[int, int], last: tuple[int, int]) -> None:
+        left, y = first
+        right, _ = last
+        self.observer.pointer.move(left, y)
+        time.sleep(0.35)
+        command = [
+            sys.executable,
+            "-m",
+            "tools.benchmarks.motion",
+            str(left),
+            str(right),
+            str(y),
+        ]
+        with subprocess.Popen(
+            command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True
+        ) as sender:
+            assert sender.stdin is not None and sender.stdout is not None
+            try:
+                if sender.stdout.readline().strip() != "ready":
+                    raise RuntimeError("The XTest sweep did not start")
+                start = time.perf_counter_ns() + 60_000_000
+                sender.stdin.write(f"{start}\n")
+                sender.stdin.flush()
+                frames = []
+                end = start + SWEEP_STEPS * 1_000_000_000 // RATE_HZ + SETTLE_NS
+                while time.perf_counter_ns() < end:
+                    pixels = self.capture()
+                    captured = time.perf_counter_ns()
+                    red, green, blue = pixels.transpose(2, 0, 1)
+                    r, g, b = TRACKED_RGB
+                    mask = (
+                        (red >= r - 24)
+                        & (red <= r + 24)
+                        & (green >= g - 24)
+                        & (green <= g + 24)
+                        & (blue >= b - 24)
+                        & (blue <= b + 24)
+                    )
+                    rows, columns = np.nonzero(mask)
+                    if columns.size >= 100:
+                        frames.append(
+                            (
+                                captured,
+                                (
+                                    int(columns.min()),
+                                    int(rows.min()),
+                                    int(columns.max()),
+                                    int(rows.max()),
+                                ),
+                            )
+                        )
+                    time.sleep(POLL_SECONDS)
+                output, _ = sender.communicate(timeout=3)
+                if sender.returncode != 0:
+                    raise RuntimeError(
+                        f"XTest sweep exited with status {sender.returncode}"
+                    )
+            finally:
+                if sender.poll() is None:
+                    sender.kill()
+        inputs = json.loads(output)
+        if len(inputs) != SWEEP_STEPS or not frames:
+            raise RuntimeError("The sweep did not observe the expected input and icon")
+        self.motion_traces.append(
+            {
+                "profile": self.profile,
+                "trial": self.trial,
+                "rate_hz": RATE_HZ,
+                "input": [[stamp - start, x, y] for stamp, x, y in inputs],
+                "visible_icon_bounds": [[stamp - start, box] for stamp, box in frames],
+            }
+        )
+        workload = "hover.continuous"
+        for metric, value in motion_metrics(inputs, frames).items():
+            self.record(workload, metric, "ms", value)
+        for before, after in itertools.pairwise(inputs):
+            self.record(workload, "input_interval", "ms", (after[0] - before[0]) / 1e6)
+        for before, after in itertools.pairwise(frames):
+            self.record(
+                workload, "capture_interval", "ms", (after[0] - before[0]) / 1e6
             )
 
     def popup_change(
@@ -473,8 +570,24 @@ class Desktop:
             )
 
     def seed(self, busy: bool) -> tuple[list[str], Path]:
+        import cairo
+
         applications = Path(self.env["XDG_DATA_HOME"]) / "applications"
         base = (applications / "bsd-alpha.desktop").read_text()
+        marker = applications / "tracked-icon.png"
+        if not marker.exists():
+            surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 64, 64)
+            context = cairo.Context(surface)
+            context.set_source_rgb(*(channel / 255 for channel in TRACKED_RGB))
+            context.rectangle(4, 4, 56, 56)
+            context.fill()
+            surface.write_to_png(str(marker))
+            desktop_file = applications / "bsd-beta.desktop"
+            desktop_file.write_text(
+                desktop_file.read_text().replace(
+                    f"Icon={applications / 'fixture.png'}", f"Icon={marker}"
+                )
+            )
         extra_ids = (
             [f"benchmark-{index:02d}.desktop" for index in range(8)] if busy else []
         )
@@ -485,8 +598,6 @@ class Desktop:
         folder = self.scratch / ("busy-folder" if busy else "small-folder")
         if not folder.exists():
             folder.mkdir()
-            import cairo
-
             surface = cairo.ImageSurface(cairo.FORMAT_RGB24, 96, 96)
             context = cairo.Context(surface)
             context.set_source_rgb(*(channel / 255 for channel in THUMBNAIL_COLOR))
@@ -507,56 +618,69 @@ class Desktop:
             pinned.extend(("applet://calculator", "applet://clippy"))
         return pinned, folder
 
-    def run(self, trials: int, idle_seconds: float) -> None:
+    def run(self, trials: int, idle_seconds: float, topic: str) -> None:
         from tools.benchmarks import widgets
 
+        startup = topic in {"all", "startup"}
+        idle = topic in {"all", "idle"}
+        popups = topic in {"all", "popups"}
+        hover = topic in {"all", "hover"}
         for busy in (False, True):
             self.profile = "busy" if busy else "small"
             pinned, folder = self.seed(busy)
             for trial in range(trials):
                 self.trial = trial
-                self.move_away()
-                with self.dock(
-                    "visible",
-                    {
-                        "pinned": pinned,
-                        "stack_unfold": "click",
-                        "window_preview_thumbnails_enabled": True,
-                    },
-                ) as (child, started, count):
-                    if not self.startup(child, started, count):
-                        continue
-                    time.sleep(0.25)
-                    self.idle(child, "idle.visible", idle_seconds)
-                    self.tooltips()
-                without_applets = [
-                    item for item in pinned if not item.startswith("applet://")
-                ]
-                with self.dock("idle-control", {"pinned": without_applets}) as (
-                    child,
-                    started,
-                    count,
-                ):
-                    self.startup(child, started, count, record=False)
-                    time.sleep(0.25)
-                    self.idle(child, "idle.without_applets", idle_seconds)
-                self.move_away()
-                with self.dock(
-                    "windows",
-                    {
-                        "pinned": pinned,
-                        "tooltips_enabled": False,
-                        "window_preview_thumbnails_enabled": True,
-                    },
-                ) as (child, started, count):
-                    self.startup(child, started, count, record=False)
-                    self.folder_stack(folder.as_uri())
-                    self.windows(2 if busy else 1)
-                self.hover_and_visibility(pinned, idle_seconds)
-                widgets.search(self, 40 if busy else 8)
-                widgets.tooltip(self)
-                widgets.stacks(self, folder)
-                widgets.preview_updates(self)
+                if startup or idle or popups:
+                    self.move_away()
+                    with self.dock(
+                        "visible" if startup else topic,
+                        {
+                            "pinned": pinned,
+                            "stack_unfold": "click",
+                            "window_preview_thumbnails_enabled": True,
+                        },
+                    ) as (child, started, count):
+                        if not self.startup(child, started, count, record=startup):
+                            continue
+                        if idle:
+                            time.sleep(0.25)
+                            self.idle(child, "idle.visible", idle_seconds)
+                        if popups:
+                            self.tooltips()
+                if idle:
+                    without_applets = [
+                        item for item in pinned if not item.startswith("applet://")
+                    ]
+                    with self.dock("idle-control", {"pinned": without_applets}) as (
+                        child,
+                        started,
+                        count,
+                    ):
+                        self.startup(child, started, count, record=False)
+                        time.sleep(0.25)
+                        self.idle(child, "idle.without_applets", idle_seconds)
+                if popups:
+                    self.move_away()
+                    with self.dock(
+                        "windows",
+                        {
+                            "pinned": pinned,
+                            "tooltips_enabled": False,
+                            "window_preview_thumbnails_enabled": True,
+                        },
+                    ) as (child, started, count):
+                        self.startup(child, started, count, record=False)
+                        self.folder_stack(folder.as_uri())
+                        self.windows(2 if busy else 1)
+                    widgets.tooltip(self)
+                    widgets.stacks(self, folder)
+                    widgets.preview_updates(self)
+                if hover or idle:
+                    self.hover_and_visibility(
+                        pinned, idle_seconds=idle_seconds if idle else None, hover=hover
+                    )
+                if topic in {"all", "search"}:
+                    widgets.search(self, 40 if busy else 8)
 
 
 def main() -> int:
@@ -565,6 +689,7 @@ def main() -> int:
     parser.add_argument("--result", required=True, type=Path)
     parser.add_argument("--scratch", required=True, type=Path)
     parser.add_argument("--host", required=True)
+    parser.add_argument("--topic", default="all")
     parser.add_argument("--trials", required=True, type=int)
     parser.add_argument("--idle-seconds", required=True, type=float)
     args = parser.parse_args()
@@ -580,20 +705,27 @@ def main() -> int:
         "backend": "x11",
         "display": [x11.WIDTH, x11.HEIGHT],
         "capture": "X11 root pixels",
+        "topic": args.topic,
         "poll_interval_ms": POLL_SECONDS * 1000,
         "hover_gap_budget_ms": HOVER_GAP_BUDGET_MS,
+        "continuous_input_hz": RATE_HZ,
         "idle_seconds": args.idle_seconds,
         **observer.versions,
     }
     try:
         x11.wait_for(observer.composited, "Metacity compositing did not become ready")
         environment["window_manager"] = observer.window_manager()
-        desktop.run(args.trials, args.idle_seconds)
+        desktop.run(args.trials, args.idle_seconds, args.topic)
     finally:
         observer.close()
         args.result.write_text(
             json.dumps(
-                {"environment": environment, "observations": desktop.rows}, indent=2
+                {
+                    "environment": environment,
+                    "observations": desktop.rows,
+                    "motion_traces": desktop.motion_traces,
+                },
+                indent=2,
             )
             + "\n"
         )

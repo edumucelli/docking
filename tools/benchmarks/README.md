@@ -12,8 +12,7 @@ GTK 3, Cairo and the dev extra, then install the pinned pyperf version.
 
 The desktop workloads need Linux, Xvfb, Metacity, D-Bus, Wnck GI bindings,
 XTest and psutil. The runner starts the desktop services in a private session.
-Use
-`--suite components` for a display-free run or `--suite native` for just the
+Use `--suite components` for a display-free run or `--suite native` for just the
 desktop scenarios. `--quick` exercises the cases with a single sample or
 trial. Use regular runs for comparisons.
 
@@ -36,6 +35,27 @@ second machine using `--host secondary` and keep the two comparisons separate.
 The on-demand **Benchmarks** workflow runs the baseline, candidate and baseline
 repeat on a hosted runner and publishes the results as an artifact.
 
+## Focused experiments
+
+Use `--topic` to run just the workloads relevant to a change. Use `experiment`
+to start a fresh run for each side of a pair and alternate the order of the
+pairs. Omit `--candidate` to run a same-revision control.
+
+```sh
+.venv/bin/python -m tools.benchmarks experiment --topic hover --host primary \
+  --baseline /path/to/baseline --output artifacts/benchmarks/hover-control
+.venv/bin/python -m tools.benchmarks experiment --topic hover --host primary \
+  --baseline /path/to/baseline --candidate /path/to/candidate \
+  --output artifacts/benchmarks/hover-candidate
+```
+
+The run order and revisions are in `experiment.json`. `pairs.json` and
+`comparison.md` show each pair's delta. The original samples remain in the
+pair directories. Repeat on the secondary host with its own output directory.
+The `startup` and `idle` topics run native cases only. The focused idle run
+uses 10-second observation windows and one idle observation per fresh session
+and profile when running in pairs.
+
 `manifest.json` identifies the revisions and host. `components.json` contains
 pyperf samples with public metadata. `native.json` contains individual
 desktop observations, timeouts and the capture environment. Native sampling
@@ -44,8 +64,12 @@ measure stages inside the GTK fixture. A native run with incomplete observations
 returns a failure status and retains the collected samples.
 
 Idle reports include XDamage notifications for the dock window, which can count
-damage from redraws that leave the captured pixels unchanged. The hover workload
-records effective capture intervals and gaps over the 33 ms scenario budget.
+damage from redraws that leave the captured pixels unchanged. The stepped hover
+sweep records gaps over its 33 ms budget. The continuous sweep feeds 60 Hz
+pointer motion from a separate XTest process and records actual input times and
+tracked icon bounds relative to sweep start in `native.json`. It reports gaps
+during motion and settling after the final input separately.
 
-See the [research and scenario plan](../../docs/BENCHMARKING_RESEARCH.md) for
-measurement boundaries, the first baseline coverage and public reporting.
+See the [performance workflow](../../docs/PERFORMANCE_WORKFLOW.md) for taking an
+experiment through to a PR and the [research note](../../docs/BENCHMARKING_RESEARCH.md)
+for measurement boundaries and public reporting.

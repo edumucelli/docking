@@ -6,8 +6,9 @@ import argparse
 import subprocess
 from pathlib import Path
 
+from tools.benchmarks.experiment import experiment
 from tools.benchmarks.report import compare
-from tools.benchmarks.runner import ROOT, run
+from tools.benchmarks.runner import ROOT, TOPICS, run
 
 
 def main() -> int:
@@ -15,16 +16,28 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     execution = commands.add_parser("run", help="Measure a Docking checkout.")
     execution.add_argument("--target", type=Path, default=ROOT)
-    execution.add_argument("--output", type=Path, required=True)
-    execution.add_argument(
-        "--host", choices=("primary", "secondary", "ci"), required=True
+    paired = commands.add_parser(
+        "experiment", help="Measure fresh baseline/candidate pairs."
     )
-    execution.add_argument(
-        "--suite", choices=("all", "components", "native"), default="all"
+    paired.add_argument("--baseline", type=Path, required=True)
+    paired.add_argument(
+        "--candidate", type=Path, help="Omit for a same-revision control."
     )
-    execution.add_argument(
-        "--quick", action="store_true", help="Smoke-check each workload."
-    )
+    paired.add_argument("--pairs", type=int, default=4)
+    for command in (execution, paired):
+        command.add_argument("--output", type=Path, required=True)
+        command.add_argument(
+            "--host", choices=("primary", "secondary", "ci"), required=True
+        )
+        command.add_argument(
+            "--suite", choices=("all", "components", "native"), default="all"
+        )
+        command.add_argument(
+            "--topic", choices=TOPICS, default="all", required=command is paired
+        )
+        command.add_argument(
+            "--quick", action="store_true", help="Smoke-check each workload."
+        )
     comparison = commands.add_parser("compare", help="Compare two run directories.")
     comparison.add_argument("baseline", type=Path)
     comparison.add_argument("candidate", type=Path)
@@ -32,7 +45,20 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "run":
-            return run(args.target, args.output, args.host, args.suite, args.quick)
+            return run(
+                args.target, args.output, args.host, args.suite, args.quick, args.topic
+            )
+        if args.command == "experiment":
+            return experiment(
+                args.baseline,
+                args.candidate,
+                args.output,
+                args.host,
+                args.topic,
+                args.pairs,
+                args.quick,
+                args.suite,
+            )
         print(compare(args.baseline, args.candidate, args.baseline_repeat))
     except (ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         parser.error(str(error))

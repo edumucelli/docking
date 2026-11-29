@@ -12,6 +12,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+COMPONENT_TOPICS = ("hover", "search", "catalog", "files", "applets")
+NATIVE_TOPICS = ("hover", "startup", "idle", "popups", "search")
+TOPICS = ("all", *dict.fromkeys((*COMPONENT_TOPICS, *NATIVE_TOPICS)))
 PUBLIC_PYPERF_METADATA = {
     "aslr",
     "cpu_affinity",
@@ -64,7 +67,16 @@ def run(
     host: str,
     suite: str,
     quick: bool,
+    topic: str = "all",
+    *,
+    paired: bool = False,
 ) -> int:
+    components = suite in {"all", "components"} and topic in ("all", *COMPONENT_TOPICS)
+    native = suite in {"all", "native"} and topic in ("all", *NATIVE_TOPICS)
+    if not (components or native):
+        raise ValueError(f"The {topic} topic has no {suite} workloads")
+    trials = 1 if quick or (paired and topic == "idle") else 3 if paired else 6
+    idle_seconds = 0.25 if quick else 10.0 if topic == "idle" else 2.0
     target = target.resolve()
     output = output.resolve()
     if not (target / "docking" / "launcher.py").is_file():
@@ -77,7 +89,9 @@ def run(
         **commits,
         "host": host,
         "suite": suite,
+        "topic": topic,
         "quick": quick,
+        "native_trials": trials if native else None,
         "architecture": platform.machine(),
         "os": platform.platform(),
         "python": platform.python_version(),
@@ -89,7 +103,7 @@ def run(
     result = 0
     with tempfile.TemporaryDirectory(prefix="docking-benchmark-") as directory:
         scratch = Path(directory)
-        if suite in {"all", "components"}:
+        if components:
             raw = scratch / "components.json"
             command = [
                 sys.executable,
@@ -97,6 +111,8 @@ def run(
                 "tools.benchmarks.components",
                 "--target",
                 str(target),
+                "--topic",
+                topic,
                 "--output",
                 str(raw),
             ]
@@ -106,7 +122,7 @@ def run(
                 command.extend(("--processes", "6", "--values", "4"))
             subprocess.run(command, cwd=ROOT, env=env, check=True)
             public_pyperf(raw, output / "components.json")
-        if suite in {"all", "native"}:
+        if native:
             observer = [
                 sys.executable,
                 "-c",
@@ -126,10 +142,12 @@ def run(
                 str(scratch),
                 "--host",
                 host,
+                "--topic",
+                topic,
                 "--trials",
-                "1" if quick else "6",
+                str(trials),
                 "--idle-seconds",
-                "0.25" if quick else "2.0",
+                str(idle_seconds),
             ]
             outcome = subprocess.run(
                 [
