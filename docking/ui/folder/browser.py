@@ -92,6 +92,14 @@ class _FolderEntry:
     icon_loaded: bool = False
 
 
+@dataclass
+class _DirectoryListing:
+    stamp: int | None
+    entries: list[_FolderEntry]
+    sort_mode: str | None = None
+    ordered: list[_FolderEntry] | None = None
+
+
 class FolderBrowser:
     """List folder children with bounded caching and stable sort behavior."""
 
@@ -101,9 +109,9 @@ class FolderBrowser:
         target_service: TargetService,
     ) -> None:
         self._target_service = target_service
-        self._directory_rows: OrderedDict[
-            tuple[str, bool, int], tuple[int | None, list[_FolderEntry]]
-        ] = OrderedDict()
+        self._directory_rows: OrderedDict[tuple[str, bool, int], _DirectoryListing] = (
+            OrderedDict()
+        )
 
     def invalidate_target(self, target: str, *, retain_icons: bool = False) -> None:
         uri = self._target_service.normalize_file_target(target)
@@ -111,8 +119,7 @@ class FolderBrowser:
             return
         for key in [key for key in self._directory_rows if key[0] == uri]:
             if retain_icons:
-                _, entries = self._directory_rows[key]
-                self._directory_rows[key] = (None, entries)
+                self._directory_rows[key].stamp = None
             else:
                 self._directory_rows.pop(key)
 
@@ -164,20 +171,24 @@ class FolderBrowser:
         cache_key = (uri, bool(prefs.show_hidden), resolved_icon_px)
         stamp = self.cache_stamp(target)
         cached = self._directory_rows.get(cache_key)
-        if cached is None or cached[0] != stamp:
+        if cached is None or cached.stamp != stamp:
             found = self._read_directory(uri=uri, show_hidden=prefs.show_hidden)
             if found is None:
                 return []
             if cached is not None:
-                self._reuse_icons(previous=cached[1], current=found)
-            cached = (stamp, found)
+                self._reuse_icons(previous=cached.entries, current=found)
+            cached = _DirectoryListing(stamp=stamp, entries=found)
             self._directory_rows[cache_key] = cached
             while len(self._directory_rows) > FOLDER_DIRECTORY_CACHE_MAX_ENTRIES:
                 self._directory_rows.popitem(last=False)
         self._directory_rows.move_to_end(cache_key)
-        entries = sorted(
-            cached[1], key=lambda entry: self.sort_key(row=entry.row, mode=prefs.sort)
-        )
+        if cached.ordered is None or cached.sort_mode != prefs.sort:
+            cached.ordered = sorted(
+                cached.entries,
+                key=lambda entry: self.sort_key(row=entry.row, mode=prefs.sort),
+            )
+            cached.sort_mode = prefs.sort
+        entries = cached.ordered
         limit = len(entries) if icon_limit is None else max(icon_limit, 0)
         for entry in entries[:limit]:
             if not entry.icon_loaded:
