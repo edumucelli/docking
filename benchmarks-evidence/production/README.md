@@ -34,6 +34,21 @@ tree as the final tested pull request head.
 [Primary comparison](592/primary/comparison.md) ·
 [Secondary comparison](592/secondary/comparison.md)
 
+## Legacy X11 tray-owner lookup
+
+Both hosts completed two fresh native applet pairs on merged `8604b80e`
+against its parent `53b30023` using harness `e0eb0458`. The merged tree
+matches the final tested pull request head.
+
+| Busy lookup | Primary | Secondary |
+| --- | ---: | ---: |
+| Median before and after | 5.39 → 0.22 ms | 5.65 → 0.24 ms |
+| Median paired change | −5.17 ms | −5.41 ms |
+
+[Merged PR #596](https://github.com/edumucelli/docking/pull/596) ·
+[Primary comparison](596/primary/comparison.md) ·
+[Secondary comparison](596/secondary/comparison.md)
+
 ## CI on merged commits
 
 The benchmark tooling commit `6544fed7` passed its complete push CI after
@@ -50,3 +65,12 @@ restored both Windows checks. The folder build's Cinnamon visual retry also
 passed on the same commit after an initial hover preview timeout.
 [Folder push CI](https://github.com/edumucelli/docking/actions/runs/46289802891) ·
 [Folder native visuals](https://github.com/edumucelli/docking/actions/runs/46289802758)
+
+The tooltip commit `53b30023` passed its regular push CI and Security on
+the first attempt. Its native visual workflow passed after a targeted
+Cinnamon retry. The first Cinnamon attempt timed out waiting for the same
+hover preview seen in the earlier folder run. The case passed in 16 pinned
+local container runs, including eight with a one-CPU limit. The hosted retry
+passed on the same commit.
+[Tooltip push CI](https://github.com/edumucelli/docking/actions/runs/46300674809) ·
+[Tooltip native visuals](https://github.com/edumucelli/docking/actions/runs/46300674717)

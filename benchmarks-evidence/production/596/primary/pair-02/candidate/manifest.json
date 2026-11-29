@@ -1,0 +1,12 @@
+{
+  "docking_commit": "8604b80ed7f97bfdf48ea40a49a694737ce076f9",
+  "harness_commit": "e0eb0458d0733ca09fceab2ff34f21b235d320f9",
+  "host": "primary",
+  "suite": "native",
+  "topic": "applets",
+  "quick": false,
+  "native_trials": 3,
+  "architecture": "x86_64",
+  "os": "Linux-6.12.116+deb13-amd64-x86_64-with-glibc2.41",
+  "python": "3.13.5"
+}

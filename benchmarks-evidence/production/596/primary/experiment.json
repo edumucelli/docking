@@ -1,0 +1,20 @@
+{
+  "host": "primary",
+  "topic": "applets",
+  "suite": "native",
+  "quick": false,
+  "idle_seconds": null,
+  "harness_commit": "e0eb0458d0733ca09fceab2ff34f21b235d320f9",
+  "baseline": "53b30023d4caafd5a98465b730570078b12f9ddf",
+  "candidate": "8604b80ed7f97bfdf48ea40a49a694737ce076f9",
+  "run_order": [
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ]
+  ]
+}
