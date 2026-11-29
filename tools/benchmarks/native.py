@@ -709,6 +709,8 @@ class Desktop:
                         search_desktop.first_use(self)
                     if topic in {"all", "search"}:
                         widgets.search(self, 40 if busy else 8)
+                if topic in {"all", "applets"}:
+                    widgets.legacy_tray(self)
 
 
 def main() -> int:

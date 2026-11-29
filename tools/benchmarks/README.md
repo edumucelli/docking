@@ -64,6 +64,11 @@ case also sends the real X11 shortcut, waits for keyboard focus, types a
 seeded query, and checks the first visible result pixels. The report includes
 shortcut-to-focus, query-to-results, and the combined first-use time.
 
+Use `--idle-seconds 65` on the `idle` topic to follow activity through a full
+minute. An explicit duration records one observation per mode and profile
+in each fresh session. The `applets` topic also measures the lookup of the
+legacy tray owner in a private X11 session.
+
 `manifest.json` identifies the revisions and host. `components.json` contains
 pyperf samples with public metadata. `native.json` contains individual
 desktop observations, timeouts and the capture environment. Native sampling

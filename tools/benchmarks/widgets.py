@@ -109,6 +109,7 @@ def tooltip(desktop: Desktop) -> None:
     from docking.core.position import Position
     from docking.core.theme import Theme
     from docking.platform.model import DockModel
+    from docking.ui.geometry import DockGeometryFrame
     from docking.ui.tooltip import TooltipManager
 
     config = Config(icon_size=48)
@@ -144,6 +145,44 @@ def tooltip(desktop: Desktop) -> None:
             {"gtk_moved": lambda: gtk_until(lambda: popup.get_position() != position)},
         )
         assert popup.get_child() is content
+
+        builds = 0
+
+        def build_tooltip():
+            nonlocal builds
+            builds += 1
+            return builder()
+
+        count = 8 if desktop.profile == "busy" else 3
+        items = [
+            replace(
+                applet.item, name=f"Rich tooltip {index}", tooltip_builder=build_tooltip
+            )
+            for index in range(count)
+        ]
+        frame = cast(
+            DockGeometryFrame,
+            SimpleNamespace(
+                geometry_for_item=lambda _item: SimpleNamespace(
+                    anchor_x=520, anchor_y=740
+                )
+            ),
+        )
+        drawn, handler = draws_on(popup, lambda: manager._last_item is items[-1])
+        workload = "tooltip.rich_applet.burst"
+        started = time.perf_counter_ns()
+        for item in items:
+            manager.update(item, frame)
+        desktop.record(
+            workload, "gtk_dispatch", "ms", (time.perf_counter_ns() - started) / 1e6
+        )
+        desktop.observe(
+            workload,
+            started,
+            {"gtk_last_tooltip_drawn": lambda: gtk_until(lambda: drawn)},
+        )
+        desktop.record(workload, "tooltip_builds", "count", builds)
+        popup.disconnect(handler)
     finally:
         if manager._tooltip_window is not None:
             manager._tooltip_window.destroy()
@@ -310,3 +349,16 @@ def preview_updates(desktop: Desktop) -> None:
         assert windows[0].id in fixture.popup._fallback_icons
     finally:
         fixture.close()
+
+
+def legacy_tray(desktop: Desktop) -> None:
+    from docking.platform.tray.implementations.unix.status_notifier import (
+        legacy_tray_owner_name,
+    )
+
+    owner = legacy_tray_owner_name()
+    started = time.perf_counter_ns()
+    owners = [legacy_tray_owner_name() for _ in range(20)]
+    elapsed = time.perf_counter_ns() - started
+    assert all(value == owner for value in owners)
+    desktop.record("tray.x11_legacy_owner", "mean_lookup", "ms", elapsed / (20 * 1e6))
