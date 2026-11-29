@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 const { values } = parseArgs({
@@ -27,7 +29,7 @@ const require = createRequire(path.join(target, "website/package.json"));
 const { chromium } = require("playwright");
 const website = (name) => pathToFileURL(path.join(target, "website", name)).href;
 const { websiteServer } = await import(website("serve.mjs"));
-const { imageName } = await import(website("dist/live/asset.mjs"));
+const { imageName, snapshotName, motionSnapshotName, poseTableName } = await import(website("dist/live/asset.mjs"));
 const server = websiteServer();
 await new Promise((resolve, reject) => server.once("error", reject).listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
@@ -35,6 +37,8 @@ const results = {
   environment: {
     host: values.host,
     target: execFileSync("git", ["-C", target, "rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+    harness: execFileSync("git", ["-C", fileURLToPath(new URL(".", import.meta.url)), "rev-parse", "HEAD"],
+      { encoding: "utf8" }).trim(),
     image: imageName,
     playwright: require("playwright/package.json").version,
     viewport: { width: 1440, height: 1020 },
@@ -150,6 +154,15 @@ try {
       }
     }
   }
+  results.environment.assetSha256 = {};
+  for (const name of [imageName, snapshotName, motionSnapshotName, poseTableName]) {
+    const hash = createHash("sha256");
+    for await (const bytes of createReadStream(path.join(target, "website/dist/live", name))) {
+      hash.update(bytes);
+    }
+    results.environment.assetSha256[name] = hash.digest("hex");
+  }
+  await writeFile(path.join(output, "browser.json"), JSON.stringify(results, null, 2) + "\n");
 } finally {
   await browser?.close();
   server.close();
