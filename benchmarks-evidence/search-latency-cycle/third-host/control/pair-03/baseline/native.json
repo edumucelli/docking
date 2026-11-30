@@ -1,0 +1,360 @@
+{
+  "environment": {
+    "host": "third",
+    "os": "Linux-7.0.0-22-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "architecture": "x86_64",
+    "memory_bytes": 16085643264,
+    "logical_cpus": 4,
+    "backend": "x11",
+    "display": [
+      1280,
+      800
+    ],
+    "capture": "X11 root pixels",
+    "topic": "search",
+    "poll_interval_ms": 8.0,
+    "hover_gap_budget_ms": 33.0,
+    "continuous_input_hz": 60,
+    "idle_seconds": 2.0,
+    "gtk": [
+      3,
+      24,
+      52
+    ],
+    "glib": [
+      2,
+      88,
+      0
+    ],
+    "window_manager": "Metacity"
+  },
+  "complete": true,
+  "observations": [
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1050.437815
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1147.398068
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 33.510492
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 195.923335
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 242.334155
+    },
+    {
+      "workload": "search.query",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 181.465403
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1036.750744
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1145.985973
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 44.293331
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 214.269719
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 274.5757
+    },
+    {
+      "workload": "search.query",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 181.984985
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1096.819022
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1219.385505
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 45.757864
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 220.625358
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 279.012138
+    },
+    {
+      "workload": "search.query",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 174.040046
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1153.244048
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1304.071086
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 37.537083
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 209.144781
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 256.105519
+    },
+    {
+      "workload": "search.query",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 221.181833
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1118.754999
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1242.526928
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 42.417665
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 215.556107
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 271.502148
+    },
+    {
+      "workload": "search.query",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 191.198599
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1081.625476
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1203.75609
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 36.18028
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 207.8976
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 254.381237
+    },
+    {
+      "workload": "search.query",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 216.619397
+    }
+  ],
+  "motion_traces": []
+}

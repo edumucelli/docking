@@ -1,0 +1,254 @@
+[
+  {
+    "metric": [
+      "native",
+      "lifecycle.startup_search_enabled",
+      "busy",
+      "first_dock_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 1641.416049,
+        "candidate": 1637.711902,
+        "delta": -3.704146999999921
+      },
+      {
+        "baseline": 1637.623407,
+        "candidate": 1626.219279,
+        "delta": -11.404128000000128
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "lifecycle.startup_search_enabled",
+      "busy",
+      "functional_readiness",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 1755.359096,
+        "candidate": 1752.327649,
+        "delta": -3.0314469999998437
+      },
+      {
+        "baseline": 1741.739993,
+        "candidate": 1741.198418,
+        "delta": -0.5415749999999662
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "lifecycle.startup_search_enabled",
+      "small",
+      "first_dock_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 1097.365764,
+        "candidate": 1104.881823,
+        "delta": 7.516059000000041
+      },
+      {
+        "baseline": 1062.58055,
+        "candidate": 1064.417384,
+        "delta": 1.8368340000001808
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "lifecycle.startup_search_enabled",
+      "small",
+      "functional_readiness",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 1202.237405,
+        "candidate": 1208.552648,
+        "delta": 6.3152430000000095
+      },
+      {
+        "baseline": 1159.936501,
+        "candidate": 1167.719573,
+        "delta": 7.783072000000175
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "busy",
+      "palette_focused",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 37.156136,
+        "candidate": 42.44878,
+        "delta": 5.292644000000003
+      },
+      {
+        "baseline": 36.013803,
+        "candidate": 36.649412,
+        "delta": 0.6356089999999952
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "busy",
+      "query_to_results_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 220.230567,
+        "candidate": 158.104985,
+        "delta": -62.12558200000001
+      },
+      {
+        "baseline": 216.301799,
+        "candidate": 146.190758,
+        "delta": -70.111041
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "busy",
+      "shortcut_to_results_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 271.083728,
+        "candidate": 204.14192,
+        "delta": -66.94180800000001
+      },
+      {
+        "baseline": 261.542551,
+        "candidate": 200.512828,
+        "delta": -61.02972299999999
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "small",
+      "palette_focused",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 35.243049,
+        "candidate": 35.060964,
+        "delta": -0.18208500000000072
+      },
+      {
+        "baseline": 42.564673,
+        "candidate": 34.39708,
+        "delta": -8.167592999999997
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "small",
+      "query_to_results_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 202.685005,
+        "candidate": 138.369772,
+        "delta": -64.31523299999998
+      },
+      {
+        "baseline": 204.528887,
+        "candidate": 130.113901,
+        "delta": -74.414986
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "small",
+      "shortcut_to_results_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 248.737321,
+        "candidate": 182.190878,
+        "delta": -66.54644300000001
+      },
+      {
+        "baseline": 261.849234,
+        "candidate": 183.303265,
+        "delta": -78.54596900000001
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.query",
+      "busy",
+      "gtk_results_drawn",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 203.113915,
+        "candidate": 141.026073,
+        "delta": -62.087841999999995
+      },
+      {
+        "baseline": 213.867395,
+        "candidate": 145.279106,
+        "delta": -68.58828899999997
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.query",
+      "small",
+      "gtk_results_drawn",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 167.030539,
+        "candidate": 112.204922,
+        "delta": -54.82561700000001
+      },
+      {
+        "baseline": 171.445086,
+        "candidate": 110.396361,
+        "delta": -61.048725000000005
+      }
+    ]
+  }
+]

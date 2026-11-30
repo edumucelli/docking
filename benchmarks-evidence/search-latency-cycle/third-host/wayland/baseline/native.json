@@ -1,0 +1,286 @@
+{
+  "environment": {
+    "host": "third",
+    "backend": "sway",
+    "renderer": "pixman",
+    "capture": "Grim output pixels",
+    "idle_seconds": 5.0,
+    "display": [
+      1280,
+      800
+    ],
+    "compositor": "sway version 1.11"
+  },
+  "observations": [
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "lifecycle.startup",
+      "metric": "first_dock_pixels",
+      "value": 1195.183431,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "lifecycle.startup",
+      "metric": "functional_readiness",
+      "value": 1196.215747,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "hover.zoom",
+      "metric": "first_change",
+      "value": 52.685089,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "idle.visible",
+      "metric": "dock_cpu_per_second",
+      "value": 0.0,
+      "unit": "ms/s",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "idle.visible",
+      "metric": "resident_memory",
+      "value": 85.10546875,
+      "unit": "MiB",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "lifecycle.startup",
+      "metric": "first_dock_pixels",
+      "value": 686.990643,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "lifecycle.startup",
+      "metric": "functional_readiness",
+      "value": 687.994599,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "hover.zoom",
+      "metric": "first_change",
+      "value": 48.138802,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "idle.visible",
+      "metric": "dock_cpu_per_second",
+      "value": 0.0,
+      "unit": "ms/s",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "idle.visible",
+      "metric": "resident_memory",
+      "value": 83.62109375,
+      "unit": "MiB",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 2,
+      "workload": "lifecycle.startup",
+      "metric": "first_dock_pixels",
+      "value": 703.989321,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 2,
+      "workload": "lifecycle.startup",
+      "metric": "functional_readiness",
+      "value": 672.080197,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 2,
+      "workload": "hover.zoom",
+      "metric": "first_change",
+      "value": 53.999956,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 2,
+      "workload": "idle.visible",
+      "metric": "dock_cpu_per_second",
+      "value": 1.9997950538035465,
+      "unit": "ms/s",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 2,
+      "workload": "idle.visible",
+      "metric": "resident_memory",
+      "value": 83.70703125,
+      "unit": "MiB",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 3,
+      "workload": "lifecycle.startup",
+      "metric": "first_dock_pixels",
+      "value": 697.670758,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 3,
+      "workload": "lifecycle.startup",
+      "metric": "functional_readiness",
+      "value": 666.900665,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 3,
+      "workload": "hover.zoom",
+      "metric": "first_change",
+      "value": 53.244223,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 3,
+      "workload": "idle.visible",
+      "metric": "dock_cpu_per_second",
+      "value": 3.9995879144581212,
+      "unit": "ms/s",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 3,
+      "workload": "idle.visible",
+      "metric": "resident_memory",
+      "value": 83.44921875,
+      "unit": "MiB",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 4,
+      "workload": "lifecycle.startup",
+      "metric": "first_dock_pixels",
+      "value": 709.431514,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 4,
+      "workload": "lifecycle.startup",
+      "metric": "functional_readiness",
+      "value": 710.453744,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 4,
+      "workload": "hover.zoom",
+      "metric": "first_change",
+      "value": 30.221874,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 4,
+      "workload": "idle.visible",
+      "metric": "dock_cpu_per_second",
+      "value": 0.0,
+      "unit": "ms/s",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 4,
+      "workload": "idle.visible",
+      "metric": "resident_memory",
+      "value": 83.76171875,
+      "unit": "MiB",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 5,
+      "workload": "lifecycle.startup",
+      "metric": "first_dock_pixels",
+      "value": 701.903485,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 5,
+      "workload": "lifecycle.startup",
+      "metric": "functional_readiness",
+      "value": 670.993141,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 5,
+      "workload": "hover.zoom",
+      "metric": "first_change",
+      "value": 47.794656,
+      "unit": "ms",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 5,
+      "workload": "idle.visible",
+      "metric": "dock_cpu_per_second",
+      "value": 0.0,
+      "unit": "ms/s",
+      "status": "ok"
+    },
+    {
+      "profile": "small",
+      "trial": 5,
+      "workload": "idle.visible",
+      "metric": "resident_memory",
+      "value": 83.63671875,
+      "unit": "MiB",
+      "status": "ok"
+    }
+  ]
+}

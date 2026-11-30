@@ -1,0 +1,808 @@
+[
+  {
+    "metric": [
+      "native",
+      "autohide.reveal",
+      "busy",
+      "first_dock_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 123.624885,
+        "candidate": 131.833111,
+        "delta": 8.208225999999996
+      },
+      {
+        "baseline": 119.797104,
+        "candidate": 114.03148,
+        "delta": -5.7656240000000025
+      },
+      {
+        "baseline": 126.653064,
+        "candidate": 132.388939,
+        "delta": 5.735874999999993
+      },
+      {
+        "baseline": 123.336761,
+        "candidate": 119.958357,
+        "delta": -3.378403999999989
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "autohide.reveal",
+      "small",
+      "first_dock_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 126.997475,
+        "candidate": 115.898872,
+        "delta": -11.098602999999997
+      },
+      {
+        "baseline": 117.667699,
+        "candidate": 117.775364,
+        "delta": 0.10766499999999724
+      },
+      {
+        "baseline": 122.036374,
+        "candidate": 120.191562,
+        "delta": -1.8448119999999903
+      },
+      {
+        "baseline": 126.323598,
+        "candidate": 115.174772,
+        "delta": -11.148826
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "busy",
+      "capture_interval",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 12.316097,
+        "candidate": 12.484885,
+        "delta": 0.16878800000000105
+      },
+      {
+        "baseline": 12.279759,
+        "candidate": 12.49595,
+        "delta": 0.21619100000000024
+      },
+      {
+        "baseline": 12.292702,
+        "candidate": 12.8151555,
+        "delta": 0.5224534999999992
+      },
+      {
+        "baseline": 12.3610705,
+        "candidate": 12.181274,
+        "delta": -0.17979650000000014
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "busy",
+      "first_tracked_motion",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 26.832523,
+        "candidate": 15.811874,
+        "delta": -11.020648999999999
+      },
+      {
+        "baseline": 47.720711,
+        "candidate": 23.951431,
+        "delta": -23.769280000000002
+      },
+      {
+        "baseline": 35.073976,
+        "candidate": 19.320383,
+        "delta": -15.753593000000002
+      },
+      {
+        "baseline": 26.165798,
+        "candidate": 15.909547,
+        "delta": -10.256250999999999
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "busy",
+      "input_interval",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 16.664804,
+        "candidate": 16.665252,
+        "delta": 0.0004479999999986717
+      },
+      {
+        "baseline": 16.662383,
+        "candidate": 16.664662,
+        "delta": 0.0022790000000014743
+      },
+      {
+        "baseline": 16.667349,
+        "candidate": 16.663961,
+        "delta": -0.003388000000001057
+      },
+      {
+        "baseline": 16.666261,
+        "candidate": 16.670168,
+        "delta": 0.003907000000001659
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "busy",
+      "longest_gap_while_moving",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 60.361027,
+        "candidate": 53.578623,
+        "delta": -6.782404
+      },
+      {
+        "baseline": 65.23007,
+        "candidate": 62.575271,
+        "delta": -2.654798999999997
+      },
+      {
+        "baseline": 54.106792,
+        "candidate": 59.181833,
+        "delta": 5.075040999999999
+      },
+      {
+        "baseline": 63.760466,
+        "candidate": 55.924663,
+        "delta": -7.8358029999999985
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "busy",
+      "missed_icon_detections",
+      "count"
+    ],
+    "pairs": [
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "busy",
+      "settle_after_input",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 16.814102,
+        "candidate": 21.711229,
+        "delta": 4.897127000000001
+      },
+      {
+        "baseline": 26.31307,
+        "candidate": 23.220962,
+        "delta": -3.0921079999999996
+      },
+      {
+        "baseline": 19.868976,
+        "candidate": 25.187643,
+        "delta": 5.318667000000001
+      },
+      {
+        "baseline": 33.585414,
+        "candidate": 42.558061,
+        "delta": 8.972647000000002
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "small",
+      "capture_interval",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 13.948313,
+        "candidate": 13.890292500000001,
+        "delta": -0.058020499999999586
+      },
+      {
+        "baseline": 14.013602,
+        "candidate": 13.89524,
+        "delta": -0.11836200000000119
+      },
+      {
+        "baseline": 13.904244,
+        "candidate": 14.113138,
+        "delta": 0.20889399999999902
+      },
+      {
+        "baseline": 13.40056,
+        "candidate": 13.825541,
+        "delta": 0.42498099999999894
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "small",
+      "first_tracked_motion",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 28.55765,
+        "candidate": 9.602307,
+        "delta": -18.955343
+      },
+      {
+        "baseline": 28.892815,
+        "candidate": 11.787666,
+        "delta": -17.105148999999997
+      },
+      {
+        "baseline": 36.455333,
+        "candidate": 16.255347,
+        "delta": -20.199986000000003
+      },
+      {
+        "baseline": 33.018056,
+        "candidate": 7.169011,
+        "delta": -25.849045
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "small",
+      "input_interval",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 16.664905,
+        "candidate": 16.665962,
+        "delta": 0.0010569999999994195
+      },
+      {
+        "baseline": 16.666368,
+        "candidate": 16.671043,
+        "delta": 0.004675000000002427
+      },
+      {
+        "baseline": 16.670155,
+        "candidate": 16.664487,
+        "delta": -0.005668000000000006
+      },
+      {
+        "baseline": 16.664157,
+        "candidate": 16.667429,
+        "delta": 0.0032719999999990534
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "small",
+      "longest_gap_while_moving",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 62.199206,
+        "candidate": 54.831939,
+        "delta": -7.367266999999998
+      },
+      {
+        "baseline": 59.565283,
+        "candidate": 50.597753,
+        "delta": -8.967530000000004
+      },
+      {
+        "baseline": 48.170662,
+        "candidate": 57.014851,
+        "delta": 8.844189
+      },
+      {
+        "baseline": 64.434978,
+        "candidate": 52.746261,
+        "delta": -11.688717000000004
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "small",
+      "missed_icon_detections",
+      "count"
+    ],
+    "pairs": [
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.continuous",
+      "small",
+      "settle_after_input",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 17.89256,
+        "candidate": 46.366241,
+        "delta": 28.473681000000003
+      },
+      {
+        "baseline": 30.810864,
+        "candidate": 35.599651,
+        "delta": 4.788787000000003
+      },
+      {
+        "baseline": 23.409868,
+        "candidate": 28.957299,
+        "delta": 5.547431
+      },
+      {
+        "baseline": 30.006147,
+        "candidate": 44.146377,
+        "delta": 14.140230000000003
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.sweep",
+      "busy",
+      "capture_interval",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 14.592332,
+        "candidate": 14.0666335,
+        "delta": -0.5256985000000007
+      },
+      {
+        "baseline": 13.86844,
+        "candidate": 14.375111,
+        "delta": 0.5066710000000008
+      },
+      {
+        "baseline": 15.109916,
+        "candidate": 14.0861895,
+        "delta": -1.0237265000000004
+      },
+      {
+        "baseline": 14.1384665,
+        "candidate": 14.820874,
+        "delta": 0.6824075000000001
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.sweep",
+      "busy",
+      "gaps_over_budget",
+      "count"
+    ],
+    "pairs": [
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      },
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.sweep",
+      "busy",
+      "longest_visible_gap",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 25.449921,
+        "candidate": 28.429342,
+        "delta": 2.9794209999999985
+      },
+      {
+        "baseline": 28.577672,
+        "candidate": 27.579633,
+        "delta": -0.9980389999999986
+      },
+      {
+        "baseline": 23.03378,
+        "candidate": 26.599527,
+        "delta": 3.5657469999999982
+      },
+      {
+        "baseline": 27.762799,
+        "candidate": 28.797456,
+        "delta": 1.0346569999999993
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.sweep",
+      "busy",
+      "visible_changes",
+      "count"
+    ],
+    "pairs": [
+      {
+        "baseline": 39,
+        "candidate": 38,
+        "delta": -1
+      },
+      {
+        "baseline": 38,
+        "candidate": 38,
+        "delta": 0
+      },
+      {
+        "baseline": 38,
+        "candidate": 41,
+        "delta": 3
+      },
+      {
+        "baseline": 39,
+        "candidate": 40,
+        "delta": 1
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.sweep",
+      "busy",
+      "visible_gap",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 14.594109,
+        "candidate": 14.358653499999999,
+        "delta": -0.23545550000000048
+      },
+      {
+        "baseline": 14.091151,
+        "candidate": 14.6201255,
+        "delta": 0.5289745000000003
+      },
+      {
+        "baseline": 15.385443,
+        "candidate": 14.1616195,
+        "delta": -1.2238235
+      },
+      {
+        "baseline": 14.500197,
+        "candidate": 14.892386,
+        "delta": 0.3921890000000001
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.sweep",
+      "small",
+      "capture_interval",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 18.605806,
+        "candidate": 17.3015915,
+        "delta": -1.3042145000000005
+      },
+      {
+        "baseline": 18.0770275,
+        "candidate": 18.1865545,
+        "delta": 0.10952699999999993
+      },
+      {
+        "baseline": 18.361233,
+        "candidate": 18.096217000000003,
+        "delta": -0.2650159999999957
+      },
+      {
+        "baseline": 17.820943,
+        "candidate": 18.128906,
+        "delta": 0.3079630000000009
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.sweep",
+      "small",
+      "gaps_over_budget",
+      "count"
+    ],
+    "pairs": [
+      {
+        "baseline": 0,
+        "candidate": 1,
+        "delta": 1
+      },
+      {
+        "baseline": 0,
+        "candidate": 1,
+        "delta": 1
+      },
+      {
+        "baseline": 0,
+        "candidate": 1,
+        "delta": 1
+      },
+      {
+        "baseline": 0,
+        "candidate": 0,
+        "delta": 0
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.sweep",
+      "small",
+      "longest_visible_gap",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 32.909245,
+        "candidate": 36.404047,
+        "delta": 3.494802
+      },
+      {
+        "baseline": 31.943537,
+        "candidate": 34.731499,
+        "delta": 2.7879620000000003
+      },
+      {
+        "baseline": 28.804243,
+        "candidate": 38.274864,
+        "delta": 9.470621000000001
+      },
+      {
+        "baseline": 32.832802,
+        "candidate": 24.971496,
+        "delta": -7.861306000000003
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.sweep",
+      "small",
+      "visible_changes",
+      "count"
+    ],
+    "pairs": [
+      {
+        "baseline": 32,
+        "candidate": 31,
+        "delta": -1
+      },
+      {
+        "baseline": 33,
+        "candidate": 33,
+        "delta": 0
+      },
+      {
+        "baseline": 31,
+        "candidate": 31,
+        "delta": 0
+      },
+      {
+        "baseline": 30,
+        "candidate": 34,
+        "delta": 4
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.sweep",
+      "small",
+      "visible_gap",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 18.980838,
+        "candidate": 18.3587415,
+        "delta": -0.6220964999999978
+      },
+      {
+        "baseline": 18.681907,
+        "candidate": 18.828707,
+        "delta": 0.14680000000000248
+      },
+      {
+        "baseline": 19.031412500000002,
+        "candidate": 18.63707,
+        "delta": -0.3943425000000005
+      },
+      {
+        "baseline": 18.590259500000002,
+        "candidate": 18.373427,
+        "delta": -0.21683250000000243
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.zoom",
+      "busy",
+      "first_change",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 46.786484,
+        "candidate": 30.687173,
+        "delta": -16.099311
+      },
+      {
+        "baseline": 46.486335,
+        "candidate": 33.535219,
+        "delta": -12.951115999999999
+      },
+      {
+        "baseline": 46.714604,
+        "candidate": 30.605081,
+        "delta": -16.109523000000003
+      },
+      {
+        "baseline": 47.382932,
+        "candidate": 32.932009,
+        "delta": -14.450922999999996
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "hover.zoom",
+      "small",
+      "first_change",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 43.343967,
+        "candidate": 28.002485,
+        "delta": -15.341482
+      },
+      {
+        "baseline": 46.451528,
+        "candidate": 27.749424,
+        "delta": -18.702104000000002
+      },
+      {
+        "baseline": 46.078136,
+        "candidate": 28.068554,
+        "delta": -18.009582
+      },
+      {
+        "baseline": 46.326489,
+        "candidate": 27.747376,
+        "delta": -18.579113000000003
+      }
+    ]
+  }
+]

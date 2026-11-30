@@ -47,6 +47,10 @@ The evidence rules out a shorter global delay for this workload. The
 remaining Search experiment tests avoiding GTK work when providers finish
 and leave the result list unchanged.
 
+The third-host run later repeated the same trade-off. First-result latency
+improved by 69.54 ms. At 120 ms between keys the provider workload rose from
+one generation to ten and from 49.60 to 758.20 ms per burst. [Third-host delay and paced typing data](third-host/README.md#shorter-query-delay)
+
 ## Reusing result rows during one query
 
 The broad native query measures total elapsed time within every GTK

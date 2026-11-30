@@ -1,0 +1,8632 @@
+{
+  "environment": {
+    "host": "third",
+    "os": "Linux-7.0.0-22-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "architecture": "x86_64",
+    "memory_bytes": 16085643264,
+    "logical_cpus": 4,
+    "backend": "x11",
+    "display": [
+      1280,
+      800
+    ],
+    "capture": "X11 root pixels",
+    "topic": "all",
+    "poll_interval_ms": 8.0,
+    "hover_gap_budget_ms": 33.0,
+    "continuous_input_hz": 60,
+    "idle_seconds": 0.25,
+    "gtk": [
+      3,
+      24,
+      52
+    ],
+    "glib": [
+      2,
+      88,
+      0
+    ],
+    "window_manager": "Metacity"
+  },
+  "complete": true,
+  "observations": [
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 699.722225
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 701.660343
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "small",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "small",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 81.25
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "small",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "tooltip.launcher.open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 34.792953
+    },
+    {
+      "workload": "tooltip.applet.open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 24.111595
+    },
+    {
+      "workload": "tooltip.sweep.reference",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 42.259485
+    },
+    {
+      "workload": "tooltip.sweep.initial",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 40.214047
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 54.97732
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "small",
+      "trial": 0,
+      "metric": "expected_content",
+      "unit": "ms",
+      "status": "ok",
+      "value": 54.97732
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "small",
+      "trial": 0,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 114.097984
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "small",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "small",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 80.8671875
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "small",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.028071
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 4.028071
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 63.389452
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 63.389452
+    },
+    {
+      "workload": "menu.context",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 44.404524
+    },
+    {
+      "workload": "window.launch",
+      "profile": "small",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 276.137066
+    },
+    {
+      "workload": "window.minimize",
+      "profile": "small",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.390706
+    },
+    {
+      "workload": "window.restore",
+      "profile": "small",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 40.211852
+    },
+    {
+      "workload": "window_preview.1_windows",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 413.375038
+    },
+    {
+      "workload": "window_preview.1_windows",
+      "profile": "small",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 413.375038
+    },
+    {
+      "workload": "tooltip.rich_applet.open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_first_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.370207
+    },
+    {
+      "workload": "tooltip.reposition",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_moved",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.299781
+    },
+    {
+      "workload": "applet_stack.first_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.30559
+    },
+    {
+      "workload": "applet_stack.repeat_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.451763
+    },
+    {
+      "workload": "applet_stack.prewarm",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_layout",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.563395
+    },
+    {
+      "workload": "applet_stack.prewarmed_open",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.798034
+    },
+    {
+      "workload": "applet_stack.refresh",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_reconcile",
+      "unit": "ms",
+      "status": "ok",
+      "value": 3.169638
+    },
+    {
+      "workload": "window_preview.build",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.820574
+    },
+    {
+      "workload": "window_preview.reopen",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 7.346396
+    },
+    {
+      "workload": "window_preview.update",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 6.195293
+    },
+    {
+      "workload": "window_preview.fallback",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 25.844481
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "small",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "small",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 81.37890625
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "small",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "autohide.reveal",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 133.67306
+    },
+    {
+      "workload": "hover.zoom",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 46.629783
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_changes",
+      "unit": "count",
+      "status": "ok",
+      "value": 34
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.325831
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 33.989039
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.018983
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.578897
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.10028
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 21.923351
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.19276
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.019692
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.478874
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.170021
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.394286
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.032353
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.56044
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.613544
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.892218
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.667036
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.979325
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.934562
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.036884
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 21.042618
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.643482
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.655887
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.367392
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.70156
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 24.163099
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.937827
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.539973
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.622725
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.100978
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.918469
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.931074
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.875103
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.039109
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.325831
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.726698
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.262341
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.018983
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.578897
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.10028
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 21.923351
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.19276
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.019692
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.478874
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.170021
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.394286
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.032353
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.56044
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.613544
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.892218
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.667036
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.979325
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.934562
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.036884
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 21.042618
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.643482
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.655887
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.367392
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.70156
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 24.163099
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.937827
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.539973
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.622725
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.100978
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.918469
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.931074
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.875103
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.039109
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "longest_visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 33.989039
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gaps_over_budget",
+      "unit": "count",
+      "status": "ok",
+      "value": 1
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "missed_icon_detections",
+      "unit": "count",
+      "status": "ok",
+      "value": 0
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_tracked_motion",
+      "unit": "ms",
+      "status": "ok",
+      "value": 38.394396
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "longest_gap_while_moving",
+      "unit": "ms",
+      "status": "ok",
+      "value": 58.245003
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "settle_after_input",
+      "unit": "ms",
+      "status": "ok",
+      "value": 34.709625
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.524336
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.632638
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.664578
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.698392
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.701368
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.709258
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.664155
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.650034
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.642792
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.659646
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.65682
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.639098
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.727859
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.697033
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.599129
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.663848
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.684363
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.640016
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.657909
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.678603
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.650465
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.693134
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.638687
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.689165
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.631868
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.703636
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.66981
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.712448
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.61575
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.676735
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.665891
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.564002
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.618925
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.688171
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.746235
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.681014
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.69324
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.630886
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.718389
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.682264
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.657431
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.509319
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.726951
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.641554
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.798688
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.638542
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.659942
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.662262
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.671519
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.657035
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.666126
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.674941
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.67209
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.527884
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.800524
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.691009
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.624144
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.137071
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.198759
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.666347
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.693144
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.630253
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.635759
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.714791
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.71801
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.610543
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.695634
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.657396
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.655625
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.696343
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.639975
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.983239
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.930804
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.852049
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.561113
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.231377
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.613906
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.712883
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.206446
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.92572
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.348402
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.216943
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.243448
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.170772
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.889166
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.774561
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.111804
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.815673
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.329507
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.000991
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.166178
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.828398
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.894412
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.402673
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.786754
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.717973
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.485901
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.327647
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.271049
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.761783
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.70951
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.441988
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.782296
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.697545
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.085475
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.968727
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.556146
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.240611
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 20.050463
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.627452
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.408375
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.474286
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.569682
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.041259
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.222253
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.964225
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.870441
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.574383
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.865955
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.888981
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.307731
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.574952
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.376284
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.478212
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.982444
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.031672
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.445116
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.548015
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.398402
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.343462
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.874063
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.466456
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.48675
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.074272
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.240583
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.695128
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.188265
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.607481
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.218006
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.885991
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.035472
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.723012
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.287839
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.67082
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.432994
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.516557
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.603452
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.052992
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.819885
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.626313
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.996327
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.890107
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.517563
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.718855
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.961411
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.563214
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.165483
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.290761
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.630471
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.761952
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.881994
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.800154
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.100831
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.37127
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.737939
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.710422
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.950241
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.915167
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.77241
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.786407
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.703916
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.596197
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.646559
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.703942
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.699776
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.653931
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.712557
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.674313
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.703856
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.670178
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.679655
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.077014
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "small",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.806945
+    },
+    {
+      "workload": "search.query",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 171.454285
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 782.791822
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 800.985272
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 82.26953125
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.visible",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "tooltip.launcher.open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 83.514069
+    },
+    {
+      "workload": "tooltip.applet.open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 36.159579
+    },
+    {
+      "workload": "tooltip.sweep.reference",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 36.890785
+    },
+    {
+      "workload": "tooltip.sweep.initial",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 42.537714
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 49.581781
+    },
+    {
+      "workload": "tooltip.sweep.replacement",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "expected_content",
+      "unit": "ms",
+      "status": "ok",
+      "value": 84.430674
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.898336
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 81.390625
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.without_applets",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 47.659898
+    },
+    {
+      "workload": "folder_stack.first_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 47.659898
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 2.02923
+    },
+    {
+      "workload": "folder_stack.repeat_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 2.02923
+    },
+    {
+      "workload": "menu.context",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 39.52338
+    },
+    {
+      "workload": "window.launch",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 237.688265
+    },
+    {
+      "workload": "window.minimize",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.048717
+    },
+    {
+      "workload": "window.restore",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "window_state",
+      "unit": "ms",
+      "status": "ok",
+      "value": 35.988402
+    },
+    {
+      "workload": "window_preview.2_windows",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 434.438582
+    },
+    {
+      "workload": "window_preview.2_windows",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 434.438582
+    },
+    {
+      "workload": "tooltip.rich_applet.open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_first_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.369013
+    },
+    {
+      "workload": "tooltip.reposition",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_moved",
+      "unit": "ms",
+      "status": "ok",
+      "value": 0.572091
+    },
+    {
+      "workload": "applet_stack.first_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.572031
+    },
+    {
+      "workload": "applet_stack.repeat_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 23.510572
+    },
+    {
+      "workload": "applet_stack.prewarm",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_layout",
+      "unit": "ms",
+      "status": "ok",
+      "value": 2.294494
+    },
+    {
+      "workload": "applet_stack.prewarmed_open",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_selectable_entry_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.510995
+    },
+    {
+      "workload": "applet_stack.scroll",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_scrolled_draw",
+      "unit": "ms",
+      "status": "ok",
+      "value": 23.975949
+    },
+    {
+      "workload": "applet_stack.refresh",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_reconcile",
+      "unit": "ms",
+      "status": "ok",
+      "value": 7.884345
+    },
+    {
+      "workload": "window_preview.build",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.403391
+    },
+    {
+      "workload": "window_preview.reopen",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.49343
+    },
+    {
+      "workload": "window_preview.update",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 7.627349
+    },
+    {
+      "workload": "window_preview.fallback",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_cards",
+      "unit": "ms",
+      "status": "ok",
+      "value": 6.191098
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "dock_cpu_per_second",
+      "unit": "ms/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "resident_memory",
+      "unit": "MiB",
+      "status": "ok",
+      "value": 82.8984375
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_changes_per_second",
+      "unit": "changes/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "idle.hidden",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "drawable_damage_per_second",
+      "unit": "events/s",
+      "status": "ok",
+      "value": 0.0
+    },
+    {
+      "workload": "autohide.reveal",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 130.358229
+    },
+    {
+      "workload": "hover.zoom",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 27.940248
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_changes",
+      "unit": "count",
+      "status": "ok",
+      "value": 37
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.072528
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.37189
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.264443
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.596944
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.601217
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 27.474012
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.718456
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.084638
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.259245
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.70692
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 25.499258
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.166613
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.632398
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 28.788326
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.893093
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.263029
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.044801
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.11495
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.163085
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.869141
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.865559
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.674716
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.782008
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.002077
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.760631
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.093572
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.127781
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.774378
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.164702
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.581204
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.343008
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.734616
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.743279
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.65252
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.257591
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.792449
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.522137
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.231329
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.072528
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.37189
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.264443
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.596944
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.601217
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.830468
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.643544
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.718456
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.084638
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.259245
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.70692
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.31283
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.186428
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.166613
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.632398
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.338978
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.449348
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.893093
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.263029
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.044801
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.11495
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.163085
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.869141
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.865559
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.674716
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.782008
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.002077
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.760631
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.093572
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 18.127781
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.774378
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 17.164702
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.581204
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.343008
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.734616
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.743279
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.65252
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.257591
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.792449
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "longest_visible_gap",
+      "unit": "ms",
+      "status": "ok",
+      "value": 28.788326
+    },
+    {
+      "workload": "hover.sweep",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gaps_over_budget",
+      "unit": "count",
+      "status": "ok",
+      "value": 0
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "missed_icon_detections",
+      "unit": "count",
+      "status": "ok",
+      "value": 0
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_tracked_motion",
+      "unit": "ms",
+      "status": "ok",
+      "value": 27.296079
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "longest_gap_while_moving",
+      "unit": "ms",
+      "status": "ok",
+      "value": 51.173829
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "settle_after_input",
+      "unit": "ms",
+      "status": "ok",
+      "value": 44.096752
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.141006
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.751295
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.61864
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.701457
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.739082
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.620298
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.699843
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.596937
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.690181
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.692988
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.650305
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.767386
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.472581
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.780527
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.540391
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.660595
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.678011
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.678244
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.689021
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.625882
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.707212
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.63576
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.705822
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.78177
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.576014
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.662141
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.700815
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.716571
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.609803
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.661247
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.673982
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.749698
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.578133
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.656643
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.663659
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.744271
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.50352
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.848289
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.663993
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.581564
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.661193
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.775863
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.530993
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.672513
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.68176
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.72272
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.61402
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.617329
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.63402
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.680138
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.669215
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.684872
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.677591
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.678584
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.641023
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.663291
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.70437
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.633845
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.69078
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.629831
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.682497
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.619945
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.749012
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.688591
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.608564
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.717497
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.645013
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.719274
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.657154
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.713586
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "input_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 16.565598
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.872395
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.956248
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.882393
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.881415
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.918123
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.922905
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.786798
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.144146
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.870925
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.29035
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.01344
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.35513
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.247672
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.557587
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.479384
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.615666
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.425999
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.605314
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.343651
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.889611
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.654821
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.435923
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.760949
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.244672
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.904051
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.942381
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.064683
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.170287
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.844463
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.214593
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.724893
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.979681
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.946468
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.859541
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.053132
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.037656
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.864208
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.791927
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.974819
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.362192
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.316648
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.285028
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.763067
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.528566
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.38408
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.269643
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.066308
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.094888
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.021971
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.076901
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.215584
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.817271
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.367421
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.340074
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.244581
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 15.642543
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.82293
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.17759
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.179062
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.243931
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.961444
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.751684
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.47375
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.547843
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 19.091991
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.996323
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.546973
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.77321
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.273257
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.572248
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.325302
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.703974
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.014264
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.660381
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.157935
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.216082
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.59854
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.995641
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.854753
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.512587
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.096809
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.39481
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.610091
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.726145
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.361245
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.618106
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.127983
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.312133
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.202236
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.380464
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.13999
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.099654
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.913432
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 9.958468
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.279927
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.508465
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.827204
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.659256
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.4286
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.946883
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.784835
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.867287
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.822527
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.234307
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.301437
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 14.008715
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.558326
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.531807
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 10.694727
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 11.346404
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.580943
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.268674
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.690911
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 12.39588
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.802615
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.712892
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.785109
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.918062
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.760863
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.676929
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.696244
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.737489
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.694194
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.368084
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.680843
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.699847
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.689393
+    },
+    {
+      "workload": "hover.continuous",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "capture_interval",
+      "unit": "ms",
+      "status": "ok",
+      "value": 13.747151
+    },
+    {
+      "workload": "search.query",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 195.613214
+    }
+  ],
+  "motion_traces": [
+    {
+      "profile": "small",
+      "trial": 0,
+      "rate_hz": 60,
+      "input": [
+        [
+          17037169,
+          498,
+          771
+        ],
+        [
+          33561505,
+          500,
+          771
+        ],
+        [
+          50194143,
+          501,
+          771
+        ],
+        [
+          66858721,
+          503,
+          771
+        ],
+        [
+          83557113,
+          505,
+          771
+        ],
+        [
+          100258481,
+          507,
+          771
+        ],
+        [
+          116967739,
+          509,
+          771
+        ],
+        [
+          133631894,
+          510,
+          771
+        ],
+        [
+          150281928,
+          512,
+          771
+        ],
+        [
+          166924720,
+          514,
+          771
+        ],
+        [
+          183584366,
+          516,
+          771
+        ],
+        [
+          200241186,
+          518,
+          771
+        ],
+        [
+          216880284,
+          519,
+          771
+        ],
+        [
+          233608143,
+          521,
+          771
+        ],
+        [
+          250305176,
+          523,
+          771
+        ],
+        [
+          266904305,
+          525,
+          771
+        ],
+        [
+          283568153,
+          526,
+          771
+        ],
+        [
+          300252516,
+          528,
+          771
+        ],
+        [
+          316892532,
+          530,
+          771
+        ],
+        [
+          333550441,
+          532,
+          771
+        ],
+        [
+          350229044,
+          534,
+          771
+        ],
+        [
+          366879509,
+          535,
+          771
+        ],
+        [
+          383572643,
+          537,
+          771
+        ],
+        [
+          400211330,
+          539,
+          771
+        ],
+        [
+          416900495,
+          541,
+          771
+        ],
+        [
+          433532363,
+          543,
+          771
+        ],
+        [
+          450235999,
+          544,
+          771
+        ],
+        [
+          466905809,
+          546,
+          771
+        ],
+        [
+          483618257,
+          548,
+          771
+        ],
+        [
+          500234007,
+          550,
+          771
+        ],
+        [
+          516910742,
+          552,
+          771
+        ],
+        [
+          533576633,
+          553,
+          771
+        ],
+        [
+          550140635,
+          555,
+          771
+        ],
+        [
+          566759560,
+          557,
+          771
+        ],
+        [
+          583447731,
+          559,
+          771
+        ],
+        [
+          600193966,
+          560,
+          771
+        ],
+        [
+          616874980,
+          562,
+          771
+        ],
+        [
+          633568220,
+          564,
+          771
+        ],
+        [
+          650199106,
+          566,
+          771
+        ],
+        [
+          666917495,
+          568,
+          771
+        ],
+        [
+          683599759,
+          569,
+          771
+        ],
+        [
+          700257190,
+          571,
+          771
+        ],
+        [
+          716766509,
+          573,
+          771
+        ],
+        [
+          733493460,
+          575,
+          771
+        ],
+        [
+          750135014,
+          577,
+          771
+        ],
+        [
+          766933702,
+          578,
+          771
+        ],
+        [
+          783572244,
+          580,
+          771
+        ],
+        [
+          800232186,
+          582,
+          771
+        ],
+        [
+          816894448,
+          584,
+          771
+        ],
+        [
+          833565967,
+          586,
+          771
+        ],
+        [
+          850223002,
+          587,
+          771
+        ],
+        [
+          866889128,
+          589,
+          771
+        ],
+        [
+          883564069,
+          591,
+          771
+        ],
+        [
+          900236159,
+          593,
+          771
+        ],
+        [
+          916764043,
+          595,
+          771
+        ],
+        [
+          933564567,
+          596,
+          771
+        ],
+        [
+          950255576,
+          598,
+          771
+        ],
+        [
+          966879720,
+          600,
+          771
+        ],
+        [
+          984016791,
+          602,
+          771
+        ],
+        [
+          1000215550,
+          604,
+          771
+        ],
+        [
+          1016881897,
+          605,
+          771
+        ],
+        [
+          1033575041,
+          607,
+          771
+        ],
+        [
+          1050205294,
+          609,
+          771
+        ],
+        [
+          1067841053,
+          611,
+          771
+        ],
+        [
+          1083555844,
+          612,
+          771
+        ],
+        [
+          1100273854,
+          614,
+          771
+        ],
+        [
+          1116884397,
+          616,
+          771
+        ],
+        [
+          1133580031,
+          618,
+          771
+        ],
+        [
+          1150237427,
+          620,
+          771
+        ],
+        [
+          1166893052,
+          621,
+          771
+        ],
+        [
+          1183589395,
+          623,
+          771
+        ],
+        [
+          1200229370,
+          625,
+          771
+        ]
+      ],
+      "visible_icon_bounds": [
+        [
+          -58934374,
+          [
+            573,
+            29,
+            613,
+            69
+          ]
+        ],
+        [
+          -48951135,
+          [
+            573,
+            29,
+            613,
+            69
+          ]
+        ],
+        [
+          -39020331,
+          [
+            573,
+            29,
+            613,
+            69
+          ]
+        ],
+        [
+          -29168282,
+          [
+            573,
+            29,
+            613,
+            69
+          ]
+        ],
+        [
+          -18607169,
+          [
+            573,
+            29,
+            613,
+            69
+          ]
+        ],
+        [
+          -7375792,
+          [
+            573,
+            29,
+            613,
+            69
+          ]
+        ],
+        [
+          3238114,
+          [
+            573,
+            29,
+            613,
+            69
+          ]
+        ],
+        [
+          14950997,
+          [
+            573,
+            29,
+            613,
+            69
+          ]
+        ],
+        [
+          27157443,
+          [
+            573,
+            29,
+            613,
+            69
+          ]
+        ],
+        [
+          41083163,
+          [
+            573,
+            29,
+            613,
+            69
+          ]
+        ],
+        [
+          55431565,
+          [
+            574,
+            29,
+            614,
+            69
+          ]
+        ],
+        [
+          70648508,
+          [
+            574,
+            29,
+            614,
+            69
+          ]
+        ],
+        [
+          83891956,
+          [
+            574,
+            28,
+            615,
+            69
+          ]
+        ],
+        [
+          96062728,
+          [
+            574,
+            27,
+            616,
+            69
+          ]
+        ],
+        [
+          110951894,
+          [
+            573,
+            26,
+            616,
+            68
+          ]
+        ],
+        [
+          122726455,
+          [
+            573,
+            26,
+            616,
+            68
+          ]
+        ],
+        [
+          136838259,
+          [
+            573,
+            25,
+            617,
+            68
+          ]
+        ],
+        [
+          152653932,
+          [
+            573,
+            24,
+            617,
+            68
+          ]
+        ],
+        [
+          168983439,
+          [
+            572,
+            23,
+            618,
+            68
+          ]
+        ],
+        [
+          185984430,
+          [
+            572,
+            22,
+            618,
+            68
+          ]
+        ],
+        [
+          202150608,
+          [
+            572,
+            21,
+            619,
+            68
+          ]
+        ],
+        [
+          213979006,
+          [
+            571,
+            20,
+            619,
+            68
+          ]
+        ],
+        [
+          227873418,
+          [
+            571,
+            20,
+            619,
+            68
+          ]
+        ],
+        [
+          242276091,
+          [
+            571,
+            20,
+            620,
+            68
+          ]
+        ],
+        [
+          256062845,
+          [
+            570,
+            19,
+            620,
+            68
+          ]
+        ],
+        [
+          269780818,
+          [
+            570,
+            18,
+            620,
+            68
+          ]
+        ],
+        [
+          284266719,
+          [
+            569,
+            17,
+            621,
+            68
+          ]
+        ],
+        [
+          296594366,
+          [
+            569,
+            16,
+            621,
+            68
+          ]
+        ],
+        [
+          310865415,
+          [
+            569,
+            16,
+            621,
+            68
+          ]
+        ],
+        [
+          326627198,
+          [
+            568,
+            16,
+            621,
+            68
+          ]
+        ],
+        [
+          340336708,
+          [
+            568,
+            15,
+            621,
+            68
+          ]
+        ],
+        [
+          355778696,
+          [
+            567,
+            14,
+            621,
+            68
+          ]
+        ],
+        [
+          371560992,
+          [
+            567,
+            13,
+            621,
+            68
+          ]
+        ],
+        [
+          387258537,
+          [
+            566,
+            13,
+            621,
+            68
+          ]
+        ],
+        [
+          402344012,
+          [
+            566,
+            12,
+            621,
+            67
+          ]
+        ],
+        [
+          412312739,
+          [
+            566,
+            12,
+            621,
+            67
+          ]
+        ],
+        [
+          429868885,
+          [
+            565,
+            12,
+            621,
+            67
+          ]
+        ],
+        [
+          445109496,
+          [
+            564,
+            11,
+            621,
+            67
+          ]
+        ],
+        [
+          465159959,
+          [
+            564,
+            11,
+            621,
+            67
+          ]
+        ],
+        [
+          481787411,
+          [
+            563,
+            10,
+            621,
+            67
+          ]
+        ],
+        [
+          497195786,
+          [
+            562,
+            10,
+            620,
+            67
+          ]
+        ],
+        [
+          514670072,
+          [
+            562,
+            9,
+            620,
+            67
+          ]
+        ],
+        [
+          532239754,
+          [
+            561,
+            9,
+            620,
+            67
+          ]
+        ],
+        [
+          544281013,
+          [
+            560,
+            8,
+            619,
+            67
+          ]
+        ],
+        [
+          554503266,
+          [
+            560,
+            8,
+            619,
+            67
+          ]
+        ],
+        [
+          564467491,
+          [
+            560,
+            8,
+            619,
+            67
+          ]
+        ],
+        [
+          574337932,
+          [
+            559,
+            8,
+            618,
+            67
+          ]
+        ],
+        [
+          584912315,
+          [
+            558,
+            8,
+            618,
+            67
+          ]
+        ],
+        [
+          594778270,
+          [
+            558,
+            8,
+            618,
+            67
+          ]
+        ],
+        [
+          605667251,
+          [
+            558,
+            8,
+            618,
+            67
+          ]
+        ],
+        [
+          617974982,
+          [
+            558,
+            8,
+            618,
+            67
+          ]
+        ],
+        [
+          630549934,
+          [
+            557,
+            7,
+            617,
+            67
+          ]
+        ],
+        [
+          643926218,
+          [
+            557,
+            7,
+            617,
+            67
+          ]
+        ],
+        [
+          661404430,
+          [
+            555,
+            7,
+            615,
+            67
+          ]
+        ],
+        [
+          675386874,
+          [
+            555,
+            7,
+            615,
+            67
+          ]
+        ],
+        [
+          687418546,
+          [
+            555,
+            7,
+            615,
+            67
+          ]
+        ],
+        [
+          701863662,
+          [
+            553,
+            6,
+            614,
+            67
+          ]
+        ],
+        [
+          714411677,
+          [
+            553,
+            6,
+            614,
+            67
+          ]
+        ],
+        [
+          724810079,
+          [
+            551,
+            6,
+            612,
+            67
+          ]
+        ],
+        [
+          735153541,
+          [
+            551,
+            6,
+            612,
+            67
+          ]
+        ],
+        [
+          745027604,
+          [
+            551,
+            6,
+            612,
+            67
+          ]
+        ],
+        [
+          755494060,
+          [
+            551,
+            6,
+            612,
+            67
+          ]
+        ],
+        [
+          767980810,
+          [
+            551,
+            6,
+            612,
+            67
+          ]
+        ],
+        [
+          783055082,
+          [
+            549,
+            6,
+            610,
+            67
+          ]
+        ],
+        [
+          798295665,
+          [
+            549,
+            6,
+            609,
+            67
+          ]
+        ],
+        [
+          814990793,
+          [
+            547,
+            6,
+            608,
+            67
+          ]
+        ],
+        [
+          831179058,
+          [
+            546,
+            7,
+            606,
+            67
+          ]
+        ],
+        [
+          847786539,
+          [
+            545,
+            7,
+            605,
+            67
+          ]
+        ],
+        [
+          867004545,
+          [
+            544,
+            7,
+            604,
+            67
+          ]
+        ],
+        [
+          882890536,
+          [
+            543,
+            7,
+            604,
+            67
+          ]
+        ],
+        [
+          896926008,
+          [
+            543,
+            7,
+            603,
+            67
+          ]
+        ],
+        [
+          911649020,
+          [
+            542,
+            8,
+            602,
+            67
+          ]
+        ],
+        [
+          922936859,
+          [
+            541,
+            8,
+            601,
+            67
+          ]
+        ],
+        [
+          936607679,
+          [
+            541,
+            8,
+            601,
+            67
+          ]
+        ],
+        [
+          951040673,
+          [
+            540,
+            8,
+            600,
+            67
+          ]
+        ],
+        [
+          965557230,
+          [
+            540,
+            8,
+            599,
+            67
+          ]
+        ],
+        [
+          981160682,
+          [
+            540,
+            9,
+            598,
+            67
+          ]
+        ],
+        [
+          997213674,
+          [
+            539,
+            9,
+            597,
+            67
+          ]
+        ],
+        [
+          1011033559,
+          [
+            538,
+            10,
+            596,
+            67
+          ]
+        ],
+        [
+          1026659872,
+          [
+            538,
+            10,
+            595,
+            67
+          ]
+        ],
+        [
+          1038656199,
+          [
+            538,
+            10,
+            595,
+            67
+          ]
+        ],
+        [
+          1052546306,
+          [
+            538,
+            10,
+            595,
+            67
+          ]
+        ],
+        [
+          1069063869,
+          [
+            537,
+            11,
+            594,
+            67
+          ]
+        ],
+        [
+          1081782724,
+          [
+            537,
+            12,
+            593,
+            67
+          ]
+        ],
+        [
+          1094744135,
+          [
+            537,
+            12,
+            592,
+            67
+          ]
+        ],
+        [
+          1112307349,
+          [
+            536,
+            13,
+            591,
+            67
+          ]
+        ],
+        [
+          1129472832,
+          [
+            536,
+            13,
+            591,
+            68
+          ]
+        ],
+        [
+          1146763593,
+          [
+            536,
+            14,
+            590,
+            68
+          ]
+        ],
+        [
+          1161394064,
+          [
+            535,
+            15,
+            589,
+            68
+          ]
+        ],
+        [
+          1179156016,
+          [
+            535,
+            16,
+            588,
+            68
+          ]
+        ],
+        [
+          1198038010,
+          [
+            535,
+            16,
+            587,
+            68
+          ]
+        ],
+        [
+          1216838164,
+          [
+            535,
+            17,
+            586,
+            68
+          ]
+        ],
+        [
+          1234938995,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1250310265,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1263048204,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1274758626,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1286708867,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1299624034,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1313396444,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1327182851,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1340886767,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1354482964,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1368129523,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1381833465,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1395533241,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1409187172,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1422899729,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1436574042,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1450277898,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1463948076,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1477627731,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1489704745,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ],
+        [
+          1501511690,
+          [
+            535,
+            18,
+            585,
+            68
+          ]
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 0,
+      "rate_hz": 60,
+      "input": [
+        [
+          17335980,
+          198,
+          771
+        ],
+        [
+          33476986,
+          199,
+          771
+        ],
+        [
+          50228281,
+          201,
+          771
+        ],
+        [
+          66846921,
+          203,
+          771
+        ],
+        [
+          83548378,
+          204,
+          771
+        ],
+        [
+          100287460,
+          206,
+          771
+        ],
+        [
+          116907758,
+          208,
+          771
+        ],
+        [
+          133607601,
+          209,
+          771
+        ],
+        [
+          150204538,
+          211,
+          771
+        ],
+        [
+          166894719,
+          213,
+          771
+        ],
+        [
+          183587707,
+          214,
+          771
+        ],
+        [
+          200238012,
+          216,
+          771
+        ],
+        [
+          217005398,
+          218,
+          771
+        ],
+        [
+          233477979,
+          219,
+          771
+        ],
+        [
+          250258506,
+          221,
+          771
+        ],
+        [
+          266798897,
+          223,
+          771
+        ],
+        [
+          283459492,
+          224,
+          771
+        ],
+        [
+          300137503,
+          226,
+          771
+        ],
+        [
+          316815747,
+          228,
+          771
+        ],
+        [
+          333504768,
+          229,
+          771
+        ],
+        [
+          350130650,
+          231,
+          771
+        ],
+        [
+          366837862,
+          233,
+          771
+        ],
+        [
+          383473622,
+          234,
+          771
+        ],
+        [
+          400179444,
+          236,
+          771
+        ],
+        [
+          416961214,
+          238,
+          771
+        ],
+        [
+          433537228,
+          239,
+          771
+        ],
+        [
+          450199369,
+          241,
+          771
+        ],
+        [
+          466900184,
+          243,
+          771
+        ],
+        [
+          483616755,
+          244,
+          771
+        ],
+        [
+          500226558,
+          246,
+          771
+        ],
+        [
+          516887805,
+          248,
+          771
+        ],
+        [
+          533561787,
+          249,
+          771
+        ],
+        [
+          550311485,
+          251,
+          771
+        ],
+        [
+          566889618,
+          253,
+          771
+        ],
+        [
+          583546261,
+          254,
+          771
+        ],
+        [
+          600209920,
+          256,
+          771
+        ],
+        [
+          616954191,
+          258,
+          771
+        ],
+        [
+          633457711,
+          259,
+          771
+        ],
+        [
+          650306000,
+          261,
+          771
+        ],
+        [
+          666969993,
+          263,
+          771
+        ],
+        [
+          683551557,
+          264,
+          771
+        ],
+        [
+          700212750,
+          266,
+          771
+        ],
+        [
+          716988613,
+          268,
+          771
+        ],
+        [
+          733519606,
+          269,
+          771
+        ],
+        [
+          750192119,
+          271,
+          771
+        ],
+        [
+          766873879,
+          273,
+          771
+        ],
+        [
+          783596599,
+          274,
+          771
+        ],
+        [
+          800210619,
+          276,
+          771
+        ],
+        [
+          816827948,
+          278,
+          771
+        ],
+        [
+          833461968,
+          279,
+          771
+        ],
+        [
+          850142106,
+          281,
+          771
+        ],
+        [
+          866811321,
+          283,
+          771
+        ],
+        [
+          883496193,
+          284,
+          771
+        ],
+        [
+          900173784,
+          286,
+          771
+        ],
+        [
+          916852368,
+          288,
+          771
+        ],
+        [
+          933493391,
+          289,
+          771
+        ],
+        [
+          950156682,
+          291,
+          771
+        ],
+        [
+          966861052,
+          293,
+          771
+        ],
+        [
+          983494897,
+          294,
+          771
+        ],
+        [
+          1000185677,
+          296,
+          771
+        ],
+        [
+          1016815508,
+          298,
+          771
+        ],
+        [
+          1033498005,
+          299,
+          771
+        ],
+        [
+          1050117950,
+          301,
+          771
+        ],
+        [
+          1066866962,
+          303,
+          771
+        ],
+        [
+          1083555553,
+          304,
+          771
+        ],
+        [
+          1100164117,
+          306,
+          771
+        ],
+        [
+          1116881614,
+          308,
+          771
+        ],
+        [
+          1133526627,
+          309,
+          771
+        ],
+        [
+          1150245901,
+          311,
+          771
+        ],
+        [
+          1166903055,
+          313,
+          771
+        ],
+        [
+          1183616641,
+          314,
+          771
+        ],
+        [
+          1200182239,
+          316,
+          771
+        ]
+      ],
+      "visible_icon_bounds": [
+        [
+          -58893639,
+          [
+            273,
+            29,
+            313,
+            69
+          ]
+        ],
+        [
+          -49021244,
+          [
+            273,
+            29,
+            313,
+            69
+          ]
+        ],
+        [
+          -39064996,
+          [
+            273,
+            29,
+            313,
+            69
+          ]
+        ],
+        [
+          -29182603,
+          [
+            273,
+            29,
+            313,
+            69
+          ]
+        ],
+        [
+          -19301188,
+          [
+            273,
+            29,
+            313,
+            69
+          ]
+        ],
+        [
+          -9383065,
+          [
+            273,
+            29,
+            313,
+            69
+          ]
+        ],
+        [
+          539840,
+          [
+            273,
+            29,
+            313,
+            69
+          ]
+        ],
+        [
+          11326638,
+          [
+            273,
+            29,
+            313,
+            69
+          ]
+        ],
+        [
+          23470784,
+          [
+            273,
+            29,
+            313,
+            69
+          ]
+        ],
+        [
+          34341709,
+          [
+            273,
+            29,
+            313,
+            69
+          ]
+        ],
+        [
+          44632059,
+          [
+            274,
+            29,
+            314,
+            69
+          ]
+        ],
+        [
+          54645499,
+          [
+            274,
+            29,
+            314,
+            69
+          ]
+        ],
+        [
+          67000629,
+          [
+            274,
+            29,
+            314,
+            69
+          ]
+        ],
+        [
+          80248301,
+          [
+            274,
+            29,
+            314,
+            69
+          ]
+        ],
+        [
+          95805888,
+          [
+            274,
+            28,
+            315,
+            69
+          ]
+        ],
+        [
+          107285272,
+          [
+            274,
+            28,
+            315,
+            69
+          ]
+        ],
+        [
+          118900938,
+          [
+            274,
+            28,
+            315,
+            69
+          ]
+        ],
+        [
+          134326937,
+          [
+            274,
+            26,
+            316,
+            68
+          ]
+        ],
+        [
+          144932251,
+          [
+            274,
+            26,
+            316,
+            68
+          ]
+        ],
+        [
+          156275902,
+          [
+            274,
+            26,
+            316,
+            68
+          ]
+        ],
+        [
+          170165513,
+          [
+            273,
+            25,
+            317,
+            68
+          ]
+        ],
+        [
+          183820334,
+          [
+            273,
+            25,
+            317,
+            68
+          ]
+        ],
+        [
+          197256257,
+          [
+            273,
+            25,
+            317,
+            68
+          ]
+        ],
+        [
+          211017206,
+          [
+            272,
+            22,
+            318,
+            68
+          ]
+        ],
+        [
+          225261878,
+          [
+            272,
+            22,
+            318,
+            68
+          ]
+        ],
+        [
+          237165929,
+          [
+            271,
+            20,
+            319,
+            68
+          ]
+        ],
+        [
+          249108310,
+          [
+            271,
+            20,
+            319,
+            68
+          ]
+        ],
+        [
+          261172993,
+          [
+            271,
+            20,
+            319,
+            68
+          ]
+        ],
+        [
+          271343280,
+          [
+            270,
+            19,
+            320,
+            68
+          ]
+        ],
+        [
+          281187743,
+          [
+            270,
+            19,
+            320,
+            68
+          ]
+        ],
+        [
+          291402336,
+          [
+            270,
+            19,
+            320,
+            68
+          ]
+        ],
+        [
+          302127229,
+          [
+            270,
+            17,
+            320,
+            68
+          ]
+        ],
+        [
+          313106910,
+          [
+            270,
+            17,
+            320,
+            68
+          ]
+        ],
+        [
+          324053378,
+          [
+            270,
+            17,
+            320,
+            68
+          ]
+        ],
+        [
+          333912919,
+          [
+            268,
+            16,
+            321,
+            68
+          ]
+        ],
+        [
+          343966051,
+          [
+            268,
+            16,
+            321,
+            68
+          ]
+        ],
+        [
+          354003707,
+          [
+            268,
+            16,
+            321,
+            68
+          ]
+        ],
+        [
+          363867915,
+          [
+            268,
+            14,
+            321,
+            68
+          ]
+        ],
+        [
+          373659842,
+          [
+            268,
+            14,
+            321,
+            68
+          ]
+        ],
+        [
+          383634661,
+          [
+            268,
+            14,
+            321,
+            68
+          ]
+        ],
+        [
+          395996853,
+          [
+            268,
+            14,
+            321,
+            68
+          ]
+        ],
+        [
+          409313501,
+          [
+            267,
+            13,
+            321,
+            68
+          ]
+        ],
+        [
+          421598529,
+          [
+            267,
+            13,
+            321,
+            68
+          ]
+        ],
+        [
+          434361596,
+          [
+            265,
+            12,
+            321,
+            67
+          ]
+        ],
+        [
+          447890162,
+          [
+            265,
+            12,
+            321,
+            67
+          ]
+        ],
+        [
+          461274242,
+          [
+            265,
+            12,
+            321,
+            67
+          ]
+        ],
+        [
+          475543885,
+          [
+            264,
+            11,
+            321,
+            67
+          ]
+        ],
+        [
+          488610193,
+          [
+            264,
+            11,
+            321,
+            67
+          ]
+        ],
+        [
+          501705081,
+          [
+            264,
+            11,
+            321,
+            67
+          ]
+        ],
+        [
+          514727052,
+          [
+            263,
+            10,
+            321,
+            67
+          ]
+        ],
+        [
+          527803953,
+          [
+            263,
+            10,
+            321,
+            67
+          ]
+        ],
+        [
+          542019537,
+          [
+            262,
+            9,
+            320,
+            67
+          ]
+        ],
+        [
+          555836808,
+          [
+            262,
+            9,
+            320,
+            67
+          ]
+        ],
+        [
+          569204229,
+          [
+            262,
+            9,
+            320,
+            67
+          ]
+        ],
+        [
+          583544303,
+          [
+            261,
+            9,
+            319,
+            67
+          ]
+        ],
+        [
+          596788884,
+          [
+            261,
+            9,
+            319,
+            67
+          ]
+        ],
+        [
+          612431427,
+          [
+            259,
+            8,
+            319,
+            67
+          ]
+        ],
+        [
+          626254357,
+          [
+            259,
+            8,
+            319,
+            67
+          ]
+        ],
+        [
+          640431947,
+          [
+            258,
+            7,
+            317,
+            67
+          ]
+        ],
+        [
+          654611009,
+          [
+            258,
+            7,
+            318,
+            67
+          ]
+        ],
+        [
+          668854940,
+          [
+            258,
+            7,
+            318,
+            67
+          ]
+        ],
+        [
+          683816384,
+          [
+            256,
+            7,
+            317,
+            67
+          ]
+        ],
+        [
+          696568068,
+          [
+            256,
+            7,
+            317,
+            67
+          ]
+        ],
+        [
+          708041818,
+          [
+            255,
+            7,
+            315,
+            67
+          ]
+        ],
+        [
+          719589661,
+          [
+            255,
+            7,
+            315,
+            67
+          ]
+        ],
+        [
+          738681652,
+          [
+            253,
+            6,
+            314,
+            67
+          ]
+        ],
+        [
+          750677975,
+          [
+            253,
+            6,
+            314,
+            67
+          ]
+        ],
+        [
+          763224948,
+          [
+            253,
+            6,
+            314,
+            67
+          ]
+        ],
+        [
+          775998158,
+          [
+            251,
+            6,
+            312,
+            67
+          ]
+        ],
+        [
+          788271415,
+          [
+            251,
+            6,
+            312,
+            67
+          ]
+        ],
+        [
+          800843663,
+          [
+            251,
+            6,
+            312,
+            67
+          ]
+        ],
+        [
+          814168965,
+          [
+            250,
+            6,
+            311,
+            67
+          ]
+        ],
+        [
+          824872939,
+          [
+            250,
+            6,
+            311,
+            67
+          ]
+        ],
+        [
+          836887203,
+          [
+            250,
+            6,
+            311,
+            67
+          ]
+        ],
+        [
+          847547584,
+          [
+            250,
+            6,
+            311,
+            67
+          ]
+        ],
+        [
+          857705519,
+          [
+            248,
+            6,
+            309,
+            67
+          ]
+        ],
+        [
+          867921601,
+          [
+            248,
+            6,
+            309,
+            67
+          ]
+        ],
+        [
+          880520141,
+          [
+            246,
+            7,
+            307,
+            67
+          ]
+        ],
+        [
+          891515782,
+          [
+            246,
+            7,
+            306,
+            67
+          ]
+        ],
+        [
+          902370535,
+          [
+            245,
+            7,
+            305,
+            67
+          ]
+        ],
+        [
+          913883122,
+          [
+            244,
+            7,
+            304,
+            67
+          ]
+        ],
+        [
+          924979931,
+          [
+            244,
+            7,
+            304,
+            67
+          ]
+        ],
+        [
+          937374741,
+          [
+            244,
+            7,
+            304,
+            67
+          ]
+        ],
+        [
+          948984832,
+          [
+            243,
+            7,
+            303,
+            67
+          ]
+        ],
+        [
+          959710977,
+          [
+            243,
+            7,
+            303,
+            67
+          ]
+        ],
+        [
+          971072222,
+          [
+            242,
+            8,
+            302,
+            67
+          ]
+        ],
+        [
+          983690328,
+          [
+            241,
+            8,
+            301,
+            67
+          ]
+        ],
+        [
+          995818311,
+          [
+            241,
+            8,
+            301,
+            67
+          ]
+        ],
+        [
+          1008130444,
+          [
+            241,
+            8,
+            300,
+            67
+          ]
+        ],
+        [
+          1019332680,
+          [
+            240,
+            8,
+            299,
+            67
+          ]
+        ],
+        [
+          1029713144,
+          [
+            240,
+            9,
+            298,
+            67
+          ]
+        ],
+        [
+          1039853134,
+          [
+            240,
+            9,
+            298,
+            67
+          ]
+        ],
+        [
+          1049952788,
+          [
+            240,
+            9,
+            298,
+            67
+          ]
+        ],
+        [
+          1059866220,
+          [
+            240,
+            9,
+            298,
+            67
+          ]
+        ],
+        [
+          1069824688,
+          [
+            239,
+            9,
+            297,
+            67
+          ]
+        ],
+        [
+          1080104615,
+          [
+            239,
+            9,
+            297,
+            67
+          ]
+        ],
+        [
+          1090613080,
+          [
+            239,
+            9,
+            297,
+            67
+          ]
+        ],
+        [
+          1101440284,
+          [
+            238,
+            10,
+            295,
+            67
+          ]
+        ],
+        [
+          1112099540,
+          [
+            238,
+            10,
+            295,
+            67
+          ]
+        ],
+        [
+          1122528140,
+          [
+            238,
+            10,
+            295,
+            67
+          ]
+        ],
+        [
+          1134475023,
+          [
+            237,
+            11,
+            293,
+            67
+          ]
+        ],
+        [
+          1145259858,
+          [
+            237,
+            11,
+            293,
+            67
+          ]
+        ],
+        [
+          1156127145,
+          [
+            237,
+            11,
+            293,
+            67
+          ]
+        ],
+        [
+          1168949672,
+          [
+            237,
+            12,
+            292,
+            67
+          ]
+        ],
+        [
+          1181183979,
+          [
+            237,
+            12,
+            292,
+            67
+          ]
+        ],
+        [
+          1193485416,
+          [
+            237,
+            12,
+            292,
+            67
+          ]
+        ],
+        [
+          1207494131,
+          [
+            236,
+            13,
+            291,
+            68
+          ]
+        ],
+        [
+          1221052457,
+          [
+            236,
+            13,
+            291,
+            68
+          ]
+        ],
+        [
+          1233584264,
+          [
+            236,
+            13,
+            291,
+            68
+          ]
+        ],
+        [
+          1244278991,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1255625395,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1268206338,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1281475012,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1295165923,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1307561803,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1321364418,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1335077310,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1348862419,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1362780481,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1376541344,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1390218273,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1403914517,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1417652006,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1431346200,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1444714284,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1458395127,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1472094974,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1485784367,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ],
+        [
+          1499531518,
+          [
+            236,
+            14,
+            290,
+            68
+          ]
+        ]
+      ]
+    }
+  ]
+}

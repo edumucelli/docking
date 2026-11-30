@@ -11,6 +11,7 @@ and behavior checks.
 - [Startup cycle 2 on both X11 reference hosts](startup-cycle-2/README.md)
 - [Startup and dock-model construction on both X11 reference hosts](startup-model-cycle/README.md)
 - [Global Search typing latency and GTK result row reuse](search-latency-cycle/README.md)
+- [Third-host replications on Ubuntu 26.04](search-latency-cycle/third-host/README.md)
 - [Native window preview latency on both X11 reference hosts](native-preview-cycle/README.md)
 - [Continuous hover on both X11 reference hosts](continuous-hover-cycle/README.md)
 - [First hover motion with coalesced redraws](hover-coalescing-cycle/README.md)

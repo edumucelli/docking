@@ -20,3 +20,10 @@ input path differ from the X11 workloads.
 [Raw baseline](secondary/baseline/native.json) ·
 [Raw repeat](secondary/repeat/native.json) ·
 [Comparison](secondary/comparison.md)
+
+## Third host replication
+
+Two repetitions on Ubuntu 26.04 used the same pinned Docking and harness
+revisions with native headless Sway 1.11. Median first pixels were 702.95 and
+698.21 ms. Median first observed hover motion was 50.41 and 51.57 ms.
+[Third-host Wayland observations](../search-latency-cycle/third-host/wayland/README.md)

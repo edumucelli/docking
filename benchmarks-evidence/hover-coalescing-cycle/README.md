@@ -145,3 +145,11 @@ smoothness and draw work remain within the observed controls.
   [draw pairs](draw-candidate/secondary/experiment.json).
 - Instrumented [primary controls](draw-control/primary/experiment.json)
   and [secondary controls](draw-control/secondary/experiment.json).
+
+## Third host replication
+
+The third host reproduced an earlier first visible response in all eight
+candidate pairs. Its median gain of 12.58 ms exceeded that host's 9.91 ms
+control spread and fell below the original 16.7 ms practical target.
+The draw-work and continuous-motion guards stayed within their controls.
+[Third-host hover and draw comparisons](../search-latency-cycle/third-host/hover-coalescing/README.md)

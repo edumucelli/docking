@@ -122,3 +122,11 @@ its source run finishes.
 
 Calculate the paired usable-dock metric with [summarize.py](summarize.py)
 and the detailed stage timings with [profile-summary.py](profile-summary.py).
+
+## Third host replication
+
+The third host ran the same startup controls and diagnostic revisions in
+private X11 sessions. The median time to a usable dock was 1,223.59 ms and
+the largest same-revision difference was 20.93 ms. The detailed model
+constructor took 168.74 ms from source and 139.28 ms with precompiled
+bytecode. [Third-host startup controls and diagnostics](../search-latency-cycle/third-host/startup-model/README.md)

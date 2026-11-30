@@ -1,0 +1,20 @@
+{
+  "host": "third",
+  "topic": "search",
+  "suite": "native",
+  "quick": false,
+  "idle_seconds": null,
+  "harness_commit": "c6085f6580af31924707ced9b350492a1726a24f",
+  "baseline": "c6085f6580af31924707ced9b350492a1726a24f",
+  "candidate": "c045e7fd91666e407454858de58329c46a7613c3",
+  "run_order": [
+    [
+      "baseline",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "baseline"
+    ]
+  ]
+}
