@@ -121,3 +121,15 @@ shared master concurrency group. Both jobs passed on attempt two.
 [Push CI](https://github.com/edumucelli/docking/actions/runs/46445699156) ·
 [Native visuals](https://github.com/edumucelli/docking/actions/runs/46445699061/attempts/2) ·
 [Security](https://github.com/edumucelli/docking/actions/runs/46445699065)
+
+The Wayland preview commit `92df2017` passed push CI, native desktop visuals,
+and Security on their first attempts. Its exact-merge Sway smoke rendered
+real thumbnails for both one- and four-window fixtures. The pre-merge Windows
+11 input job needed one retry after MSYS2's package-cache command exited with
+status 127 before Docking started. The retry passed on the same PR head.
+[Wayland preview experiment](../async-window-preview-cycle/README.md) ·
+[PR #605](https://github.com/edumucelli/docking/pull/605) ·
+[Push CI](https://github.com/edumucelli/docking/actions/runs/46507349933) ·
+[Native visuals](https://github.com/edumucelli/docking/actions/runs/46507349705) ·
+[Security](https://github.com/edumucelli/docking/actions/runs/46507349782) ·
+[Passing PR Windows retry](https://github.com/edumucelli/docking/actions/runs/46498719264/job/142153903955)

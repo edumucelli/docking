@@ -113,3 +113,14 @@ with `phoc/probe-version.patch` applied on top. Build target `phoc` from the
 unmodified Dockerfile and set `DOCKING_PHOC_PRIVATE_PREVIEWS=1` only in the
 isolated Phoc lab. Run `native_services.sh phoc preview-latency` with
 `LAB_PREVIEW_WINDOWS` set to `1` or `4` and `LAB_PREVIEW_TRIALS=3`.
+
+## Merged verification
+
+PR #605 merged as `92df2017061245ee52c56105ba280ab9914b023a`. The merge tree
+matches the final tested PR head, and its Docking runtime matches the measured
+candidate. On the primary host, a fresh Sway smoke run rendered real pixels for
+one and four windows at 36.2 and 73.4 ms respectively. The smoke used one trial
+per count. The paired results above remain the performance estimate.
+[Merged PR #605](https://github.com/edumucelli/docking/pull/605) ·
+[Exact-merge smoke data](sway/merged-smoke) ·
+[Push workflow verification](../production/README.md#ci-on-merged-commits)

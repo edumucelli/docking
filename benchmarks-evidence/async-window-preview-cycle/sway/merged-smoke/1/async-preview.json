@@ -1,0 +1,32 @@
+{
+  "backend": "sway",
+  "preview_service": "WaylandPreviewService",
+  "trials": [
+    {
+      "trial": 0,
+      "windows": 1,
+      "ready_ns": [
+        27074296
+      ],
+      "installed_ns": [
+        27568793
+      ],
+      "drawn_ns": [
+        28494587
+      ],
+      "visible_ns": [
+        36155409
+      ],
+      "all_visible_ns": 36155409,
+      "frame_samples_ns": [
+        -27679689,
+        -11958237,
+        3788829,
+        36155409
+      ],
+      "requests": 3,
+      "hold_cpu_ns": 93012749,
+      "hold_elapsed_ns": 2207081029
+    }
+  ]
+}

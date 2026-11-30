@@ -1,0 +1,7 @@
+{
+  "docking_revision": "92df2017061245ee52c56105ba280ab9914b023a",
+  "probe_revision": "e6b3b4e71f6dead930376dea067566088939007d",
+  "compositor": "Sway 1.12",
+  "host": "primary",
+  "purpose": "exact merged-tree native smoke"
+}
