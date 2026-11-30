@@ -22,6 +22,9 @@ if [ -n "${1:-}" ]; then
     . /etc/os-release
     test "$ID" = linuxmint
     test "$VERSION_CODENAME" = "$1"
+    # Cinnamon reads keyboard layout settings from the system bus on startup.
+    install -d /run/dbus
+    dbus-daemon --system --fork --nopidfile
     desktops=(cinnamon marco xfwm4)
 fi
 sh "$checks/../install.sh" --configure
