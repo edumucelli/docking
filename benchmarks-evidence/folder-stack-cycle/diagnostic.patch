@@ -1,0 +1,200 @@
+diff --git a/tools/benchmarks/folder_stack_trace.py b/tools/benchmarks/folder_stack_trace.py
+new file mode 100644
+index 00000000..972b0370
+--- /dev/null
++++ b/tools/benchmarks/folder_stack_trace.py
+@@ -0,0 +1,103 @@
++"""Instrument folder stack phases inside the isolated benchmark Docking process."""
++
++import atexit
++import json
++import os
++import time
++from functools import wraps
++from pathlib import Path
++
++from docking.platform.targets import TargetService
++from docking.ui.folder.browser import FolderBrowser
++from docking.ui.folder.stack import FolderStackController
++from docking.ui.stack import StackPopupController
++
++path = Path(os.environ["DOCKING_FOLDER_STACK_TRACE"])
++openings = []
++active = None
++in_show = False
++prewarm_ns = 0
++prewarm_calls = 0
++clock = time.perf_counter_ns
++
++
++def time_method(cls, name, key):
++    method = getattr(cls, name)
++
++    @wraps(method)
++    def timed(*args, **kwargs):
++        if not in_show:
++            return method(*args, **kwargs)
++        start = clock()
++        result = method(*args, **kwargs)
++        stats = active["phases"].setdefault(key, {"ns": 0, "calls": 0})
++        stats["ns"] += clock() - start
++        stats["calls"] += 1
++        return result
++
++    setattr(cls, name, timed)
++
++
++for cls, method, label in (
++    (FolderBrowser, "_read_directory", "enumerate"),
++    (FolderBrowser, "list_directory", "list_and_prepare"),
++    (TargetService, "resolve_file_icon", "resolve_icons"),
++    (FolderStackController, "_stack_content_for_item", "content"),
++    (StackPopupController, "_stack_layout", "layout"),
++    (StackPopupController, "_compute_stack_layout", "compute_layout"),
++    (StackPopupController, "_build_stack_content", "build"),
++    (StackPopupController, "_position_stack_window", "position"),
++):
++    time_method(cls, method, label)
++
++original_show = FolderStackController.show
++original_draw = StackPopupController._on_stack_draw
++original_prewarm = FolderStackController._drain_folder_stack_prewarm
++
++
++def show(self, **kwargs):
++    global active, in_show
++    active = {"started_ns": clock(), "phases": {}}
++    openings.append(active)
++    in_show = True
++    try:
++        return original_show(self, **kwargs)
++    finally:
++        active["show_ns"] = clock() - active["started_ns"]
++        in_show = False
++
++
++def draw(self, widget, cr):
++    result = original_draw(self, widget, cr)
++    if active is not None and "first_draw_ns" not in active:
++        active["first_draw_ns"] = clock() - active["started_ns"]
++    return result
++
++
++def prewarm(self):
++    global prewarm_ns, prewarm_calls
++    start = clock()
++    result = original_prewarm(self)
++    prewarm_ns += clock() - start
++    prewarm_calls += 1
++    return result
++
++
++def save():
++    path.write_text(
++        json.dumps(
++            {
++                "openings": openings,
++                "prewarm_ns": prewarm_ns,
++                "prewarm_calls": prewarm_calls,
++            }
++        )
++    )
++
++
++FolderStackController.show = show
++StackPopupController._on_stack_draw = draw
++FolderStackController._drain_folder_stack_prewarm = prewarm
++if os.environ.get("DOCKING_BENCH_STACK_COLD") == "1":
++    FolderStackController.schedule_prewarm = lambda self, item: None
++atexit.register(save)
+diff --git a/tools/benchmarks/native.py b/tools/benchmarks/native.py
+index 544d6e26..7729adae 100644
+--- a/tools/benchmarks/native.py
++++ b/tools/benchmarks/native.py
+@@ -172,12 +172,19 @@ class Desktop:
+     ) -> Generator[tuple[Any, int, int]]:
+         config = x11.dock_config(overrides)
+         x11.write_dock_config(self.env, config)
++        profile = Path(__file__).with_name("folder_stack_trace.py")
++        setup = (
++            f"runpy.run_path({str(profile)!r}); "
++            if "DOCKING_FOLDER_STACK_TRACE" in self.env
++            else ""
++        )
+         command = [
+             sys.executable,
+             "-c",
+             (
+                 "import runpy, sys; sys.path.insert(0, sys.argv.pop(1)); "
+-                "runpy.run_module('docking.launcher', run_name='__main__')"
++                + setup
++                + "runpy.run_module('docking.launcher', run_name='__main__')"
+             ),
+             str(self.target),
+         ]
+@@ -584,6 +591,36 @@ class Desktop:
+                 "Folder stack did not close on moving to another dock item",
+             )
+ 
++    def record_folder_trace(self, trace: Path) -> None:
++        payload = json.loads(trace.read_text())
++        first, repeat = payload["openings"]
++        for label, opening in (("first_open", first), ("repeat_open", repeat)):
++            workload = f"folder_stack.{label}"
++            for phase in (
++                "enumerate",
++                "list_and_prepare",
++                "resolve_icons",
++                "content",
++                "layout",
++                "compute_layout",
++                "build",
++                "position",
++            ):
++                sample = opening["phases"].get(phase, {"ns": 0, "calls": 0})
++                self.record(workload, f"stage_{phase}", "ms", sample["ns"] / 1e6)
++                self.record(workload, f"calls_{phase}", "count", sample["calls"])
++            self.record(workload, "gtk_show_returned", "ms", opening["show_ns"] / 1e6)
++            self.record(
++                workload, "gtk_first_draw", "ms", opening["first_draw_ns"] / 1e6
++            )
++        self.record(
++            "folder_stack.prewarm", "stage_prewarm", "ms", payload["prewarm_ns"] / 1e6
++        )
++        self.record(
++            "folder_stack.prewarm", "calls_prewarm", "count", payload["prewarm_calls"]
++        )
++        trace.unlink()
++
+     def seed(self, busy: bool) -> tuple[list[str], Path]:
+         import cairo
+ 
+@@ -619,7 +656,8 @@ class Desktop:
+             context.paint()
+             image = folder / "thumbnail-000.png"
+             surface.write_to_png(str(image))
+-            for index in range(1, 32 if busy else 4):
++            folder_entries = int(os.environ.get("DOCKING_BENCH_STACK_FILES", "32"))
++            for index in range(1, folder_entries if busy else 4):
+                 shutil.copyfile(image, folder / f"thumbnail-{index:03d}.png")
+         pinned = [
+             "bsd-alpha.desktop",
+@@ -639,6 +677,9 @@ class Desktop:
+         startup = topic in {"all", "startup"}
+         idle = topic in {"all", "idle"}
+         popups = topic in {"all", "popups"}
++        trace = self.scratch / "folder-stack-phases.json"
++        if topic == "folder-stacks":
++            self.env["DOCKING_FOLDER_STACK_TRACE"] = str(trace)
+         hover = topic in {"all", "hover"}
+         search = topic in {"all", "search", "startup"}
+         for busy in (False, True):
+@@ -692,6 +733,8 @@ class Desktop:
+                         self.folder_stack(folder.as_uri())
+                         if popups:
+                             self.windows(2 if busy else 1)
++                    if topic == "folder-stacks":
++                        self.record_folder_trace(trace)
+                 if popups:
+                     widgets.tooltip(self)
+                     widgets.stacks(self, folder)

@@ -1,0 +1,12 @@
+{
+  "docking_commit": "92df2017061245ee52c56105ba280ab9914b023a",
+  "harness_commit": "277b74e169dcafd244471673aee48d05c919863f",
+  "host": "primary",
+  "suite": "native",
+  "topic": "folder-stacks",
+  "quick": false,
+  "native_trials": 3,
+  "architecture": "x86_64",
+  "os": "Linux-6.12.116+deb13-amd64-x86_64-with-glibc2.41",
+  "python": "3.13.5"
+}

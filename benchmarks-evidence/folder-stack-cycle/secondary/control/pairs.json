@@ -1,0 +1,250 @@
+[
+  {
+    "metric": [
+      "native",
+      "folder_stack.first_open",
+      "busy",
+      "first_visible_change",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 46.461135,
+        "candidate": 39.07669,
+        "delta": -7.3844449999999995
+      },
+      {
+        "baseline": 42.646798,
+        "candidate": 45.2835,
+        "delta": 2.6367019999999997
+      },
+      {
+        "baseline": 46.491067,
+        "candidate": 41.652123,
+        "delta": -4.838943999999998
+      },
+      {
+        "baseline": 38.363876,
+        "candidate": 42.59641,
+        "delta": 4.232534000000001
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "folder_stack.first_open",
+      "busy",
+      "visible_thumbnail",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 112.287189,
+        "candidate": 105.724614,
+        "delta": -6.562574999999995
+      },
+      {
+        "baseline": 98.589082,
+        "candidate": 113.8848,
+        "delta": 15.295717999999994
+      },
+      {
+        "baseline": 130.080853,
+        "candidate": 107.505272,
+        "delta": -22.575580999999985
+      },
+      {
+        "baseline": 110.448891,
+        "candidate": 113.718864,
+        "delta": 3.269972999999993
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "folder_stack.first_open",
+      "small",
+      "first_visible_change",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 43.994035,
+        "candidate": 49.433566,
+        "delta": 5.439531000000002
+      },
+      {
+        "baseline": 44.746468,
+        "candidate": 46.856671,
+        "delta": 2.1102029999999985
+      },
+      {
+        "baseline": 47.002515,
+        "candidate": 40.028694,
+        "delta": -6.973821000000001
+      },
+      {
+        "baseline": 44.521882,
+        "candidate": 37.215637,
+        "delta": -7.306244999999997
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "folder_stack.first_open",
+      "small",
+      "visible_thumbnail",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 109.369686,
+        "candidate": 105.821133,
+        "delta": -3.5485529999999983
+      },
+      {
+        "baseline": 105.928476,
+        "candidate": 118.323197,
+        "delta": 12.39472099999999
+      },
+      {
+        "baseline": 107.745657,
+        "candidate": 111.623456,
+        "delta": 3.87779900000001
+      },
+      {
+        "baseline": 97.410529,
+        "candidate": 104.956911,
+        "delta": 7.546382000000008
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "folder_stack.repeat_open",
+      "busy",
+      "first_visible_change",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 41.20603,
+        "candidate": 38.490111,
+        "delta": -2.7159189999999995
+      },
+      {
+        "baseline": 44.290298,
+        "candidate": 45.898722,
+        "delta": 1.6084239999999994
+      },
+      {
+        "baseline": 40.568273,
+        "candidate": 42.081322,
+        "delta": 1.5130490000000023
+      },
+      {
+        "baseline": 37.628969,
+        "candidate": 53.056032,
+        "delta": 15.427063000000004
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "folder_stack.repeat_open",
+      "busy",
+      "visible_thumbnail",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 108.780658,
+        "candidate": 120.033852,
+        "delta": 11.253193999999993
+      },
+      {
+        "baseline": 122.361123,
+        "candidate": 115.904241,
+        "delta": -6.456882000000007
+      },
+      {
+        "baseline": 111.02832,
+        "candidate": 120.747398,
+        "delta": 9.71907800000001
+      },
+      {
+        "baseline": 103.993484,
+        "candidate": 105.697881,
+        "delta": 1.7043970000000002
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "folder_stack.repeat_open",
+      "small",
+      "first_visible_change",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 42.790587,
+        "candidate": 49.578225,
+        "delta": 6.787638000000001
+      },
+      {
+        "baseline": 64.607636,
+        "candidate": 39.566561,
+        "delta": -25.041075
+      },
+      {
+        "baseline": 45.746809,
+        "candidate": 44.923533,
+        "delta": -0.8232759999999999
+      },
+      {
+        "baseline": 44.141961,
+        "candidate": 41.903869,
+        "delta": -2.2380920000000017
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "folder_stack.repeat_open",
+      "small",
+      "visible_thumbnail",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 102.116399,
+        "candidate": 97.77942,
+        "delta": -4.3369789999999995
+      },
+      {
+        "baseline": 108.718436,
+        "candidate": 94.750839,
+        "delta": -13.967596999999998
+      },
+      {
+        "baseline": 103.230207,
+        "candidate": 124.686159,
+        "delta": 21.45595200000001
+      },
+      {
+        "baseline": 114.78509,
+        "candidate": 111.464378,
+        "delta": -3.3207120000000003
+      }
+    ]
+  }
+]

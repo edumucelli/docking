@@ -21,6 +21,11 @@ the applicable hosts and orders, exceed control variation, and pass the guards.
 
 ## Popup results
 
+The folder-stack entries below came from a click timer with hover-to-open
+enabled. Hover could have opened the stack before timing started. Use the
+corrected rerun for click-to-paint measurements. The component listing
+results still describe the listing workload. [Corrected folder-stack baseline](../folder-stack-cycle/README.md)
+
 | Workload | Primary median paired change | Secondary median paired change | Decision |
 | --- | ---: | ---: | --- |
 | Rich tooltip burst dispatch | −1.76 ms | −1.13 ms | [PR #592](https://github.com/edumucelli/docking/pull/592) |

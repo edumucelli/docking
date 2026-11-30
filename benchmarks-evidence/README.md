@@ -17,6 +17,7 @@ and behavior checks.
 - [Continuous hover on both X11 reference hosts](continuous-hover-cycle/README.md)
 - [First hover motion with coalesced redraws](hover-coalescing-cycle/README.md)
 - [Desktop candidate experiments](desktop/README.md)
+- [Corrected three-host folder-stack opening baseline](folder-stack-cycle/README.md)
 - [Verification on merged master commits](production/README.md)
 - [Wayland baseline](wayland/README.md)
 - [Browser preview baseline](browser/README.md)

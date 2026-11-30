@@ -1,0 +1,61 @@
+diff --git a/tools/benchmarks/native.py b/tools/benchmarks/native.py
+index a3b37d94..544d6e26 100644
+--- a/tools/benchmarks/native.py
++++ b/tools/benchmarks/native.py
+@@ -569,6 +569,10 @@ class Desktop:
+             zone = self.observer.item_center(target)
+             pointer.move(*zone)
+             time.sleep(0.15)
++            if self.has_color(self.capture(POPUP), THUMBNAIL_COLOR, 12):
++                raise RuntimeError(
++                    "Folder thumbnail was already visible before the click"
++                )
+             self.popup_change(
+                 f"folder_stack.{label}",
+                 pointer.click,
+@@ -673,19 +677,22 @@ class Desktop:
+                         self.startup(child, started, count, record=False)
+                         time.sleep(0.25)
+                         self.idle(child, "idle.without_applets", idle_seconds)
+-                if popups:
++                if popups or topic == "folder-stacks":
+                     self.move_away()
+                     with self.dock(
+                         "windows",
+                         {
+                             "pinned": pinned,
++                            "stack_unfold": "click",
+                             "tooltips_enabled": False,
+                             "window_preview_thumbnails_enabled": True,
+                         },
+                     ) as (child, started, count):
+                         self.startup(child, started, count, record=False)
+                         self.folder_stack(folder.as_uri())
+-                        self.windows(2 if busy else 1)
++                        if popups:
++                            self.windows(2 if busy else 1)
++                if popups:
+                     widgets.tooltip(self)
+                     widgets.stacks(self, folder)
+                     widgets.preview_updates(self)
+diff --git a/tools/benchmarks/runner.py b/tools/benchmarks/runner.py
+index 89f63a97..239b96a4 100644
+--- a/tools/benchmarks/runner.py
++++ b/tools/benchmarks/runner.py
+@@ -14,7 +14,15 @@ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ COMPONENT_TOPICS = ("hover", "search", "catalog", "files", "applets")
+-NATIVE_TOPICS = ("hover", "startup", "idle", "popups", "search", "applets")
++NATIVE_TOPICS = (
++    "hover",
++    "startup",
++    "idle",
++    "popups",
++    "search",
++    "applets",
++    "folder-stacks",
++)
+ TOPICS = ("all", *dict.fromkeys((*COMPONENT_TOPICS, *NATIVE_TOPICS)))
+ PUBLIC_PYPERF_METADATA = {
+     "aslr",
