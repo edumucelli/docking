@@ -567,10 +567,19 @@ class VisibilityService(Service):
         """Create a monitor, or None when overlap tracking is unsupported."""
 
 
+PreviewReadyCallback = Callable[[WindowId, int, int, PreviewImage], None]
+
+
 class PreviewService(Service):
     """Window-preview capture."""
 
     asynchronous: bool = False
+
+    def subscribe_ready(
+        self, callback: PreviewReadyCallback
+    ) -> Callable[[], None] | None:
+        """Subscribe to completed captures on the UI thread, when supported."""
+        return None
 
     @abstractmethod
     def capture(

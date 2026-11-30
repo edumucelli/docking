@@ -9,6 +9,8 @@ Docking versions are listed in descending version order. Dates are in UTC.
 - Reduced redundant rich-tooltip work during rapid hover.
 - Improved the dock's initial hover response when pointer movement resumes.
 - Reduced Global Search redraws when providers finish without changing results.
+- Show captured window thumbnails sooner on Wayland compositors using standard
+  image-copy capture.
 - Fixed pin removal after a cancelled drag, incorrect insertion after drag
   re-entry, and pinning apps that already have a running or recent dock item.
 - Fixed duplicate auto-hide timers, stale folder contents and window previews,
