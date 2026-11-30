@@ -1,5 +1,6 @@
 import { createKernel, decodeSnapshot, openDistroDisk } from "./unkernel/web.mjs";
 import RFB from "./novnc/core/rfb.js";
+import { createFrameCover } from "./frame-cover.mjs";
 import { imageName, motionAvailable, motionSnapshotName, poseTableName, snapshotName } from "./asset.mjs";
 
 const readyMarker = "DOCKING_DEMO_READY";
@@ -155,7 +156,8 @@ export async function openDesktop(target, lifetime, disconnected) {
       startup.throwIfAborted();
     }
     channel = vncChannel(connection);
-    rfb = new RFB(target, channel, { shared: false });
+    const frameCover = poses ? createFrameCover() : null;
+    rfb = new RFB(target, channel, { shared: false, preferHextile: Boolean(poses), frameCover });
     rfb.compressionLevel = 0;
     rfb.scaleViewport = true;
     rfb.showDotCursor = true;
@@ -179,7 +181,7 @@ export async function openDesktop(target, lifetime, disconnected) {
     if (poses) {
       const shelfStartup = AbortSignal.any([startup, AbortSignal.timeout(12_000)]);
       const { openShelf } = await import("./shelf.mjs");
-      await openShelf(vm, canvas, poses, lifetime, shelfStartup).catch((error) => {
+      await openShelf(vm, canvas, poses, lifetime, shelfStartup, frameCover, () => rfb._cursorImage).catch((error) => {
         startup.throwIfAborted();
         console.warn("Docking shelf renderer:", error);
       });

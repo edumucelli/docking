@@ -1,0 +1,175 @@
+--- a/xcompmgr.c
++++ b/xcompmgr.c
+@@ -909,6 +909,114 @@
+     return border;
+ }
+ 
++enum { cover_limit = 64, cover_bytes = 6 + 8 * cover_limit, cover_pixels = (cover_bytes + 2) / 3 };
++static Window shelf_window;
++static Atom shelf_atom;
++static GC cover_gc;
++static XImage *cover_image;
++static XserverRegion cover_region, copy_region;
++static unsigned char last_cover[cover_pixels * 3];
++
++static void
++write_u16(unsigned char *out, int value)
++{
++    out[0] = ((unsigned)value) >> 8;
++    out[1] = value;
++}
++
++static void
++collect_cover(unsigned char *payload)
++{
++    win *shelf = find_win(NULL, shelf_window);
++    if (!shelf || shelf->a.map_state != IsViewable)
++    {
++        payload[5] = 255;
++        return;
++    }
++
++    unsigned char *next = payload + 6;
++    const int left = shelf->a.x, top = shelf->a.y;
++    const int right = left + shelf->a.width, bottom = top + shelf->a.height;
++    for (win *w = list; w && w != shelf; w = w->next)
++    {
++        if (w->a.class == InputOnly || w->a.map_state != IsViewable || !w->damaged)
++            continue;
++        int x = w->a.x, y = w->a.y;
++        int width = w->a.width + 2 * w->a.border_width;
++        int height = w->a.height + 2 * w->a.border_width;
++        if (x >= right || y >= bottom || x + width <= left || y + height <= top)
++            continue;
++        if (payload[5] == cover_limit)
++        {
++            payload[5] = 255;
++            memset(payload + 6, 0, cover_pixels * 3 - 6);
++            break;
++        }
++        ++payload[5];
++        write_u16(next, x);
++        write_u16(next + 2, y);
++        write_u16(next + 4, width);
++        write_u16(next + 6, height);
++        next += 8;
++    }
++}
++
++static Bool
++prepare_cover(Display *dpy, XserverRegion dirty)
++{
++    unsigned char payload[cover_pixels * 3] = {0x44, 0x4f, 0x43, 0x4b, 1, 0};
++    collect_cover(payload);
++    if (!cover_image)
++    {
++        char *data = calloc(cover_pixels, 4);
++        if (!data)
++            return False;
++        cover_image = XCreateImage(dpy, DefaultVisual(dpy, scr), DefaultDepth(dpy, scr),
++                                   ZPixmap, 0, data, cover_pixels, 1, 32, cover_pixels * 4);
++        if (!cover_image)
++        {
++            free(data);
++            return False;
++        }
++        cover_gc = XCreateGC(dpy, rootPixmap, 0, NULL);
++        XRectangle bounds = {0, 0, cover_pixels, 1};
++        cover_region = XFixesCreateRegion(dpy, &bounds, 1);
++        copy_region = XFixesCreateRegion(dpy, NULL, 0);
++    }
++    if (!memcmp(payload, last_cover, sizeof(payload)))
++    {
++        /* Keep the last marker in the framebuffer even when a window repaints row zero. */
++        XFixesSubtractRegion(dpy, copy_region, dirty, cover_region);
++        return False;
++    }
++
++    memcpy(last_cover, payload, sizeof(payload));
++    for (int x = 0; x < cover_pixels; ++x)
++    {
++        unsigned char *pixel = payload + x * 3;
++        XPutPixel(cover_image, x, 0, (unsigned long)pixel[0] << 16 | pixel[1] << 8 | pixel[2]);
++    }
++    XFixesUnionRegion(dpy, copy_region, dirty, cover_region);
++    return True;
++}
++
++static void
++update_shelf_window(Display *dpy)
++{
++    Atom type;
++    int format;
++    unsigned long count, rest;
++    unsigned char *data = NULL;
++    if (XGetWindowProperty(dpy, root, shelf_atom, 0, 1, False, XA_WINDOW,
++                           &type, &format, &count, &rest, &data) == Success &&
++        type == XA_WINDOW && format == 32 && count == 1)
++        shelf_window = *(unsigned long *)data;
++    else
++        shelf_window = None;
++    if (data)
++        XFree(data);
++}
++
+ static void
+ paint_all (Display *dpy, XserverRegion region)
+ {
+@@ -941,8 +1049,9 @@
+ 	    rootGC = XCreateGC (dpy, root, GCSubwindowMode | GCGraphicsExposures, &values);
+ 	}
+     }
+-    /* Xvnc tracks the GC clip on CopyArea. Save it before subtracting windows. */
+-    XFixesSetGCClipRegion (dpy, rootGC, 0, 0, region);
++    /* Keep the marker and the corresponding desktop changes in one root copy. */
++    Bool write_cover = shelf_atom && prepare_cover(dpy, region);
++    XFixesSetGCClipRegion (dpy, rootGC, 0, 0, copy_region ? copy_region : region);
+ #endif
+ #if MONITOR_REPAINT
+     XFixesSetPictureClipRegion (dpy, rootPicture, 0, 0, region);
+@@ -1131,7 +1240,11 @@
+     }
+     XFixesDestroyRegion (dpy, region);
+     if (rootBuffer != rootPicture)
++    {
++        if (write_cover)
++            XPutImage(dpy, rootPixmap, cover_gc, cover_image, 0, 0, 0, 0, cover_pixels, 1);
+ 	XCopyArea (dpy, rootPixmap, root, rootGC, 0, 0, root_width, root_height, 0, 0);
++    }
+ }
+ 
+ static void
+@@ -1546,6 +1659,7 @@
+ 		if (rootPixmap)
+ 		    XFreePixmap (dpy, rootPixmap);
+ 		rootPixmap = None;
++		last_cover[0] = 0;
+ 		rootBuffer = None;
+ 	    }
+ 	    root_width = ce->width;
+@@ -2231,6 +2345,11 @@
+     else
+     {
+ 	XCompositeRedirectSubwindows (dpy, root, CompositeRedirectManual);
++        if (getenv("DOCKING_FRAME_COVER"))
++        {
++            shelf_atom = XInternAtom(dpy, "_DOCKING_BROWSER_SHELF", False);
++            update_shelf_window(dpy);
++        }
+ 	XSelectInput (dpy, root,
+ 		      SubstructureNotifyMask|
+ 		      ExposureMask|
+@@ -2326,6 +2445,13 @@
+ 		}
+ 		break;
+ 	    case PropertyNotify:
++                if (shelf_atom && ev.xproperty.window == root && ev.xproperty.atom == shelf_atom)
++                {
++                    update_shelf_window(dpy);
++                    XRectangle marker = {0, 0, cover_pixels, 1};
++                    add_damage(dpy, XFixesCreateRegion(dpy, &marker, 1));
++                    break;
++                }
+ 		for (p = 0; backgroundProps[p]; p++)
+ 		{
+ 		    if (ev.xproperty.atom == XInternAtom (dpy, backgroundProps[p], False))

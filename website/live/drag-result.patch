@@ -1,0 +1,74 @@
+--- a/docking/ui/dnd.py
++++ b/docking/ui/dnd.py
+@@ -246,6 +246,7 @@
+             ""  # launcher desktop_id under cursor during external drag
+         )
+         self._drop_committed: bool = False  # True after drag-drop fires
++        self._drag_result: Gtk.DragResult | None = None
+         # True only when GTK reports drag-leave for an internal dock item drag.
+         # This is an input-event fact, separate from screen-coordinate math.
+         # Drag-off removal uses it as the "the drag actually left the dock"
+@@ -285,6 +286,7 @@
+         da.connect("drag-begin", self._on_drag_begin)
+         da.connect("drag-motion", self._on_drag_motion)
+         da.connect("drag-drop", self._on_drag_drop)
++        da.connect("drag-failed", self._on_drag_failed)
+         da.connect("drag-end", self._on_drag_end)
+         da.connect("drag-data-received", self._on_drag_data_received)
+         da.connect("drag-leave", self._on_drag_leave)
+@@ -325,6 +327,7 @@
+         frame = self._geometry_builder.build_frame()
+         self._drag_from = self.drag_index = -1
+         self._dragged_item = None
++        self._drag_result = None
+         # A preceding external applet drop has no source drag-end callback.
+         # Its successful drop must not suppress this new drag-off gesture.
+         self._drop_committed = False
+@@ -737,18 +740,28 @@
+             widget.queue_draw()
+         return False
+ 
++    def _on_drag_failed(
++        self,
++        _widget: Gtk.DrawingArea,
++        _context: Gdk.DragContext,
++        result: Gtk.DragResult,
++    ) -> bool:
++        self._drag_result = result
++        return False
++
+     def _on_drag_end(self, widget: Gtk.DrawingArea, _context: Gdk.DragContext) -> None:
+         """Clean up drag state and optionally remove a dragged-off dock item.
+ 
+         Internal reorder is finalized live during drag-motion. Drag-end is
+         responsible for cleanup and for the separate drag-off removal gesture.
+ 
+-        Removal is intentionally gated by four current-state conditions:
++        Removal is intentionally gated by these conditions:
+ 
+         1. this drag started as an internal dock item drag (_drag_from >= 0),
+         2. GTK reported that the internal drag left the dock destination,
+         3. no valid same-widget drop was committed,
+-        4. the final pointer distance check says the pointer ended outside.
++        4. GTK reported a release with no destination,
++        5. the final pointer distance check says the pointer ended outside.
+ 
+         The distance check is kept as the geometric threshold for the existing
+         drag-off gesture, but it is no longer the only signal. Native Wayland
+@@ -757,7 +770,7 @@
+         evidence only after the drag event sequence also says the drag left the
+         dock.
+         """
+-        if self._drag_from >= 0:
++        if self._drag_from >= 0 and self._drag_result == Gtk.DragResult.NO_TARGET:
+             # Get absolute cursor position and dock window position
+             display = self._window.get_display()
+             pointer_pos = get_pointer_position(display)
+@@ -823,6 +836,7 @@
+ 
+         self.drag_index = -1
+         self._dragged_item = None
++        self._drag_result = None
+         self.drop_insert_index = -1
+         self.drop_target_id = ""
+         self._drop_committed = False

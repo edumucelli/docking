@@ -1,0 +1,94 @@
+--- a/src/main-win.c
++++ b/src/main-win.c
+@@ -139,0 +140,2 @@
++static FmMainWin *prepared_window;
++static guint prepare_window_source;
+@@ -1047,0 +1050,54 @@
++static gboolean preparation_announced;
++
++static void prepared_file_manager_ready(FmFolder *folder, FmMainWin *window)
++{
++    if(folder)
++        g_signal_handlers_disconnect_by_func(folder, prepared_file_manager_ready, window);
++    preparation_announced = TRUE;
++    g_message("DOCKING_DEMO_FILE_MANAGER_READY");
++}
++
++static gboolean prepare_file_window(gpointer unused)
++{
++    GtkWidget *child;
++    const char *tour_path = g_getenv("DOCKING_DEMO_PREPARE_TOUR_TAB");
++    (void)unused;
++    prepare_window_source = 0;
++    if(all_wins || prepared_window)
++        return G_SOURCE_REMOVE;
++
++    prepared_window = fm_main_win_new();
++    all_wins = g_slist_remove(all_wins, prepared_window);
++    gtk_window_set_default_size(GTK_WINDOW(prepared_window),
++                                app_config->win_width, app_config->win_height);
++    child = gtk_bin_get_child(GTK_BIN(prepared_window));
++    if(child)
++        gtk_widget_show_all(child);
++    if(tour_path && g_file_test(tour_path, G_FILE_TEST_IS_DIR))
++    {
++        FmPath *path = fm_path_new_for_str(tour_path);
++        fm_main_win_add_tab(prepared_window, path);
++        fm_path_unref(path);
++    }
++    gtk_widget_realize(GTK_WIDGET(prepared_window));
++    if(!preparation_announced)
++    {
++        FmFolder *folder = prepared_window->current_page ?
++            fm_tab_page_get_folder(prepared_window->current_page) : NULL;
++        if(folder && !fm_folder_is_loaded(folder))
++            g_signal_connect_object(folder, "finish-loading",
++                                    G_CALLBACK(prepared_file_manager_ready), prepared_window, 0);
++        else
++            prepared_file_manager_ready(NULL, prepared_window);
++    }
++    return G_SOURCE_REMOVE;
++}
++
++void fm_main_win_prepare(void)
++{
++    if(!all_wins && !prepared_window && !prepare_window_source &&
++       g_getenv("DOCKING_DEMO_PREPARE_FILE_WINDOW"))
++        prepare_window_source = g_idle_add_full(G_PRIORITY_LOW,
++                                               prepare_file_window, NULL, NULL);
++}
++
+@@ -1058,0 +1115,3 @@
++    gboolean closed_active_window = win != prepared_window && win->win_group;
++    if(win == prepared_window)
++        prepared_window = NULL;
+@@ -1099,0 +1159,2 @@
++    if(closed_active_window)
++        fm_main_win_prepare();
+@@ -1697 +1758,11 @@
+-    win = fm_main_win_new();
++    if(prepared_window && prepared_window->current_page &&
++       !fm_path_equal(fm_tab_page_get_cwd(prepared_window->current_page), path))
++        gtk_widget_destroy(GTK_WIDGET(prepared_window));
++    if(prepared_window)
++    {
++        win = prepared_window;
++        prepared_window = NULL;
++        all_wins = g_slist_prepend(all_wins, win);
++    }
++    else
++        win = fm_main_win_new();
+@@ -1705,2 +1776,2 @@
+-    /* create new tab */
+-    fm_main_win_add_tab(win, path);
++    if(!win->current_page)
++        fm_main_win_add_tab(win, path);
+--- a/src/main-win.h
++++ b/src/main-win.h
+@@ -84,0 +85 @@
++void fm_main_win_prepare(void);
+--- a/src/pcmanfm.c
++++ b/src/pcmanfm.c
+@@ -280,0 +281,2 @@
++        if(daemon_mode)
++            fm_main_win_prepare();

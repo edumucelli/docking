@@ -30,22 +30,6 @@ replace(
     "        if self._browser_paint.publish(self, cr, widget, frame, config, theme, state):\n"
     "            return\n        alloc = widget.get_allocation()\n        width, height = alloc.width, alloc.height",
 )
-replace(
-    """        if cached is not None:
-            return cached
-        surface = self._pixbuf_surface""",
-    """        if cached is not None:
-            if self._browser_paint.connection:
-                self._browser_paint.add_image_ref(cached)
-            return cached
-        surface = self._pixbuf_surface""",
-)
-replace(
-    """        return self._cache.store_icon_surface(item=item, surface=surface)""",
-    """        if self._browser_paint.connection:
-            self._browser_paint.add_image_ref(surface)
-        return self._cache.store_icon_surface(item=item, surface=surface)""",
-)
 start = source.index(
     "        icon_surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, icon_width, icon_height)"
 )
@@ -77,7 +61,7 @@ replace(
 )
 replace(
     "        self._window = window\n",
-    "        self._window = window\n        self._browser_button_down = False\n        window.renderer._browser_paint.direct_handler = self._direct_hover\n",
+    "        self._window = window\n        self._browser_button_down = False\n        window.renderer._browser_paint.direct_handler = self._direct_hover\n        window.tooltip._preview_context_click = (\n            lambda: self._browser_button_down and self._click_button == MOUSE_RIGHT\n        )\n",
 )
 replace(
     "    def _on_motion(self, widget: Gtk.DrawingArea, event: Gdk.EventMotion) -> bool:\n",
@@ -112,7 +96,7 @@ replace(
     """        # GTK already coalesces invalidations into its next frame.
         widget.queue_draw()""",
     """        if schedule:
-            widget.queue_draw()""",
+            self._window.renderer._browser_paint.queue_shelf_draw(widget)""",
 )
 replace(
     """        window.clear_scheduled_redraw()
@@ -126,7 +110,10 @@ replace(
     """        self._click_x = event.x
         self._click_y = event.y""",
     """        self._browser_button_down = True
-        self._window.renderer._browser_paint.direct_active = False
+        browser = self._window.renderer._browser_paint
+        browser.direct_active = False
+        if event.button == 1 and event.type == Gdk.EventType.BUTTON_PRESS:
+            browser.announce_press(self._window, _widget, event)
         self._click_x = event.x
         self._click_y = event.y""",
 )
@@ -172,6 +159,12 @@ def with_geometry_cache(source):
             "                effective_edge_gap(inputs.theme, inputs.config),\n"
             "                tuple((id(item), item.main_size, item.insert_factor, item.allow_zoom) for item in inputs.items),\n"
             "            )\n"
+            "            warm = browser.geometry_grid_scope\n"
+            "            if browser.blank and warm is not None and scope[:-1] == warm[:-1]:\n"
+            "                if scope == warm or tuple(values[1:] for values in scope[-1]) == tuple(values[1:] for values in warm[-1]):\n"
+            "                    frame = browser.geometry_grid.get(inputs.cursor_main)\n"
+            "                    if frame is not None:\n"
+            "                        return frame if scope == warm else _rebind_slot_geometry(frame, inputs.items)\n"
             "            if scope != browser.geometry_scope:\n"
             "                browser.geometry_scope = scope\n"
             "                browser.geometry_frames.clear()\n"
@@ -200,7 +193,21 @@ def with_geometry_cache(source):
 
 if __name__ == "__main__":
     path = Path("/usr/lib/docking/python/docking/ui/geometry.py")
-    result = with_geometry_cache(path.read_text())
+    result = with_geometry_cache(path.read_text()) + """
+
+
+from dataclasses import replace as _replace_slot_frame
+
+
+def _rebind_slot_geometry(frame, items):
+    return _replace_slot_frame(
+        frame,
+        item_geometries=tuple(
+            geometry if geometry.item is item else geometry._replace(item=item)
+            for geometry, item in zip(frame.item_geometries, items, strict=True)
+        ),
+    )
+"""
     compile(result, str(path), "exec")
     path.write_text(result)
 
@@ -247,6 +254,8 @@ edit(
             self._rotate_icon(cr=cr, size=scaled_size, angle=angle)""",
     """            if self._browser_paint.add_icon_op(self, source_surface, x, y, scaled_size, angle):
                 return
+            if self._browser_paint.connection:
+                self._browser_paint.add_image_ref(source_surface)
             cr.save()
             cr.translate(x, y)
             self._rotate_icon(cr=cr, size=scaled_size, angle=angle)""",
@@ -257,6 +266,8 @@ edit(
         self._rotate_icon(cr=cr, size=scaled_size, angle=angle)""",
     """        if self._browser_paint.add_icon_op(self, icon_surface, x, y, scaled_size, angle):
             return
+        if self._browser_paint.connection and darken <= 0:
+            self._browser_paint.add_image_ref(icon_surface)
         cr.save()
         cr.translate(x, y)
         self._rotate_icon(cr=cr, size=scaled_size, angle=angle)""",
@@ -855,6 +866,142 @@ compile(source, str(path), "exec")
 path.write_text(source)
 
 
+path = root / "ui/dock_window.py"
+source = path.read_text()
+replace(
+    "        self.drawing_area.queue_draw()\n        return False",
+    "        self.renderer._browser_paint.queue_shelf_draw(self.drawing_area)\n        return False",
+)
+compile(source, str(path), "exec")
+path.write_text(source)
+
+
+for module, draws in (
+    ("hover.py", (("self._window.drawing_area", "self._window"),)),
+    (
+        "interaction.py",
+        (("self._window.drawing_area", "self._window"), ("widget", "self._window")),
+    ),
+):
+    path = root / "ui" / module
+    source = path.read_text()
+    for widget, window in draws:
+        replace(
+            f"        {widget}.queue_draw()",
+            f"        {window}.renderer._browser_paint.queue_shelf_draw({widget})",
+        )
+    compile(source, str(path), "exec")
+    path.write_text(source)
+
+
+path = root / "ui/effects.py"
+source = path.read_text()
+replace(
+    "        self._drawing_area.queue_draw()\n",
+    (
+        "        window = self._drawing_area.get_toplevel()\n"
+        '        browser = getattr(getattr(window, "renderer", None), "_browser_paint", None)\n'
+        "        if browser is None:\n"
+        "            self._drawing_area.queue_draw()\n"
+        "        else:\n"
+        "            browser.queue_shelf_draw(self._drawing_area)\n"
+    ),
+)
+compile(source, str(path), "exec")
+path.write_text(source)
+
+
+path = root / "ui/dnd.py"
+source = path.read_text()
+assert source.count("widget.queue_draw()") == 6
+source = source.replace(
+    "widget.queue_draw()", "self._renderer._browser_paint.queue_shelf_draw(widget)"
+)
+replace(
+    """        # Track cursor during drag so the renderer can pin the dragged item's
+        # running-indicator dot under the drag ghost instead of letting it drift
+        # to the layout slot center as the model reorders.
+        self._window.cursor_x = float(x)
+        self._window.cursor_y = float(y)
+
+""",
+    "",
+)
+replace(
+    "        if new_index != self.drag_index:\n",
+    "        # Use the new cursor when the model listener prepares the shelf frame.\n"
+    "        self._window.cursor_x = float(x)\n"
+    "        self._window.cursor_y = float(y)\n"
+    "        reordered = new_index != self.drag_index\n"
+    "        if reordered:\n",
+)
+replace(
+    """        self._renderer._browser_paint.queue_shelf_draw(widget)
+        return True
+
+    def _on_drag_drop(""",
+    """        browser = self._renderer._browser_paint
+        browser.drag_resting = frame
+        browser.queue_shelf_draw(widget)
+        if reordered:
+            browser.refresh_drag(widget, self)
+        return True
+
+    def _on_drag_drop(""",
+)
+replace(
+    "                self._dragged_item = item\n                if item.icon:",
+    "                self._dragged_item = item\n"
+    "                browser = self._renderer._browser_paint\n"
+    "                browser.begin_drag_coverage()\n"
+    "                browser.announce_drag(self.drag_index, frame, self._window.config, self._window.theme)\n"
+    "                if browser.drag_resting is not None:\n"
+    "                    browser.queue_shelf_draw(widget)\n"
+    "                    browser.refresh_drag(widget, self)\n"
+    "                if item.icon:",
+)
+replace(
+    '        self._reconcile_autohide_after_drag(reason="drag-end")\n',
+    '        self._reconcile_autohide_after_drag(reason="drag-end")\n'
+    "        self._renderer._browser_paint.end_drag_coverage()\n"
+    "        clear_drag_cursor()\n"
+    "        self._browser_drag_cursor = None\n",
+)
+replace(
+    "        self._drag_from = self.drag_index = -1\n        self._dragged_item = None",
+    "        self._drag_from = self.drag_index = -1\n"
+    "        self._browser_drag_cursor = None\n        self._dragged_item = None",
+)
+replace(
+    """                        Gtk.drag_set_icon_pixbuf(
+                            context, scaled, icon_size // 2, icon_size // 2
+                        )""",
+    """                        if self._renderer._browser_paint.blank:
+                            self._browser_drag_cursor = set_drag_cursor(widget, context, scaled, icon_size // 2)
+                        if self._browser_drag_cursor is None:
+                            Gtk.drag_set_icon_pixbuf(
+                                context, scaled, icon_size // 2, icon_size // 2
+                            )""",
+)
+source += "\nfrom docking.ui.browser_drag_cursor import clear_drag_cursor, set_drag_cursor\n"
+compile(source, str(path), "exec")
+path.write_text(source)
+
+
+path = root / "ui/stack.py"
+source = path.read_text()
+# The existing layout key includes the current content and icon size.
+replace(
+    """        on_closed = self._stack_closed
+        if self._stack_owner_id is not None:
+            self.invalidate_owner(self._stack_owner_id)
+""",
+    "        on_closed = self._stack_closed\n",
+)
+compile(source, str(path), "exec")
+path.write_text(source)
+
+
 def function_source(source, name):
     for statement in ast.parse(source).body:
         if isinstance(statement, ast.FunctionDef) and statement.name == name:
@@ -885,3 +1032,193 @@ for module, function in (
         )
     compile(source, str(path), "exec")
     path.write_text(source)
+
+
+path = root / "ui/tooltip.py"
+source = path.read_text()
+replace(
+    "        self._popup_visible: Callable[[], bool] = lambda: False\n",
+    "        self._popup_visible: Callable[[], bool] = lambda: False\n"
+    "        self._preview_context_click: Callable[[], bool] = lambda: False\n",
+)
+replace(
+    """        def run() -> bool:
+            self._pending_show_source = 0
+""",
+    """        def run() -> bool:
+            self._pending_show_source = 0
+            if self._preview_context_click():
+                return False
+""",
+)
+compile(source, str(path), "exec")
+path.write_text(source)
+
+
+for module, field in (("clock", "_calendar_popup"), ("calendar", "_popup")):
+    path = root / "applets" / module / "applet.py"
+    source = path.read_text()
+    if module == "clock":
+        replace(
+            "        self._timer = _ClockTimer()\n",
+            "        self._timer = _ClockTimer()\n        self._preview_tick_source = 0\n",
+        )
+        replace(
+            "        self._timer.stop()\n",
+            "        self._timer.stop()\n        self._cancel_preview_tick()\n",
+        )
+        replace(
+            "        if check_alarm(now_ts=now_ts, alarm_target=self._alarm_target):\n",
+            "        alarm_due = check_alarm(now_ts=now_ts, alarm_target=self._alarm_target)\n"
+            "        if alarm_due:\n",
+        )
+        replace(
+            "        if should_present:\n            self.present()\n",
+            """        if alarm_due:
+            self._cancel_preview_tick()
+            self.present()
+        elif should_present and not self._preview_tick_source:
+            # Let already queued GTK paint work run before refreshing the clock face.
+            self._preview_tick_source = GLib.idle_add(self._present_preview_tick)
+
+    def _present_preview_tick(self):
+        self._preview_tick_source = 0
+        self.present()
+        return GLib.SOURCE_REMOVE
+
+    def _cancel_preview_tick(self):
+        if self._preview_tick_source:
+            GLib.source_remove(self._preview_tick_source)
+            self._preview_tick_source = 0
+""",
+        )
+        replace(
+            "    def get_menu_items(self) -> list[Gtk.MenuItem]:\n",
+            """    def _preview_menu_state(self):
+        return (self._show_digital, self._show_military, self._show_date,
+                self._show_seconds, self._alarm_target, self.item.is_urgent,
+                self.icon_source())
+
+    def get_menu_items(self) -> list[Gtk.MenuItem]:
+""",
+        )
+    anchor = f"        if self.{field} and self.{field}.get_visible():"
+    replace(
+        anchor,
+        "        from docking.ui.browser_calendar import toggle_retained_calendar\n\n"
+        f"        if toggle_retained_calendar(self.{field}, self.popup_anchor):\n"
+        "            return\n"
+        + anchor,
+    )
+    compile(source, str(path), "exec")
+    path.write_text(source)
+
+
+path = root / "ui/menu.py"
+source = path.read_text()
+replace(
+    "        menu.popup_at_pointer(event)\n\n    def _invalidate_folder_target_cache",
+    """        if item is None:
+            self._dock_window.renderer._browser_paint.let_menu_paint_first(menu)
+        if _clock_menu_transfer is None or item is None or item.desktop_id != "applet://clock":
+            menu.popup_at_pointer(event)
+            return
+        _clock_menu_transfer(1)
+        try:
+            menu.popup_at_pointer(event)
+        finally:
+            _clock_menu_transfer(0)
+
+    def _invalidate_folder_target_cache""",
+)
+source += """
+
+from ctypes import CDLL as _MenuLibrary, c_int as _MenuInt
+
+_clock_menu_transfer = getattr(_MenuLibrary(None), "docking_clock_menu_transfer", None)
+if _clock_menu_transfer is not None:
+    _clock_menu_transfer.argtypes = [_MenuInt]
+    _clock_menu_transfer.restype = None
+"""
+replace(
+    "        self._context_menu: Gtk.Menu | None = None\n",
+    "        self._context_menu: Gtk.Menu | None = None\n"
+    "        self._preview_context_menus = {}\n",
+)
+replace(
+    """        menu = self._context_menu_for(item)
+        if item:
+            self._build_item_menu(menu=menu, item=item)
+        else:
+            insert_idx = self._insert_index(cursor_main=cursor_main, frame=frame)
+            self._build_dock_menu(menu=menu, insert_index=insert_idx)
+""",
+    """        insert_idx = self._insert_index(cursor_main=cursor_main, frame=frame) if item is None else None
+        menu, build = self._preview_context_menu(item, insert_idx)
+        if build:
+            if item is None:
+                self._build_dock_menu(menu=menu, insert_index=insert_idx)
+            else:
+                self._build_item_menu(menu=menu, item=item)
+""",
+)
+replace(
+    "    def _context_menu_for(self, item: DockItem | None) -> Gtk.Menu:\n",
+    """    def _preview_context_menu(self, item, insert_idx):
+        if item is None:
+            kind = "dock"
+            state = (insert_idx, tuple(entry.desktop_id for entry in self._model.pinned_items
+                                      if is_applet(desktop_id=entry.desktop_id)))
+        elif item.desktop_id == "applet://clock" and (clock := self._model.get_applet(item.desktop_id)):
+            kind = "clock"
+            state = (clock, self._config.lock_icons, clock._preview_menu_state())
+        else:
+            return self._context_menu_for(item), True
+
+        entry = self._preview_context_menus.get(kind)
+        if entry is not None:
+            saved, menu = entry
+            if menu in self._open_menus or menu.get_mapped():
+                return self._context_menu_for(item), True
+            if saved == state and menu.get_children():
+                self._open_menus.add(menu)
+                self._runtime.menu_popup_opened()
+                return menu, False
+            # The new state needs fresh actions and GTK rows.
+            del self._preview_context_menus[kind]
+            menu.destroy()
+
+        menu = self._new_popup_menu()
+        self._preview_context_menus[kind] = (state, menu)
+        return menu, True
+
+    def _context_menu_for(self, item: DockItem | None) -> Gtk.Menu:
+""",
+)
+replace(
+    """        if menu not in self._open_menus:
+            if menu is self._context_menu:
+""",
+    """        if menu not in self._open_menus:
+            for kind, (_, cached) in self._preview_context_menus.items():
+                if menu is cached:
+                    pending = getattr(menu, "_preview_applets_placeholder", None)
+                    # Refresh the lazy catalog after a visitor opens it.
+                    if kind == "clock" or (pending is not None and pending.get_parent() is not None):
+                        return False
+                    del self._preview_context_menus[kind]
+                    break
+            if menu is self._context_menu:
+""",
+)
+replace(
+    """        self._defer_applet_submenu(add_applet, self._populate_add_applet_menu)
+        menu.append(add_applet)
+""",
+    """        self._defer_applet_submenu(add_applet, self._populate_add_applet_menu)
+        menu._preview_applets_placeholder = add_applet.get_submenu().get_children()[0]
+        menu.append(add_applet)
+""",
+)
+compile(source, str(path), "exec")
+path.write_text(source)

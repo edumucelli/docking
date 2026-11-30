@@ -1,0 +1,155 @@
+--- a/docking/ui/stack.py
++++ b/docking/ui/stack.py
+@@ -19,6 +19,7 @@
+ from collections import OrderedDict
+ from collections.abc import Callable, Sequence
+ from dataclasses import dataclass
++from functools import lru_cache
+ from typing import TYPE_CHECKING, Any
+
+ import cairo
+@@ -330,6 +331,74 @@
+     return max(int(logical.width), 0)
+
+
++@lru_cache(maxsize=128)
++def _stack_label_surface(
++    text: str, width: int, height: int, is_action_card: bool
++) -> cairo.ImageSurface:
++    """Render a label once for the fixed-scale browser desktop."""
++    surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, width + 4, height + 4)
++    cr = cairo.Context(surface)
++    cr.save()
++    cr.translate((width + 4) / 2, (height + 4) / 2)
++    rounded_rect(
++        cr,
++        -width / 2,
++        -height / 2,
++        width,
++        height,
++        FOLDER_STACK_LABEL_RADIUS_PX,
++    )
++    cr.set_source_rgba(0.98, 0.98, 0.98, 0.95)
++    cr.fill_preserve()
++    cr.set_source_rgba(0, 0, 0, 0.08)
++    cr.set_line_width(1.0)
++    cr.stroke()
++    cr.restore()
++
++    cr.save()
++    layout = PangoCairo.create_layout(cr)
++    layout.set_text(text, -1)
++    desc = Pango.FontDescription()
++    desc.set_family("Sans")
++    desc.set_size(10 * Pango.SCALE)
++    layout.set_font_description(desc)
++    layout.set_ellipsize(Pango.EllipsizeMode.END)
++    arrow_reserve = (
++        FOLDER_STACK_ACTION_ARROW_GAP_PX + FOLDER_STACK_ACTION_ARROW_SIZE_PX
++        if is_action_card
++        else 0
++    )
++    available_text_w = max(
++        int(width - 2 * FOLDER_STACK_LABEL_TEXT_MARGIN_PX - arrow_reserve),
++        1,
++    )
++    layout.set_width(available_text_w * Pango.SCALE)
++    layout.set_alignment(Pango.Alignment.CENTER)
++    _, logical = layout.get_pixel_extents()
++    text_y = int(-height / 2 + (height - logical.height) / 2)
++    text_x = -width / 2 + FOLDER_STACK_LABEL_TEXT_MARGIN_PX
++    cr.set_source_rgba(0.16, 0.2, 0.26, 1.0)
++    cr.translate((width + 4) / 2, (height + 4) / 2)
++    cr.move_to(text_x, text_y)
++    PangoCairo.show_layout(cr, layout)
++    if is_action_card:
++        arrow_center_x = (
++            width / 2
++            - FOLDER_STACK_LABEL_TEXT_MARGIN_PX
++            - FOLDER_STACK_ACTION_ARROW_SIZE_PX / 2
++        )
++        half = FOLDER_STACK_ACTION_ARROW_SIZE_PX / 2
++        cr.set_line_width(1.4)
++        cr.set_line_cap(cairo.LineCap.ROUND)
++        cr.set_line_join(cairo.LineJoin.ROUND)
++        cr.move_to(arrow_center_x - half, -half)
++        cr.line_to(arrow_center_x, 0.0)
++        cr.line_to(arrow_center_x - half, half)
++        cr.stroke()
++    cr.restore()
++    return surface
++
++
+ class StackPopupController:
+     """Own the reusable curved stack popup and visual interaction."""
+
+@@ -1264,65 +1333,14 @@
+         cr.fill()
+         cr.restore()
+
+-        cr.save()
+-        cr.translate(label_center_x, label_center_y)
+-        cr.rotate(geometry.rotation_radians * 0.85)
+-        rounded_rect(
+-            cr,
+-            -card.label_w / 2,
+-            -card.label_h / 2,
+-            card.label_w,
+-            card.label_h,
+-            radius,
++        label = _stack_label_surface(
++            card.label, card.label_w, card.label_h, is_action_card
+         )
+-        cr.set_source_rgba(0.98, 0.98, 0.98, 0.95)
+-        cr.fill_preserve()
+-        cr.set_source_rgba(0, 0, 0, 0.08)
+-        cr.set_line_width(1.0)
+-        cr.stroke()
+-        cr.restore()
+-
+         cr.save()
+-        layout = PangoCairo.create_layout(cr)
+-        layout.set_text(card.label, -1)
+-        desc = Pango.FontDescription()
+-        desc.set_family("Sans")
+-        desc.set_size(10 * Pango.SCALE)
+-        layout.set_font_description(desc)
+-        layout.set_ellipsize(Pango.EllipsizeMode.END)
+-        arrow_reserve = (
+-            FOLDER_STACK_ACTION_ARROW_GAP_PX + FOLDER_STACK_ACTION_ARROW_SIZE_PX
+-            if is_action_card
+-            else 0
+-        )
+-        available_text_w = max(
+-            int(card.label_w - 2 * FOLDER_STACK_LABEL_TEXT_MARGIN_PX - arrow_reserve),
+-            1,
+-        )
+-        layout.set_width(available_text_w * Pango.SCALE)
+-        layout.set_alignment(Pango.Alignment.CENTER)
+-        _, logical = layout.get_pixel_extents()
+-        text_y = int(-card.label_h / 2 + (card.label_h - logical.height) / 2)
+-        text_x = -card.label_w / 2 + FOLDER_STACK_LABEL_TEXT_MARGIN_PX
+-        cr.set_source_rgba(0.16, 0.2, 0.26, 1.0)
+         cr.translate(label_center_x, label_center_y)
+         cr.rotate(geometry.rotation_radians * 0.85)
+-        cr.move_to(text_x, text_y)
+-        PangoCairo.show_layout(cr, layout)
+-        if is_action_card:
+-            arrow_center_x = (
+-                card.label_w / 2
+-                - FOLDER_STACK_LABEL_TEXT_MARGIN_PX
+-                - FOLDER_STACK_ACTION_ARROW_SIZE_PX / 2
+-            )
+-            half = FOLDER_STACK_ACTION_ARROW_SIZE_PX / 2
+-            cr.set_line_width(1.4)
+-            cr.set_line_cap(cairo.LineCap.ROUND)
+-            cr.set_line_join(cairo.LineJoin.ROUND)
+-            cr.move_to(arrow_center_x - half, -half)
+-            cr.line_to(arrow_center_x, 0.0)
+-            cr.line_to(arrow_center_x - half, half)
+-            cr.stroke()
++        cr.set_source_surface(label, -label.get_width() / 2, -label.get_height() / 2)
++        cr.paint()
+         cr.restore()
+
+     def _stack_card_at(self, x: float, y: float) -> StackCard | None:

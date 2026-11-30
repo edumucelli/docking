@@ -1,0 +1,13 @@
+--- a/docking/ui/dnd.py
++++ b/docking/ui/dnd.py
+@@ -458,7 +458,9 @@
+ 
+         if new_index != self.drag_index:
+             log.debug(f"drag-motion: reorder {self.drag_index} -> {new_index}")
+-            self._model.reorder_visible(self.drag_index, new_index)
++            # GTK drag-end already saves the final order.
++            with self._config.memory_only():
++                self._model.reorder_visible(self.drag_index, new_index)
+             self.drag_index = self._current_drag_index()
+ 
+         # Track cursor during drag so the renderer can pin the dragged item's

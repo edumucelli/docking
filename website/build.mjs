@@ -123,7 +123,7 @@ export async function build() {
   }
   const live = path.join(output, "live");
   await mkdir(live);
-  for (const file of ["asset.mjs", "demo.mjs", "desktop.mjs", "session.sh", "shelf.mjs", "shelf-sprites.mjs", "shelf-svg.mjs"]) {
+  for (const file of ["asset.mjs", "demo.mjs", "desktop.mjs", "session.sh", "shelf.mjs", "shelf-sprites.mjs", "shelf-svg.mjs", "frame-cover.mjs"]) {
     await cp(path.join(source, "live", file), path.join(live, file));
   }
   const unkernel = path.join(source, "node_modules/unkernel");
@@ -137,8 +137,8 @@ export async function build() {
   for (const entry of ["core", "vendor", "LICENSE.txt"]) {
     await cp(path.join(novnc, entry), path.join(live, "novnc", entry), { recursive: true });
   }
-  // Give the guest more time to paint between Firefox hover events. Keep
-  // noVNC's original cadence while a button is held.
+  // Coalesce held motion over the live dock before it can queue in GTK.
+  // Keep noVNC's button-event flush and its normal desktop input cadence.
   const rfbPath = path.join(live, "novnc", "core", "rfb.js");
   let rfb = await readFile(rfbPath, "utf8");
   for (const [original, replacement] of [
@@ -148,15 +148,62 @@ export async function build() {
     ],
     [
       "    _handleMouseMove(x, y) {",
-      "$&\n        const moveDelay = this._mouseButtonMask === 0 ? HOVER_MOVE_DELAY : MOUSE_MOVE_DELAY;",
+      `$&
+        const dockDrag = this._mouseButtonMask === 1 && this._canvas.hasAttribute("data-docking-drag");
+        const moveDelay = dockDrag ? 72 : this._mouseButtonMask === 0 ? HOVER_MOVE_DELAY : MOUSE_MOVE_DELAY;`,
     ],
     ["timeSinceLastMove > MOUSE_MOVE_DELAY", "timeSinceLastMove > moveDelay"],
     ["MOUSE_MOVE_DELAY - timeSinceLastMove", "moveDelay - timeSinceLastMove"],
+    [
+      "        this._shared = 'shared' in options ? !!options.shared : true;",
+      "$&\n        this._preferHextile = !!options.preferHextile;",
+    ],
+    [
+      "            this._display = new Display(this._canvas);",
+      "$&\n            this._display.dockFrameCover = options.frameCover;",
+    ],
+    [
+      "            encs.push(encodings.encodingHextile);",
+      `            if (this._preferHextile) {
+                encs.splice(encs.indexOf(encodings.encodingCopyRect) + 1, 0, encodings.encodingHextile);
+            } else {
+                encs.push(encodings.encodingHextile);
+            }`,
+    ],
   ]) {
-    if (!rfb.includes(original)) throw new Error(`Update the noVNC hover timing for ${original}`);
+    if (!rfb.includes(original)) throw new Error(`Update the noVNC integration for ${original}`);
     rfb = rfb.replace(original, replacement);
   }
   await writeFile(rfbPath, rfb);
+  const displayPath = path.join(live, "novnc", "core", "display.js");
+  let display = await readFile(displayPath, "utf8");
+  for (const [original, replacement] of [
+    [
+      "    _damage(x, y, w, h) {",
+      `$&
+        if (this.dockFrameCover && y === 0 && x < this.dockFrameCover.width && w > 0 && h > 0) {
+            this._dockCoverDirty = true;
+        }`,
+    ],
+    [
+      "            this._damageBounds.left = this._damageBounds.top = 65535;",
+      `            if (this._dockCoverDirty) {
+                this._dockCoverDirty = false;
+                this._dockCoverSeen = this.dockFrameCover.update(this._drawCtx) || this._dockCoverSeen;
+            }
+            // Keep framebuffer coordinates unchanged and replace the private pixels in the visible canvas.
+            if (this._dockCoverSeen && y === 0 && h > 0 && this._fbHeight > 1) {
+                const width = Math.min(w, this.dockFrameCover.width - x);
+                if (width > 0) this._targetCtx.drawImage(this._backbuffer, x, 1, width, 1, vx, vy, width, 1);
+            }
+
+$&`,
+    ],
+  ]) {
+    if (!display.includes(original)) throw new Error(`Update the noVNC display integration for ${original}`);
+    display = display.replace(original, replacement);
+  }
+  await writeFile(displayPath, display);
   const localImage = path.join(source, "../artifacts/live", imageName);
   const demoImage = process.env.DOCKING_LIVE_DEMO_IMAGE ||
     await access(localImage).then(() => localImage, () => null);

@@ -1,0 +1,35 @@
+--- a/docking/applets/clock/render.py
++++ b/docking/applets/clock/render.py
+@@ -16,6 +16,7 @@
+ from __future__ import annotations
+
+ import time
++from functools import lru_cache
+ from pathlib import Path
+
+ import cairo
+@@ -48,13 +49,18 @@
+ ]
+
+
++@lru_cache(maxsize=24)
++def _clock_layer(path: Path, size: int) -> cairo.ImageSurface | None:
++    """Rasterize each bundled layer once per icon size."""
++    pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_size(str(path), size, size)
++    return Gdk.cairo_surface_create_from_pixbuf(pixbuf, 1, None) if pixbuf is not None else None
++
++
+ def _paint_svg(cr: cairo.Context, path: Path, size: int) -> None:
+-    """Load an SVG at the given size and paint it onto the Cairo context."""
+-    pbuf = GdkPixbuf.Pixbuf.new_from_file_at_size(str(path), size, size)
+-    if pbuf is None:
+-        return
+-    Gdk.cairo_set_source_pixbuf(cr, pbuf, 0, 0)
+-    cr.paint()
++    layer = _clock_layer(path, size)
++    if layer is not None:
++        cr.set_source_surface(layer, 0, 0)
++        cr.paint()
+
+
+ def render_analog(

@@ -4,6 +4,57 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Prepare the live Tour files tab before opening its native window. The
+  folder view continues to pick up changes while it is hidden.
+- Open Tour files sooner in the accelerated live preview by preparing a
+  native file manager window before the first click and each reopen.
+- Coalesce live preview hover drawing so GTK can handle native clicks sooner.
+- Draw the live preview’s native Dock menu before exporting the next shelf
+  frame, reducing delays after pointer motion.
+- Keep live preview hover motion following the pointer when a delayed guest
+  frame arrives with a valid shelf layout.
+- Let native menus draw before refreshing fallback X11 shelf coverage in the
+  accelerated live preview.
+- Skip pending tooltip construction during a right-button press in the
+  accelerated live preview so Clock menu clicks can reach GTK sooner.
+- Schedule routine Clock redraws after ready GTK work in the accelerated
+  live preview to reduce delays when a redraw coincides with a menu click.
+- Encode only the displayed icon when a highlighted applet refreshes in
+  the live preview.
+- Open the Clock context menu faster in the accelerated live preview by
+  reusing its offscreen GTK grab window.
+- Reuse the analog Clock’s rasterized face layers so each tick uses less
+  of the live preview’s GTK main thread.
+- Present complete browser shelf frames sooner in browsers that support
+  low-latency Canvas rendering.
+- Use a plain Tour files pin in the live preview and open it in the file
+  manager. The Screenshot applet saves PNGs you can open inside the guest.
+- Open the live preview’s Clock and Dock menus faster on repeat clicks.
+- Open Folder Stack faster on repeat clicks in the live preview.
+- Improve live pin-drag feedback and keep the real drag icon visible as GTK
+  takes over. Use Canvas for smoother Firefox hover animation.
+- Defer duplicate X11 overlap reads during live pin drags while the browser
+  receives coverage from the desktop frame.
+- Reuse the geometry prepared for each live pin reorder when drawing the shelf.
+- Synchronize the live shelf with its desktop frame to avoid flicker when
+  native windows move across it.
+- Update live shelf overlap directly from X11 window moves to reduce
+  synchronous geometry reads during dragging.
+- Keep pins when a live preview drag is cancelled and skip X11 pointer
+  queries after a successful drop.
+- Coalesce held-pointer moves that start on the live dock to keep GTK pin
+  reordering responsive.
+
+- Keep live preview pin reordering responsive by saving the final order
+  once at the end of the drag.
+- Update the accelerated live shelf while a pin is still being dragged.
+- Limit the live preview’s click, zoom, and pointer-leave shelf redraws
+  to the one-pixel update used by browser-painted hover.
+- Reuse the native context-menu window when reopening ordinary right-click
+  menus in the live preview.
+- Open the live preview’s dock menu without building unopened applet menus,
+  and reuse rendered Folder Stack labels during animation.
+- Open Folder Stack directory cards in the preview’s installed file manager.
 - Added a GIF and live desktop switch to the website preview. The live demo
   starts on demand with an 11-item shelf, the Overview tour’s display width,
   and a reset control.
@@ -26,6 +77,8 @@ Docking versions are listed in descending version order. Dates are in UTC.
 - Keep hover zoom from starting extra slide animations when icon order stays the same.
 - Reuse the calendar widget when reopening the Calendar and Clock popups.
 - Deliver native popup updates sooner in the accelerated website preview.
+- Reduce redundant native display updates during shelf hover in the accelerated website preview.
+- Reopen the Calendar and Clock popups sooner in the accelerated website preview.
 - Reduce X11 round trips and server-side drawing when opening native popups
   in the accelerated website preview.
 - Avoid a redundant X11 wait after the accelerated website preview releases
@@ -36,6 +89,7 @@ Docking versions are listed in descending version order. Dates are in UTC.
   shared-memory live demo.
 - Ease the shelf icons to a stop after pointer motion in Chromium.
 - Draw the live shelf on a canvas sized to its painted strip.
+- Use faster Hextile updates for native windows in the accelerated live demo.
 - Stop click and urgency redraw timers when the animation runs out of time.
 - Updated the live demo's Unkernel runtime to reduce pauses during hover.
 - Reduced the live demo download by keeping Mesa's software OpenGL renderer

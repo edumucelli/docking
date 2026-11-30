@@ -1,13 +1,15 @@
 """Show the desktop background and small native windows for demo launchers."""
 
 import sys
+from pathlib import Path
 
 import cairo
 import gi
 
 gi.require_version("Gdk", "3.0")
+gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gdk, Gtk
+from gi.repository import Gdk, GdkPixbuf, Gtk
 
 
 def paint(widget, context):
@@ -30,6 +32,11 @@ def main() -> None:
         area = Gtk.DrawingArea()
         area.connect("draw", paint)
         window.add(area)
+    elif len(sys.argv) == 2:
+        path = sys.argv[1]
+        window = Gtk.Window(title=Path(path).name)
+        image = GdkPixbuf.Pixbuf.new_from_file_at_scale(path, 800, 450, True)
+        window.add(Gtk.Image.new_from_pixbuf(image))
     else:
         kind, name, desktop_id = sys.argv[1:]
         window = Gtk.Window(title=f"{name} (demo)")

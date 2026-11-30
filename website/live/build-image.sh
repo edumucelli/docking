@@ -3,7 +3,7 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")/../.."
 
-output=${1:-artifacts/live/docking-2.35.0-aarch64-compact-r13.erofs}
+output=${1:-artifacts/live/docking-2.35.0-aarch64-compact-r95.erofs}
 output=$(realpath -m "$output")
 cache=$(realpath -m "${DOCKING_LIVE_BUILD_CACHE:-artifacts/live-work}")
 mkdir -p "$cache" "$(dirname "$output")"
@@ -50,7 +50,7 @@ CONF
 APT_CONFIG="$temp/apt.conf" apt-get update
 APT_CONFIG="$temp/apt.conf" apt-get install --download-only -y --no-install-recommends \
     "$cache/docking.deb" tigervnc-standalone-server openbox xcompmgr x11-utils dbus-x11 xterm \
-    fonts-dejavu-core pcmanfm papirus-icon-theme libglib2.0-bin shared-mime-info
+    fonts-dejavu-core pcmanfm scrot papirus-icon-theme libglib2.0-bin shared-mime-info
 
 for package in "$apt/cache/archives/"*.deb; do
     if [[ ${package##*/} == papirus-icon-theme_* ]]; then
@@ -60,13 +60,15 @@ for package in "$apt/cache/archives/"*.deb; do
     fi
 done
 dpkg-deb --extract "$cache/docking.deb" "$guest"
-for change in webapps-on-demand tooltip-fast-path lazy-applet-menu pointer-event-fast-path \
-    layout-fast-path icon-cache-fast-path render-buffer animation-deadline; do
+for change in webapps-on-demand tooltip-fast-path lazy-applet-menu context-menu-reuse \
+    pointer-event-fast-path layout-fast-path icon-cache-fast-path render-buffer \
+    animation-deadline stack-label-cache drag-save drag-result clock-raster-cache; do
     patch --batch --fuzz=0 -d "$guest/usr/lib/docking/python" -p1 < "website/live/$change.patch"
 done
 tar -xzf "$cache/xcompmgr-1.1.8.tar.gz" -C "$temp"
 compositor="$temp/xcompmgr-1.1.8"
 patch --batch --fuzz=0 -d "$compositor" -p1 < website/live/xcompmgr-clip.patch
+patch --batch --fuzz=0 -d "$compositor" -p1 < website/live/xcompmgr-cover.patch
 cc=cc
 if [[ $(dpkg --print-architecture) != arm64 ]]; then cc=aarch64-linux-gnu-gcc; fi
 x11="$guest/usr/lib/aarch64-linux-gnu"
@@ -85,10 +87,17 @@ PYTHONPATH=. python3 website/live/seed.py "$demo"
 install -m 644 website/live/{prepare.sh,desktop.py} "$demo/"
 "$cc" -O3 -ffreestanding -nostdlib -shared -fPIC -Wl,-s \
     website/live/ink-bounds.c -o "$demo/ink-bounds.so"
+"$cc" -O2 -shared -fPIC -Wl,-s,-z,defs \
+    website/live/openbox-empty-shape.c -ldl -o "$demo/openbox-empty-shape.so"
 if printf '%s  %s\n' 4e6c156bd76bf00ad727cdf5f9760e75da00b4c7f6798aeac97330f171c31be0 \
     "$x11/libgdk-3.so.0" | sha256sum --check --status; then
+    sources=(website/live/gdk-ungrab.c)
+    if printf '%s  %s\n' 7b26385c4944997b1eb1dde04112d50d3d113c87dc9b2e5191600c9fab1b62c4 \
+        "$x11/libgtk-3.so.0" | sha256sum --check --status; then
+        sources+=(website/live/gdk-menu-transfer.c)
+    fi
     "$cc" -O2 -shared -fPIC -Wl,-s,-z,defs -L"$x11" -Wl,-rpath-link,"$x11" \
-        website/live/gdk-ungrab.c -l:libX11.so.6 -o "$demo/gdk-ungrab.so"
+        "${sources[@]}" -l:libX11.so.6 -o "$demo/gdk-ungrab.so"
 fi
 rm -f "$guest/etc/machine-id"
 rm -rf "$guest/var/lib/apt/lists"

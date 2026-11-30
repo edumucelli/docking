@@ -1,0 +1,58 @@
+--- a/docking/ui/menu.py
++++ b/docking/ui/menu.py
+@@ -355,6 +355,7 @@
+         self._folder_menu_refresh_sources: dict[int, int] = {}
+         self._folder_menu_signal_connected: set[int] = set()
+         self._open_menus: set[Gtk.Menu] = set()
++        self._context_menu: Gtk.Menu | None = None
+
+     def show(
+         self,
+@@ -374,7 +375,7 @@
+         """
+         item = None if force_background else frame.item_at_point(event.x, event.y)
+
+-        menu = self._new_popup_menu()
++        menu = self._context_menu_for(item)
+         if item:
+             self._build_item_menu(menu=menu, item=item)
+         else:
+@@ -388,6 +389,24 @@
+     def _invalidate_folder_target_cache(self, target: str) -> None:
+         self._folder_stack.invalidate_target(target)
+
++    def _context_menu_for(self, item: DockItem | None) -> Gtk.Menu:
++        # A folder menu owns a directory monitor and its hide handler.
++        if item is not None and item.kind == FOLDER_KIND:
++            return self._new_popup_menu()
++        menu = self._context_menu
++        if (
++            menu is None
++            or menu in self._open_menus
++            or menu.get_mapped()
++            or menu.get_children()
++        ):
++            menu = self._new_popup_menu()
++            self._context_menu = menu
++        else:
++            self._open_menus.add(menu)
++            self._runtime.menu_popup_opened()
++        return menu
++
+     def _new_popup_menu(self) -> Gtk.Menu:
+         menu = Gtk.Menu()
+         self._open_menus.add(menu)
+@@ -408,7 +427,12 @@
+
+     def _destroy_closed_menu(self, menu: Gtk.Menu) -> bool:
+         if menu not in self._open_menus:
+-            menu.destroy()
++            if menu is self._context_menu:
++                # The native window can be reused after the selected action runs.
++                for child in menu.get_children():
++                    child.destroy()
++            else:
++                menu.destroy()
+         return False
+
+     @staticmethod

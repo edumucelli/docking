@@ -1,19 +1,47 @@
-diff --git a/docking/ui/menu.py b/docking/ui/menu.py
-index 27fdf593..1d787913 100644
 --- a/docking/ui/menu.py
 +++ b/docking/ui/menu.py
-@@ -779,6 +779,7 @@ class MenuHandler:
-             for category in non_empty_categories:
-                 category_item = Gtk.MenuItem(label=_(category.value))
-                 category_menu = Gtk.Menu()
-+                pending_icons: list[tuple[Gtk.MenuItem, str, str]] = []
-                 for did, entry in sorted(
-                     grouped[category], key=lambda item: item[1].name.lower()
-                 ):
-@@ -786,18 +787,12 @@ class MenuHandler:
-                     if not entry.available_on_host:
-                         item.set_sensitive(False)
-                         item.set_tooltip_text(_("Unavailable on this desktop"))
+@@ -748,63 +748,8 @@
+         menu.append(search_item)
+         menu.append(Gtk.SeparatorMenuItem())
+
+-        # Add Applet submenu
+-        try:
+-            catalog = get_applet_catalog()
+-        except Exception as exc:
+-            log.warning("Failed to read applet catalog for add-applet menu: %s", exc)
+-            catalog = {}
+-        active_ids = {
+-            item.desktop_id
+-            for item in self._model.pinned_items
+-            if is_applet(desktop_id=item.desktop_id)
+-        }
+         add_applet = Gtk.MenuItem(label=_("Add Applet"))
+-        add_applet_menu = Gtk.Menu()
+-        grouped: dict[AppletCategory, list[tuple[str, AppletMeta]]] = {
+-            category: [] for category in APPLET_CATEGORY_ORDER
+-        }
+-        for did, entry in sorted(catalog.items(), key=lambda item: str(item[0])):
+-            if did == _separator_meta.id:
+-                continue
+-            desktop_id = applet_desktop_id(applet_id=did)
+-            if desktop_id in active_ids:
+-                continue
+-            grouped[entry.category].append((did, entry))
+-
+-        non_empty_categories = [
+-            key for key in APPLET_CATEGORY_ORDER if grouped.get(key)
+-        ]
+-        if non_empty_categories:
+-            for category in non_empty_categories:
+-                category_item = Gtk.MenuItem(label=_(category.value))
+-                category_menu = Gtk.Menu()
+-                for did, entry in sorted(
+-                    grouped[category], key=lambda item: item[1].name.lower()
+-                ):
+-                    item = Gtk.MenuItem(label=entry.name)
+-                    if not entry.available_on_host:
+-                        item.set_sensitive(False)
+-                        item.set_tooltip_text(_("Unavailable on this desktop"))
 -                    pixbuf: GdkPixbuf.Pixbuf | None = load_catalog_icon(
 -                        applet_id=did,
 -                        size=APPLET_MENU_ICON_PX,
@@ -24,36 +52,99 @@ index 27fdf593..1d787913 100644
 -                        pixbuf=pixbuf,
 -                        icon_px=APPLET_MENU_ICON_PX,
 -                    )
-                     item.connect("activate", self._on_add_applet_activate, str(did))
-                     category_menu.append(item)
-+                    pending_icons.append((item, did, entry.name))
-+                category_item.connect(
-+                    "select", self._load_applet_menu_icons, category_menu, pending_icons
-+                )
-                 category_item.set_submenu(category_menu)
-                 add_applet_menu.append(category_item)
-         else:
-@@ -841,6 +836,24 @@ class MenuHandler:
+-                    item.connect("activate", self._on_add_applet_activate, str(did))
+-                    category_menu.append(item)
+-                category_item.set_submenu(category_menu)
+-                add_applet_menu.append(category_item)
+-        else:
+-            empty = Gtk.MenuItem(label=_("No Applets Available"))
+-            empty.set_sensitive(False)
+-            add_applet_menu.append(empty)
+-        add_applet.set_submenu(add_applet_menu)
++        self._defer_applet_submenu(add_applet, self._populate_add_applet_menu)
+         menu.append(add_applet)
+
+         # Add Separator (multi-instance, not a toggle)
+@@ -841,6 +786,83 @@
          quit_item.connect("activate", lambda _: self._runtime.quit())
          menu.append(quit_item)
- 
+
 +    @staticmethod
-+    def _load_applet_menu_icons(
-+        _category: Gtk.MenuItem,
-+        submenu: Gtk.Menu,
-+        pending: list[tuple[Gtk.MenuItem, str, str]],
++    def _defer_applet_submenu(
++        item: Gtk.MenuItem, populate: Callable[[Gtk.Menu], None]
 +    ) -> None:
-+        if not pending:
-+            return
-+        for item, applet_id, name in pending:
++        submenu = Gtk.Menu()
++        # GTK needs a child before it can open a submenu.
++        pending = Gtk.MenuItem()
++        pending.set_sensitive(False)
++        submenu.append(pending)
++
++        def on_select(_item: Gtk.MenuItem) -> None:
++            if pending.get_parent() is None:
++                return
++            pending.destroy()
++            populate(submenu)
++            submenu.show_all()
++
++        item.connect("select", on_select)
++        item.set_submenu(submenu)
++
++    def _populate_add_applet_menu(self, add_applet_menu: Gtk.Menu) -> None:
++        try:
++            catalog = get_applet_catalog()
++        except Exception as exc:
++            log.warning("Failed to read applet catalog for add-applet menu: %s", exc)
++            catalog = {}
++        active_ids = {
++            item.desktop_id
++            for item in self._model.pinned_items
++            if is_applet(desktop_id=item.desktop_id)
++        }
++        grouped: dict[AppletCategory, list[tuple[str, AppletMeta]]] = {
++            category: [] for category in APPLET_CATEGORY_ORDER
++        }
++        for did, entry in sorted(catalog.items(), key=lambda item: str(item[0])):
++            if did == _separator_meta.id:
++                continue
++            desktop_id = applet_desktop_id(applet_id=did)
++            if desktop_id in active_ids:
++                continue
++            grouped[entry.category].append((did, entry))
++
++        non_empty_categories = [
++            key for key in APPLET_CATEGORY_ORDER if grouped.get(key)
++        ]
++        if non_empty_categories:
++            for category in non_empty_categories:
++                category_item = Gtk.MenuItem(label=_(category.value))
++                self._defer_applet_submenu(
++                    category_item,
++                    lambda submenu, entries=grouped[category]: (
++                        self._populate_applet_category(submenu, entries)
++                    ),
++                )
++                add_applet_menu.append(category_item)
++        else:
++            empty = Gtk.MenuItem(label=_("No Applets Available"))
++            empty.set_sensitive(False)
++            add_applet_menu.append(empty)
++
++    def _populate_applet_category(
++        self, submenu: Gtk.Menu, entries: list[tuple[str, AppletMeta]]
++    ) -> None:
++        for did, entry in sorted(entries, key=lambda item: item[1].name.lower()):
++            item = Gtk.MenuItem(label=entry.name)
++            if not entry.available_on_host:
++                item.set_sensitive(False)
++                item.set_tooltip_text(_("Unavailable on this desktop"))
 +            _set_menu_item_icon(
 +                item=item,
-+                label=name,
-+                pixbuf=load_catalog_icon(applet_id=applet_id, size=APPLET_MENU_ICON_PX),
++                label=entry.name,
++                pixbuf=load_catalog_icon(applet_id=did, size=APPLET_MENU_ICON_PX),
 +                icon_px=APPLET_MENU_ICON_PX,
 +            )
-+        pending.clear()
-+        submenu.show_all()
++            item.connect("activate", self._on_add_applet_activate, str(did))
++            submenu.append(item)
 +
      def _append_desktop_actions(self, menu: Gtk.Menu, desktop_id: str) -> None:
          """Append desktop actions (quicklists) from .desktop file, if any."""

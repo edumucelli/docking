@@ -1,7 +1,9 @@
 """Track X11 windows covering the live shelf."""
 
 import struct
-from ctypes import CDLL, POINTER, byref, c_char_p, c_int, c_uint32, c_void_p, string_at
+from ctypes import (
+    CDLL, POINTER, byref, c_char_p, c_int, c_uint8, c_uint16, c_uint32, c_void_p, string_at,
+)
 
 from gi.repository import GLib
 
@@ -32,6 +34,14 @@ query_attrs = function("get_window_attributes", c_uint32, c_void_p, c_uint32)
 query_attrs_reply = function(
     "get_window_attributes_reply", c_void_p, c_void_p, c_uint32, c_void_p
 )
+marker_name = b"_DOCKING_BROWSER_SHELF"
+intern_atom = function("intern_atom", c_uint32, c_void_p, c_uint8, c_uint16, c_char_p)
+intern_atom_reply = function("intern_atom_reply", c_void_p, c_void_p, c_uint32, c_void_p)
+change_property = function(
+    "change_property", None, c_void_p, c_uint8, c_uint32, c_uint32, c_uint32,
+    c_uint8, c_uint32, c_void_p,
+)
+delete_property = function("delete_property", None, c_void_p, c_uint32, c_uint32)
 change_mask = function(
     "change_window_attributes", c_uint32, c_void_p, c_uint32, c_uint32, c_void_p
 )
@@ -54,41 +64,132 @@ def read_reply(connection, read, cookie, size):
         libc.free(reply)
 
 
+def sequence_is_older(sequence, reference):
+    return (sequence - reference) & 0xFFFFFFFF >= 0x80000000
+
+
 class Coverage:
     def __init__(self, root, dock, on_change):
         self.root = root
         self.dock = dock
         self.on_change = on_change
         self.rects = []
+        self.dock_frame = 0
+        self.marker_atom = self.marked_frame = 0
+        self.dock_geometry = None
+        self.lower_siblings = {}
+        self.window_geometry = {}
+        self.root_sequence = 0
         self.pointer_probe = None
+        self.deferred = self.stale = self.frame_coverage = False
+        self.refresh_id = 0
         self.connection = connect(None, None)
         if connection_error(self.connection):
             disconnect(self.connection)
             raise RuntimeError("Could not observe the guest window stack")
         mask = c_uint32(1 << 19)
         change_mask(self.connection, root, 1 << 11, byref(mask))
+        marker = intern_atom(self.connection, 0, len(marker_name), marker_name)
         flush(self.connection)
         self.watcher = GLib.io_add_watch(
             get_fd(self.connection), GLib.PRIORITY_DEFAULT, GLib.IO_IN, self.on_events
         )
         self.refresh()
+        reply = read_reply(self.connection, intern_atom_reply, marker, 12)
+        if reply:
+            self.marker_atom = struct.unpack_from("=I", reply, 8)[0]
+            self.update_marker(self.dock_frame)
+
+    def update_marker(self, frame):
+        if not self.marker_atom or self.marked_frame == frame:
+            return
+        self.marked_frame = frame
+        if frame:
+            value = c_uint32(frame)
+            # X11 WINDOW, 32-bit format, PropModeReplace.
+            change_property(self.connection, 0, self.root, self.marker_atom, 33, 32, 1, byref(value))
+        else:
+            delete_property(self.connection, self.root, self.marker_atom)
+        flush(self.connection)
 
     def close(self):
         self.cancel_pointer()
         GLib.source_remove(self.watcher)
+        if self.refresh_id:
+            GLib.source_remove(self.refresh_id)
+        self.update_marker(0)
         disconnect(self.connection)
 
     def on_events(self, *_):
         dirty = False
+        configures = []
         while event := poll_event(self.connection):
-            kind = string_at(event, 1)[0] & 0x7F
-            dirty |= 16 <= kind <= 26
+            kind = string_at(event, 1)[0]
+            if kind == 22:
+                if self.deferred:
+                    dirty = True
+                else:
+                    configures.append(string_at(event, 36))
+            else:
+                dirty |= 16 <= (kind & 0x7F) <= 26
             libc.free(event)
-        self.receive_pointer()
-        if dirty:
-            self.refresh()
-            # A synchronous coverage read can queue the pointer reply inside XCB.
+        if self.deferred:
+            self.stale |= dirty
             self.receive_pointer()
+            return True
+        if not self.frame_coverage:
+            self.receive_pointer()
+        if self.stale or dirty or (configures and not self.apply_configures(configures)):
+            if self.frame_coverage:
+                # The compositor clips the browser shelf while GTK paints the window.
+                self.stale = True
+                self.queue_refresh()
+            else:
+                self.refresh()
+                # A synchronous read can queue the pointer reply inside XCB.
+                self.receive_pointer()
+        if self.frame_coverage:
+            self.receive_pointer()
+        return True
+
+    def resume_after_drag(self):
+        self.deferred = False
+        if self.stale:
+            self.queue_refresh()
+
+    def queue_refresh(self):
+        if not self.refresh_id:
+            self.refresh_id = GLib.idle_add(self.refresh_if_stale)
+
+    def refresh_if_stale(self):
+        self.refresh_id = 0
+        if self.stale and not self.deferred:
+            self.refresh()
+            self.receive_pointer()
+        return GLib.SOURCE_REMOVE
+
+    def apply_configures(self, packets):
+        if self.dock_geometry is None:
+            return False
+        updated = {}
+        for packet in packets:
+            event, window, lower, x, y, w, h, border = struct.unpack_from(
+                "=IIIhhHHH", packet, 4
+            )
+            sequence = struct.unpack_from("=I", packet, 32)[0]
+            if sequence_is_older(sequence, self.root_sequence):
+                continue
+            if (
+                event != self.root
+                or window == self.dock_frame
+                or self.lower_siblings.get(window) != lower
+            ):
+                return False
+            previous = updated.get(window, self.window_geometry.get(window))
+            if previous and not sequence_is_older(sequence, previous[0]):
+                updated[window] = sequence, (x, y, w + 2 * border, h + 2 * border)
+        self.window_geometry.update(updated)
+        self.publish_rects()
         return True
 
     def request_pointer(self, callback):
@@ -118,9 +219,10 @@ class Coverage:
         callback(position)
 
     def tree(self, handle):
-        reply = query_tree_reply(
-            self.connection, query_tree(self.connection, handle), None
-        )
+        cookie = query_tree(self.connection, handle)
+        reply = query_tree_reply(self.connection, cookie, None)
+        if handle == self.root:
+            self.root_sequence = cookie
         if reply is None:
             return 0, []
         try:
@@ -140,19 +242,24 @@ class Coverage:
             dock, _ = self.tree(dock)
         if dock != self.dock:
             discard_reply(connection, dock_geometry)
-        rects = []
+        self.dock_frame = dock
+        self.update_marker(dock)
+        self.dock_geometry = None
+        self.window_geometry = {}
+        # X11 reports the sibling immediately below the moved window.
+        self.lower_siblings = dict(zip(children, [0, *children]))
         if dock in children:
             if dock != self.dock:
                 dock_geometry = query_geometry(connection, dock)
             requests = [
-                (query_attrs(connection, xid), query_geometry(connection, xid))
+                (xid, query_attrs(connection, xid), query_geometry(connection, xid))
                 for xid in children[children.index(dock) + 1 :]
             ]
             flush(connection)
             geometry = read_reply(connection, query_geometry_reply, dock_geometry, 24)
             if geometry:
-                dx, dy, dw, dh, _ = struct.unpack_from("=hhHHH", geometry, 12)
-                for attrs, rect in requests:
+                self.dock_geometry = struct.unpack_from("=hhHH", geometry, 12)
+                for xid, attrs, rect in requests:
                     info = read_reply(connection, query_attrs_reply, attrs, 28)
                     geom = read_reply(connection, query_geometry_reply, rect, 24)
                     if (
@@ -163,14 +270,21 @@ class Coverage:
                     ):
                         continue
                     x, y, w, h, border = struct.unpack_from("=hhHHH", geom, 12)
-                    w += 2 * border
-                    h += 2 * border
-                    if x < dx + dw and dx < x + w and y < dy + dh and dy < y + h:
-                        rects.append((x, y, w, h))
+                    self.window_geometry[xid] = rect, (x, y, w + 2 * border, h + 2 * border)
             else:
-                for attrs, rect in requests:
+                for _, attrs, rect in requests:
                     discard_reply(connection, attrs)
                     discard_reply(connection, rect)
+        self.stale = False
+        self.publish_rects()
+
+    def publish_rects(self):
+        rects = []
+        if self.dock_geometry is not None:
+            dx, dy, dw, dh = self.dock_geometry
+            for _, (x, y, w, h) in self.window_geometry.values():
+                if x < dx + dw and dx < x + w and y < dy + dh and dy < y + h:
+                    rects.append((x, y, w, h))
         if rects != self.rects:
             self.rects = rects
             self.on_change()

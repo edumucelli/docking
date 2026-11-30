@@ -7,6 +7,7 @@ import socket
 import struct
 import sys
 from collections import OrderedDict
+from dataclasses import replace
 from io import BytesIO
 from time import monotonic_ns
 
@@ -32,6 +33,11 @@ class BrowserPaint:
         self.effects = OrderedDict()
         self.sent_images = set()
         self.widget = None
+        self.hover_frame = None
+        self.hover_export_id = 0
+        self.held_menu = None
+        self.held_menu_timeout = 0
+        self.held_menu_draw = False
         self.direct_handler = None
         self.direct_packets = 0
         self.direct_moves = 0
@@ -39,9 +45,12 @@ class BrowserPaint:
         self.native_skipped = 0
         self.coverage = None
         self.cover_dirty = False
+        self.frame_coverage = False
+        self.cover_reply = None
         self.direct_active = False
         self.direct_bytes = b""
         self.pending_hover = None
+        self.drag_draw_id = 0
         self.blank = False
         self.cache_geometry = False
         self.geometry_scope = None
@@ -110,6 +119,8 @@ class BrowserPaint:
                     self.cache_geometry = bool(y)
                 elif x == 65533 and y in (0, 1):
                     self.use_icon_ops = bool(y)
+                elif x == 65520:
+                    self.set_frame_coverage(y)
                 elif x == 65521 and y in (0, 1):
                     self.suppress_hover_slide = bool(y)
                 elif x == 65523 and y in (0, 1):
@@ -150,7 +161,7 @@ class BrowserPaint:
                 needs_draw = self.pending_hover is None
                 self.pending_hover = x, y
                 if needs_draw and self.widget:
-                    self.widget.queue_draw()
+                    self.queue_shelf_draw(self.widget)
             else:
                 self.pending_hover = None
         return True
@@ -158,12 +169,66 @@ class BrowserPaint:
     def can_route(self, x, y):
         if not (
             0 <= x < 960 and 0 <= y < 540 and self.blank and self.coverage is not None
+            and not (self.coverage.deferred or self.coverage.stale)
         ):
             return False
         return not any(
             left <= x < left + width and top <= y < top + height
             for left, top, width, height in self.coverage.rects
         )
+
+    def set_frame_coverage(self, control):
+        self.frame_coverage = bool(control & 1)
+        coverage = self.coverage
+        if coverage:
+            coverage.frame_coverage = self.frame_coverage
+        if self.frame_coverage:
+            return
+        if coverage:
+            coverage.deferred = False
+            coverage.refresh()
+            if self.coverage is coverage:
+                coverage.receive_pointer()
+        if not self.connection:
+            return
+        # Reply with a fresh mask even if its rectangles did not change.
+        self.cover_reply = control
+        self.cover_dirty = True
+        self.transmit()
+
+    drag_resting = None
+
+    def begin_drag_coverage(self):
+        self.drag_resting = self.geometry_grid.get(0)
+        if self.blank and self.frame_coverage and self.coverage:
+            self.coverage.deferred = True
+
+    def end_drag_coverage(self):
+        self.drag_resting = None
+        if self.coverage:
+            self.coverage.resume_after_drag()
+
+    def queue_shelf_draw(self, widget):
+        if self.blank:
+            # The browser paints the shelf. Request a GTK frame with minimal X11 damage.
+            allocation = widget.get_allocation()
+            widget.queue_draw_area(allocation.width // 2, max(0, allocation.height - 16), 1, 1)
+            return
+        widget.queue_draw()
+
+    def refresh_drag(self, widget, handler):
+        if not self.blank or self.drag_draw_id:
+            return
+        self.drag_draw_id = GLib.idle_add(
+            self._flush_drag_draw, widget, handler, priority=GLib.PRIORITY_HIGH
+        )
+
+    def _flush_drag_draw(self, widget, handler):
+        self.drag_draw_id = 0
+        if self.blank and handler.drag_index >= 0 and widget.get_mapped():
+            # The native drag can defer the frame clock past several pin crossings.
+            widget.get_window().process_updates(False)
+        return GLib.SOURCE_REMOVE
 
     def consume_hover(self):
         if self.pending_hover is None:
@@ -188,11 +253,19 @@ class BrowserPaint:
         self.pending = b""
         self.transmitting = False
         self.cover_dirty = False
+        self.frame_coverage = False
+        self.cover_reply = None
         self.sent_images.clear()
         self.direct_active = False
         self.direct_bytes = b""
         self.pending_hover = None
+        self.hover_frame = None
+        if self.hover_export_id:
+            GLib.source_remove(self.hover_export_id)
+            self.hover_export_id = 0
         self.blank = False
+        if self.held_menu is not None:
+            self.release_menu_paint(self.held_menu)
         if self.widget:
             self.widget.queue_draw()
 
@@ -214,7 +287,11 @@ class BrowserPaint:
 
     def flush(self, *_):
         if self.connection and not self.pending and self.cover_dirty:
-            self.pending = self.pack({"cover": self.coverage.rects})
+            message = {"cover": self.coverage.rects if self.coverage else []}
+            if self.cover_reply is not None:
+                message["coverReply"] = self.cover_reply
+                self.cover_reply = None
+            self.pending = self.pack(message)
             self.cover_dirty = False
         if not self.connection or not self.pending:
             self.transmitting = False
@@ -256,7 +333,6 @@ class BrowserPaint:
         if lighten > 0:
             context.set_operator(cairo.OPERATOR_ADD)
             context.paint_with_alpha(lighten)
-        self.add_image_ref(icon)
         self.effects[key] = icon
         if len(self.effects) > 96:
             self.effects.popitem(last=False)
@@ -345,11 +421,7 @@ class BrowserPaint:
         Path("/tmp/docking-poses.f32").write_bytes(values.tobytes())
 
     def match_pose(self, config, theme, state, frame, renderer, icons):
-        if (
-            not icons
-            or not self.geometry_grid
-            or self.geometry_scope != self.geometry_grid_scope
-        ):
+        if not icons or not self.geometry_grid:
             return None
         inputs = self.pose_inputs
         if config is not inputs.config or theme != inputs.theme or state.hide_offset:
@@ -362,10 +434,12 @@ class BrowserPaint:
             return None
         x = state.cursor_main
         expected = self.geometry_grid.get(x)
-        if (
-            expected is None
-            or frame != expected
-            or len(icons) != len(expected.item_geometries)
+        if expected is None or len(icons) != len(expected.item_geometries):
+            return None
+        if frame != expected and (
+            replace(frame, item_geometries=expected.item_geometries) != expected
+            or any(actual[1:] != reference[1:] for actual, reference
+                   in zip(frame.item_geometries, expected.item_geometries, strict=True))
         ):
             return None
         if renderer.slide_offsets:
@@ -377,13 +451,159 @@ class BrowserPaint:
             return None
         return int(x)
 
+    def drag_centers(self, frame, config, theme):
+        if not self.geometry_grid:
+            return None
+        inputs = self.pose_inputs
+        if config is not inputs.config or theme != inputs.theme:
+            return None
+        if not config.zoom_enabled or config.dock_alignment != 0.5:
+            return None
+
+        geometry = frame.item_geometries
+        warm = self.geometry_grid[0].item_geometries
+        if len(geometry) != len(warm):
+            return None
+        if frame.window_rect != self.geometry_grid[0].window_rect:
+            return None
+        for actual, expected in zip(geometry, warm, strict=True):
+            item = actual.item
+            seed = expected.item
+            if (
+                (item.main_size, item.insert_factor, item.allow_zoom)
+                != (seed.main_size, seed.insert_factor, seed.allow_zoom)
+                or item.is_running or item.is_active or item.badge_visible
+                or item.progress_visible
+            ):
+                return None
+        return tuple(slot.draw_rect.x + slot.draw_rect.w / 2 for slot in warm)
+
+    def announce_press(self, window, widget, event):
+        if (not self.blank or not self.connection or self.pending or
+                window.config.lock_icons or window.autohide.enabled):
+            return
+        if not self.can_route(event.x_root, event.y_root):
+            return
+        frame = window.current_interaction_frame()
+        if frame is None:
+            return
+        index = frame.item_index_at_point(event.x, event.y)
+        if index < 0:
+            return
+        centers = self.drag_centers(frame, window.config, window.theme)
+        if centers is None:
+            return
+        keys = [slot.item.desktop_id for slot in frame.item_geometries]
+        threshold = widget.get_settings().get_property("gtk-dnd-drag-threshold")
+        self.pending = self.pack({
+            "dragPress": [index, centers, keys, int(event.x_root), int(event.y_root), threshold],
+            "cover": self.coverage.rects,
+        })
+        self.transmit()
+
+    def announce_drag(self, index, frame, config, theme):
+        if not self.blank or not self.connection or self.pending:
+            return
+        centers = self.drag_centers(frame, config, theme)
+        if centers is None or not 0 <= index < len(centers):
+            return
+        keys = [slot.item.desktop_id for slot in frame.item_geometries]
+        self.pending = self.pack({"dragStart": [index, centers, keys], "cover": self.coverage.rects})
+        self.transmit()
+
+    def drag_plan(self, renderer, frame, config, theme, state, icons):
+        resting = self.drag_resting
+        if state.drag_index < 0 or resting is None or not icons or state.hide_offset:
+            return None
+        warm_centers = self.drag_centers(frame, config, theme)
+        if warm_centers is None or len(icons) != len(warm_centers) - 1:
+            return None
+        centers = tuple(slot.draw_rect.x + slot.draw_rect.w / 2 for slot in resting.item_geometries)
+        if centers != warm_centers:
+            return None
+        return [state.drag_index, frame.shelf_main_pos, renderer.smooth_shelf_w, centers]
+
+    def drag_seed(self, renderer, frame, config, theme, state, icons):
+        if (state.drag_index >= 0 or state.drop_insert_index >= 0 or state.hide_offset or
+                state.drop_target_id or not icons or len(icons) != len(frame.item_geometries)):
+            return {}
+        if not self.drag_centers(frame, config, theme):
+            return {}
+        return {
+            "dragSeeds": [slot.item.desktop_id for slot in frame.item_geometries],
+            "dragSeedShelf": [frame.shelf_main_pos, renderer.smooth_shelf_w],
+        }
+
+    def let_menu_paint_first(self, menu):
+        if not self.blank:
+            return
+        if self.held_menu is not None:
+            self.release_menu_paint(self.held_menu)
+        self.held_menu = menu
+        if not getattr(menu, "_browser_paint_tracked", False):
+            menu._browser_paint_tracked = True
+            menu.connect_after("draw", self.release_menu_paint)
+            menu.connect("hide", self.release_menu_paint)
+        self.held_menu_timeout = GLib.timeout_add(160, self._menu_paint_timeout, menu)
+
+    def _menu_paint_timeout(self, menu):
+        self.held_menu_timeout = 0
+        return self.release_menu_paint(menu)
+
+    def release_menu_paint(self, menu, *_):
+        if self.held_menu is not menu:
+            return GLib.SOURCE_REMOVE
+        self.held_menu = None
+        if self.held_menu_timeout:
+            GLib.source_remove(self.held_menu_timeout)
+            self.held_menu_timeout = 0
+        if self.held_menu_draw:
+            self.held_menu_draw = False
+            if self.connection and self.widget:
+                GLib.idle_add(self.queue_shelf_draw, self.widget)
+        return GLib.SOURCE_REMOVE
+
     def publish(self, renderer, window_cr, widget, frame, config, theme, state):
+        self.hover_frame = None
+        if (
+            self.blank
+            and self.held_menu is None
+            and config.pos.value == "bottom"
+            and frame.window_rect.w == 960
+            and state.drag_index < 0
+            and state.drop_insert_index < 0
+            and not state.drop_target_id
+            and state.hide_offset == 0
+            and state.cursor_main >= 0
+        ):
+            # The browser animates hover while GTK handles native input.
+            self.hover_frame = (renderer, widget, frame, config, theme, state)
+            if not self.hover_export_id:
+                self.hover_export_id = GLib.idle_add(self._export_hover)
+            return True
+        return self._publish_frame(
+            renderer, window_cr, widget, frame, config, theme, state
+        )
+
+    def _export_hover(self):
+        self.hover_export_id = 0
+        pending, self.hover_frame = self.hover_frame, None
+        if self.blank and pending is not None:
+            renderer, widget, frame, config, theme, state = pending
+            self._publish_frame(renderer, None, widget, frame, config, theme, state)
+        return GLib.SOURCE_REMOVE
+
+    def _publish_frame(self, renderer, window_cr, widget, frame, config, theme, state):
         self.widget = widget
         if not self.grid_started and self.connection is None:
             self.grid_started = True
             GLib.timeout_add(2200, self.warm_geometry_grid, widget)
         if not self.connection:
             return False
+        if self.held_menu is not None and self.blank:
+            # The browser already has a shelf frame while GTK paints the menu.
+            self.held_menu_draw = True
+            return True
         if self.pending:
             return self.blank
         alloc = widget.get_allocation()
@@ -407,7 +627,6 @@ class BrowserPaint:
             []
             if (
                 self.use_icon_ops
-                and state.drag_index < 0
                 and state.drop_insert_index < 0
                 and not state.drop_target_id
                 and state.hide_offset < 1
@@ -428,11 +647,17 @@ class BrowserPaint:
         images = {
             key: self.images[key] for key in self.images.keys() - self.sent_images
         }
+        input_rect = frame.cursor_rect
         self.pending = self.pack(
             {
+                **({"frameCoverageControl": True} if not self.blank else {}),
                 "svg": svg,
+                "inputRect": (input_rect.x, input_rect.y, input_rect.w, input_rect.h),
                 "icons": icons,
+                **({"dragging": True} if icons is not None and state.drag_index >= 0 else {}),
                 "images": images,
+                "dragPlan": self.drag_plan(renderer, frame, config, theme, state, icons),
+                **self.drag_seed(renderer, frame, config, theme, state, icons),
                 "width": width,
                 "height": height,
                 "cover": self.coverage.rects,

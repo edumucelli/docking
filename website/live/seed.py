@@ -11,7 +11,7 @@ STARTER_ITEMS = {
     "firefox-stable.desktop",
     "terminator.desktop",
     "caja.desktop",
-    None,  # The tour folder stack.
+    None,  # The tour folder.
     "applet://hydration",
     "applet://screenshot",
     "applet://clock",
@@ -58,7 +58,7 @@ def seed(output: Path) -> None:
         )
     config = {
         "pinned": [
-            item or "file:///home/user/Tour%20files"
+            item or {"kind": "file", "target": "file:///home/user/Tour%20files"}
             for item in OVERVIEW_ITEMS
             if item in STARTER_ITEMS
         ],
