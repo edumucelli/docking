@@ -1,0 +1,252 @@
+{
+  "environment": {
+    "host": "primary",
+    "os": "Linux-6.12.116+deb13-amd64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "memory_bytes": 16677781504,
+    "logical_cpus": 4,
+    "backend": "x11",
+    "display": [
+      1280,
+      800
+    ],
+    "capture": "X11 root pixels",
+    "topic": "previews",
+    "poll_interval_ms": 8.0,
+    "hover_gap_budget_ms": 33.0,
+    "continuous_input_hz": 60,
+    "idle_seconds": 2.0,
+    "gtk": [
+      3,
+      24,
+      49
+    ],
+    "glib": [
+      2,
+      84,
+      4
+    ],
+    "window_manager": "Metacity"
+  },
+  "complete": true,
+  "observations": [
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 441.494735
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 441.494735
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 416.027665
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 416.027665
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 435.303796
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 1,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 435.303796
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 414.63268
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 1,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 414.63268
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 446.965498
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 2,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 446.965498
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 415.771332
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 2,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 415.771332
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 466.707572
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 466.707572
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 458.113426
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 458.113426
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 496.961163
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 496.961163
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 445.589795
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 445.589795
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 440.650609
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 440.650609
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 448.871669
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 448.871669
+    }
+  ],
+  "motion_traces": []
+}

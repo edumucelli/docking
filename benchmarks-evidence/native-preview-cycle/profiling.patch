@@ -1,0 +1,158 @@
+diff --git a/docking/_preview_measure.py b/docking/_preview_measure.py
+new file mode 100644
+index 00000000..019c64d6
+--- /dev/null
++++ b/docking/_preview_measure.py
+@@ -0,0 +1,29 @@
++"""Diagnostic-only monotonic preview checkpoints."""
++
++import json
++from time import perf_counter_ns
++
++events: list[tuple[str, int]] = []
++
++
++def begin() -> None:
++    events.clear()
++    mark("build_started")
++
++
++def mark(stage: str) -> None:
++    if stage == "build_started" or events:
++        events.append((stage, perf_counter_ns()))
++
++
++def first_draw(_widget, _context) -> bool:
++    if events:
++        mark("gtk_draw")
++        start = events[0][1]
++        print(
++            "preview-profile "
++            + json.dumps([[stage, stamp - start] for stage, stamp in events]),
++            flush=True,
++        )
++        events.clear()
++    return False
+diff --git a/docking/platform/backends/x11/impl/preview_capture.py b/docking/platform/backends/x11/impl/preview_capture.py
+index 3ecefc3c..5f407439 100644
+--- a/docking/platform/backends/x11/impl/preview_capture.py
++++ b/docking/platform/backends/x11/impl/preview_capture.py
+@@ -24,6 +24,7 @@ gi.require_version("Gtk", "3.0")
+ gi.require_version("Wnck", "3.0")
+ from gi.repository import Gdk, GdkPixbuf, GdkX11, GLib, Gtk, Wnck
+ 
++from docking import _preview_measure
+ from docking.log import get_logger
+ 
+ log = get_logger(name="x11_previews")
+@@ -55,6 +56,7 @@ def capture_xid(
+     xid: int, thumb_w: int = THUMB_W, thumb_h: int = THUMB_H
+ ) -> GdkPixbuf.Pixbuf | None:
+     """Capture a window thumbnail by XID."""
++    _preview_measure.mark("capture_started")
+     display = GdkX11.X11Display.get_default()
+     if not isinstance(display, GdkX11.X11Display):
+         return None
+@@ -78,15 +80,19 @@ def capture_xid(
+                 if x_error or not pixbuf:
+                     log.debug(f"X11 capture failed for xid={xid} (error={x_error})")
+                     return None
++                _preview_measure.mark("readback_complete")
+                 if _looks_unavailable_capture(pixbuf=pixbuf):
+                     log.debug(f"Capture looked unavailable (black) for xid={xid}")
+                     return None
++                _preview_measure.mark("black_check_complete")
+                 scale = min(thumb_w / width, thumb_h / height)
+                 new_width = max(int(width * scale), 1)
+                 new_height = max(int(height * scale), 1)
+-                return pixbuf.scale_simple(
++                thumbnail = pixbuf.scale_simple(
+                     new_width, new_height, GdkPixbuf.InterpType.BILINEAR
+                 )
++                _preview_measure.mark("scaling_complete")
++                return thumbnail
+         except (TypeError, GLib.Error) as exc:
+             log.warning(f"Window preview capture failed for xid={xid}: {exc}")
+ 
+diff --git a/docking/ui/preview.py b/docking/ui/preview.py
+index 866c53f6..083cd4ad 100644
+--- a/docking/ui/preview.py
++++ b/docking/ui/preview.py
+@@ -121,6 +121,7 @@ gi.require_version("Gdk", "3.0")
+ gi.require_version("GdkPixbuf", "2.0")
+ from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
+ 
++from docking import _preview_measure
+ from docking.core.config import DEFAULT_WINDOW_PREVIEW_THUMBNAIL_WIDTH
+ from docking.core.position import Position, is_horizontal
+ from docking.log import get_logger
+@@ -248,6 +249,7 @@ class PreviewPopup(Gtk.Window):
+ 
+         self.get_style_context().add_class("preview-popup")
+ 
++        self.connect("draw", _preview_measure.first_draw)
+         self.connect("enter-notify-event", self._on_enter)
+         self.connect("leave-notify-event", self._on_leave)
+         self.connect("hide", lambda _widget: self._stop_preview_updates())
+@@ -319,6 +321,7 @@ class PreviewPopup(Gtk.Window):
+             self._cancel_hide_timer()
+             self._do_hide()
+             return
++        _preview_measure.begin()
+         anchor_x, icon_w, anchor_y, position = anchor
+         icon_name = self._tracker.icon_name_for_desktop(desktop_id)
+ 
+@@ -350,6 +353,7 @@ class PreviewPopup(Gtk.Window):
+                 window=window, fallback_icon_name=icon_name
+             )
+             box.pack_start(thumb_widget, False, False, 0)
++        _preview_measure.mark("cards_ready")
+ 
+         scroller = Gtk.ScrolledWindow()
+         scroller.set_shadow_type(Gtk.ShadowType.NONE)
+@@ -373,6 +377,7 @@ class PreviewPopup(Gtk.Window):
+             self._resize_popup, box, scroller, anchor_x, icon_w, anchor_y, position
+         )
+         self._relayout()
++        _preview_measure.mark("gtk_show_requested")
+         self.show_all()
+         if self._preview_service.asynchronous is True:
+             self._preview_refresh_timer_id = GLib.timeout_add(
+diff --git a/tools/benchmarks/native.py b/tools/benchmarks/native.py
+index bbb92200..52395498 100644
+--- a/tools/benchmarks/native.py
++++ b/tools/benchmarks/native.py
+@@ -82,6 +82,7 @@ class Desktop:
+         self.scratch = scratch
+         self.rows: list[dict[str, Any]] = []
+         self.motion_traces: list[dict[str, Any]] = []
++        self.preview_checkpoints: list[dict[str, Any]] = []
+         self.profile = "small"
+         self.trial = 0
+         self.env = dict(
+@@ -191,6 +192,17 @@ class Desktop:
+             if child.returncode != 0:
+                 raise RuntimeError(f"Docking exited with status {child.returncode}")
+             log_text = log.read_text(errors="replace")
++            for line in log_text.splitlines():
++                if line.startswith("preview-profile "):
++                    self.preview_checkpoints.append(
++                        {
++                            "profile": self.profile,
++                            "trial": self.trial,
++                            "checkpoints_ns": json.loads(
++                                line.removeprefix("preview-profile ")
++                            ),
++                        }
++                    )
+             if "Selected session backend: x11 (" not in log_text:
+                 raise RuntimeError("Docking's X11 backend was not verified")
+             if "Traceback (most recent call last):" in log_text:
+@@ -809,6 +821,7 @@ def main() -> int:
+                     "complete": complete,
+                     "observations": desktop.rows,
+                     "motion_traces": desktop.motion_traces,
++                    "preview_checkpoints": desktop.preview_checkpoints,
+                 },
+                 indent=2,
+             )

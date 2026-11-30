@@ -1,0 +1,117 @@
+diff --git a/tools/benchmarks/native.py b/tools/benchmarks/native.py
+index a3b37d94..bbb92200 100644
+--- a/tools/benchmarks/native.py
++++ b/tools/benchmarks/native.py
+@@ -526,12 +526,54 @@ class Desktop:
+                 color=("captured_thumbnail", x11.FIXTURE_WINDOW_RGB, 100),
+             )
+             self.move_away()
+-        client = self.observer.client()
+-        if client is not None:
++        self.close_preview_fixtures()
++
++    def preview_clients(self):
++        return [
++            window
++            for window in self.observer.windows()
++            if window.get_name() == "BSD visual beta"
++        ]
++
++    def close_preview_fixtures(self) -> None:
++        for client in self.preview_clients():
+             client.close(0)
+             del client
+         x11.wait_for(lambda: self.observer.client() is None, "Fixture did not close")
+ 
++    def window_previews(self, count: int) -> None:
++        pointer = self.observer.pointer
++        zone = self.observer.item_center("bsd-beta.desktop")
++        try:
++            for expected in range(1, count + 1):
++                pointer.move(*zone)
++                pointer.click(2)
++                pointer.move(x11.WIDTH // 2, x11.HEIGHT // 2)
++                x11.wait_for(
++                    lambda expected=expected: len(self.preview_clients()) == expected,
++                    "Preview fixture did not launch another window",
++                )
++            self.move_away()
++            closed = self.capture(POPUP)
++            for exposure in ("first_hover", "repeat_hover"):
++                if not self.popup_change(
++                    f"window_preview.{count}_windows.{exposure}",
++                    lambda: pointer.move(*zone),
++                    color=("captured_thumbnail", x11.FIXTURE_WINDOW_RGB, 100),
++                ):
++                    return
++                self.move_away()
++                x11.wait_for(
++                    lambda: (
++                        not self.new_color(
++                            closed, self.capture(POPUP), x11.FIXTURE_WINDOW_RGB, 100
++                        )
++                    ),
++                    "Preview did not dismiss before the next hover",
++                )
++        finally:
++            self.close_preview_fixtures()
++
+     @contextmanager
+     def clients(self, count: int):
+         with ExitStack() as stack:
+@@ -550,13 +592,7 @@ class Desktop:
+                 )
+             if count:
+                 x11.wait_for(
+-                    lambda: (
+-                        sum(
+-                            w.get_name() == "BSD visual beta"
+-                            for w in self.observer.windows()
+-                        )
+-                        == count + 1
+-                    ),
++                    lambda: len(self.preview_clients()) == count + 1,
+                     "Additional fixture windows did not map",
+                 )
+                 time.sleep(0.3)
+@@ -635,6 +671,7 @@ class Desktop:
+         startup = topic in {"all", "startup"}
+         idle = topic in {"all", "idle"}
+         popups = topic in {"all", "popups"}
++        previews = topic == "previews"
+         hover = topic in {"all", "hover"}
+         search = topic in {"all", "search", "startup"}
+         for busy in (False, True):
+@@ -689,6 +726,19 @@ class Desktop:
+                     widgets.tooltip(self)
+                     widgets.stacks(self, folder)
+                     widgets.preview_updates(self)
++                if previews:
++                    self.move_away()
++                    with self.dock(
++                        "previews",
++                        {
++                            "pinned": pinned,
++                            "tooltips_enabled": False,
++                            "dock_item_click_effects_enabled": False,
++                            "window_preview_thumbnails_enabled": True,
++                        },
++                    ) as (child, started, count):
++                        self.startup(child, started, count, record=False)
++                        self.window_previews(4 if busy else 1)
+                 if hover or idle:
+                     self.hover_and_visibility(
+                         pinned, idle_seconds=idle_seconds if idle else None, hover=hover
+diff --git a/tools/benchmarks/runner.py b/tools/benchmarks/runner.py
+index 89f63a97..7da94bbb 100644
+--- a/tools/benchmarks/runner.py
++++ b/tools/benchmarks/runner.py
+@@ -14,7 +14,7 @@ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ COMPONENT_TOPICS = ("hover", "search", "catalog", "files", "applets")
+-NATIVE_TOPICS = ("hover", "startup", "idle", "popups", "search", "applets")
++NATIVE_TOPICS = ("hover", "startup", "idle", "popups", "previews", "search", "applets")
+ TOPICS = ("all", *dict.fromkeys((*COMPONENT_TOPICS, *NATIVE_TOPICS)))
+ PUBLIC_PYPERF_METADATA = {
+     "aslr",

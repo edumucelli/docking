@@ -1,0 +1,57 @@
+diff --git a/docking/ui/preview.py b/docking/ui/preview.py
+index 866c53f6..b3a820da 100644
+--- a/docking/ui/preview.py
++++ b/docking/ui/preview.py
+@@ -396,17 +396,20 @@ class PreviewPopup(Gtk.Window):
+             anchor_y + (0 if horizontal else icon_w / 2),
+         )
+         preferred = box.get_preferred_size()[1]
+-        size = preview_size(
+-            content=Size(preferred.width, preferred.height),
+-            available=Size(
+-                max(1, bounds.width - 2 * POPUP_PADDING),
+-                max(1, bounds.height - 2 * POPUP_PADDING),
+-            ),
+-            scrollbar=Size(
+-                scroller.get_vscrollbar().get_preferred_width()[1],
+-                scroller.get_hscrollbar().get_preferred_height()[1],
+-            ),
++        size = Size(preferred.width, preferred.height)
++        available = Size(
++            max(1, bounds.width - 2 * POPUP_PADDING),
++            max(1, bounds.height - 2 * POPUP_PADDING),
+         )
++        if size.width > available.width or size.height > available.height:
++            size = preview_size(
++                content=size,
++                available=available,
++                scrollbar=Size(
++                    scroller.get_vscrollbar().get_preferred_width()[1],
++                    scroller.get_hscrollbar().get_preferred_height()[1],
++                ),
++            )
+         popup_width = size.width + 2 * POPUP_PADDING
+         popup_height = size.height + 2 * POPUP_PADDING
+ 
+diff --git a/tests/ui/test_preview_popup_integration.py b/tests/ui/test_preview_popup_integration.py
+index eb721bd0..1afb21a6 100644
+--- a/tests/ui/test_preview_popup_integration.py
++++ b/tests/ui/test_preview_popup_integration.py
+@@ -296,8 +296,6 @@ class TestPreviewPopupIntegration:
+         popup.hide = MagicMock()
+         popup.show_all = MagicMock()
+         scroller = MagicMock()
+-        scroller.get_vscrollbar().get_preferred_width.return_value = (13, 13)
+-        scroller.get_hscrollbar().get_preferred_height.return_value = (13, 13)
+         monkeypatch.setattr(
+             preview_mod, "popup_workarea", lambda *_: Rect(0, 0, 320, 200)
+         )
+@@ -329,6 +327,8 @@ class TestPreviewPopupIntegration:
+         popup.move.assert_called_once_with(0, 0)
+         popup.resize.assert_called_once_with(236, 136)
+         popup.show_all.assert_called_once()
++        scroller.get_vscrollbar.assert_not_called()
++        scroller.get_hscrollbar.assert_not_called()
+         assert popup._current_desktop_id == "firefox.desktop"
+ 
+     def test_make_thumbnail_truncates_label(self, monkeypatch):

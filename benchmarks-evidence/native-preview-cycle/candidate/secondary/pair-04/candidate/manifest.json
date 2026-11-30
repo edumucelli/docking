@@ -1,0 +1,12 @@
+{
+  "docking_commit": "2aca00253bbdbe1c5be1fff79125bf83bf4d681e",
+  "harness_commit": "29633efa64dd58288d62adb00c2c80f32f49e5b2",
+  "host": "secondary",
+  "suite": "native",
+  "topic": "previews",
+  "quick": false,
+  "native_trials": 3,
+  "architecture": "x86_64",
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4"
+}

@@ -9,6 +9,7 @@ and behavior checks.
 
 - [Startup and first-use Search](startup/README.md)
 - [Startup cycle 2 on both X11 reference hosts](startup-cycle-2/README.md)
+- [Native window preview latency on both X11 reference hosts](native-preview-cycle/README.md)
 - [Desktop candidate experiments](desktop/README.md)
 - [Verification on merged master commits](production/README.md)
 - [Wayland baseline](wayland/README.md)

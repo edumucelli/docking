@@ -1,0 +1,12 @@
+{
+  "docking_commit": "38be9da437680ddbd4eedc66d314cd0669ba4719",
+  "harness_commit": "38be9da437680ddbd4eedc66d314cd0669ba4719",
+  "host": "primary",
+  "suite": "native",
+  "topic": "previews",
+  "quick": false,
+  "native_trials": 6,
+  "architecture": "x86_64",
+  "os": "Linux-6.12.116+deb13-amd64-x86_64-with-glibc2.41",
+  "python": "3.13.5"
+}

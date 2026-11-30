@@ -1,0 +1,1958 @@
+{
+  "environment": {
+    "host": "primary",
+    "os": "Linux-6.12.116+deb13-amd64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "architecture": "x86_64",
+    "memory_bytes": 16677781504,
+    "logical_cpus": 4,
+    "backend": "x11",
+    "display": [
+      1280,
+      800
+    ],
+    "capture": "X11 root pixels",
+    "topic": "previews",
+    "poll_interval_ms": 8.0,
+    "hover_gap_budget_ms": 33.0,
+    "continuous_input_hz": 60,
+    "idle_seconds": 2.0,
+    "gtk": [
+      3,
+      24,
+      49
+    ],
+    "glib": [
+      2,
+      84,
+      4
+    ],
+    "window_manager": "Metacity"
+  },
+  "complete": true,
+  "observations": [
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 463.6746
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 463.6746
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 491.977224
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 491.977224
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 459.826948
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 1,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 459.826948
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 424.541556
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 1,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 424.541556
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 451.068925
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 2,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 451.068925
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 428.528746
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 2,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 428.528746
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 3,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 468.31197
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 3,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 468.31197
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 3,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 449.648285
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 3,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 449.648285
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 4,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 453.943145
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 4,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 453.943145
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 4,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 430.17433
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 4,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 430.17433
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 5,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 427.495993
+    },
+    {
+      "workload": "window_preview.1_windows.first_hover",
+      "profile": "small",
+      "trial": 5,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 427.495993
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 5,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 419.468817
+    },
+    {
+      "workload": "window_preview.1_windows.repeat_hover",
+      "profile": "small",
+      "trial": 5,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 419.468817
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 471.788687
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 471.788687
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 456.876583
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 456.876583
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 469.677627
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 469.677627
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 436.420983
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 436.420983
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 445.117932
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 445.117932
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 456.08574
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 456.08574
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 465.845407
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 465.845407
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 429.689416
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 429.689416
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 439.150278
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 439.150278
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 443.219019
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 443.219019
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 526.216875
+    },
+    {
+      "workload": "window_preview.4_windows.first_hover",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 526.216875
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "first_visible_change",
+      "unit": "ms",
+      "status": "ok",
+      "value": 471.120539
+    },
+    {
+      "workload": "window_preview.4_windows.repeat_hover",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "captured_thumbnail",
+      "unit": "ms",
+      "status": "ok",
+      "value": 471.120539
+    }
+  ],
+  "motion_traces": [],
+  "preview_checkpoints": [
+    {
+      "profile": "small",
+      "trial": 0,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          331541
+        ],
+        [
+          "readback_complete",
+          4604037
+        ],
+        [
+          "black_check_complete",
+          4768323
+        ],
+        [
+          "scaling_complete",
+          6361336
+        ],
+        [
+          "cards_ready",
+          6762912
+        ],
+        [
+          "gtk_show_requested",
+          15698866
+        ],
+        [
+          "gtk_draw",
+          24994044
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 0,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          1631732
+        ],
+        [
+          "readback_complete",
+          2710650
+        ],
+        [
+          "black_check_complete",
+          2890125
+        ],
+        [
+          "scaling_complete",
+          4500967
+        ],
+        [
+          "cards_ready",
+          5084471
+        ],
+        [
+          "gtk_show_requested",
+          20080160
+        ],
+        [
+          "gtk_draw",
+          29018658
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          233592
+        ],
+        [
+          "readback_complete",
+          2048772
+        ],
+        [
+          "black_check_complete",
+          2224292
+        ],
+        [
+          "scaling_complete",
+          3770398
+        ],
+        [
+          "cards_ready",
+          4132772
+        ],
+        [
+          "gtk_show_requested",
+          11678259
+        ],
+        [
+          "gtk_draw",
+          19617744
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          850327
+        ],
+        [
+          "readback_complete",
+          1582303
+        ],
+        [
+          "black_check_complete",
+          1677889
+        ],
+        [
+          "scaling_complete",
+          2523599
+        ],
+        [
+          "cards_ready",
+          2880434
+        ],
+        [
+          "gtk_show_requested",
+          6236740
+        ],
+        [
+          "gtk_draw",
+          9352514
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 2,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          240407
+        ],
+        [
+          "readback_complete",
+          2051777
+        ],
+        [
+          "black_check_complete",
+          2201224
+        ],
+        [
+          "scaling_complete",
+          3219993
+        ],
+        [
+          "cards_ready",
+          3597197
+        ],
+        [
+          "gtk_show_requested",
+          12947590
+        ],
+        [
+          "gtk_draw",
+          22130837
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 2,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          1452649
+        ],
+        [
+          "readback_complete",
+          2537441
+        ],
+        [
+          "black_check_complete",
+          2693393
+        ],
+        [
+          "scaling_complete",
+          4344229
+        ],
+        [
+          "cards_ready",
+          4934892
+        ],
+        [
+          "gtk_show_requested",
+          9829244
+        ],
+        [
+          "gtk_draw",
+          15894761
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 3,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          430004
+        ],
+        [
+          "readback_complete",
+          2720052
+        ],
+        [
+          "black_check_complete",
+          2940279
+        ],
+        [
+          "scaling_complete",
+          5709611
+        ],
+        [
+          "cards_ready",
+          6316387
+        ],
+        [
+          "gtk_show_requested",
+          20474808
+        ],
+        [
+          "gtk_draw",
+          28117268
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 3,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          1188825
+        ],
+        [
+          "readback_complete",
+          2006372
+        ],
+        [
+          "black_check_complete",
+          2146113
+        ],
+        [
+          "scaling_complete",
+          3629783
+        ],
+        [
+          "cards_ready",
+          4054978
+        ],
+        [
+          "gtk_show_requested",
+          11828986
+        ],
+        [
+          "gtk_draw",
+          14758896
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 4,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          242461
+        ],
+        [
+          "readback_complete",
+          2171933
+        ],
+        [
+          "black_check_complete",
+          2390064
+        ],
+        [
+          "scaling_complete",
+          3534292
+        ],
+        [
+          "cards_ready",
+          3865029
+        ],
+        [
+          "gtk_show_requested",
+          10113135
+        ],
+        [
+          "gtk_draw",
+          16749654
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 4,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          873695
+        ],
+        [
+          "readback_complete",
+          1646434
+        ],
+        [
+          "black_check_complete",
+          1775728
+        ],
+        [
+          "scaling_complete",
+          3094991
+        ],
+        [
+          "cards_ready",
+          3596112
+        ],
+        [
+          "gtk_show_requested",
+          6457135
+        ],
+        [
+          "gtk_draw",
+          8975162
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 5,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          317204
+        ],
+        [
+          "readback_complete",
+          2221856
+        ],
+        [
+          "black_check_complete",
+          2424342
+        ],
+        [
+          "scaling_complete",
+          4149357
+        ],
+        [
+          "cards_ready",
+          4827542
+        ],
+        [
+          "gtk_show_requested",
+          13840102
+        ],
+        [
+          "gtk_draw",
+          20741106
+        ]
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 5,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          1645441
+        ],
+        [
+          "readback_complete",
+          2606159
+        ],
+        [
+          "black_check_complete",
+          2756669
+        ],
+        [
+          "scaling_complete",
+          4232051
+        ],
+        [
+          "cards_ready",
+          4723925
+        ],
+        [
+          "gtk_show_requested",
+          8809237
+        ],
+        [
+          "gtk_draw",
+          12826330
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 0,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          286207
+        ],
+        [
+          "readback_complete",
+          2642897
+        ],
+        [
+          "black_check_complete",
+          3059845
+        ],
+        [
+          "scaling_complete",
+          4884095
+        ],
+        [
+          "capture_started",
+          5546379
+        ],
+        [
+          "readback_complete",
+          7151318
+        ],
+        [
+          "black_check_complete",
+          7510941
+        ],
+        [
+          "scaling_complete",
+          9027642
+        ],
+        [
+          "capture_started",
+          9642482
+        ],
+        [
+          "readback_complete",
+          11115541
+        ],
+        [
+          "black_check_complete",
+          11261482
+        ],
+        [
+          "scaling_complete",
+          12721380
+        ],
+        [
+          "capture_started",
+          13163272
+        ],
+        [
+          "readback_complete",
+          14519697
+        ],
+        [
+          "black_check_complete",
+          14656442
+        ],
+        [
+          "scaling_complete",
+          16356873
+        ],
+        [
+          "cards_ready",
+          16747331
+        ],
+        [
+          "gtk_show_requested",
+          26238452
+        ],
+        [
+          "gtk_draw",
+          36650082
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 0,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          1867562
+        ],
+        [
+          "readback_complete",
+          3026804
+        ],
+        [
+          "black_check_complete",
+          3176272
+        ],
+        [
+          "scaling_complete",
+          4711162
+        ],
+        [
+          "capture_started",
+          5305204
+        ],
+        [
+          "readback_complete",
+          6082582
+        ],
+        [
+          "black_check_complete",
+          6219140
+        ],
+        [
+          "scaling_complete",
+          7851563
+        ],
+        [
+          "capture_started",
+          8444000
+        ],
+        [
+          "readback_complete",
+          9118294
+        ],
+        [
+          "black_check_complete",
+          9253569
+        ],
+        [
+          "scaling_complete",
+          10784171
+        ],
+        [
+          "capture_started",
+          11507584
+        ],
+        [
+          "readback_complete",
+          12278536
+        ],
+        [
+          "black_check_complete",
+          12441621
+        ],
+        [
+          "scaling_complete",
+          14826749
+        ],
+        [
+          "cards_ready",
+          15360411
+        ],
+        [
+          "gtk_show_requested",
+          22290170
+        ],
+        [
+          "gtk_draw",
+          29892118
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 1,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          339487
+        ],
+        [
+          "readback_complete",
+          2771211
+        ],
+        [
+          "black_check_complete",
+          3199059
+        ],
+        [
+          "scaling_complete",
+          4942256
+        ],
+        [
+          "capture_started",
+          5602448
+        ],
+        [
+          "readback_complete",
+          7185674
+        ],
+        [
+          "black_check_complete",
+          7351515
+        ],
+        [
+          "scaling_complete",
+          8874453
+        ],
+        [
+          "capture_started",
+          9386713
+        ],
+        [
+          "readback_complete",
+          10665104
+        ],
+        [
+          "black_check_complete",
+          10798337
+        ],
+        [
+          "scaling_complete",
+          12278450
+        ],
+        [
+          "capture_started",
+          12722496
+        ],
+        [
+          "readback_complete",
+          13948708
+        ],
+        [
+          "black_check_complete",
+          14085341
+        ],
+        [
+          "scaling_complete",
+          15472198
+        ],
+        [
+          "cards_ready",
+          15781830
+        ],
+        [
+          "gtk_show_requested",
+          25472919
+        ],
+        [
+          "gtk_draw",
+          36309315
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 1,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          1933764
+        ],
+        [
+          "readback_complete",
+          3204757
+        ],
+        [
+          "black_check_complete",
+          3358246
+        ],
+        [
+          "scaling_complete",
+          4993738
+        ],
+        [
+          "capture_started",
+          5587075
+        ],
+        [
+          "readback_complete",
+          6350537
+        ],
+        [
+          "black_check_complete",
+          6499413
+        ],
+        [
+          "scaling_complete",
+          8426871
+        ],
+        [
+          "capture_started",
+          9247985
+        ],
+        [
+          "readback_complete",
+          10310983
+        ],
+        [
+          "black_check_complete",
+          10489540
+        ],
+        [
+          "scaling_complete",
+          11896186
+        ],
+        [
+          "capture_started",
+          12530783
+        ],
+        [
+          "readback_complete",
+          13326049
+        ],
+        [
+          "black_check_complete",
+          13453551
+        ],
+        [
+          "scaling_complete",
+          14921343
+        ],
+        [
+          "cards_ready",
+          15245028
+        ],
+        [
+          "gtk_show_requested",
+          20419011
+        ],
+        [
+          "gtk_draw",
+          25939141
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 2,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          312070
+        ],
+        [
+          "readback_complete",
+          2816480
+        ],
+        [
+          "black_check_complete",
+          3173554
+        ],
+        [
+          "scaling_complete",
+          4760065
+        ],
+        [
+          "capture_started",
+          5263738
+        ],
+        [
+          "readback_complete",
+          6594148
+        ],
+        [
+          "black_check_complete",
+          6719732
+        ],
+        [
+          "scaling_complete",
+          8143186
+        ],
+        [
+          "capture_started",
+          8560603
+        ],
+        [
+          "readback_complete",
+          9883357
+        ],
+        [
+          "black_check_complete",
+          10035980
+        ],
+        [
+          "scaling_complete",
+          11462501
+        ],
+        [
+          "capture_started",
+          11880609
+        ],
+        [
+          "readback_complete",
+          13120927
+        ],
+        [
+          "black_check_complete",
+          13240878
+        ],
+        [
+          "scaling_complete",
+          14688422
+        ],
+        [
+          "cards_ready",
+          14968566
+        ],
+        [
+          "gtk_show_requested",
+          27385647
+        ],
+        [
+          "gtk_draw",
+          34837403
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 2,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          1840699
+        ],
+        [
+          "readback_complete",
+          2931105
+        ],
+        [
+          "black_check_complete",
+          3028535
+        ],
+        [
+          "scaling_complete",
+          4065759
+        ],
+        [
+          "capture_started",
+          4923569
+        ],
+        [
+          "readback_complete",
+          5735607
+        ],
+        [
+          "black_check_complete",
+          5833591
+        ],
+        [
+          "scaling_complete",
+          6899341
+        ],
+        [
+          "capture_started",
+          7288152
+        ],
+        [
+          "readback_complete",
+          7890978
+        ],
+        [
+          "black_check_complete",
+          7979734
+        ],
+        [
+          "scaling_complete",
+          8932882
+        ],
+        [
+          "capture_started",
+          9269178
+        ],
+        [
+          "readback_complete",
+          9753604
+        ],
+        [
+          "black_check_complete",
+          9883635
+        ],
+        [
+          "scaling_complete",
+          11345576
+        ],
+        [
+          "cards_ready",
+          11694123
+        ],
+        [
+          "gtk_show_requested",
+          16159594
+        ],
+        [
+          "gtk_draw",
+          21246642
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 3,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          736997
+        ],
+        [
+          "readback_complete",
+          3393647
+        ],
+        [
+          "black_check_complete",
+          3686338
+        ],
+        [
+          "scaling_complete",
+          4757222
+        ],
+        [
+          "capture_started",
+          5173720
+        ],
+        [
+          "readback_complete",
+          6282762
+        ],
+        [
+          "black_check_complete",
+          6403812
+        ],
+        [
+          "scaling_complete",
+          7774737
+        ],
+        [
+          "capture_started",
+          8248664
+        ],
+        [
+          "readback_complete",
+          9235794
+        ],
+        [
+          "black_check_complete",
+          9337831
+        ],
+        [
+          "scaling_complete",
+          10167750
+        ],
+        [
+          "capture_started",
+          10473031
+        ],
+        [
+          "readback_complete",
+          11414167
+        ],
+        [
+          "black_check_complete",
+          11497662
+        ],
+        [
+          "scaling_complete",
+          12323359
+        ],
+        [
+          "cards_ready",
+          12537186
+        ],
+        [
+          "gtk_show_requested",
+          21050510
+        ],
+        [
+          "gtk_draw",
+          30464932
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 3,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          1791394
+        ],
+        [
+          "readback_complete",
+          2890470
+        ],
+        [
+          "black_check_complete",
+          3033353
+        ],
+        [
+          "scaling_complete",
+          4548695
+        ],
+        [
+          "capture_started",
+          5258004
+        ],
+        [
+          "readback_complete",
+          6322473
+        ],
+        [
+          "black_check_complete",
+          6473351
+        ],
+        [
+          "scaling_complete",
+          7939644
+        ],
+        [
+          "capture_started",
+          8403740
+        ],
+        [
+          "readback_complete",
+          9014333
+        ],
+        [
+          "black_check_complete",
+          9134073
+        ],
+        [
+          "scaling_complete",
+          10548798
+        ],
+        [
+          "capture_started",
+          10964254
+        ],
+        [
+          "readback_complete",
+          11568158
+        ],
+        [
+          "black_check_complete",
+          11690007
+        ],
+        [
+          "scaling_complete",
+          13112986
+        ],
+        [
+          "cards_ready",
+          13410171
+        ],
+        [
+          "gtk_show_requested",
+          16857692
+        ],
+        [
+          "gtk_draw",
+          19406710
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 4,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          253187
+        ],
+        [
+          "readback_complete",
+          1853469
+        ],
+        [
+          "black_check_complete",
+          2113458
+        ],
+        [
+          "scaling_complete",
+          3385677
+        ],
+        [
+          "capture_started",
+          3833138
+        ],
+        [
+          "readback_complete",
+          4955828
+        ],
+        [
+          "black_check_complete",
+          5046617
+        ],
+        [
+          "scaling_complete",
+          6005365
+        ],
+        [
+          "capture_started",
+          6312066
+        ],
+        [
+          "readback_complete",
+          7285931
+        ],
+        [
+          "black_check_complete",
+          7377307
+        ],
+        [
+          "scaling_complete",
+          8338302
+        ],
+        [
+          "capture_started",
+          8708564
+        ],
+        [
+          "readback_complete",
+          9783801
+        ],
+        [
+          "black_check_complete",
+          9876600
+        ],
+        [
+          "scaling_complete",
+          11178817
+        ],
+        [
+          "cards_ready",
+          11544725
+        ],
+        [
+          "gtk_show_requested",
+          20532591
+        ],
+        [
+          "gtk_draw",
+          26916074
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 4,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          1337321
+        ],
+        [
+          "readback_complete",
+          2310340
+        ],
+        [
+          "black_check_complete",
+          2403313
+        ],
+        [
+          "scaling_complete",
+          3343226
+        ],
+        [
+          "capture_started",
+          3731340
+        ],
+        [
+          "readback_complete",
+          4246535
+        ],
+        [
+          "black_check_complete",
+          4327803
+        ],
+        [
+          "scaling_complete",
+          5272957
+        ],
+        [
+          "capture_started",
+          5558555
+        ],
+        [
+          "readback_complete",
+          6036389
+        ],
+        [
+          "black_check_complete",
+          6119872
+        ],
+        [
+          "scaling_complete",
+          7041379
+        ],
+        [
+          "capture_started",
+          7329008
+        ],
+        [
+          "readback_complete",
+          7844116
+        ],
+        [
+          "black_check_complete",
+          7972957
+        ],
+        [
+          "scaling_complete",
+          8938410
+        ],
+        [
+          "cards_ready",
+          9193002
+        ],
+        [
+          "gtk_show_requested",
+          12605589
+        ],
+        [
+          "gtk_draw",
+          15449060
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 5,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          329469
+        ],
+        [
+          "readback_complete",
+          4133661
+        ],
+        [
+          "black_check_complete",
+          4518177
+        ],
+        [
+          "scaling_complete",
+          6218894
+        ],
+        [
+          "capture_started",
+          6803407
+        ],
+        [
+          "readback_complete",
+          13029749
+        ],
+        [
+          "black_check_complete",
+          13165800
+        ],
+        [
+          "scaling_complete",
+          14594670
+        ],
+        [
+          "capture_started",
+          15027024
+        ],
+        [
+          "readback_complete",
+          17499763
+        ],
+        [
+          "black_check_complete",
+          17628765
+        ],
+        [
+          "scaling_complete",
+          19069870
+        ],
+        [
+          "capture_started",
+          19556161
+        ],
+        [
+          "readback_complete",
+          20780116
+        ],
+        [
+          "black_check_complete",
+          20911248
+        ],
+        [
+          "scaling_complete",
+          22348448
+        ],
+        [
+          "cards_ready",
+          22769248
+        ],
+        [
+          "gtk_show_requested",
+          38479990
+        ],
+        [
+          "gtk_draw",
+          63412495
+        ]
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 5,
+      "checkpoints_ns": [
+        [
+          "build_started",
+          0
+        ],
+        [
+          "capture_started",
+          973910
+        ],
+        [
+          "readback_complete",
+          1565303
+        ],
+        [
+          "black_check_complete",
+          1680803
+        ],
+        [
+          "scaling_complete",
+          2666402
+        ],
+        [
+          "capture_started",
+          3156845
+        ],
+        [
+          "readback_complete",
+          4021584
+        ],
+        [
+          "black_check_complete",
+          4118638
+        ],
+        [
+          "scaling_complete",
+          5083055
+        ],
+        [
+          "capture_started",
+          5487423
+        ],
+        [
+          "readback_complete",
+          6181110
+        ],
+        [
+          "black_check_complete",
+          6261022
+        ],
+        [
+          "scaling_complete",
+          7176078
+        ],
+        [
+          "capture_started",
+          7520616
+        ],
+        [
+          "readback_complete",
+          8173715
+        ],
+        [
+          "black_check_complete",
+          8253179
+        ],
+        [
+          "scaling_complete",
+          9118946
+        ],
+        [
+          "cards_ready",
+          9473998
+        ],
+        [
+          "gtk_show_requested",
+          17161541
+        ],
+        [
+          "gtk_draw",
+          23136795
+        ]
+      ]
+    }
+  ]
+}
