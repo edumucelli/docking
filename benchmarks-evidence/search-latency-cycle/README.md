@@ -102,6 +102,23 @@ both sides and seed 320 additional matching applications. They describe
 a large catalog query and its GTK update costs. The uninstrumented guard
 pairs use the existing Search fixtures.
 
+### Third host replication
+
+Four new same-revision pairs and four candidate pairs ran on a third
+machine with Ubuntu 26.04 and a Wayland login. Search ran in the same
+isolated X11 harness used on the other hosts.
+
+| Busy broad-query metric | Third baseline → candidate | Third paired change | Third control spread |
+| --- | ---: | ---: | ---: |
+| Total GTK snapshot update time | 103.87 → 26.75 ms | −77.69 ms (−74.79%) | 12.33 ms |
+| Final keystroke to palette paint | 423.77 → 318.20 ms | −100.53 ms | 12.88 ms |
+| Result rows constructed | 156 → 12 | −144 | 0 |
+| Visible first matching result | 268.06 → 262.80 ms | −4.70 ms | 14.57 ms |
+
+The GTK work and final-paint gains repeated in all 12 pairs across the
+three hosts. Two additional uninstrumented pairs on the third machine
+measured busy first-result changes of +14.15 ms and −1.53 ms. [Third-host setup and raw data](third-host/README.md)
+
 ### Reproduce
 
 Use Docking's [native harness instructions](https://github.com/edumucelli/docking/blob/e8c2cd67f56371786091e69683c525c574332d26/tools/benchmarks/README.md).
