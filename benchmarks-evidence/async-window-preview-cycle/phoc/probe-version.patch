@@ -1,0 +1,99 @@
+diff --git a/tests/visual/shared/linux/probes/async_preview_probe.py b/tests/visual/shared/linux/probes/async_preview_probe.py
+index 79d26921..fcf90428 100644
+--- a/tests/visual/shared/linux/probes/async_preview_probe.py
++++ b/tests/visual/shared/linux/probes/async_preview_probe.py
+@@ -46,7 +46,7 @@ def fixture(count: int) -> None:
+ def take_sample(env: dict[str, str]) -> tuple[int, bytes]:
+     width = int(os.environ.get("LAB_WIDTH", "1280"))
+     height = int(os.environ.get("LAB_HEIGHT", "720"))
+-    area = f"0,{height - 320} {width}x320"
++    area = f"0,{height - 240} {width}x240"
+     data = subprocess.check_output(
+         ["grim", "-g", area, "-t", "ppm", "-"], env=env, timeout=3
+     )
+@@ -67,21 +67,18 @@ def watch(count: int, output: Path) -> None:
+     )
+     output.with_suffix(".ready").touch()
+     seen = [None] * count
+-    all_seen = None
+     samples = [at_ns]
+     deadline = time.monotonic() + 2.0
+     while time.monotonic() < deadline:
+         at_ns, pixels = take_sample(env)
+         samples.append(at_ns)
+-        present = [pixels.count(marker) >= MINIMUM_PIXELS for marker in markers]
+-        for index, is_present in enumerate(present):
+-            if seen[index] is None and is_present:
++        for index, marker in enumerate(markers):
++            if seen[index] is None and pixels.count(marker) >= MINIMUM_PIXELS:
+                 seen[index] = at_ns
+-        if all(present):
+-            all_seen = at_ns
++        if all(seen):
+             break
+         time.sleep(0.008)
+-    result = {"seen": seen, "all_seen": all_seen, "frames_ns": samples}
++    result = {"seen": seen, "frames_ns": samples}
+     pending = output.with_suffix(".tmp")
+     pending.write_text(json.dumps(result))
+     pending.replace(output)
+@@ -195,32 +192,10 @@ class PreviewProbe(native.Probe):
+                     f"Popup did not draw all {count} real thumbnails",
+                 )
+                 result = json.loads(output.read_text())
+-                assert result["all_seen"] is not None, result
++                assert all(result["seen"]), result
+             except AssertionError:
+-                env = dict(os.environ)
+-                if os.environ.get("LAB_CAPTURE_MODE") == "parent":
+-                    env["WAYLAND_DISPLAY"] = os.environ["LAB_PARENT_DISPLAY"]
+-                subprocess.run(
+-                    ["grim", str(self.evidence / "failed-output.png")],
+-                    env=env,
+-                    timeout=3,
+-                    check=False,
+-                )
+-                for window_id, (image, *_rest) in popup._thumbnail_images.items():
+-                    pixbuf = image.get_pixbuf()
+-                    if pixbuf is not None:
+-                        pixbuf.savev(
+-                            str(
+-                                self.evidence
+-                                / f"failed-card-{window_indexes[window_id]}.png"
+-                            ),
+-                            "png",
+-                            [],
+-                            [],
+-                        )
+                 print(
+-                    f"Capture starts={len(requests)}, ready={len(ready)}, "
+-                    f"installed={len(installs)}, drawn={len(draws)}"
++                    f"Capture starts={len(requests)}, ready={len(ready)}, installed={len(installs)}, drawn={len(draws)}"
+                 )
+                 raise
+             finally:
+@@ -245,7 +220,6 @@ class PreviewProbe(native.Probe):
+                     "installed_ns": [installs[i] - start for i in range(count)],
+                     "drawn_ns": [draws[i] - start for i in range(count)],
+                     "visible_ns": [value - start for value in result["seen"]],
+-                    "all_visible_ns": result["all_seen"] - start,
+                     "frame_samples_ns": [
+                         value - start for value in result["frames_ns"]
+                     ],
+@@ -258,15 +232,7 @@ class PreviewProbe(native.Probe):
+             output.with_suffix(".ready").unlink()
+             await self.settle(0.1)
+         (self.evidence / "async-preview.json").write_text(
+-            json.dumps(
+-                {
+-                    "backend": self.backend.name,
+-                    "preview_service": type(service).__name__,
+-                    "trials": rows,
+-                },
+-                indent=2,
+-            )
+-            + "\n"
++            json.dumps({"backend": self.backend.name, "trials": rows}, indent=2) + "\n"
+         )
+         print(
+             f"Native {self.backend.name} thumbnails verified, {count} windows, {trials} trials"

@@ -1,0 +1,250 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 237ee038..bfa81b05 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -9,6 +9,8 @@ Docking versions are listed in descending version order. Dates are in UTC.
+ - Reduced redundant rich-tooltip work during rapid hover.
+ - Improved the dock's initial hover response when pointer movement resumes.
+ - Reduced Global Search redraws when providers finish without changing results.
++- Show captured window thumbnails sooner on Wayland compositors using standard
++  image-copy capture.
+ - Fixed pin removal after a cancelled drag, incorrect insertion after drag
+   re-entry, and pinning apps that already have a running or recent dock item.
+ - Fixed duplicate auto-hide timers, stale folder contents and window previews,
+diff --git a/docking/platform/backends/base.py b/docking/platform/backends/base.py
+index 73c15c30..d29238cd 100644
+--- a/docking/platform/backends/base.py
++++ b/docking/platform/backends/base.py
+@@ -567,11 +567,20 @@ class VisibilityService(Service):
+         """Create a monitor, or None when overlap tracking is unsupported."""
+ 
+ 
++PreviewReadyCallback = Callable[[WindowId, int, int, PreviewImage], None]
++
++
+ class PreviewService(Service):
+     """Window-preview capture."""
+ 
+     asynchronous: bool = False
+ 
++    def subscribe_ready(
++        self, callback: PreviewReadyCallback
++    ) -> Callable[[], None] | None:
++        """Subscribe to completed captures on the UI thread, when supported."""
++        return None
++
+     @abstractmethod
+     def capture(
+         self, window_id: WindowId, *, width: int, height: int
+diff --git a/docking/platform/backends/wayland/previews.py b/docking/platform/backends/wayland/previews.py
+index deae3733..2de1eff8 100644
+--- a/docking/platform/backends/wayland/previews.py
++++ b/docking/platform/backends/wayland/previews.py
+@@ -34,6 +34,7 @@ from docking.platform.applications.types import ApplicationMatch
+ from docking.platform.backends.base import (
+     DisplayServer,
+     PreviewImage,
++    PreviewReadyCallback,
+     PreviewService,
+     WindowId,
+ )
+@@ -332,6 +333,11 @@ class WaylandPreviewService(PreviewService):
+         self._clock = time.monotonic
+         self._retry_after: dict[WindowId, float] = {}
+         self._pending: dict[_PreviewKey, _CaptureRequest] = {}
++        self._ready_callbacks: set[PreviewReadyCallback] = set()
++
++    def subscribe_ready(self, callback: PreviewReadyCallback) -> Callable[[], None]:
++        self._ready_callbacks.add(callback)
++        return lambda: self._ready_callbacks.discard(callback)
+ 
+     def start(self) -> None:
+         """Start receiving ext-foreign-toplevel-list events."""
+@@ -466,11 +472,16 @@ class WaylandPreviewService(PreviewService):
+     def _on_frame_ready(self, request: _CaptureRequest) -> None:
+         if self._pending.get(_request_key(request)) is not request:
+             return
+-        with suppress(Exception):
+-            self._cache[_request_key(request)] = _PreviewCacheEntry(
+-                _pixbuf_from_request(request), self._clock()
+-            )
+-        self._finish_request(request)
++        key = _request_key(request)
++        try:
++            preview = _pixbuf_from_request(request)
++            self._cache[key] = _PreviewCacheEntry(preview, self._clock())
++        except Exception:
++            return
++        finally:
++            self._finish_request(request)
++        for callback in tuple(self._ready_callbacks):
++            callback(*key, preview)
+ 
+     def _on_stopped(self, request: _CaptureRequest) -> None:
+         self._finish_failed(request)
+diff --git a/docking/ui/preview.py b/docking/ui/preview.py
+index 866c53f6..c0799dd1 100644
+--- a/docking/ui/preview.py
++++ b/docking/ui/preview.py
+@@ -221,6 +221,7 @@ class PreviewPopup(Gtk.Window):
+         self._pointer_inside_dock: Callable[[], bool] | None = None
+         self._hide_timer_id: int = 0
+         self._preview_refresh_timer_id: int = 0
++        self._unsubscribe_preview: Callable[[], None] | None = None
+         self._anchor: tuple[float, float, float, Position] | None = None
+         self._relayout: Callable[[], None] | None = None
+         self._thumbnail_images: dict[
+@@ -375,6 +376,9 @@ class PreviewPopup(Gtk.Window):
+         self._relayout()
+         self.show_all()
+         if self._preview_service.asynchronous is True:
++            self._unsubscribe_preview = self._preview_service.subscribe_ready(
++                self._preview_ready
++            )
+             self._preview_refresh_timer_id = GLib.timeout_add(
+                 PREVIEW_REFRESH_INTERVAL_MS, self._refresh_preview_images
+             )
+@@ -651,24 +655,47 @@ class PreviewPopup(Gtk.Window):
+             self._preview_refresh_timer_id = 0
+             return False
+         size_changed = False
+-        for window_id, (image, width, height, previous) in tuple(
++        for window_id, (_, width, height, previous) in tuple(
+             self._thumbnail_images.items()
+         ):
+             preview = self._preview_service.capture(
+                 window_id, width=width, height=height
+             )
+             if preview is not None and preview is not previous:
+-                size_changed |= previous is None or (preview.width, preview.height) != (
+-                    previous.width,
+-                    previous.height,
+-                )
+-                image.set_from_pixbuf(cast(GdkPixbuf.Pixbuf, preview.image))
+-                self._thumbnail_images[window_id] = (image, width, height, preview)
+-                self._fallback_icons.pop(window_id, None)
++                size_changed |= self._install_preview(window_id, width, height, preview)
+         if size_changed and self._relayout is not None:
+             self._relayout()
+         return True
+ 
++    def _preview_ready(
++        self, window_id: WindowId, width: int, height: int, preview: PreviewImage
++    ) -> None:
++        if not self.get_visible():
++            return
++        size_changed = self._install_preview(window_id, width, height, preview)
++        if size_changed and self._relayout is not None:
++            self._relayout()
++
++    def _install_preview(
++        self, window_id: WindowId, width: int, height: int, preview: PreviewImage
++    ) -> bool:
++        current = self._thumbnail_images.get(window_id)
++        if current is None:
++            return False
++        image, requested_width, requested_height, previous = current
++        if (width, height) != (
++            requested_width,
++            requested_height,
++        ) or preview is previous:
++            return False
++        image.set_from_pixbuf(cast(GdkPixbuf.Pixbuf, preview.image))
++        self._thumbnail_images[window_id] = (image, width, height, preview)
++        self._fallback_icons.pop(window_id, None)
++        return previous is None or (preview.width, preview.height) != (
++            previous.width,
++            previous.height,
++        )
++
+     def _fallback_icons_changed(self, desktop_id: str | None) -> None:
+         if (
+             not self.get_visible()
+@@ -698,6 +725,9 @@ class PreviewPopup(Gtk.Window):
+ 
+     def _stop_preview_updates(self) -> None:
+         self._relayout = None
++        if self._unsubscribe_preview is not None:
++            self._unsubscribe_preview()
++            self._unsubscribe_preview = None
+         if self._unsubscribe_icons is not None:
+             self._unsubscribe_icons()
+             self._unsubscribe_icons = None
+diff --git a/tests/platform/test_wayland_previews.py b/tests/platform/test_wayland_previews.py
+index 23fe61e4..399565ab 100644
+--- a/tests/platform/test_wayland_previews.py
++++ b/tests/platform/test_wayland_previews.py
+@@ -161,6 +161,10 @@ def test_wayland_preview_service_starts_once_and_returns_cached_frame(monkeypatc
+         preview_mod, "_pixbuf_from_request", MagicMock(return_value=image)
+     )
+     service = WaylandPreviewService(protocol=protocol, handles=handles)
++    completed = MagicMock()
++    cancelled = MagicMock()
++    service.subscribe_ready(completed)
++    service.subscribe_ready(cancelled)()
+ 
+     assert service.capture(window_id, width=100, height=60) is None
+     assert service.capture(window_id, width=100, height=60) is None
+@@ -175,6 +179,8 @@ def test_wayland_preview_service_starts_once_and_returns_cached_frame(monkeypatc
+     assert service.capture(window_id, width=100, height=60) is image
+ 
+     session.frame.dispatcher["failed"](session.frame, 1)
++    completed.assert_called_once_with(window_id, 100, 60, image)
++    cancelled.assert_not_called()
+     assert service.capture(window_id, width=100, height=60) is image
+     assert session.frame.destroy.call_count == 1
+ 
+diff --git a/tests/ui/test_preview_popup_integration.py b/tests/ui/test_preview_popup_integration.py
+index eb721bd0..5866485b 100644
+--- a/tests/ui/test_preview_popup_integration.py
++++ b/tests/ui/test_preview_popup_integration.py
+@@ -238,6 +238,7 @@ def _make_popup():
+     popup._pointer_inside_dock = None
+     popup._hide_timer_id = 0
+     popup._preview_refresh_timer_id = 0
++    popup._unsubscribe_preview = None
+     popup._relayout = None
+     popup._thumbnail_images = {}
+     popup._current_desktop_id = ""
+diff --git a/tests/visual/rendering/test_preview_gtk.py b/tests/visual/rendering/test_preview_gtk.py
+index ac754cac..3e6b9205 100644
+--- a/tests/visual/rendering/test_preview_gtk.py
++++ b/tests/visual/rendering/test_preview_gtk.py
+@@ -97,6 +97,37 @@ def test_thumbnail_highlight_touches_image_on_every_side(preview, size):
+     assert label_style.get_border(label_style.get_state()).top == 0
+ 
+ 
++def test_preview_completions_update_only_the_matching_open_card(preview):
++    capture = preview.popup._preview_service
++    capture.asynchronous = True
++    capture.capture.return_value = None
++    preview.show(2)
++    (first, (image, width, height, _)), (second, (other, *_)) = (
++        preview.popup._thumbnail_images.items()
++    )
++    (completed,), _ = capture.subscribe_ready.call_args
++    calls = capture.capture.call_count
++    pixbuf = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, True, 8, 20, 10)
++    frame = PreviewImage(pixbuf, 20, 10)
++
++    completed(first, width + 1, height, frame)
++    assert image.get_pixbuf() is None
++    completed(first, width, height, frame)
++    assert image.get_pixbuf() == pixbuf
++    assert other.get_pixbuf() is None
++    assert capture.capture.call_count == calls
++
++    preview.popup._do_hide()
++    capture.subscribe_ready.return_value.assert_called_once_with()
++    completed(second, width, height, frame)
++    assert other.get_pixbuf() is None
++
++    preview.show(1)
++    ((replacement, *_),) = preview.popup._thumbnail_images.values()
++    completed(second, width, height, frame)
++    assert replacement.get_pixbuf() is None
++
++
+ def test_synchronous_preview_does_not_add_capture_polling(preview):
+     capture = preview.popup._preview_service
+     capture.asynchronous = False

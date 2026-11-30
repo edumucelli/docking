@@ -1,0 +1,89 @@
+{
+  "backend": "wayland-layer-shell",
+  "trials": [
+    {
+      "trial": 0,
+      "windows": 1,
+      "ready_ns": [
+        14873816
+      ],
+      "installed_ns": [
+        111436158
+      ],
+      "drawn_ns": [
+        112943679
+      ],
+      "visible_ns": [
+        139949840
+      ],
+      "frame_samples_ns": [
+        -43694191,
+        -30650366,
+        -14997102,
+        7644570,
+        40130501,
+        77462774,
+        104946054,
+        139949840
+      ],
+      "requests": 3,
+      "hold_cpu_ns": 7651747,
+      "hold_elapsed_ns": 2200153390
+    },
+    {
+      "trial": 1,
+      "windows": 1,
+      "ready_ns": [
+        7582547
+      ],
+      "installed_ns": [
+        105505311
+      ],
+      "drawn_ns": [
+        107187286
+      ],
+      "visible_ns": [
+        128864944
+      ],
+      "frame_samples_ns": [
+        -37142598,
+        -20513293,
+        -2405756,
+        32262478,
+        63373255,
+        99758200,
+        128864944
+      ],
+      "requests": 3,
+      "hold_cpu_ns": 7976707,
+      "hold_elapsed_ns": 2200294551
+    },
+    {
+      "trial": 2,
+      "windows": 1,
+      "ready_ns": [
+        15043654
+      ],
+      "installed_ns": [
+        110465147
+      ],
+      "drawn_ns": [
+        111283096
+      ],
+      "visible_ns": [
+        143903715
+      ],
+      "frame_samples_ns": [
+        -6008178,
+        10264458,
+        44746373,
+        77968997,
+        109281380,
+        143903715
+      ],
+      "requests": 3,
+      "hold_cpu_ns": 6900300,
+      "hold_elapsed_ns": 2200141550
+    }
+  ]
+}

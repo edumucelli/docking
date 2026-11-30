@@ -1,0 +1,35 @@
+--- a/tests/visual/shared/linux/Dockerfile
++++ b/tests/visual/shared/linux/Dockerfile
+@@ -33,13 +33,10 @@
+ # /usr/lib/docking/vendor-python<minor> layout the real launcher uses, so source
+ # mode resolves imports the way the packaged build does.
+ # ---------------------------------------------------------------------------
+-ARG DEBIAN_IMAGE=debian:trixie@sha256:9cc080028c43b27d2074d63a5f9caf7166d731494965616c1a6d2827a004585c
++ARG DEBIAN_IMAGE=debian:forky-slim@sha256:d337dc50fa1d5493005d8356c64244e64ec221f72204033e93a62845f2358b05
+ ARG DEBIAN_SNAPSHOT=20261002T000000Z
+ FROM ${DEBIAN_IMAGE} AS pywayland-builder
+ ARG DEBIAN_SNAPSHOT
+-RUN sed -i -e "s|http://deb.debian.org/debian-security|http://snapshot.debian.org/archive/debian-security/${DEBIAN_SNAPSHOT}/|g" \
+-    -e "s|http://deb.debian.org/debian|http://snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT}/|g" /etc/apt/sources.list.d/debian.sources \
+-    && printf 'Acquire::Check-Valid-Until "false";\n' >/etc/apt/apt.conf.d/99snapshot
+ 
+ ENV DEBIAN_FRONTEND=noninteractive
+ 
+@@ -72,9 +69,6 @@
+ # ---------------------------------------------------------------------------
+ FROM ${DEBIAN_IMAGE} AS base
+ ARG DEBIAN_SNAPSHOT
+-RUN sed -i -e "s|http://deb.debian.org/debian-security|http://snapshot.debian.org/archive/debian-security/${DEBIAN_SNAPSHOT}/|g" \
+-    -e "s|http://deb.debian.org/debian|http://snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT}/|g" /etc/apt/sources.list.d/debian.sources \
+-    && printf 'Acquire::Check-Valid-Until "false";\n' >/etc/apt/apt.conf.d/99snapshot
+ 
+ ENV DEBIAN_FRONTEND=noninteractive
+ # Mesa software rendering: correctness-representative, not performance-representative.
+@@ -97,6 +91,7 @@
+         gir1.2-wnck-3.0 \
+         gir1.2-pango-1.0 \
+         libwayland-client0 \
++        libwayland-server0 \
+         libgl1-mesa-dri \
+         libxtst6 \
+         mesa-utils \

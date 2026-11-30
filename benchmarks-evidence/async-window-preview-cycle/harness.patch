@@ -1,0 +1,316 @@
+diff --git a/tests/visual/shared/linux/native_services.sh b/tests/visual/shared/linux/native_services.sh
+index 55913a8f..b8f13d1f 100644
+--- a/tests/visual/shared/linux/native_services.sh
++++ b/tests/visual/shared/linux/native_services.sh
+@@ -37,7 +37,8 @@ if [ "${1:-}" != --session ]; then
+     printf 'lab:x:%s:\n' "$lab_gid" >> "$evidence/.group"
+     printf 'Evidence: %s\n' "$evidence"
+     docker run --rm --network none --user "$container_user" -e HOME=/tmp \
+-        -e "LAB_OUTPUTS=${LAB_OUTPUTS:-1}" -e DOCKING_PHOC_PRIVATE_PREVIEWS -e LAB_SOFTWARE_RENDERING "${device_args[@]}" \
++        -e "LAB_OUTPUTS=${LAB_OUTPUTS:-1}" -e DOCKING_PHOC_PRIVATE_PREVIEWS -e LAB_SOFTWARE_RENDERING \
++        -e LAB_PREVIEW_WINDOWS -e LAB_PREVIEW_TRIALS "${device_args[@]}" \
+         -v "$evidence/.passwd:/etc/passwd:ro" -v "$evidence/.group:/etc/group:ro" \
+         -v "$repo_dir:/src:ro" -v "$evidence:/evidence" \
+         "$image" dbus-run-session -- bash /src/tests/visual/shared/linux/native_services.sh --session "$compositor" "$mode"
+@@ -154,6 +155,12 @@ if [ "$LAB_SERVICE_MODE" = foreign ]; then
+     positions=bottom
+     probe=foreign_services_probe.py
+ fi
++if [ "$LAB_SERVICE_MODE" = preview-latency ]; then
++    positions=bottom
++    probe=async_preview_probe.py
++    limit=180
++    export LAB_PROBE_HIDE_MODE=none
++fi
+ if [ "$LAB_SERVICE_MODE" = picker ]; then
+     positions=bottom
+     probe=../../../backends/niri/picker_probe.py
+diff --git a/tests/visual/shared/linux/probes/async_preview_probe.py b/tests/visual/shared/linux/probes/async_preview_probe.py
+new file mode 100644
+index 00000000..79d26921
+--- /dev/null
++++ b/tests/visual/shared/linux/probes/async_preview_probe.py
+@@ -0,0 +1,283 @@
++"""Time real async window previews against independent Wayland output samples."""
++
++from __future__ import annotations
++
++import json
++import os
++import subprocess
++import sys
++import time
++from pathlib import Path
++
++import native_services_probe as native
++from native_services_probe import GLib, Gtk
++
++COLORS = ((241, 23, 167), (31, 229, 127), (237, 211, 37), (81, 33, 241))
++MINIMUM_PIXELS = 120
++
++
++def fixture(count: int) -> None:
++    GLib.set_prgname("lab-native")
++    windows = []
++    for index, rgb in enumerate(COLORS[:count]):
++        window = Gtk.Window(title=f"Preview benchmark fixture {index + 1}")
++        window.set_decorated(False)
++        window.set_default_size(360, 220)
++        area = Gtk.DrawingArea()
++
++        def draw(widget, cr, color=rgb):
++            cr.set_source_rgb(0.13, 0.13, 0.13)
++            cr.paint()
++            cr.set_source_rgb(*(channel / 255 for channel in color))
++            cr.rectangle(
++                0, 0, widget.get_allocated_width(), widget.get_allocated_height() / 5
++            )
++            cr.fill()
++            return False
++
++        area.connect("draw", draw)
++        window.add(area)
++        window.show_all()
++        window.maximize()
++        windows.append(window)
++    Gtk.main()
++
++
++def take_sample(env: dict[str, str]) -> tuple[int, bytes]:
++    width = int(os.environ.get("LAB_WIDTH", "1280"))
++    height = int(os.environ.get("LAB_HEIGHT", "720"))
++    area = f"0,{height - 320} {width}x320"
++    data = subprocess.check_output(
++        ["grim", "-g", area, "-t", "ppm", "-"], env=env, timeout=3
++    )
++    at_ns = time.perf_counter_ns()
++    header, _size, maximum, pixels = data.split(b"\n", 3)
++    assert header == b"P6" and maximum == b"255"
++    return at_ns, pixels
++
++
++def watch(count: int, output: Path) -> None:
++    env = dict(os.environ)
++    if os.environ.get("LAB_CAPTURE_MODE") == "parent":
++        env["WAYLAND_DISPLAY"] = os.environ["LAB_PARENT_DISPLAY"]
++    markers = [bytes(rgb) for rgb in COLORS[:count]]
++    at_ns, pixels = take_sample(env)
++    assert all(pixels.count(marker) < MINIMUM_PIXELS for marker in markers), (
++        "A fixture marker was visible in the capture area before opening the popup"
++    )
++    output.with_suffix(".ready").touch()
++    seen = [None] * count
++    all_seen = None
++    samples = [at_ns]
++    deadline = time.monotonic() + 2.0
++    while time.monotonic() < deadline:
++        at_ns, pixels = take_sample(env)
++        samples.append(at_ns)
++        present = [pixels.count(marker) >= MINIMUM_PIXELS for marker in markers]
++        for index, is_present in enumerate(present):
++            if seen[index] is None and is_present:
++                seen[index] = at_ns
++        if all(present):
++            all_seen = at_ns
++            break
++        time.sleep(0.008)
++    result = {"seen": seen, "all_seen": all_seen, "frames_ns": samples}
++    pending = output.with_suffix(".tmp")
++    pending.write_text(json.dumps(result))
++    pending.replace(output)
++
++
++class PreviewProbe(native.Probe):
++    async def run(self):
++        count = int(os.environ.get("LAB_PREVIEW_WINDOWS", "1"))
++        trials = int(os.environ.get("LAB_PREVIEW_TRIALS", "1"))
++        assert self.backend.name == os.environ["LAB_EXPECTED_BACKEND"]
++        service = self.backend.previews
++        assert service.asynchronous, (
++            "Native asynchronous preview service is unavailable"
++        )
++        self.child = subprocess.Popen(
++            [sys.executable, __file__, "--fixture", str(count)]
++        )
++        await self.wait(
++            lambda: (
++                len(self.backend.windows.list_preview_windows("lab-native.desktop"))
++                == count
++            ),
++            "Fixture windows did not become previewable",
++        )
++        windows = self.backend.windows.list_preview_windows("lab-native.desktop")
++        window_indexes = {
++            window.id: int(window.title.rsplit(" ", 1)[1]) - 1 for window in windows
++        }
++        assert set(window_indexes.values()) == set(range(count)), windows
++        popup = self.window.preview
++        anchor = self.window.get_hover_anchor(desktop_id="lab-native.desktop")
++        assert anchor is not None
++        ready = {}
++        installs = {}
++        draws = {}
++        requests = []
++
++        class CaptureCache(dict):
++            def __setitem__(self, key, value):
++                super().__setitem__(key, value)
++                index = window_indexes[key[0]]
++                ready.setdefault(index, time.perf_counter_ns())
++
++        service._cache = CaptureCache()
++        start_capture = service._start_capture
++
++        def trace_capture(**kwargs):
++            previous = len(service._pending)
++            start_capture(**kwargs)
++            if len(service._pending) > previous:
++                requests.append(time.perf_counter_ns())
++
++        service._start_capture = trace_capture
++        rows = []
++        for trial in range(trials):
++            service._cache.clear()
++            assert not service._pending
++            ready.clear()
++            installs.clear()
++            draws.clear()
++            requests.clear()
++            output = self.evidence / f"sample-{trial}.json"
++            observer = subprocess.Popen(
++                [sys.executable, __file__, "--watch", str(count), str(output)]
++            )
++            try:
++                await self.wait(
++                    lambda output=output, observer=observer: (
++                        output.with_suffix(".ready").exists()
++                        or observer.poll() is not None
++                    ),
++                    "Independent output sampler did not start",
++                )
++                assert observer.poll() is None
++                start = time.perf_counter_ns()
++                popup.show_for_item(
++                    "lab-native.desktop",
++                    anchor[0],
++                    self.window.config.scaled_icon_size,
++                    anchor[1],
++                    self.window.config.pos,
++                )
++                assert len(popup._thumbnail_images) == count
++                for window_id, (
++                    image,
++                    width,
++                    height,
++                    _previous,
++                ) in popup._thumbnail_images.items():
++                    index = window_indexes[window_id]
++
++                    def installed(
++                        widget, _param, slot=index, key=(window_id, width, height)
++                    ):
++                        cached = service._cache.get(key)
++                        if (
++                            cached is not None
++                            and widget.get_pixbuf() == cached.preview.image
++                        ):
++                            installs.setdefault(slot, time.perf_counter_ns())
++
++                    def drawn(_widget, _context, slot=index):
++                        if slot in installs:
++                            draws.setdefault(slot, time.perf_counter_ns())
++                        return False
++
++                    image.connect("notify::pixbuf", installed)
++                    image.connect_after("draw", drawn)
++                await self.wait(
++                    lambda output=output: output.exists() and len(draws) == count,
++                    f"Popup did not draw all {count} real thumbnails",
++                )
++                result = json.loads(output.read_text())
++                assert result["all_seen"] is not None, result
++            except AssertionError:
++                env = dict(os.environ)
++                if os.environ.get("LAB_CAPTURE_MODE") == "parent":
++                    env["WAYLAND_DISPLAY"] = os.environ["LAB_PARENT_DISPLAY"]
++                subprocess.run(
++                    ["grim", str(self.evidence / "failed-output.png")],
++                    env=env,
++                    timeout=3,
++                    check=False,
++                )
++                for window_id, (image, *_rest) in popup._thumbnail_images.items():
++                    pixbuf = image.get_pixbuf()
++                    if pixbuf is not None:
++                        pixbuf.savev(
++                            str(
++                                self.evidence
++                                / f"failed-card-{window_indexes[window_id]}.png"
++                            ),
++                            "png",
++                            [],
++                            [],
++                        )
++                print(
++                    f"Capture starts={len(requests)}, ready={len(ready)}, "
++                    f"installed={len(installs)}, drawn={len(draws)}"
++                )
++                raise
++            finally:
++                if observer.poll() is None:
++                    observer.terminate()
++                observer.wait(timeout=4)
++            before_cpu = time.process_time_ns()
++            before_hold = time.perf_counter_ns()
++            await self.settle(2.2)
++            elapsed = time.perf_counter_ns() - before_hold
++            cpu = time.process_time_ns() - before_cpu
++            popup._do_hide()
++            request_count = len(requests)
++            await self.settle(0.2)
++            assert not popup._thumbnail_images and not popup.get_visible()
++            assert len(requests) == request_count and not service._pending
++            rows.append(
++                {
++                    "trial": trial,
++                    "windows": count,
++                    "ready_ns": [ready[i] - start for i in range(count)],
++                    "installed_ns": [installs[i] - start for i in range(count)],
++                    "drawn_ns": [draws[i] - start for i in range(count)],
++                    "visible_ns": [value - start for value in result["seen"]],
++                    "all_visible_ns": result["all_seen"] - start,
++                    "frame_samples_ns": [
++                        value - start for value in result["frames_ns"]
++                    ],
++                    "requests": request_count,
++                    "hold_cpu_ns": cpu,
++                    "hold_elapsed_ns": elapsed,
++                }
++            )
++            output.unlink()
++            output.with_suffix(".ready").unlink()
++            await self.settle(0.1)
++        (self.evidence / "async-preview.json").write_text(
++            json.dumps(
++                {
++                    "backend": self.backend.name,
++                    "preview_service": type(service).__name__,
++                    "trials": rows,
++                },
++                indent=2,
++            )
++            + "\n"
++        )
++        print(
++            f"Native {self.backend.name} thumbnails verified, {count} windows, {trials} trials"
++        )
++
++
++if __name__ == "__main__":
++    if sys.argv[1] == "--fixture":
++        fixture(int(sys.argv[2]))
++    elif sys.argv[1] == "--watch":
++        watch(int(sys.argv[2]), Path(sys.argv[3]))
++    else:
++        native.Probe = PreviewProbe
++        native.main()
