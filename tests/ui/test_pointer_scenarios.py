@@ -319,6 +319,7 @@ def _controller(harness: _ScenarioHarness):
         _click_x=getattr(harness, "_click_x", -1.0),
         _click_y=getattr(harness, "_click_y", -1.0),
         _click_button=getattr(harness, "_click_button", 0),
+        _last_pointer_motion_us=None,
         dnd=harness.dnd,
     )
 
