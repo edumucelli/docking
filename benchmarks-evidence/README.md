@@ -8,6 +8,7 @@ and behavior checks.
 [Merged tooling smoke run](tooling-master-smoke/manifest.json)
 
 - [Startup and first-use Search](startup/README.md)
+- [Startup cycle 2 on both X11 reference hosts](startup-cycle-2/README.md)
 - [Desktop candidate experiments](desktop/README.md)
 - [Verification on merged master commits](production/README.md)
 - [Wayland baseline](wayland/README.md)

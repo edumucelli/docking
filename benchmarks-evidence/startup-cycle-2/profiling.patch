@@ -1,0 +1,206 @@
+diff --git a/docking/_startup_measure.py b/docking/_startup_measure.py
+new file mode 100644
+index 00000000..aac90656
+--- /dev/null
++++ b/docking/_startup_measure.py
+@@ -0,0 +1,16 @@
++"""One-cycle startup checkpoints for the diagnostic checkout."""
++
++import json
++from time import perf_counter_ns
++
++START = perf_counter_ns()
++CHECKPOINTS = {"start": 0}
++
++
++def mark(stage: str) -> None:
++    if stage not in CHECKPOINTS:
++        CHECKPOINTS[stage] = perf_counter_ns() - START
++
++
++def emit() -> None:
++    print("[DEBUG-startup-profile] " + json.dumps(CHECKPOINTS), flush=True)
+diff --git a/docking/app.py b/docking/app.py
+index a6226f98..1dd66cf8 100644
+--- a/docking/app.py
++++ b/docking/app.py
+@@ -73,6 +73,7 @@ from gi.repository import GLib, Gtk
+ # can find the dock window on Wayland (where WM_CLASS is not forwarded).
+ GLib.set_prgname("Docking")
+ 
++from docking._startup_measure import mark
+ from docking.applets.platform import AppletPlatformServices
+ from docking.applets.services import AppletServices
+ from docking.core.config import Config, PinnedEntry, build_initial_pinned
+@@ -178,7 +179,9 @@ def main() -> None:
+             icon_loader=icon_loader, application_registry=registry
+         )
+ 
++        mark("services_constructed")
+         _refresh_initial_registry(registry)
++        mark("catalog_refreshed")
+ 
+         pending_initial_pinned: tuple[PinnedEntry, ...] | None = None
+ 
+@@ -217,6 +220,7 @@ def main() -> None:
+         theme = Theme.load(name=config.theme, icon_size=config.icon_size).with_opacity(
+             config.transparency
+         )
++        mark("config_and_theme_loaded")
+         status_service = TrayService(backend_factory=provider.tray_backend)
+         providers.callback(_safe_stop, "tray", status_service.stop)
+         applet_platform = AppletPlatformServices(
+@@ -233,6 +237,7 @@ def main() -> None:
+             target_service=target_service,
+             recent_applications=recent_applications,
+         )
++        mark("model_constructed")
+         cleanup.callback(_safe_stop, "applets", model.stop_applets)
+ 
+         def refresh_applications() -> None:
+@@ -262,6 +267,7 @@ def main() -> None:
+             application_registry=registry,
+             process_identity_service=process_identity_service,
+         )
++        mark("session_constructed")
+         providers.callback(_safe_stop, "backend", backend.stop)
+ 
+         applet_services = replace(
+@@ -313,7 +319,9 @@ def main() -> None:
+         )
+         cleanup.callback(_safe_stop, "UI", ui.stop)
+ 
++        mark("ui_constructed")
+         window = ui.window
++        window.drawing_area.connect("draw", lambda *_: mark("first_gtk_draw"))
+         items_service = DockItemsService(model=model, window=window)
+         cleanup.callback(_safe_stop, "items service", items_service.stop)
+ 
+@@ -331,8 +339,11 @@ def main() -> None:
+         status_service.start()
+         status_notifications.start()
+         unity.start()
++        mark("prerender_services_started")
+         window.show_all()
++        mark("window_shown")
+         ui.start()
++        mark("ui_started")
+         GLib.idle_add(_start_runtime, items_service, model, backend)
+         Gtk.main()
+ 
+@@ -344,8 +355,11 @@ def _start_runtime(
+ ) -> bool:
+     """Start background runtime pieces after the window has been shown."""
+     _start_runtime_stage(name="backend", start=backend.start)
++    mark("backend_started")
+     _start_runtime_stage(name="items_service", start=items_service.start)
++    mark("items_service_started")
+     _start_runtime_stage(name="applets", start=model.start_applets)
++    mark("applets_started")
+     return False
+ 
+ 
+diff --git a/docking/launcher.py b/docking/launcher.py
+index fda601e3..97723903 100644
+--- a/docking/launcher.py
++++ b/docking/launcher.py
+@@ -12,10 +12,17 @@ def prepare_display() -> bool:
+ 
+ def main() -> None:
+     """Prepare the platform display, then start the dock runtime."""
++    from docking._startup_measure import emit, mark
++
+     prepare_display()
++    mark("display_prepared")
+     from docking.app import main as run_app
+ 
+-    run_app()
++    mark("app_imported")
++    try:
++        run_app()
++    finally:
++        emit()
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/tools/benchmarks/native.py b/tools/benchmarks/native.py
+index a3b37d94..c3f673d8 100644
+--- a/tools/benchmarks/native.py
++++ b/tools/benchmarks/native.py
+@@ -9,6 +9,7 @@ import itertools
+ import json
+ import os
+ import platform
++import re
+ import shutil
+ import signal
+ import subprocess
+@@ -32,7 +33,7 @@ from tools.benchmarks.motion import (
+ )
+ 
+ POLL_SECONDS = 0.008
+-TIMEOUT_SECONDS = 4.0
++TIMEOUT_SECONDS = 10.0
+ HOVER_GAP_BUDGET_MS = 33.0
+ SHELF = (0, x11.HEIGHT - 78, x11.WIDTH, 78)
+ POPUP = (0, x11.HEIGHT - 325, x11.WIDTH, 247)
+@@ -81,6 +82,7 @@ class Desktop:
+         self.target = target
+         self.scratch = scratch
+         self.rows: list[dict[str, Any]] = []
++        self.startup_checkpoints = []
+         self.motion_traces: list[dict[str, Any]] = []
+         self.profile = "small"
+         self.trial = 0
+@@ -174,6 +176,8 @@ class Desktop:
+         x11.write_dock_config(self.env, config)
+         command = [
+             sys.executable,
++            "-X",
++            "importtime",
+             "-c",
+             (
+                 "import runpy, sys; sys.path.insert(0, sys.argv.pop(1)); "
+@@ -191,6 +195,34 @@ class Desktop:
+             if child.returncode != 0:
+                 raise RuntimeError(f"Docking exited with status {child.returncode}")
+             log_text = log.read_text(errors="replace")
++            markers = [
++                line.removeprefix("[DEBUG-startup-profile] ")
++                for line in log_text.splitlines()
++                if line.startswith("[DEBUG-startup-profile] ")
++            ]
++            assert len(markers) == 1
++            imports = [
++                {
++                    "module": module.strip(),
++                    "self_us": int(own),
++                    "cumulative_us": int(total),
++                }
++                for own, total, module in re.findall(
++                    r"^import time:\s*(\d+)\s*\|\s*(\d+)\s*\|([^\n]+)$",
++                    log_text,
++                    flags=re.MULTILINE,
++                )
++            ]
++            assert imports
++            self.startup_checkpoints.append(
++                {
++                    "profile": self.profile,
++                    "trial": self.trial,
++                    "workload": name,
++                    "checkpoint_ns": json.loads(markers[0]),
++                    "imports": imports,
++                }
++            )
+             if "Selected session backend: x11 (" not in log_text:
+                 raise RuntimeError("Docking's X11 backend was not verified")
+             if "Traceback (most recent call last):" in log_text:
+@@ -758,6 +790,7 @@ def main() -> int:
+                     "environment": environment,
+                     "complete": complete,
+                     "observations": desktop.rows,
++                    "startup_checkpoints": desktop.startup_checkpoints,
+                     "motion_traces": desktop.motion_traces,
+                 },
+                 indent=2,

@@ -1,0 +1,158 @@
+diff --git a/docking/search/controller.py b/docking/search/controller.py
+index 89e0ac32..7cbdee4a 100644
+--- a/docking/search/controller.py
++++ b/docking/search/controller.py
+@@ -76,7 +76,6 @@ from docking.search.types import (
+     SearchResult,
+ )
+ from docking.search.ui.thumbnails import LoadedSearchImage
+-from docking.search.ui.window import SearchWindow
+ from docking.search.usage import SearchUsageStore
+ 
+ WEB_FALLBACK_STRONG_SCORE = 300
+@@ -90,6 +89,7 @@ if TYPE_CHECKING:
+         WindowService,
+     )
+     from docking.platform.model import DockModel
++    from docking.search.ui.window import SearchWindow
+ 
+ 
+ class GlobalSearchController(ShortcutController):
+@@ -122,6 +122,8 @@ class GlobalSearchController(ShortcutController):
+         self._model = model
+         self._windows = windows
+         self._preview_service = preview_service
++        self._icon_loader = icon_loader
++        self._surface_service = surface_service
+         self._application_registry = application_registry
+         self._target_service = target_service
+         self._application_launcher = application_launcher
+@@ -182,11 +184,24 @@ class GlobalSearchController(ShortcutController):
+         }
+         self._enabled_provider_ids: tuple[str, ...] = ()
+         self._coordinator = self._new_coordinator()
+-        self.window = SearchWindow(
++        self._window: SearchWindow | None = None
++        self._init_shortcuts(integration, self._schedule_idle, GLib.source_remove)
++
++    @property
++    def window(self) -> SearchWindow:
++        """Create the palette on its first use and reuse it until shutdown."""
++        if self._window is None:
++            self._window = self._create_window()
++        return self._window
++
++    def _create_window(self) -> SearchWindow:
++        from docking.search.ui.window import SearchWindow
++
++        return SearchWindow(
+             result_icons=SearchResultIcons(
+                 model=self._model,
+                 registry=self._application_registry,
+-                loader=icon_loader,
++                loader=self._icon_loader,
+             ),
+             on_query_changed=self._search,
+             on_result_selected=self._select,
+@@ -199,14 +214,13 @@ class GlobalSearchController(ShortcutController):
+             refresh_dynamic_previews=self._preview_service.asynchronous is True,
+             window_focus=self._integration.create_focus(),
+             opaque_action_panel=self._integration.opaque_action_panel,
+-            surface_service=surface_service,
++            surface_service=self._surface_service,
+         )
+-        self._init_shortcuts(integration, self._schedule_idle, GLib.source_remove)
+ 
+     @property
+     def visible(self) -> bool:
+         """Return whether the shared search window is currently visible."""
+-        return self.window.visible
++        return self._window is not None and self._window.visible
+ 
+     def start(self) -> None:
+         """Start catalogs and register the process-wide keyboard shortcut."""
+@@ -243,7 +257,9 @@ class GlobalSearchController(ShortcutController):
+         self._currency_rates.remove_listener(self._refresh_visible)
+         self._currency_rates.stop()
+         self._recent_files.stop()
+-        self.window.destroy()
++        if self._window is not None:
++            self._window.destroy()
++            self._window = None
+ 
+     def show(
+         self,
+@@ -267,7 +283,8 @@ class GlobalSearchController(ShortcutController):
+ 
+     def hide(self) -> None:
+         """Hide the reusable palette without destroying its resources."""
+-        self.window.hide()
++        if self._window is not None:
++            self._window.hide()
+ 
+     def toggle(
+         self,
+diff --git a/tests/search/test_controller.py b/tests/search/test_controller.py
+index 4e180ab3..1f3c907a 100644
+--- a/tests/search/test_controller.py
++++ b/tests/search/test_controller.py
+@@ -132,15 +132,14 @@ def _make_controller(
+     usage_store=None,
+     application_registry=None,
+ ):
+-    created = []
++    window = _Window()
+ 
+     def _window_factory(**kwargs):
+-        window = _Window(**kwargs)
+-        created.append(window)
++        window.callbacks = kwargs
+         return window
+ 
+     monkeypatch.setattr(
+-        "docking.search.controller.SearchWindow",
++        "docking.search.ui.window.SearchWindow",
+         _window_factory,
+     )
+     app = ApplicationInfo(
+@@ -231,7 +230,7 @@ def _make_controller(
+         target_service=target_service,
+         surface_service=ReducedSurfaceService(),
+     )
+-    return controller, created[0], active_registry, recent, shortcuts
++    return controller, window, active_registry, recent, shortcuts
+ 
+ 
+ def test_controller_borrows_registry_and_starts_owned_catalogs(monkeypatch) -> None:
+@@ -258,9 +257,7 @@ def test_controller_borrows_registry_and_starts_owned_catalogs(monkeypatch) -> N
+ 
+ 
+ def test_controller_stop_unsubscribes_catalog_listeners(monkeypatch) -> None:
+-    controller, _window, applications, recent, _shortcuts = _make_controller(
+-        monkeypatch
+-    )
++    controller, window, applications, recent, _shortcuts = _make_controller(monkeypatch)
+ 
+     controller.start()
+ 
+@@ -272,6 +269,7 @@ def test_controller_stop_unsubscribes_catalog_listeners(monkeypatch) -> None:
+ 
+     assert applications.listeners == []
+     assert recent.listeners == []
++    assert not window.callbacks
+ 
+ 
+ def test_controller_borrows_injected_application_registry(monkeypatch) -> None:
+@@ -304,10 +302,12 @@ def test_controller_toggle_and_disabled_setting(monkeypatch) -> None:
+ 
+     controller.show()
+     assert not window.visible
++    assert not window.callbacks
+ 
+     controller._config.global_search_enabled = True
+     controller.toggle(activation_context={"XDG_ACTIVATION_TOKEN": "token"})
+     assert window.visible
++    assert controller.window is window
+     controller.toggle()
+     assert not window.visible
+ 
