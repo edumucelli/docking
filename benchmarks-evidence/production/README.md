@@ -101,3 +101,23 @@ attempt, including Windows input, the full native visual matrix, and Security.
 [Final push CI](https://github.com/edumucelli/docking/actions/runs/46313660058) ·
 [Final Security](https://github.com/edumucelli/docking/actions/runs/46313659980) ·
 [Final native visuals](https://github.com/edumucelli/docking/actions/runs/46313660030)
+
+The hover commit `e8c2cd67` passed push CI, native visuals, and Security.
+The FreeBSD lane passed on retry after the first run timed out downloading
+LLVM before Docking tests began. [Hover improvement](../hover-coalescing-cycle/README.md) ·
+[PR #600](https://github.com/edumucelli/docking/pull/600) ·
+[Push CI](https://github.com/edumucelli/docking/actions/runs/46418618281) ·
+[Native visuals](https://github.com/edumucelli/docking/actions/runs/46418617623) ·
+[Security](https://github.com/edumucelli/docking/actions/runs/46418617656)
+
+The Search commit `c3dcb25f` passed push CI and Security on the first
+attempt. Native visuals passed after retrying two jobs on the same commit.
+Cinnamon's preview wait passed in two local runs on each revision and on
+hosted retry. Treeland's first artifact recorded three passing scenarios
+before GitHub marked the job cancelled. A scheduled run had entered the
+shared master concurrency group. Both jobs passed on attempt two.
+[Search improvement on three hosts](../search-latency-cycle/README.md) ·
+[PR #601](https://github.com/edumucelli/docking/pull/601) ·
+[Push CI](https://github.com/edumucelli/docking/actions/runs/46445699156) ·
+[Native visuals](https://github.com/edumucelli/docking/actions/runs/46445699061/attempts/2) ·
+[Security](https://github.com/edumucelli/docking/actions/runs/46445699065)
