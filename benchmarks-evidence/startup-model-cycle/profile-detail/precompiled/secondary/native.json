@@ -1,0 +1,5270 @@
+{
+  "environment": {
+    "host": "secondary",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "architecture": "x86_64",
+    "memory_bytes": 33603739648,
+    "logical_cpus": 4,
+    "backend": "x11",
+    "display": [
+      1280,
+      800
+    ],
+    "capture": "X11 root pixels",
+    "topic": "startup",
+    "poll_interval_ms": 8.0,
+    "hover_gap_budget_ms": 33.0,
+    "continuous_input_hz": 60,
+    "idle_seconds": 2.0,
+    "gtk": [
+      3,
+      24,
+      52
+    ],
+    "glib": [
+      2,
+      88,
+      0
+    ],
+    "window_manager": "Metacity"
+  },
+  "complete": true,
+  "observations": [
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 714.883324
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 724.121469
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "small",
+      "trial": 0,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.738766
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 636.787377
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 731.378264
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 35.621466
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 197.608907
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 248.959546
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 715.33392
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 724.768334
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "small",
+      "trial": 1,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 115.082072
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 841.067606
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 851.953034
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 23.663965
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 206.008048
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 241.380713
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 650.430401
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 668.501381
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "small",
+      "trial": 2,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.65164
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 656.554727
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 764.721516
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 40.419792
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 223.711996
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 277.828304
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 3,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 677.364135
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 3,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 686.637907
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "small",
+      "trial": 3,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 114.063995
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 3,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 735.509148
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 3,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 834.476939
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 3,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 31.41541
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 3,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 192.828417
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 3,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 235.305974
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 4,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 632.724174
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 4,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 641.967779
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "small",
+      "trial": 4,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.772653
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 4,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 680.199501
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 4,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 771.008389
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 4,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 38.980192
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 4,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 206.511821
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 4,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 257.90139
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 5,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 634.744869
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "small",
+      "trial": 5,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 644.255377
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "small",
+      "trial": 5,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.667304
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 5,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 633.546088
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 5,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 727.582975
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 5,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 39.195095
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 5,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 210.178215
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 5,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 262.021133
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 700.329539
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 726.200262
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.820705
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 697.665042
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 809.087069
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 38.287203
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 217.644084
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 268.067159
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 700.011432
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 717.630085
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.74007
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 708.108749
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 803.328966
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 38.206032
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 211.812704
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 261.29698
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 710.106758
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 737.942831
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.756927
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 655.16555
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 767.957586
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 30.534281
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 228.768982
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 274.541419
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 679.258154
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 698.831479
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.937994
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 753.951651
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 857.859968
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 38.508522
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 191.455643
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 3,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 239.356265
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 765.103415
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 787.522169
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.787334
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 714.188984
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 819.000757
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 31.756149
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 218.558384
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 4,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 260.121442
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 661.792301
+    },
+    {
+      "workload": "lifecycle.startup",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 679.372147
+    },
+    {
+      "workload": "lifecycle.shutdown",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "process_exit",
+      "unit": "ms",
+      "status": "ok",
+      "value": 113.765712
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 763.350903
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 870.678029
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 38.001698
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 215.774559
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 5,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 263.809442
+    }
+  ],
+  "model_profiles": [
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 30540186,
+          "cpu_ns": 8866385
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 52860291,
+          "cpu_ns": 31027757
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 52883271,
+          "cpu_ns": 31049793
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1494708,
+          "cpu_ns": 1134531
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2087108,
+          "cpu_ns": 1750400
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2131109,
+          "cpu_ns": 1794023
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1399174,
+          "cpu_ns": 1030760
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2080878,
+          "cpu_ns": 1499135
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2102650,
+          "cpu_ns": 1519505
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 27761674,
+          "cpu_ns": 22807061
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 9288587,
+          "cpu_ns": 9306100
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 12029855,
+          "cpu_ns": 12038988
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 42913990,
+          "cpu_ns": 19711017
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 3798,
+          "cpu_ns": 4031
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 55534846,
+          "cpu_ns": 32350190
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 140499257,
+          "cpu_ns": 89603061
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 33732,
+          "cpu_ns": 33816
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 8281,
+          "cpu_ns": 8335
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 140587326,
+          "cpu_ns": 89689627
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 0,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 24762446,
+          "cpu_ns": 8612584
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 46113175,
+          "cpu_ns": 29948009
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 46132666,
+          "cpu_ns": 29966754
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1460885,
+          "cpu_ns": 1128523
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1878009,
+          "cpu_ns": 1591576
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1912482,
+          "cpu_ns": 1625588
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1138865,
+          "cpu_ns": 929091
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1483566,
+          "cpu_ns": 1281060
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1497108,
+          "cpu_ns": 1293916
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 14874062,
+          "cpu_ns": 14117284
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 9760567,
+          "cpu_ns": 9603878
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 12369225,
+          "cpu_ns": 12116197
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 42225061,
+          "cpu_ns": 19408670
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 3402,
+          "cpu_ns": 3279
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 55102939,
+          "cpu_ns": 32030793
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 119587479,
+          "cpu_ns": 79114090
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 23880,
+          "cpu_ns": 23969
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 8294,
+          "cpu_ns": 8326
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 119662273,
+          "cpu_ns": 79187139
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 30249796,
+          "cpu_ns": 8476779
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 53642752,
+          "cpu_ns": 31879397
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 53661419,
+          "cpu_ns": 31897168
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1627366,
+          "cpu_ns": 1048164
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2177709,
+          "cpu_ns": 1493635
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2211009,
+          "cpu_ns": 1526668
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1395410,
+          "cpu_ns": 1080895
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1666955,
+          "cpu_ns": 1351738
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1681366,
+          "cpu_ns": 1365497
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 16661752,
+          "cpu_ns": 15322667
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 11347086,
+          "cpu_ns": 11264920
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 13928709,
+          "cpu_ns": 13847181
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 42462323,
+          "cpu_ns": 19829466
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2648,
+          "cpu_ns": 2606
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 57069525,
+          "cpu_ns": 34272407
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 131364915,
+          "cpu_ns": 84461282
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 27416,
+          "cpu_ns": 27468
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 8391,
+          "cpu_ns": 8449
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 131448561,
+          "cpu_ns": 84543579
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 22348727,
+          "cpu_ns": 8193826
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 44881586,
+          "cpu_ns": 30689806
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 44904552,
+          "cpu_ns": 30712004
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1013604,
+          "cpu_ns": 712716
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1367316,
+          "cpu_ns": 1069472
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1398453,
+          "cpu_ns": 1100453
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1020770,
+          "cpu_ns": 859997
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1241983,
+          "cpu_ns": 1082832
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1252921,
+          "cpu_ns": 1097251
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 21904561,
+          "cpu_ns": 18725392
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 9516135,
+          "cpu_ns": 9588487
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 12154464,
+          "cpu_ns": 12227462
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 47993082,
+          "cpu_ns": 17262789
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2552,
+          "cpu_ns": 2501
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 60995981,
+          "cpu_ns": 30071704
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 130528688,
+          "cpu_ns": 81775713
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 33470,
+          "cpu_ns": 33520
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 8084,
+          "cpu_ns": 8162
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 130622223,
+          "cpu_ns": 81867798
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 2,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 24266525,
+          "cpu_ns": 8929764
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 45712035,
+          "cpu_ns": 30170084
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 45731349,
+          "cpu_ns": 30188583
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1110276,
+          "cpu_ns": 1004103
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1533236,
+          "cpu_ns": 1421254
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1567546,
+          "cpu_ns": 1459380
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1067717,
+          "cpu_ns": 893797
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1347377,
+          "cpu_ns": 1181374
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1359954,
+          "cpu_ns": 1193188
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 20665985,
+          "cpu_ns": 19652966
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 13858387,
+          "cpu_ns": 13884359
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 18066875,
+          "cpu_ns": 17961720
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 42986981,
+          "cpu_ns": 18490022
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 3991,
+          "cpu_ns": 3946
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 61617734,
+          "cpu_ns": 37073357
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 131014142,
+          "cpu_ns": 89635815
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 33763,
+          "cpu_ns": 33963
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 9757,
+          "cpu_ns": 9904
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 131111415,
+          "cpu_ns": 89731551
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 2,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 22862492,
+          "cpu_ns": 8497276
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 57624169,
+          "cpu_ns": 43099874
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 57646784,
+          "cpu_ns": 43121921
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1286333,
+          "cpu_ns": 1119022
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1690355,
+          "cpu_ns": 1521927
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1721565,
+          "cpu_ns": 1552874
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1041922,
+          "cpu_ns": 915820
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1285434,
+          "cpu_ns": 1164868
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1297869,
+          "cpu_ns": 1177125
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 13785924,
+          "cpu_ns": 13140178
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 9620455,
+          "cpu_ns": 9664533
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 12377717,
+          "cpu_ns": 12434825
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 39978729,
+          "cpu_ns": 19862215
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 5038,
+          "cpu_ns": 4917
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 52926106,
+          "cpu_ns": 32954842
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 127454691,
+          "cpu_ns": 92020300
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 30732,
+          "cpu_ns": 30855
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 8680,
+          "cpu_ns": 8817
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 127550656,
+          "cpu_ns": 92120226
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 3,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 20756254,
+          "cpu_ns": 8017939
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 42600592,
+          "cpu_ns": 29709932
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 42621100,
+          "cpu_ns": 29729704
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1242254,
+          "cpu_ns": 981109
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1734439,
+          "cpu_ns": 1390666
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1766141,
+          "cpu_ns": 1422073
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1397054,
+          "cpu_ns": 1120259
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1647343,
+          "cpu_ns": 1374061
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1660186,
+          "cpu_ns": 1386679
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 16877225,
+          "cpu_ns": 15665358
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 10593247,
+          "cpu_ns": 10683675
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 13348915,
+          "cpu_ns": 13439321
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 41805743,
+          "cpu_ns": 18353786
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2942,
+          "cpu_ns": 2898
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 55670613,
+          "cpu_ns": 32318334
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 118673183,
+          "cpu_ns": 80597150
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 24293,
+          "cpu_ns": 24343
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 7545,
+          "cpu_ns": 7579
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 118760155,
+          "cpu_ns": 80681883
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 3,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 25169542,
+          "cpu_ns": 8516662
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 48897662,
+          "cpu_ns": 32256360
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 48918355,
+          "cpu_ns": 32275758
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1270802,
+          "cpu_ns": 1054771
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1659732,
+          "cpu_ns": 1450481
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1691541,
+          "cpu_ns": 1482157
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 973083,
+          "cpu_ns": 877712
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1215532,
+          "cpu_ns": 1126164
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1228222,
+          "cpu_ns": 1138931
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 16942111,
+          "cpu_ns": 16470885
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 10099049,
+          "cpu_ns": 10130990
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 12642027,
+          "cpu_ns": 12681714
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 44653716,
+          "cpu_ns": 18946022
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 3235,
+          "cpu_ns": 3158
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 57850460,
+          "cpu_ns": 32299362
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 126700335,
+          "cpu_ns": 83737618
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 25376,
+          "cpu_ns": 25452
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 7557,
+          "cpu_ns": 7606
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 126779062,
+          "cpu_ns": 83814513
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 4,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 23713327,
+          "cpu_ns": 10271491
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 42931542,
+          "cpu_ns": 29489657
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 42953577,
+          "cpu_ns": 29510871
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1152808,
+          "cpu_ns": 1123532
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1608566,
+          "cpu_ns": 1545185
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1645473,
+          "cpu_ns": 1582356
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1201945,
+          "cpu_ns": 1061352
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1470740,
+          "cpu_ns": 1400361
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1484021,
+          "cpu_ns": 1413257
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 15396494,
+          "cpu_ns": 14495108
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 9982749,
+          "cpu_ns": 9983981
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 12740517,
+          "cpu_ns": 12743261
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 40522273,
+          "cpu_ns": 19451048
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2540,
+          "cpu_ns": 2528
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 53792145,
+          "cpu_ns": 32791485
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 115342443,
+          "cpu_ns": 79860826
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 25330,
+          "cpu_ns": 25333
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 7568,
+          "cpu_ns": 7621
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 115428416,
+          "cpu_ns": 79951097
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 4,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 31919650,
+          "cpu_ns": 8764707
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 59874216,
+          "cpu_ns": 35581312
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 59894236,
+          "cpu_ns": 35599876
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 2204361,
+          "cpu_ns": 1159546
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2997157,
+          "cpu_ns": 1811422
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 3035138,
+          "cpu_ns": 1848561
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1137466,
+          "cpu_ns": 1046531
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1482012,
+          "cpu_ns": 1393882
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1500307,
+          "cpu_ns": 1416119
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 27888369,
+          "cpu_ns": 24974846
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 10306512,
+          "cpu_ns": 10298220
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 12826503,
+          "cpu_ns": 12817913
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 44605092,
+          "cpu_ns": 18981586
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 5569,
+          "cpu_ns": 5387
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 57998095,
+          "cpu_ns": 32455327
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 150400170,
+          "cpu_ns": 96381390
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 33109,
+          "cpu_ns": 33236
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 9478,
+          "cpu_ns": 9539
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 150492186,
+          "cpu_ns": 96471944
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 5,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 24244100,
+          "cpu_ns": 7779865
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 50557180,
+          "cpu_ns": 34095427
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 50577793,
+          "cpu_ns": 34115032
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1256669,
+          "cpu_ns": 1052502
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1689901,
+          "cpu_ns": 1488994
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1721908,
+          "cpu_ns": 1521096
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1244941,
+          "cpu_ns": 1176883
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1489486,
+          "cpu_ns": 1437413
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1506506,
+          "cpu_ns": 1449814
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 18827005,
+          "cpu_ns": 16933636
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 10664087,
+          "cpu_ns": 10655470
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 13806583,
+          "cpu_ns": 13797822
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 42603640,
+          "cpu_ns": 20062817
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2226,
+          "cpu_ns": 2263
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 56973670,
+          "cpu_ns": 34360387
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 129683835,
+          "cpu_ns": 88459939
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 24968,
+          "cpu_ns": 24958
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 6459,
+          "cpu_ns": 6475
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 129757052,
+          "cpu_ns": 88531978
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 5,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 24278506,
+          "cpu_ns": 8374074
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 47541955,
+          "cpu_ns": 31567852
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 47559559,
+          "cpu_ns": 31584548
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1559593,
+          "cpu_ns": 1125039
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1933927,
+          "cpu_ns": 1512518
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1965392,
+          "cpu_ns": 1543575
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1153152,
+          "cpu_ns": 956190
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1398486,
+          "cpu_ns": 1199806
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1411507,
+          "cpu_ns": 1220022
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 14888318,
+          "cpu_ns": 13806805
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 9250708,
+          "cpu_ns": 9226067
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 11804080,
+          "cpu_ns": 11793286
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 46404471,
+          "cpu_ns": 18761162
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2186,
+          "cpu_ns": 2096
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 58751746,
+          "cpu_ns": 31126426
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 124660758,
+          "cpu_ns": 79361473
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 23659,
+          "cpu_ns": 23661
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 7432,
+          "cpu_ns": 7469
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 124733934,
+          "cpu_ns": 79433209
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 0,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 19701204,
+          "cpu_ns": 7434361
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 41330000,
+          "cpu_ns": 29076938
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 41350211,
+          "cpu_ns": 29096148
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 2043927,
+          "cpu_ns": 1161178
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2465687,
+          "cpu_ns": 1633085
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2498095,
+          "cpu_ns": 1670562
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1102019,
+          "cpu_ns": 820791
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1298257,
+          "cpu_ns": 1019943
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1310899,
+          "cpu_ns": 1032463
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 19155191,
+          "cpu_ns": 18098393
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 12314025,
+          "cpu_ns": 12039987
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 15680088,
+          "cpu_ns": 15406231
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 53990354,
+          "cpu_ns": 17900253
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2551,
+          "cpu_ns": 2397
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 70249989,
+          "cpu_ns": 33889338
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 2634350,
+          "cpu_ns": 1019451
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 3006729,
+          "cpu_ns": 1390270
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 3039091,
+          "cpu_ns": 1422577
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 3136637,
+          "cpu_ns": 901643
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 3398092,
+          "cpu_ns": 1161503
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 3413786,
+          "cpu_ns": 1176728
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1539630,
+          "cpu_ns": 1054999
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1798630,
+          "cpu_ns": 1312187
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1812974,
+          "cpu_ns": 1326590
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1404345,
+          "cpu_ns": 938837
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1663680,
+          "cpu_ns": 1197007
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1679945,
+          "cpu_ns": 1213057
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1232048,
+          "cpu_ns": 867741
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1466496,
+          "cpu_ns": 1100791
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1481357,
+          "cpu_ns": 1115269
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1152722,
+          "cpu_ns": 825445
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1398176,
+          "cpu_ns": 1069463
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1412069,
+          "cpu_ns": 1083155
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1166057,
+          "cpu_ns": 825812
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1398948,
+          "cpu_ns": 1057365
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1412651,
+          "cpu_ns": 1070875
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1169352,
+          "cpu_ns": 813577
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1406379,
+          "cpu_ns": 1048948
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1420070,
+          "cpu_ns": 1062381
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1489078,
+          "cpu_ns": 1528439
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 596597,
+          "cpu_ns": 426718
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 2388,
+          "cpu_ns": 2326
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 2270961,
+          "cpu_ns": 2137357
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 3505197,
+          "cpu_ns": 3483408
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 427979,
+          "cpu_ns": 429267
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 2273,
+          "cpu_ns": 2202
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 4083415,
+          "cpu_ns": 4060031
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 156762706,
+          "cpu_ns": 99621299
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 24118,
+          "cpu_ns": 24195
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 9082,
+          "cpu_ns": 9144
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 156840831,
+          "cpu_ns": 99698038
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 0,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 23430108,
+          "cpu_ns": 8297001
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 48876660,
+          "cpu_ns": 33733472
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 48899213,
+          "cpu_ns": 33754892
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1167262,
+          "cpu_ns": 1091047
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1620947,
+          "cpu_ns": 1549223
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1659344,
+          "cpu_ns": 1587172
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1182098,
+          "cpu_ns": 914001
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1440323,
+          "cpu_ns": 1176578
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1456218,
+          "cpu_ns": 1192472
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 15240677,
+          "cpu_ns": 14443814
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 8319839,
+          "cpu_ns": 8199300
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 10750561,
+          "cpu_ns": 10637578
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 37324770,
+          "cpu_ns": 17011770
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 3168,
+          "cpu_ns": 3156
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 48499094,
+          "cpu_ns": 28070590
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1019977,
+          "cpu_ns": 693768
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1307220,
+          "cpu_ns": 979199
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1333078,
+          "cpu_ns": 1004827
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 792056,
+          "cpu_ns": 657651
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1009934,
+          "cpu_ns": 882847
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1021105,
+          "cpu_ns": 893772
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1018143,
+          "cpu_ns": 830255
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1234321,
+          "cpu_ns": 1050084
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1245717,
+          "cpu_ns": 1061292
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1106146,
+          "cpu_ns": 912717
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1355135,
+          "cpu_ns": 1201896
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1373940,
+          "cpu_ns": 1227746
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1388711,
+          "cpu_ns": 1138908
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1637048,
+          "cpu_ns": 1390445
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1653799,
+          "cpu_ns": 1406925
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1036823,
+          "cpu_ns": 901097
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1312416,
+          "cpu_ns": 1175406
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1325538,
+          "cpu_ns": 1188174
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 987630,
+          "cpu_ns": 889834
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1230973,
+          "cpu_ns": 1136610
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1244062,
+          "cpu_ns": 1154971
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1116284,
+          "cpu_ns": 862551
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1398497,
+          "cpu_ns": 1144569
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1412856,
+          "cpu_ns": 1165394
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1372645,
+          "cpu_ns": 1407820
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 300168,
+          "cpu_ns": 300794
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 2219,
+          "cpu_ns": 2229
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 1819787,
+          "cpu_ns": 1868195
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 3141209,
+          "cpu_ns": 3149186
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 359426,
+          "cpu_ns": 360155
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 2134,
+          "cpu_ns": 2128
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 3619304,
+          "cpu_ns": 3634179
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 131968302,
+          "cpu_ns": 93831843
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 21260,
+          "cpu_ns": 21301
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 8088,
+          "cpu_ns": 8152
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 132036676,
+          "cpu_ns": 93898199
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 1,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 21680775,
+          "cpu_ns": 7933792
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 50373357,
+          "cpu_ns": 36627222
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 50393493,
+          "cpu_ns": 36646563
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1171901,
+          "cpu_ns": 1089005
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1525392,
+          "cpu_ns": 1451070
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1557525,
+          "cpu_ns": 1483028
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1141891,
+          "cpu_ns": 970651
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1394293,
+          "cpu_ns": 1229988
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1409422,
+          "cpu_ns": 1244376
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 16947371,
+          "cpu_ns": 16203051
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 10089551,
+          "cpu_ns": 9969848
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 12578240,
+          "cpu_ns": 12467756
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 41570169,
+          "cpu_ns": 18279737
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 3753,
+          "cpu_ns": 3575
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 54785438,
+          "cpu_ns": 31471570
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1597061,
+          "cpu_ns": 883961
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1900372,
+          "cpu_ns": 1191695
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1932983,
+          "cpu_ns": 1224021
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1060750,
+          "cpu_ns": 1023764
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1305456,
+          "cpu_ns": 1272767
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1318187,
+          "cpu_ns": 1289982
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1084963,
+          "cpu_ns": 884226
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1583752,
+          "cpu_ns": 1139464
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1598473,
+          "cpu_ns": 1153513
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1287191,
+          "cpu_ns": 1052209
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1522188,
+          "cpu_ns": 1286292
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1539178,
+          "cpu_ns": 1302756
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1136198,
+          "cpu_ns": 1006975
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1371944,
+          "cpu_ns": 1248191
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1385270,
+          "cpu_ns": 1261353
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 973070,
+          "cpu_ns": 894928
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1203957,
+          "cpu_ns": 1130940
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1216206,
+          "cpu_ns": 1143169
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1054449,
+          "cpu_ns": 982212
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1368757,
+          "cpu_ns": 1231810
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1398761,
+          "cpu_ns": 1255985
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1079007,
+          "cpu_ns": 924147
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1315303,
+          "cpu_ns": 1166375
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1328095,
+          "cpu_ns": 1178745
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1256059,
+          "cpu_ns": 1285276
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 316049,
+          "cpu_ns": 317396
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 2205,
+          "cpu_ns": 2146
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 1737989,
+          "cpu_ns": 1765810
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 3168783,
+          "cpu_ns": 3188586
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 362740,
+          "cpu_ns": 363387
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 1813,
+          "cpu_ns": 1798
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 3684926,
+          "cpu_ns": 3703716
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 142497317,
+          "cpu_ns": 102506333
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 28806,
+          "cpu_ns": 29102
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 9223,
+          "cpu_ns": 9227
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 142585220,
+          "cpu_ns": 102592478
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 1,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 24935770,
+          "cpu_ns": 8776246
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 54609095,
+          "cpu_ns": 38421388
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 54633028,
+          "cpu_ns": 38444225
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1288995,
+          "cpu_ns": 964295
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1687788,
+          "cpu_ns": 1368415
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1722224,
+          "cpu_ns": 1402434
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1132288,
+          "cpu_ns": 1021921
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1400413,
+          "cpu_ns": 1297709
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1414661,
+          "cpu_ns": 1311695
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 14938680,
+          "cpu_ns": 14428110
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 9112810,
+          "cpu_ns": 9151446
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 11593107,
+          "cpu_ns": 11640552
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 40182214,
+          "cpu_ns": 18909674
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2272,
+          "cpu_ns": 2170
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 52431036,
+          "cpu_ns": 31066836
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 2922310,
+          "cpu_ns": 1117812
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 3298162,
+          "cpu_ns": 1491992
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 3329278,
+          "cpu_ns": 1522813
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 2541579,
+          "cpu_ns": 872379
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2802842,
+          "cpu_ns": 1179472
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2819686,
+          "cpu_ns": 1203329
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1142383,
+          "cpu_ns": 930689
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1340196,
+          "cpu_ns": 1126934
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1353106,
+          "cpu_ns": 1139674
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1026059,
+          "cpu_ns": 880081
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1264684,
+          "cpu_ns": 1117242
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1280048,
+          "cpu_ns": 1132509
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1200389,
+          "cpu_ns": 1054261
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1443700,
+          "cpu_ns": 1296556
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1457291,
+          "cpu_ns": 1310059
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1163416,
+          "cpu_ns": 899641
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1408824,
+          "cpu_ns": 1143722
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1422448,
+          "cpu_ns": 1157235
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1160502,
+          "cpu_ns": 1097896
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1402126,
+          "cpu_ns": 1337857
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1416156,
+          "cpu_ns": 1351479
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1854294,
+          "cpu_ns": 1174807
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2107501,
+          "cpu_ns": 1477132
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2122403,
+          "cpu_ns": 1491678
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1580531,
+          "cpu_ns": 1413428
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 419765,
+          "cpu_ns": 358531
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 2266,
+          "cpu_ns": 2259
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 2164375,
+          "cpu_ns": 1934232
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 3645505,
+          "cpu_ns": 3370273
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 456157,
+          "cpu_ns": 457254
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 3169,
+          "cpu_ns": 3040
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 4341079,
+          "cpu_ns": 3971904
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 147006264,
+          "cpu_ns": 103048943
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 25479,
+          "cpu_ns": 25510
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 9205,
+          "cpu_ns": 9289
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 147091966,
+          "cpu_ns": 103131007
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 2,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 20776283,
+          "cpu_ns": 7850780
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 48079167,
+          "cpu_ns": 35151044
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 48102735,
+          "cpu_ns": 35173688
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1184721,
+          "cpu_ns": 1102125
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1675360,
+          "cpu_ns": 1596478
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1708999,
+          "cpu_ns": 1629780
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1147269,
+          "cpu_ns": 982401
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1378257,
+          "cpu_ns": 1215059
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1391680,
+          "cpu_ns": 1228307
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 18866133,
+          "cpu_ns": 17659822
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 10314708,
+          "cpu_ns": 10367952
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 13015479,
+          "cpu_ns": 13040950
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 39722742,
+          "cpu_ns": 18748069
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 1980,
+          "cpu_ns": 1939
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 53205375,
+          "cpu_ns": 32259692
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1386288,
+          "cpu_ns": 913820
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1763698,
+          "cpu_ns": 1394468
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1793380,
+          "cpu_ns": 1423827
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 997654,
+          "cpu_ns": 739164
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1296816,
+          "cpu_ns": 1138345
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1313576,
+          "cpu_ns": 1154882
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 960478,
+          "cpu_ns": 855968
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1241542,
+          "cpu_ns": 1231153
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1255321,
+          "cpu_ns": 1244817
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 988737,
+          "cpu_ns": 843470
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1184971,
+          "cpu_ns": 1038803
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1199337,
+          "cpu_ns": 1052883
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1065985,
+          "cpu_ns": 912367
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1289548,
+          "cpu_ns": 1135116
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1302578,
+          "cpu_ns": 1147922
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 986928,
+          "cpu_ns": 859725
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1223167,
+          "cpu_ns": 1094893
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1248748,
+          "cpu_ns": 1130651
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1177600,
+          "cpu_ns": 945590
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1409098,
+          "cpu_ns": 1175970
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1422170,
+          "cpu_ns": 1188588
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1068192,
+          "cpu_ns": 917149
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1294355,
+          "cpu_ns": 1142128
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1307545,
+          "cpu_ns": 1155104
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1175468,
+          "cpu_ns": 1176790
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 280245,
+          "cpu_ns": 280828
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 1760,
+          "cpu_ns": 1726
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 1606567,
+          "cpu_ns": 1606973
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 3103664,
+          "cpu_ns": 3105681
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 350531,
+          "cpu_ns": 351545
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 2000,
+          "cpu_ns": 1993
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 3597361,
+          "cpu_ns": 3597933
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 139493701,
+          "cpu_ns": 102867628
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 22028,
+          "cpu_ns": 21957
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 8441,
+          "cpu_ns": 8462
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 139575927,
+          "cpu_ns": 102948534
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 2,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 23217903,
+          "cpu_ns": 8334098
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 48668315,
+          "cpu_ns": 33721824
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 48693199,
+          "cpu_ns": 33745272
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1093050,
+          "cpu_ns": 955351
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1530792,
+          "cpu_ns": 1408862
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1569579,
+          "cpu_ns": 1488550
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1033175,
+          "cpu_ns": 862942
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1270086,
+          "cpu_ns": 1107649
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1284029,
+          "cpu_ns": 1121558
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 16049222,
+          "cpu_ns": 15482225
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 11072693,
+          "cpu_ns": 10833888
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 13734713,
+          "cpu_ns": 13495828
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 39922802,
+          "cpu_ns": 19412800
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2702,
+          "cpu_ns": 2690
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 54215816,
+          "cpu_ns": 33464414
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1705787,
+          "cpu_ns": 1065731
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2095232,
+          "cpu_ns": 1453295
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2130183,
+          "cpu_ns": 1487924
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1468356,
+          "cpu_ns": 886572
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1910077,
+          "cpu_ns": 1257019
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1925285,
+          "cpu_ns": 1271830
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 2219339,
+          "cpu_ns": 1101158
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2493884,
+          "cpu_ns": 1379143
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2508471,
+          "cpu_ns": 1393537
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1093134,
+          "cpu_ns": 871127
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1332120,
+          "cpu_ns": 1118035
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1349372,
+          "cpu_ns": 1134984
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1148904,
+          "cpu_ns": 947072
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1451922,
+          "cpu_ns": 1194833
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1466219,
+          "cpu_ns": 1208745
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1301419,
+          "cpu_ns": 919227
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1567625,
+          "cpu_ns": 1189433
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1582385,
+          "cpu_ns": 1203831
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1097394,
+          "cpu_ns": 925012
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1365234,
+          "cpu_ns": 1199957
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1379907,
+          "cpu_ns": 1214135
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1074858,
+          "cpu_ns": 884666
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1337847,
+          "cpu_ns": 1155821
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1353177,
+          "cpu_ns": 1170734
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1934057,
+          "cpu_ns": 1662678
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 796938,
+          "cpu_ns": 427663
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 2601,
+          "cpu_ns": 2373
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 2930543,
+          "cpu_ns": 2285510
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 3929198,
+          "cpu_ns": 3951865
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 479954,
+          "cpu_ns": 436020
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 2537,
+          "cpu_ns": 2307
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 4621388,
+          "cpu_ns": 4532589
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 143238682,
+          "cpu_ns": 102402143
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 20248,
+          "cpu_ns": 20313
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 7531,
+          "cpu_ns": 7560
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 143308059,
+          "cpu_ns": 102469974
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 3,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 21546828,
+          "cpu_ns": 8771700
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 43552870,
+          "cpu_ns": 30718848
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 43572635,
+          "cpu_ns": 30738087
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 2101672,
+          "cpu_ns": 995886
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2533278,
+          "cpu_ns": 1426596
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2565408,
+          "cpu_ns": 1458322
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 4052441,
+          "cpu_ns": 1067141
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 4297411,
+          "cpu_ns": 1349982
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 4310567,
+          "cpu_ns": 1362846
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 17862602,
+          "cpu_ns": 16895332
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 12678967,
+          "cpu_ns": 12644985
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 15806179,
+          "cpu_ns": 15772174
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 40264152,
+          "cpu_ns": 19270858
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 4646,
+          "cpu_ns": 4632
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 56573324,
+          "cpu_ns": 35556546
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1077554,
+          "cpu_ns": 966778
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1438364,
+          "cpu_ns": 1331694
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1467164,
+          "cpu_ns": 1360001
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1492802,
+          "cpu_ns": 1104993
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1737593,
+          "cpu_ns": 1396260
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1753495,
+          "cpu_ns": 1411412
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1130362,
+          "cpu_ns": 941200
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1378868,
+          "cpu_ns": 1188313
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1393707,
+          "cpu_ns": 1202878
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1063228,
+          "cpu_ns": 895697
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1296163,
+          "cpu_ns": 1158082
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1341234,
+          "cpu_ns": 1176508
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1116746,
+          "cpu_ns": 987287
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1344032,
+          "cpu_ns": 1219939
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1357636,
+          "cpu_ns": 1233355
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1023345,
+          "cpu_ns": 951984
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1257929,
+          "cpu_ns": 1190278
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1270996,
+          "cpu_ns": 1207077
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 901647,
+          "cpu_ns": 821025
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1147625,
+          "cpu_ns": 1076406
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1163153,
+          "cpu_ns": 1091853
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1027610,
+          "cpu_ns": 943484
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1285846,
+          "cpu_ns": 1200721
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1299778,
+          "cpu_ns": 1214529
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1216903,
+          "cpu_ns": 1224025
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 304258,
+          "cpu_ns": 304997
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 1899,
+          "cpu_ns": 1903
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 1654717,
+          "cpu_ns": 1660861
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 3462309,
+          "cpu_ns": 3464093
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 362727,
+          "cpu_ns": 363555
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 1938,
+          "cpu_ns": 1942
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 3970914,
+          "cpu_ns": 3971736
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 141720838,
+          "cpu_ns": 101707874
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 26122,
+          "cpu_ns": 26431
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 10966,
+          "cpu_ns": 11142
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 141812426,
+          "cpu_ns": 101797519
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 3,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 21911884,
+          "cpu_ns": 8293338
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 45759035,
+          "cpu_ns": 32152663
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 45780461,
+          "cpu_ns": 32173250
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1673337,
+          "cpu_ns": 1007406
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2072058,
+          "cpu_ns": 1405114
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2110525,
+          "cpu_ns": 1449078
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1473520,
+          "cpu_ns": 1121760
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1735710,
+          "cpu_ns": 1381704
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1752015,
+          "cpu_ns": 1397972
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 21554825,
+          "cpu_ns": 18557853
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 10444669,
+          "cpu_ns": 10484985
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 13272159,
+          "cpu_ns": 13312526
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 44742174,
+          "cpu_ns": 19782698
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2254,
+          "cpu_ns": 2264
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 58533322,
+          "cpu_ns": 33590795
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1170389,
+          "cpu_ns": 1047401
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1534197,
+          "cpu_ns": 1414753
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1563081,
+          "cpu_ns": 1443393
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1035670,
+          "cpu_ns": 912643
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1283993,
+          "cpu_ns": 1165096
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1297943,
+          "cpu_ns": 1178732
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1352342,
+          "cpu_ns": 1101042
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1625901,
+          "cpu_ns": 1378091
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1641649,
+          "cpu_ns": 1393404
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 989995,
+          "cpu_ns": 918160
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1270515,
+          "cpu_ns": 1203524
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1288781,
+          "cpu_ns": 1221432
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 983406,
+          "cpu_ns": 854198
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1213027,
+          "cpu_ns": 1093450
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1237228,
+          "cpu_ns": 1111288
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1040392,
+          "cpu_ns": 906765
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1281766,
+          "cpu_ns": 1152655
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1294716,
+          "cpu_ns": 1165393
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 838990,
+          "cpu_ns": 705735
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1084454,
+          "cpu_ns": 951073
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1102043,
+          "cpu_ns": 987339
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1040052,
+          "cpu_ns": 929263
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1291656,
+          "cpu_ns": 1180060
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1304202,
+          "cpu_ns": 1192283
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1209486,
+          "cpu_ns": 1210475
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 287139,
+          "cpu_ns": 287763
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 2187,
+          "cpu_ns": 2232
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 1627292,
+          "cpu_ns": 1634917
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 4119065,
+          "cpu_ns": 3745822
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 486957,
+          "cpu_ns": 487887
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 2475,
+          "cpu_ns": 2376
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 4778371,
+          "cpu_ns": 4403026
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 147042561,
+          "cpu_ns": 103072107
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 31414,
+          "cpu_ns": 31619
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 10838,
+          "cpu_ns": 10953
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 147138233,
+          "cpu_ns": 103166048
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 4,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 21030231,
+          "cpu_ns": 7755926
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 51686258,
+          "cpu_ns": 38307838
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 51709485,
+          "cpu_ns": 38329305
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1725636,
+          "cpu_ns": 1067568
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2133810,
+          "cpu_ns": 1480873
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2166784,
+          "cpu_ns": 1513395
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1064238,
+          "cpu_ns": 786230
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1383761,
+          "cpu_ns": 1058915
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1395194,
+          "cpu_ns": 1070144
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 17174556,
+          "cpu_ns": 16445249
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 10433309,
+          "cpu_ns": 10489630
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 13344543,
+          "cpu_ns": 13411216
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 54425758,
+          "cpu_ns": 19020390
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 2072,
+          "cpu_ns": 2064
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 68300705,
+          "cpu_ns": 32971705
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1156937,
+          "cpu_ns": 1018590
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1539653,
+          "cpu_ns": 1400304
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1570744,
+          "cpu_ns": 1431252
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1058685,
+          "cpu_ns": 832224
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1319323,
+          "cpu_ns": 1086878
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1333620,
+          "cpu_ns": 1107548
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1439005,
+          "cpu_ns": 1000332
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1675793,
+          "cpu_ns": 1248579
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1689751,
+          "cpu_ns": 1262226
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1192796,
+          "cpu_ns": 899487
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1462005,
+          "cpu_ns": 1166963
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1479031,
+          "cpu_ns": 1183646
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1573164,
+          "cpu_ns": 1074704
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1840522,
+          "cpu_ns": 1339760
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1854394,
+          "cpu_ns": 1353627
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1360908,
+          "cpu_ns": 964245
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1617523,
+          "cpu_ns": 1219582
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1633535,
+          "cpu_ns": 1235244
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1241452,
+          "cpu_ns": 897026
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1529027,
+          "cpu_ns": 1172892
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1544875,
+          "cpu_ns": 1188089
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1302691,
+          "cpu_ns": 918142
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1555920,
+          "cpu_ns": 1170291
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1570821,
+          "cpu_ns": 1184738
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1393074,
+          "cpu_ns": 1387080
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 344144,
+          "cpu_ns": 344746
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 2378,
+          "cpu_ns": 2412
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 1887858,
+          "cpu_ns": 1881422
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 3395041,
+          "cpu_ns": 3392547
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 423906,
+          "cpu_ns": 424669
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 2401,
+          "cpu_ns": 2420
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 3961375,
+          "cpu_ns": 3957718
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 159539241,
+          "cpu_ns": 106381508
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 25435,
+          "cpu_ns": 25438
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 9931,
+          "cpu_ns": 9986
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 159623058,
+          "cpu_ns": 106463238
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 4,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 22424829,
+          "cpu_ns": 7884183
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 44625464,
+          "cpu_ns": 29994294
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 44645383,
+          "cpu_ns": 30013246
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1014157,
+          "cpu_ns": 990411
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1429605,
+          "cpu_ns": 1404916
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1468049,
+          "cpu_ns": 1443191
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1041861,
+          "cpu_ns": 903889
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1387548,
+          "cpu_ns": 1260270
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1403947,
+          "cpu_ns": 1275990
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 18630171,
+          "cpu_ns": 18103698
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 11224518,
+          "cpu_ns": 11053211
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 14691366,
+          "cpu_ns": 14497198
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 40718098,
+          "cpu_ns": 19180761
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 3922,
+          "cpu_ns": 3468
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 55946869,
+          "cpu_ns": 34195587
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1603937,
+          "cpu_ns": 1005447
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2309702,
+          "cpu_ns": 1450886
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2344508,
+          "cpu_ns": 1485118
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1318848,
+          "cpu_ns": 988919
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1561733,
+          "cpu_ns": 1239715
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1576381,
+          "cpu_ns": 1253782
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1005329,
+          "cpu_ns": 878821
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1231522,
+          "cpu_ns": 1104126
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1245665,
+          "cpu_ns": 1127861
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 982973,
+          "cpu_ns": 827297
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1238251,
+          "cpu_ns": 1081320
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1253222,
+          "cpu_ns": 1096573
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1322463,
+          "cpu_ns": 1051479
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1667527,
+          "cpu_ns": 1333711
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1688206,
+          "cpu_ns": 1364063
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1284544,
+          "cpu_ns": 1050071
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1626075,
+          "cpu_ns": 1349193
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1650077,
+          "cpu_ns": 1373256
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1351597,
+          "cpu_ns": 1056969
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1600813,
+          "cpu_ns": 1317811
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1614179,
+          "cpu_ns": 1330924
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1133330,
+          "cpu_ns": 836848
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1359815,
+          "cpu_ns": 1062085
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1375797,
+          "cpu_ns": 1087984
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1643679,
+          "cpu_ns": 1602836
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 382922,
+          "cpu_ns": 390347
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 2407,
+          "cpu_ns": 2636
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 2185243,
+          "cpu_ns": 2150256
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 3893352,
+          "cpu_ns": 3911148
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 450750,
+          "cpu_ns": 461374
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 2056,
+          "cpu_ns": 2016
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 4490747,
+          "cpu_ns": 4517470
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 141697605,
+          "cpu_ns": 102001206
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 27933,
+          "cpu_ns": 28150
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 10945,
+          "cpu_ns": 11020
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 141782871,
+          "cpu_ns": 102085240
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 5,
+      "workload": "visible",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 23983074,
+          "cpu_ns": 7966435
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 47804685,
+          "cpu_ns": 31783976
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 47822063,
+          "cpu_ns": 31800598
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1078425,
+          "cpu_ns": 907133
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1431828,
+          "cpu_ns": 1264508
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1463009,
+          "cpu_ns": 1295452
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1088111,
+          "cpu_ns": 806234
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1322140,
+          "cpu_ns": 1034440
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1334565,
+          "cpu_ns": 1046740
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 16619060,
+          "cpu_ns": 15980758
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 9945602,
+          "cpu_ns": 9831562
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 12626626,
+          "cpu_ns": 12525464
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 40517110,
+          "cpu_ns": 18793279
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 4004,
+          "cpu_ns": 4116
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 53753089,
+          "cpu_ns": 31889942
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1051718,
+          "cpu_ns": 754682
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1402716,
+          "cpu_ns": 1104267
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1432406,
+          "cpu_ns": 1139238
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 911323,
+          "cpu_ns": 717556
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1138449,
+          "cpu_ns": 949804
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1150573,
+          "cpu_ns": 961721
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 887240,
+          "cpu_ns": 673717
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1074512,
+          "cpu_ns": 865426
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1085203,
+          "cpu_ns": 875880
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 835909,
+          "cpu_ns": 641062
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1023001,
+          "cpu_ns": 833244
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1035842,
+          "cpu_ns": 845887
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 867989,
+          "cpu_ns": 690765
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1053415,
+          "cpu_ns": 883688
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1065179,
+          "cpu_ns": 895248
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 842948,
+          "cpu_ns": 652338
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1030415,
+          "cpu_ns": 846793
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1041888,
+          "cpu_ns": 858151
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1127291,
+          "cpu_ns": 863510
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1364273,
+          "cpu_ns": 1104639
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1381361,
+          "cpu_ns": 1121100
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1209289,
+          "cpu_ns": 1013518
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1516153,
+          "cpu_ns": 1318373
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1538797,
+          "cpu_ns": 1340592
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 1398650,
+          "cpu_ns": 1400241
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 380674,
+          "cpu_ns": 381463
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 2024,
+          "cpu_ns": 2081
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 1931175,
+          "cpu_ns": 1931687
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 2690594,
+          "cpu_ns": 2692106
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 320622,
+          "cpu_ns": 321730
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 1973,
+          "cpu_ns": 1941
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 3125909,
+          "cpu_ns": 3126089
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 135932942,
+          "cpu_ns": 95257410
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 19163,
+          "cpu_ns": 19167
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 7460,
+          "cpu_ns": 7486
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 135995145,
+          "cpu_ns": 95318622
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 5,
+      "workload": "search",
+      "stages": [
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 26662465,
+          "cpu_ns": 8566333
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 50792717,
+          "cpu_ns": 32648601
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 50817697,
+          "cpu_ns": 32671840
+        },
+        {
+          "stage": "icon.decode_first_path",
+          "wall_ns": 1882234,
+          "cpu_ns": 1042211
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2343359,
+          "cpu_ns": 1514098
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2383848,
+          "cpu_ns": 1554147
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1463461,
+          "cpu_ns": 943724
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1713741,
+          "cpu_ns": 1192385
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1735557,
+          "cpu_ns": 1214000
+        },
+        {
+          "stage": "pin.folder",
+          "wall_ns": 15062231,
+          "cpu_ns": 14423259
+        },
+        {
+          "stage": "scan_applet_catalog",
+          "wall_ns": 10792461,
+          "cpu_ns": 10776589
+        },
+        {
+          "stage": "applet.load_class.clock",
+          "wall_ns": 13849513,
+          "cpu_ns": 13832850
+        },
+        {
+          "stage": "applet.instantiate.clock",
+          "wall_ns": 39696634,
+          "cpu_ns": 19555433
+        },
+        {
+          "stage": "applet.apply_prefs.clock",
+          "wall_ns": 1961,
+          "cpu_ns": 2021
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 54018085,
+          "cpu_ns": 33863760
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1102487,
+          "cpu_ns": 957527
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1456751,
+          "cpu_ns": 1319220
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1484228,
+          "cpu_ns": 1346245
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1028138,
+          "cpu_ns": 917296
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1274816,
+          "cpu_ns": 1162435
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1289500,
+          "cpu_ns": 1176823
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 988718,
+          "cpu_ns": 907215
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1219698,
+          "cpu_ns": 1149447
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1232696,
+          "cpu_ns": 1161989
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1096304,
+          "cpu_ns": 994457
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1341087,
+          "cpu_ns": 1267250
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1355688,
+          "cpu_ns": 1281624
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 2853495,
+          "cpu_ns": 1010701
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 3086179,
+          "cpu_ns": 1245091
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 3099670,
+          "cpu_ns": 1258031
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 2417150,
+          "cpu_ns": 926407
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 2686678,
+          "cpu_ns": 1194137
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 2702485,
+          "cpu_ns": 1209253
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1641693,
+          "cpu_ns": 1061059
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1900100,
+          "cpu_ns": 1318285
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1915561,
+          "cpu_ns": 1333124
+        },
+        {
+          "stage": "icon.decode_repeat_path",
+          "wall_ns": 1489554,
+          "cpu_ns": 865355
+        },
+        {
+          "stage": "resolve_pinned_app",
+          "wall_ns": 1747571,
+          "cpu_ns": 1122523
+        },
+        {
+          "stage": "pin.app",
+          "wall_ns": 1794135,
+          "cpu_ns": 1138352
+        },
+        {
+          "stage": "applet.load_class.calculator",
+          "wall_ns": 2259444,
+          "cpu_ns": 1665566
+        },
+        {
+          "stage": "applet.instantiate.calculator",
+          "wall_ns": 421904,
+          "cpu_ns": 361745
+        },
+        {
+          "stage": "applet.apply_prefs.calculator",
+          "wall_ns": 21453,
+          "cpu_ns": 5217
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 2910166,
+          "cpu_ns": 2206157
+        },
+        {
+          "stage": "applet.load_class.clippy",
+          "wall_ns": 4057137,
+          "cpu_ns": 3682554
+        },
+        {
+          "stage": "applet.instantiate.clippy",
+          "wall_ns": 461819,
+          "cpu_ns": 462927
+        },
+        {
+          "stage": "applet.apply_prefs.clippy",
+          "wall_ns": 3044,
+          "cpu_ns": 3091
+        },
+        {
+          "stage": "pin.applet",
+          "wall_ns": 4711792,
+          "cpu_ns": 4335853
+        },
+        {
+          "stage": "load_pinned",
+          "wall_ns": 146694908,
+          "cpu_ns": 100381976
+        },
+        {
+          "stage": "load_recent",
+          "wall_ns": 30886,
+          "cpu_ns": 31013
+        },
+        {
+          "stage": "materialize_recent",
+          "wall_ns": 11066,
+          "cpu_ns": 11122
+        },
+        {
+          "stage": "construct_model",
+          "wall_ns": 146786223,
+          "cpu_ns": 100471905
+        }
+      ]
+    }
+  ],
+  "motion_traces": []
+}

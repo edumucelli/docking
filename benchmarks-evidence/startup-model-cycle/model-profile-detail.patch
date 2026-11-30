@@ -1,0 +1,258 @@
+diff --git a/docking/_model_measure.py b/docking/_model_measure.py
+new file mode 100644
+index 00000000..4f1d444f
+--- /dev/null
++++ b/docking/_model_measure.py
+@@ -0,0 +1,35 @@
++"""Timing checkpoints for the isolated startup model experiment."""
++
++import json
++from contextlib import contextmanager
++from time import perf_counter_ns, process_time_ns
++
++stages = []
++decoded_files = set()
++
++
++@contextmanager
++def measure(name: str):
++    wall_start = perf_counter_ns()
++    cpu_start = process_time_ns()
++    try:
++        yield
++    finally:
++        stages.append(
++            {
++                "stage": name,
++                "wall_ns": perf_counter_ns() - wall_start,
++                "cpu_ns": process_time_ns() - cpu_start,
++            }
++        )
++
++
++def emit() -> None:
++    print("[DEBUG-model-profile] " + json.dumps(stages), flush=True)
++
++
++def icon_decode_stage(path, size: int) -> str:
++    key = (path, size)
++    order = "repeat" if key in decoded_files else "first"
++    decoded_files.add(key)
++    return f"icon.decode_{order}_path"
+diff --git a/docking/app.py b/docking/app.py
+index a6226f98..cc80d505 100644
+--- a/docking/app.py
++++ b/docking/app.py
+@@ -73,6 +73,7 @@ from gi.repository import GLib, Gtk
+ # can find the dock window on Wayland (where WM_CLASS is not forwarded).
+ GLib.set_prgname("Docking")
+ 
++from docking._model_measure import emit, measure
+ from docking.applets.platform import AppletPlatformServices
+ from docking.applets.services import AppletServices
+ from docking.core.config import Config, PinnedEntry, build_initial_pinned
+@@ -223,16 +224,18 @@ def main() -> None:
+             backends=provider.applet_backends(), tray=status_service
+         )
+         applet_services = AppletServices()
+-        model = DockModel(
+-            config=config,
+-            applet_services=applet_services,
+-            applet_platform=applet_platform,
+-            application_registry=registry,
+-            application_launcher=application_launcher,
+-            icon_loader=icon_loader,
+-            target_service=target_service,
+-            recent_applications=recent_applications,
+-        )
++        with measure("construct_model"):
++            model = DockModel(
++                config=config,
++                applet_services=applet_services,
++                applet_platform=applet_platform,
++                application_registry=registry,
++                application_launcher=application_launcher,
++                icon_loader=icon_loader,
++                target_service=target_service,
++                recent_applications=recent_applications,
++            )
++        emit()
+         cleanup.callback(_safe_stop, "applets", model.stop_applets)
+ 
+         def refresh_applications() -> None:
+diff --git a/docking/applets/__init__.py b/docking/applets/__init__.py
+index 1fc173ac..efa642ca 100644
+--- a/docking/applets/__init__.py
++++ b/docking/applets/__init__.py
+@@ -33,6 +33,7 @@ from importlib import import_module
+ from pathlib import Path
+ from typing import TYPE_CHECKING
+ 
++from docking._model_measure import measure
+ from docking.applets.identity import AppletMeta
+ 
+ if TYPE_CHECKING:
+@@ -43,6 +44,7 @@ _SUPPORT_PACKAGES = {"webapp"}
+ 
+ 
+ @lru_cache(maxsize=1)
++@measure("scan_applet_catalog")
+ def get_applet_catalog() -> dict[str, AppletMeta]:
+     """Discover applets by scanning package ``__init__.py`` for ``meta``."""
+     applets_dir = Path(__file__).parent
+diff --git a/docking/platform/icons.py b/docking/platform/icons.py
+index f2484edc..b17d7d7d 100644
+--- a/docking/platform/icons.py
++++ b/docking/platform/icons.py
+@@ -14,6 +14,7 @@ gi.require_version("Gtk", "3.0")
+ gi.require_version("GdkPixbuf", "2.0")
+ from gi.repository import GdkPixbuf, Gio, GLib, Gtk
+ 
++from docking._model_measure import icon_decode_stage, measure
+ from docking.core.paths import local_path_from_uri_or_path
+ from docking.log import get_logger, with_context
+ from docking.platform.applications.constants import FALLBACK_ICON, GNOME_APP_PREFIX
+@@ -407,12 +408,13 @@ class IconLoader:
+             if not icon_path.exists():
+                 continue
+             try:
+-                return GdkPixbuf.Pixbuf.new_from_file_at_scale(
+-                    str(icon_path),
+-                    size,
+-                    size,
+-                    True,
+-                )
++                with measure(icon_decode_stage(icon_path, size)):
++                    return GdkPixbuf.Pixbuf.new_from_file_at_scale(
++                        str(icon_path),
++                        size,
++                        size,
++                        True,
++                    )
+             except GLib.Error as exc:
+                 log.bind(action="load_icon").debug(
+                     "Failed to load icon file %s: %s",
+diff --git a/docking/platform/model.py b/docking/platform/model.py
+index f90606a6..39d95d6f 100644
+--- a/docking/platform/model.py
++++ b/docking/platform/model.py
+@@ -314,10 +314,15 @@ class DockModel:
+         if raw_pinned and not isinstance(raw_pinned[0], PinnedEntry):
+             self._config.pinned = normalize_pinned_entries(list(raw_pinned))
+ 
+-        self._load_pinned()
++        from docking._model_measure import measure
++
++        with measure("load_pinned"):
++            self._load_pinned()
+         self._recent_applications = recent_applications
+-        self._recent_applications.load(pinned_ids=self._pinned_ids())
+-        self._materialize_recent_apps()
++        with measure("load_recent"):
++            self._recent_applications.load(pinned_ids=self._pinned_ids())
++        with measure("materialize_recent"):
++            self._materialize_recent_apps()
+ 
+     @staticmethod
+     def _apply_application_metadata(
+@@ -359,8 +364,11 @@ class DockModel:
+ 
+     def _load_pinned(self) -> None:
+         """Load pinned items from config and resolve their desktop info."""
++        from docking._model_measure import measure
++
+         for entry in self._config.pinned:
+-            item = self._build_pinned_item(entry=entry)
++            with measure(f"pin.{entry.kind}"):
++                item = self._build_pinned_item(entry=entry)
+             if item is not None:
+                 self.pinned_items.append(item)
+ 
+@@ -700,18 +708,23 @@ class DockModel:
+         self._recent_apps = recent_apps
+ 
+     def _build_pinned_item(self, entry: PinnedEntry) -> DockItem | None:
++        from docking._model_measure import measure
++
+         icon_size = self._config.scaled_icon_size
+         if entry.kind == APPLET_KIND:
+             did = applet_id_from(desktop_id=entry.target)
+-            cls = applets.load_applet_class(did)
++            with measure(f"applet.load_class.{did}"):
++                cls = applets.load_applet_class(did)
+             if cls:
+                 try:
+-                    applet = self._instantiate_applet(cls=cls, icon_size=icon_size)
++                    with measure(f"applet.instantiate.{did}"):
++                        applet = self._instantiate_applet(cls=cls, icon_size=icon_size)
+                     applet.item.desktop_id = entry.id
+                     applet.item.kind = APPLET_KIND
+                     applet.item.target = entry.target
+                     applet.item.prefs_key = entry.target
+-                    applet.apply_prefs()
++                    with measure(f"applet.apply_prefs.{did}"):
++                        applet.apply_prefs()
+                     self._applets[entry.id] = applet
+                     log.bind(applet_id=str(did), action="load_applet").info(
+                         "Loaded applet %s", did
+@@ -734,11 +747,12 @@ class DockModel:
+                 and not self._application_registry.initial_discovery_pending
+             ):
+                 return None
+-            item = self._make_app_item(
+-                desktop_id=entry.target,
+-                is_pinned=True,
+-                running_info=None,
+-            )
++            with measure("resolve_pinned_app"):
++                item = self._make_app_item(
++                    desktop_id=entry.target,
++                    is_pinned=True,
++                    running_info=None,
++                )
+             if application is None:
+                 self._pending_application_ids.add(entry.id)
+                 item.name = _("Loading...")
+diff --git a/tools/benchmarks/native.py b/tools/benchmarks/native.py
+index a3b37d94..05ef7be9 100644
+--- a/tools/benchmarks/native.py
++++ b/tools/benchmarks/native.py
+@@ -81,6 +81,7 @@ class Desktop:
+         self.target = target
+         self.scratch = scratch
+         self.rows: list[dict[str, Any]] = []
++        self.model_profiles: list[dict[str, Any]] = []
+         self.motion_traces: list[dict[str, Any]] = []
+         self.profile = "small"
+         self.trial = 0
+@@ -191,6 +192,22 @@ class Desktop:
+             if child.returncode != 0:
+                 raise RuntimeError(f"Docking exited with status {child.returncode}")
+             log_text = log.read_text(errors="replace")
++            model_prefix = "[DEBUG-model-profile] "
++            timing = [
++                json.loads(line.removeprefix(model_prefix))
++                for line in log_text.splitlines()
++                if line.startswith(model_prefix)
++            ]
++            if len(timing) != 1:
++                raise RuntimeError("Expected one model-construction profile per launch")
++            self.model_profiles.append(
++                {
++                    "profile": self.profile,
++                    "trial": self.trial,
++                    "workload": name,
++                    "stages": timing[0],
++                }
++            )
+             if "Selected session backend: x11 (" not in log_text:
+                 raise RuntimeError("Docking's X11 backend was not verified")
+             if "Traceback (most recent call last):" in log_text:
+@@ -758,6 +775,7 @@ def main() -> int:
+                     "environment": environment,
+                     "complete": complete,
+                     "observations": desktop.rows,
++                    "model_profiles": desktop.model_profiles,
+                     "motion_traces": desktop.motion_traces,
+                 },
+                 indent=2,
