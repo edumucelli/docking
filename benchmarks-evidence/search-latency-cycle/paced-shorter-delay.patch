@@ -1,0 +1,149 @@
+diff --git a/docking/search/ui/window.py b/docking/search/ui/window.py
+index 32265aa1..e60c0a00 100644
+--- a/docking/search/ui/window.py
++++ b/docking/search/ui/window.py
+@@ -55,6 +55,7 @@ SEARCH_WINDOW_WIDTH = 680
+ SEARCH_WINDOW_HEIGHT = 470
+ SEARCH_WINDOW_MARGIN = 16
+ SEARCH_ICON_SIZE = 32
++SEARCH_QUERY_DELAY_MS = 90
+ ACTION_PANEL_WIDTH = 320
+ PREVIEW_PANEL_WIDTH = 320
+ PREVIEW_IMAGE_MAX_WIDTH = 280
+@@ -183,6 +184,7 @@ class SearchWindow:
+         self._results: tuple[SearchResult, ...] = ()
+         self._selected_identity: SearchIdentity | None = None
+         self._syncing_query = False
++        self._query_source = 0
+         self._syncing_results = False
+         self._actions_result: SearchResult | None = None
+         self._image_cache = SearchImageCache()
+@@ -226,7 +228,7 @@ class SearchWindow:
+         self.search_entry.connect(
+             "changed", lambda entry: record("entry_edited", len(entry.get_text()))
+         )
+-        self.search_entry.connect("search-changed", self._on_search_changed)
++        self.search_entry.connect("changed", self._queue_search)
+         self.search_entry.connect("activate", self._activate_search)
+         self.search_entry.connect("stop-search", self._stop_search)
+         self.search_entry.connect("preedit-changed", self._on_preedit_changed)
+@@ -466,6 +468,7 @@ class SearchWindow:
+             self._unsubscribe_icons = None
+         self._stop_dynamic_preview()
+         self._clear_input_methods()
++        self._cancel_pending_search()
+         self._result_generation += 1
+         self._thumbnail_executor.shutdown(wait=False, cancel_futures=True)
+         self._image_cache.clear()
+@@ -473,6 +476,7 @@ class SearchWindow:
+ 
+     def set_query(self, text: str) -> None:
+         """Synchronize entry text without reporting a synthetic user edit."""
++        self._cancel_pending_search()
+         if self.search_entry.get_text() == text:
+             return
+         self._syncing_query = True
+@@ -827,10 +831,24 @@ class SearchWindow:
+             text = f"{text} · " + _("Some sources failed")
+         self.status_label.set_label(text)
+ 
+-    def _on_search_changed(self, entry: Gtk.SearchEntry) -> None:
+-        if not self._syncing_query:
+-            record("edit_dispatched", len(entry.get_text()))
+-            self._on_query_changed(entry.get_text())
++    def _queue_search(self, _entry: Gtk.SearchEntry) -> None:
++        if self._syncing_query or not self.visible:
++            return
++        self._cancel_pending_search()
++        self._query_source = GLib.timeout_add(
++            SEARCH_QUERY_DELAY_MS, self._dispatch_search
++        )
++
++    def _cancel_pending_search(self) -> None:
++        if self._query_source:
++            GLib.source_remove(self._query_source)
++            self._query_source = 0
++
++    def _dispatch_search(self) -> bool:
++        self._query_source = 0
++        record("edit_dispatched", len(self.search_entry.get_text()))
++        self._on_query_changed(self.search_entry.get_text())
++        return False
+ 
+     def _on_row_selected(
+         self,
+@@ -1042,6 +1060,7 @@ class SearchWindow:
+         return True
+ 
+     def _handle_hidden(self, *_args: object) -> None:
++        self._cancel_pending_search()
+         self._clear_input_methods()
+         self._hide_actions(focus_search=False)
+         self._hide_preview()
+diff --git a/tests/search/ui/test_window.py b/tests/search/ui/test_window.py
+index 19c81cf7..d21de53b 100644
+--- a/tests/search/ui/test_window.py
++++ b/tests/search/ui/test_window.py
+@@ -116,6 +116,46 @@ def input_palette():
+         window.destroy()
+ 
+ 
++def test_committed_search_edits_submit_only_the_latest_query(
++    input_palette, monkeypatch
++):
++    window, _activated = input_palette
++    schedule = MagicMock(side_effect=(11, 12))
++    cancel = MagicMock()
++    monkeypatch.setattr(window_mod.GLib, "timeout_add", schedule)
++    monkeypatch.setattr(window_mod.GLib, "source_remove", cancel)
++
++    window.search_entry.set_text("f")
++    window.search_entry.set_text("fi")
++
++    cancel.assert_called_once_with(11)
++    window._on_query_changed.assert_not_called()
++    dispatch = schedule.call_args.args[1]
++    assert dispatch() is False
++    window._on_query_changed.assert_called_once_with("fi")
++
++
++@pytest.mark.parametrize("reset", ["set_query", "hide", "destroy"])
++def test_search_query_reset_cancels_pending_user_edit(
++    input_palette, monkeypatch, reset
++):
++    window, _activated = input_palette
++    schedule = MagicMock(return_value=11)
++    cancel = MagicMock()
++    monkeypatch.setattr(window_mod.GLib, "timeout_add", schedule)
++    monkeypatch.setattr(window_mod.GLib, "source_remove", cancel)
++
++    window.search_entry.set_text("pending")
++    if reset == "set_query":
++        window.set_query("replacement")
++    else:
++        getattr(window, reset)()
++
++    schedule.assert_called_once()
++    cancel.assert_called_once_with(11)
++    window._on_query_changed.assert_not_called()
++
++
+ def test_local_preview_defers_io_and_rejects_a_previous_selection(
+     input_palette, monkeypatch
+ ):
+@@ -467,6 +507,7 @@ def test_results_primary_action_and_action_panel() -> None:
+ 
+ def test_activation_timestamp_is_used_for_window_manager_focus() -> None:
+     window = SearchWindow.__new__(SearchWindow)
++    window._query_source = 0
+     window.window = MagicMock()
+     window.action_frame = MagicMock()
+     window.preview_frame = MagicMock()
+@@ -557,6 +598,7 @@ def test_icon_completion_updates_current_rows_without_changing_query_selection_o
+ @pytest.mark.parametrize("menu_grab", [True, False])
+ def test_present_cancels_menu_grab_before_showing_search(monkeypatch, menu_grab):
+     window = SearchWindow.__new__(SearchWindow)
++    window._query_source = 0
+     window.window = MagicMock()
+     window.action_frame = MagicMock()
+     window.preview_frame = MagicMock()

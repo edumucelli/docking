@@ -1,0 +1,111 @@
+diff --git a/docking/search/ui/window.py b/docking/search/ui/window.py
+index 89f58406..8282cc5d 100644
+--- a/docking/search/ui/window.py
++++ b/docking/search/ui/window.py
+@@ -41,6 +41,7 @@ from docking.search.types import (
+     SearchAction,
+     SearchIdentity,
+     SearchPreview,
++    SearchQuery,
+     SearchResult,
+ )
+ from docking.search.ui.thumbnails import LoadedSearchImage, SearchImageCache
+@@ -180,6 +181,7 @@ class SearchWindow:
+         self._preedit_ended: dict[Gtk.Entry, int] = {}
+         self._preedit_terminal: set[Gtk.Entry] = set()
+         self._results: tuple[SearchResult, ...] = ()
++        self._result_query: tuple[int, SearchQuery] | None = None
+         self._selected_identity: SearchIdentity | None = None
+         self._syncing_query = False
+         self._syncing_results = False
+@@ -475,14 +477,33 @@ class SearchWindow:
+             self._syncing_query = False
+ 
+     def update(self, snapshot: SearchSnapshot) -> None:
+-        """Replace visible rows from one authoritative coordinator snapshot."""
++        """Present one authoritative coordinator snapshot."""
++        result_query = (snapshot.generation, snapshot.query)
++        reuse_rows = (
++            self._result_query == result_query
++            and self._results == snapshot.results
++            and self._selected_identity == snapshot.selected_identity
++        )
++        self._result_query = result_query
+         self._results = snapshot.results
+         self._selected_identity = snapshot.selected_identity
+-        self._result_generation += 1
+-        result_generation = self._result_generation
+         self.empty_label.set_label(
+             "" if snapshot.query.is_empty else _("No matching results")
+         )
++        if not reuse_rows:
++            self._rebuild_result_rows(snapshot.selected_identity)
++        self._sync_actions()
++        if self.preview_frame.get_visible():
++            self._sync_preview()
++        self._sync_status(
++            snapshot.pending_provider_ids,
++            snapshot.errors,
++            query_empty=snapshot.query.is_empty,
++        )
++
++    def _rebuild_result_rows(self, selected_identity: SearchIdentity | None) -> None:
++        self._result_generation += 1
++        result_generation = self._result_generation
+         self._syncing_results = True
+         try:
+             for child in list(self.results_list.get_children()):
+@@ -501,21 +522,13 @@ class SearchWindow:
+                         path=result.preview.target,
+                         generation=result_generation,
+                     )
+-                if result.identity == snapshot.selected_identity:
++                if result.identity == selected_identity:
+                     selected_row = row
+             self.results_list.show_all()
+             if selected_row is not None:
+                 self.results_list.select_row(selected_row)
+         finally:
+             self._syncing_results = False
+-        self._sync_actions()
+-        if self.preview_frame.get_visible():
+-            self._sync_preview()
+-        self._sync_status(
+-            snapshot.pending_provider_ids,
+-            snapshot.errors,
+-            query_empty=snapshot.query.is_empty,
+-        )
+ 
+     def refresh_result_icons(self, desktop_id: str | None) -> None:
+         """Update current images without rebuilding rows or disturbing typing."""
+diff --git a/tests/search/ui/test_window.py b/tests/search/ui/test_window.py
+index 19c81cf7..8c52732f 100644
+--- a/tests/search/ui/test_window.py
++++ b/tests/search/ui/test_window.py
+@@ -116,6 +116,26 @@ def input_palette():
+         window.destroy()
+ 
+ 
++def test_provider_status_refresh_keeps_unchanged_result_rows(input_palette):
++    window, _activated = input_palette
++    snapshot = _snapshot()
++    window.update(replace(snapshot, pending_provider_ids=("windows",)))
++    row = window.results_list.get_selected_row()
++    assert row is not None
++    searching_status = window.status_label.get_text()
++
++    window.update(snapshot)
++
++    assert window.results_list.get_selected_row() is row
++    assert window.selected_result() == snapshot.results[0]
++    assert window.status_label.get_text() != searching_status
++
++    renamed = replace(snapshot.results[0], title="Renamed result")
++    window.update(replace(snapshot, results=(renamed,)))
++    assert window.results_list.get_selected_row() is not row
++    assert window.selected_result() == renamed
++
++
+ def test_local_preview_defers_io_and_rejects_a_previous_selection(
+     input_palette, monkeypatch
+ ):

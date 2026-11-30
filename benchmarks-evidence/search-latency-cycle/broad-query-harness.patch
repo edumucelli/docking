@@ -1,0 +1,195 @@
+diff --git a/docking/search/ui/window.py b/docking/search/ui/window.py
+index 32265aa1..935fa088 100644
+--- a/docking/search/ui/window.py
++++ b/docking/search/ui/window.py
+@@ -215,6 +215,7 @@ class SearchWindow:
+         window.connect("key-press-event", self._on_key_press)
+         window.connect("key-release-event", self._on_key_release)
+         window.connect("hide", self._handle_hidden)
++        window.connect_after("draw", lambda _widget, _ctx: record("palette_draw", 0))
+         self.window = window
+ 
+         outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+@@ -483,6 +484,9 @@ class SearchWindow:
+ 
+     def update(self, snapshot: SearchSnapshot) -> None:
+         """Replace visible rows from one authoritative coordinator snapshot."""
++        broad = snapshot.query.text == "benchmark"
++        if broad:
++            record("broad_update_start", len(snapshot.results))
+         self._results = snapshot.results
+         self._selected_identity = snapshot.selected_identity
+         self._result_generation += 1
+@@ -492,6 +496,8 @@ class SearchWindow:
+         )
+         self._syncing_results = True
+         try:
++            if broad:
++                record("broad_rows_built", len(self._results))
+             for child in list(self.results_list.get_children()):
+                 self.results_list.remove(child)
+             selected_row: _ResultRow | None = None
+@@ -523,6 +529,14 @@ class SearchWindow:
+             snapshot.errors,
+             query_empty=snapshot.query.is_empty,
+         )
++        if broad:
++            record("broad_update_end", len(snapshot.results))
++            if snapshot.is_final:
++                expected = any(
++                    result.identity.key == "docking-bench-broad.desktop"
++                    for result in snapshot.results
++                )
++                record("broad_final", len(snapshot.results) if expected else -1)
+ 
+     def refresh_result_icons(self, desktop_id: str | None) -> None:
+         """Update current images without rebuilding rows or disturbing typing."""
+diff --git a/tools/benchmarks/native.py b/tools/benchmarks/native.py
+index db283137..a7171e95 100644
+--- a/tools/benchmarks/native.py
++++ b/tools/benchmarks/native.py
+@@ -195,18 +195,23 @@ class Desktop:
+             log_text = log.read_text(errors="replace")
+             trace_prefix = "[DEBUG-search-latency] "
+             if name == "search":
++                events = [
++                    json.loads(line.removeprefix(trace_prefix))
++                    for line in log_text.splitlines()
++                    if line.startswith(trace_prefix)
++                ]
+                 self.search_traces.append(
+                     {
+                         "profile": self.profile,
+                         "trial": self.trial,
+                         "bursts": self.search_bursts,
+-                        "events": [
+-                            json.loads(line.removeprefix(trace_prefix))
+-                            for line in log_text.splitlines()
+-                            if line.startswith(trace_prefix)
+-                        ],
++                        "events": events,
+                     }
+                 )
++                if self.search_bursts:
++                    self.record_broad_search(
++                        events, self.search_bursts[-1]["last_key_ns"]
++                    )
+                 self.search_bursts = []
+             if "Selected session backend: x11 (" not in log_text:
+                 raise RuntimeError("Docking's X11 backend was not verified")
+@@ -222,6 +227,47 @@ class Desktop:
+                     (time.perf_counter_ns() - stop_at) / 1e6,
+                 )
+ 
++    def record_broad_search(self, events: list[dict[str, Any]], last_key: int) -> None:
++        from docking.search.config import DEFAULT_GLOBAL_SEARCH_MAX_RESULTS
++
++        def stage(name: str) -> list[dict[str, Any]]:
++            return [event for event in events if event["stage"] == name]
++
++        hits = stage("broad_final")
++        expected = DEFAULT_GLOBAL_SEARCH_MAX_RESULTS if self.profile == "busy" else 1
++        if len(hits) != 1 or hits[0]["value"] < expected:
++            raise RuntimeError("Broad Search did not settle on the fixture results")
++        started = stage("broad_update_start")
++        finished = stage("broad_update_end")
++        total_ms = (
++            sum(
++                end["at_ns"] - start["at_ns"]
++                for start, end in zip(started, finished, strict=True)
++            )
++            / 1e6
++        )
++        final_paint = next(
++            (
++                event["at_ns"]
++                for event in stage("palette_draw")
++                if event["at_ns"] > hits[0]["at_ns"]
++            ),
++            None,
++        )
++        self.record("search.broad", "total_gtk_update", "ms", total_ms)
++        self.record(
++            "search.broad",
++            "rows_constructed",
++            "rows",
++            sum(event["value"] for event in stage("broad_rows_built")),
++        )
++        self.record(
++            "search.broad",
++            "last_key_to_final_paint",
++            "ms",
++            (final_paint - last_key) / 1e6 if final_paint is not None else None,
++        )
++
+     def startup(
+         self,
+         child,
+diff --git a/tools/benchmarks/search_desktop.py b/tools/benchmarks/search_desktop.py
+index 67a133c2..242685a1 100644
+--- a/tools/benchmarks/search_desktop.py
++++ b/tools/benchmarks/search_desktop.py
+@@ -12,6 +12,7 @@ if TYPE_CHECKING:
+     from tools.benchmarks.native import Desktop
+ 
+ QUERY = "benchfixture"
++BROAD_QUERY = "benchmark"
+ SHORTCUT = ("Control_L", "Alt_L", "space")
+ RESULT_RGB = (151, 230, 31)
+ 
+@@ -34,6 +35,9 @@ def seed(desktop: Desktop) -> None:
+     )
+     fixture = fixture.replace(f"Icon={applications / 'fixture.png'}", f"Icon={icon}")
+     (applications / "docking-bench-search.desktop").write_text(fixture)
++    (applications / "docking-bench-broad.desktop").write_text(
++        fixture.replace("Name=Benchfixture", "Name=Benchmark")
++    )
+     if desktop.profile == "busy":
+         for index in range(320):
+             other = fixture.replace("Name=Benchfixture", f"Name=Benchmark tool {index}")
+@@ -126,29 +130,19 @@ def first_use(desktop: Desktop) -> None:
+             "ms",
+             (result_seen - start) / 1e6,
+         )
+-        for interval_ms in (60, 120):
+-            pointer.key_chord("Control_L", "a")
+-            pointer.key_chord("BackSpace")
+-            x11.wait_for(
+-                lambda: not fixture_visible(), "Prior query fixture did not clear"
+-            )
+-            time.sleep(0.25)
+-            first_key = time.perf_counter_ns()
+-            last_key = first_key
+-            for index, key in enumerate(QUERY):
+-                if index:
+-                    time.sleep(interval_ms / 1000)
+-                last_key = time.perf_counter_ns()
+-                pointer.key_chord(key)
+-            time.sleep(0.35)
+-            x11.wait_for(
+-                fixture_visible, "Paced query did not paint the expected result"
+-            )
+-            desktop.search_bursts.append(
+-                {
+-                    "interval_ms": interval_ms,
+-                    "first_key_ns": first_key,
+-                    "last_key_ns": last_key,
+-                    "end_ns": time.perf_counter_ns(),
+-                }
+-            )
++        pointer.key_chord("Control_L", "a")
++        pointer.key_chord("BackSpace")
++        x11.wait_for(lambda: not fixture_visible(), "Prior query fixture did not clear")
++        time.sleep(0.25)
++        first_key = time.perf_counter_ns()
++        last_key = first_key
++        for key in BROAD_QUERY:
++            last_key = time.perf_counter_ns()
++            pointer.key_chord(key)
++        desktop.observe(
++            "search.broad", first_key, {"first_results_pixels": fixture_visible}
++        )
++        time.sleep(0.5)
++        desktop.search_bursts.append(
++            {"first_key_ns": first_key, "last_key_ns": last_key}
++        )

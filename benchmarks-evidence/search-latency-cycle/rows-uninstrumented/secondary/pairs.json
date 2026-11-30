@@ -1,0 +1,254 @@
+[
+  {
+    "metric": [
+      "native",
+      "lifecycle.startup_search_enabled",
+      "busy",
+      "first_dock_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 1088.604624,
+        "candidate": 1058.029141,
+        "delta": -30.575483000000077
+      },
+      {
+        "baseline": 1092.288764,
+        "candidate": 1137.102144,
+        "delta": 44.81338000000005
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "lifecycle.startup_search_enabled",
+      "busy",
+      "functional_readiness",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 1199.745188,
+        "candidate": 1184.974563,
+        "delta": -14.77062500000011
+      },
+      {
+        "baseline": 1217.524958,
+        "candidate": 1250.956775,
+        "delta": 33.43181700000014
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "lifecycle.startup_search_enabled",
+      "small",
+      "first_dock_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 1044.403475,
+        "candidate": 1063.908609,
+        "delta": 19.505133999999998
+      },
+      {
+        "baseline": 1011.892535,
+        "candidate": 1044.05398,
+        "delta": 32.16144499999996
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "lifecycle.startup_search_enabled",
+      "small",
+      "functional_readiness",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 1134.656456,
+        "candidate": 1146.703168,
+        "delta": 12.04671200000007
+      },
+      {
+        "baseline": 1115.048383,
+        "candidate": 1149.129056,
+        "delta": 34.08067299999993
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "busy",
+      "palette_focused",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 37.674027,
+        "candidate": 41.592362,
+        "delta": 3.918334999999999
+      },
+      {
+        "baseline": 34.686481,
+        "candidate": 34.970222,
+        "delta": 0.28374099999999913
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "busy",
+      "query_to_results_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 203.523593,
+        "candidate": 211.126812,
+        "delta": 7.603218999999996
+      },
+      {
+        "baseline": 200.961174,
+        "candidate": 209.014899,
+        "delta": 8.053725000000014
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "busy",
+      "shortcut_to_results_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 251.208747,
+        "candidate": 260.247661,
+        "delta": 9.038914000000005
+      },
+      {
+        "baseline": 247.288328,
+        "candidate": 256.237282,
+        "delta": 8.948953999999986
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "small",
+      "palette_focused",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 34.806532,
+        "candidate": 39.639397,
+        "delta": 4.832865000000005
+      },
+      {
+        "baseline": 37.771664,
+        "candidate": 54.125152,
+        "delta": 16.353488
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "small",
+      "query_to_results_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 190.036876,
+        "candidate": 196.532252,
+        "delta": 6.495375999999993
+      },
+      {
+        "baseline": 219.980219,
+        "candidate": 205.425339,
+        "delta": -14.554879999999997
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.first_use",
+      "small",
+      "shortcut_to_results_pixels",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 239.46009,
+        "candidate": 242.413359,
+        "delta": 2.953269000000006
+      },
+      {
+        "baseline": 267.233992,
+        "candidate": 273.782598,
+        "delta": 6.548606000000007
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.query",
+      "busy",
+      "gtk_results_drawn",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 185.684221,
+        "candidate": 196.787905,
+        "delta": 11.103683999999987
+      },
+      {
+        "baseline": 254.769411,
+        "candidate": 199.486019,
+        "delta": -55.28339199999999
+      }
+    ]
+  },
+  {
+    "metric": [
+      "native",
+      "search.query",
+      "small",
+      "gtk_results_drawn",
+      "ms"
+    ],
+    "pairs": [
+      {
+        "baseline": 173.260311,
+        "candidate": 170.690627,
+        "delta": -2.569683999999995
+      },
+      {
+        "baseline": 171.393699,
+        "candidate": 171.851668,
+        "delta": 0.4579689999999914
+      }
+    ]
+  }
+]

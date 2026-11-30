@@ -1,0 +1,6087 @@
+{
+  "environment": {
+    "host": "secondary",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "architecture": "x86_64",
+    "memory_bytes": 33603739648,
+    "logical_cpus": 4,
+    "backend": "x11",
+    "display": [
+      1280,
+      800
+    ],
+    "capture": "X11 root pixels",
+    "topic": "search",
+    "poll_interval_ms": 8.0,
+    "hover_gap_budget_ms": 33.0,
+    "continuous_input_hz": 60,
+    "idle_seconds": 2.0,
+    "gtk": [
+      3,
+      24,
+      52
+    ],
+    "glib": [
+      2,
+      88,
+      0
+    ],
+    "window_manager": "Metacity"
+  },
+  "complete": true,
+  "observations": [
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1040.022645
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1162.515705
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 31.047359
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 192.088893
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 0,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 238.111278
+    },
+    {
+      "workload": "search.query",
+      "profile": "small",
+      "trial": 0,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 169.214897
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1016.76217
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1122.215377
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 37.711277
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 229.162133
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 1,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 279.467604
+    },
+    {
+      "workload": "search.query",
+      "profile": "small",
+      "trial": 1,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 170.33759
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1017.647693
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "small",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1112.276844
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 38.299208
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 196.580383
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "small",
+      "trial": 2,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 250.677716
+    },
+    {
+      "workload": "search.query",
+      "profile": "small",
+      "trial": 2,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 159.80398
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1737.746614
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1850.707496
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 33.496104
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 202.441855
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 245.864944
+    },
+    {
+      "workload": "search.query",
+      "profile": "busy",
+      "trial": 0,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 192.601603
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1687.446531
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1800.892816
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 34.590134
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 223.724272
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 268.061372
+    },
+    {
+      "workload": "search.query",
+      "profile": "busy",
+      "trial": 1,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 188.271532
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "first_dock_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 1890.192186
+    },
+    {
+      "workload": "lifecycle.startup_search_enabled",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "functional_readiness",
+      "unit": "ms",
+      "status": "ok",
+      "value": 2020.811642
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "palette_focused",
+      "unit": "ms",
+      "status": "ok",
+      "value": 30.432537
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "query_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 212.942469
+    },
+    {
+      "workload": "search.first_use",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "shortcut_to_results_pixels",
+      "unit": "ms",
+      "status": "ok",
+      "value": 255.960663
+    },
+    {
+      "workload": "search.query",
+      "profile": "busy",
+      "trial": 2,
+      "metric": "gtk_results_drawn",
+      "unit": "ms",
+      "status": "ok",
+      "value": 250.266798
+    }
+  ],
+  "motion_traces": [],
+  "search_traces": [
+    {
+      "profile": "small",
+      "trial": 0,
+      "bursts": [
+        {
+          "interval_ms": 60,
+          "first_key_ns": 596097720,
+          "last_key_ns": 1257753384,
+          "end_ns": 1615027584
+        },
+        {
+          "interval_ms": 120,
+          "first_key_ns": 1987691475,
+          "last_key_ns": 3309465500,
+          "end_ns": 3670257250
+        }
+      ],
+      "events": [
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 0
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 939416
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 16933104
+        },
+        {
+          "stage": "paint",
+          "value": 3,
+          "at_ns": 27810419
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 32090568
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 40647295
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 40908650
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 41127608
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 41353200
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 41677855
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 41964380
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 42193701
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 42414716
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 42728323
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 42958805
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 43172292
+        },
+        {
+          "stage": "paint",
+          "value": 3,
+          "at_ns": 50805598
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 52441073
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 65802169
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 70552791
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 74249061
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 82514449
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 82750276
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 91963310
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 95596403
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 96560841
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 106013387
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 106201457
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 113066002
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 115827708
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 131948476
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 149274383
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 165434550
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 182091014
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 193294593
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 193337418
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 195251189
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 200717775
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 203023275
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 203516455
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 206880767
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 207013863
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 210156673
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 210249992
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 213335093
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 213422900
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 216227100
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 216305588
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 219659771
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 221222716
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 221311881
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 221333636
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 224248390
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 225232012
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 230687855
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 230866758
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 239401436
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 243133760
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 244576466
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 251126916
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 251286025
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 256909518
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 258862847
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 259722530
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 266923671
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 267047891
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 272555104
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 283877807
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 293857478
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 309283245
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 325403308
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 342025851
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 359065935
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 375353323
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 392027641
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 408618558
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 425250699
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 441800135
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 596745292
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 657101975
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 718988279
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 777422827
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 840074110
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 897414366
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 957474054
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 1017765700
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 1077936805
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 1137932946
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 1198594746
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 1258692400
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 1408982967
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 1409019245
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 1411255024
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1412156385
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1415304072
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1415478785
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1418981067
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1419056499
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1422327380
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1422401188
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1425659798
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1425729757
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1428189714
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1428254326
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1431454800
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1433132653
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 1434364599
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 1436389637
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1455167351
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1468061310
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1483658109
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1500180989
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1516264924
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1533253266
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1550006238
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1566562902
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1583218124
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1600041898
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 1616672755
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 1616795775
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 1616818158
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 1618789762
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1620008736
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1625033476
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1625193900
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1633181201
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1633265928
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1640921862
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1643832129
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1645340837
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1654836837
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1655027767
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1661705207
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1664180361
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1664890094
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1672587806
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1680734055
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1696279076
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1713247283
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1730645105
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1747075943
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1763952886
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1780374625
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1797846566
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1814614650
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1831664434
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 1988197185
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 2108500833
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 2229198789
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 2348865542
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 2469015100
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 2589007716
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 2709482730
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 2829256962
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 2949384048
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 3070124992
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 3190241966
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 3309944060
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 3460209737
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 3460276378
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 3464421115
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 3466189666
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 3471050042
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 3471327543
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 3476061036
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 3476162589
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 3480805413
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3483046393
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 3484749943
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 3489551596
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 3489822423
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 3494116121
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 3494203966
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 3498506162
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3500570072
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 3502101922
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 3504455853
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3516052357
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3532477905
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3549631325
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3565857173
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3583440820
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3600715020
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3617049571
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3633428319
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3649764565
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3666579646
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 1,
+      "bursts": [
+        {
+          "interval_ms": 60,
+          "first_key_ns": 626573055,
+          "last_key_ns": 1287888144,
+          "end_ns": 1652800410
+        },
+        {
+          "interval_ms": 120,
+          "first_key_ns": 2030539830,
+          "last_key_ns": 3352803512,
+          "end_ns": 3773025346
+        }
+      ],
+      "events": [
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 0
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1011506
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 17417059
+        },
+        {
+          "stage": "paint",
+          "value": 3,
+          "at_ns": 29436422
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 33232080
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 34679779
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 34923791
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 35272654
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 35608002
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 35936546
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 36352891
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 36644890
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 36885568
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 37217333
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 37506922
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 37807332
+        },
+        {
+          "stage": "paint",
+          "value": 3,
+          "at_ns": 45713849
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 47478403
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 57903540
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 67505402
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 68555504
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 75619233
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 76147386
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 83636404
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 87818635
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 90395770
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 99955636
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 100202864
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 108601768
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 112060172
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 126762899
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 144704025
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 160758990
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 179005186
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 187939121
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 187996462
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 191303279
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 204296482
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 208021982
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 212144910
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 225772297
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 229566261
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 230289965
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 233924639
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 234050435
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 237663586
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 237758681
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 241552310
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 241645224
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 245503778
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 247314877
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 249234267
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 251972857
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 257259999
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 257336717
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 257354943
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 258553958
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 263040424
+        },
+        {
+          "stage": "paint",
+          "value": 3,
+          "at_ns": 265370529
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 266939339
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 274525695
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 274644161
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 280474498
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 282909876
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 283518528
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 290683711
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 290802706
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 296286868
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 296430352
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 304399032
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 307670279
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 321869803
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 339283084
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 355192643
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 372229622
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 388876141
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 406005907
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 422650518
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 439664099
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 456630360
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 627231011
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 687338113
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 747436185
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 807428697
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 867557481
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 927631530
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 987961094
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 1048301089
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 1108062837
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 1168294322
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 1228235530
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 1288355708
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 1438635925
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 1438681595
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 1440961103
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1441872890
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1444788928
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1444933196
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1447809898
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1447890636
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1451005067
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1451075749
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1453918741
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1453988381
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1456453784
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1456524261
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1458989707
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 1459062765
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 1460457463
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1461882906
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1478992925
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1496276807
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1512578912
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1529118063
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1545289103
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1562685792
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1578985961
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1595538227
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1612662444
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 1655345201
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 1655599187
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 1655631820
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1656955634
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1663460259
+        },
+        {
+          "stage": "paint",
+          "value": 3,
+          "at_ns": 1666237196
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1667161437
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1676194689
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1676339983
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1683411526
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1686110343
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1686777436
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1693656793
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1693779937
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1699928038
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1701858305
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1703180859
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1711487487
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1719853564
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1734222504
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1751019003
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1768616647
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1785161328
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1802117832
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1818692294
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1835398507
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1851924352
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1868219925
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 2031076472
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 2151170958
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 2271391802
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 2391483970
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 2513067747
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 2632446728
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 2752474425
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 2873489121
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 2992849795
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 3113368353
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 3233274965
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 3353250403
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 3503526043
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 3503605220
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 3508812539
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 3510721664
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 3519538210
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 3519824081
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 3525586027
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3527945175
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 3529682292
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 3534765220
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 3534988304
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 3539535767
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 3539631920
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 3543573803
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3545396624
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 3546870832
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 3551276523
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 3551491210
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 3553416380
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3561882309
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3579113576
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3595788908
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3612436584
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3629217326
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3645995748
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3662841045
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3679105682
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3700733925
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3716460006
+        }
+      ]
+    },
+    {
+      "profile": "small",
+      "trial": 2,
+      "bursts": [
+        {
+          "interval_ms": 60,
+          "first_key_ns": 589654501,
+          "last_key_ns": 1251287335,
+          "end_ns": 1608925626
+        },
+        {
+          "interval_ms": 120,
+          "first_key_ns": 1983272114,
+          "last_key_ns": 3304998037,
+          "end_ns": 3671617706
+        }
+      ],
+      "events": [
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 0
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 936313
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 18129543
+        },
+        {
+          "stage": "paint",
+          "value": 3,
+          "at_ns": 29786569
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 33305587
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 34562001
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 34840557
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 35065974
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 35292157
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 35498837
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 35780995
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 36039687
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 36261571
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 36533107
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 36769582
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 36990794
+        },
+        {
+          "stage": "paint",
+          "value": 3,
+          "at_ns": 44174520
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 45434905
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 56408146
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 66138043
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 67563651
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 76762641
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 78977862
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 88067462
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 91730115
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 93925737
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 100446247
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 100588156
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 108519759
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 112157376
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 126798605
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 143155556
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 159834490
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 176863496
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 187108894
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 187147919
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 188506007
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 193531299
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 196181132
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 196887841
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 200505109
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 200667414
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 203350545
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 203432456
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 205575623
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 205655076
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 207653541
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 207755742
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 209731107
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 209816286
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 211443652
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 213805776
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 222954653
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 223044626
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 223066478
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 224294253
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 229432232
+        },
+        {
+          "stage": "paint",
+          "value": 3,
+          "at_ns": 231723782
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 232255010
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 238969617
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 239121488
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 247704542
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 250454289
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 251325306
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 258351657
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 258518220
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 266332981
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 268950278
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 270224335
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 282652450
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 286224205
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 301782567
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 318117098
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 334946266
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 351084116
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 368130169
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 384614868
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 400954181
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 417412387
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 433882438
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 450621135
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 592121587
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 650349654
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 710303228
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 770501018
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 830738641
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 891430345
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 950987710
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 1011087773
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 1071234411
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 1132745638
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 1192254147
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 1251770385
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 1402037647
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 1402107974
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 1406373184
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1408028364
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1412947530
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1413157487
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1417962106
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1418051356
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1421083714
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1423132934
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1424495483
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1428582797
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1428769314
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1431659866
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1431728696
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1434791987
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 1434855611
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 1436187295
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1439601306
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1455424786
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1477248385
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1490988085
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1507981070
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1523946400
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1540153098
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1556849700
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1573354961
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1589869950
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 1610851869
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 1610924395
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 1610940508
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1612137308
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1617598166
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1617677123
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1626894337
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1630385627
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1631765105
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1640499595
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1640684254
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1648580734
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1650338447
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1651008968
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1657154872
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1657287721
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1662992762
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1667008551
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1683594749
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1699771076
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1716397236
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1733112285
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1749585255
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1765990508
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1782926180
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1799233844
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1816403812
+        },
+        {
+          "stage": "paint",
+          "value": 5,
+          "at_ns": 1832853851
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 1984365302
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 2104593772
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 2224053525
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 2344596937
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 2464339940
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 2584677961
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 2705439244
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 2824811173
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 2945084130
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 3065150087
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 3186449723
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 3305627686
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 3455920711
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 3455970314
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 3459431533
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 3460852839
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 3466369610
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 3466787719
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 3474714114
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3477320427
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 3479795726
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 3486075300
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 3486372231
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 3493359764
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3495667464
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 3497186707
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 3501558584
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 3501800585
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 3505991339
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 3506098414
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 3508224930
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3511787358
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3527565057
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3544192249
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3560132126
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3576794947
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3593284586
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3610438440
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3627031560
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3643614241
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3660166926
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 0,
+      "bursts": [
+        {
+          "interval_ms": 60,
+          "first_key_ns": 595033283,
+          "last_key_ns": 1256952871,
+          "end_ns": 1619473529
+        },
+        {
+          "interval_ms": 120,
+          "first_key_ns": 1991200467,
+          "last_key_ns": 3312843547,
+          "end_ns": 3685774271
+        }
+      ],
+      "events": [
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 0
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 756855
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 20408257
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 22397321
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 24193422
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 24517968
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 24808610
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 25109762
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 25401692
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 25778246
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 26084142
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 26392466
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 26680417
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 26969502
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 27270335
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 43768688
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 62069285
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 63604015
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 86094270
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 92384637
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 98044229
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 112205005
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 118070581
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 119024575
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 134530034
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 139416615
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 140208054
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 157798497
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 163741892
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 164750520
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 181661846
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 181909814
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 181947837
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 184873317
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 186816534
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 194127262
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 194283982
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 197050123
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 197127898
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 200071967
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 200169862
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 202696506
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 202763554
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 205404369
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 205478865
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 208501283
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 210478956
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 211453369
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 213902819
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 223695351
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 223765300
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 223782108
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 224761941
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 240193287
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 244133327
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 245829273
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 261400805
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 266696838
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 267677316
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 285069388
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 290527797
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 291549037
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 309892282
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 315592560
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 316610864
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 332543994
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 337531210
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 338432029
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 359557809
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 366668340
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 384088730
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 400227209
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 417781778
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 433853538
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 450852040
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 468013568
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 484948770
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 500761039
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 518242362
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 596569572
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 656733247
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 716491649
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 776399696
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 837313753
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 896722298
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 957159237
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 1017434886
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 1077068401
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 1137250108
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 1197432121
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 1257913455
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 1408224170
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 1408262506
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 1410717832
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1411524344
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1417070681
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1417225591
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1419421133
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1419486810
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1421481487
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1421560900
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1423628221
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1423696091
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1426898758
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1426967537
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1429814921
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 1429887122
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 1431054170
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1435587828
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1452509813
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1469452111
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1485708418
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1502297899
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1518880676
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1535128584
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1552245112
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1568630765
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1585341114
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1602097724
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 1621869658
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 1622013409
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 1622080638
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1623500070
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1646226541
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 1651442188
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1652829020
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1670574535
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1674509931
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1675332880
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1693184822
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1698985019
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1699957722
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1714533509
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1718364777
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1719204596
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1733258117
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1738497080
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1739476369
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1754739670
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1759703237
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1773044649
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1790131198
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1806765323
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1823383612
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1839454997
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1855872281
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1873295339
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1890213547
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1907154404
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 1992217768
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 2113536236
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 2232197045
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 2352212485
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 2473165229
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 2592573161
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 2712830435
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 2832803615
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 2953191289
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 3073596981
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 3193261122
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 3313367321
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 3463640167
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 3463691286
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 3467129638
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 3469051004
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 3475045601
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 3475131708
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 3478276452
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 3478350475
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 3481279250
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 3481357825
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 3484133380
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3485633671
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 3486681901
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 3490379187
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 3490561557
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 3493824579
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 3493905410
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 3495580227
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3502282695
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3518172101
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3535363183
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3551753379
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3568504485
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3585091279
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3602216888
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3619054362
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3635784776
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3653384794
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 1,
+      "bursts": [
+        {
+          "interval_ms": 60,
+          "first_key_ns": 621199537,
+          "last_key_ns": 1282818636,
+          "end_ns": 1649681125
+        },
+        {
+          "interval_ms": 120,
+          "first_key_ns": 2033449122,
+          "last_key_ns": 3354914583,
+          "end_ns": 3723891850
+        }
+      ],
+      "events": [
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 0
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 876479
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 20020709
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 21811498
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 22978302
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 23207653
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 23464994
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 23721426
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 24022859
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 24413592
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 24759871
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 25060919
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 25373164
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 25688297
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 25909242
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 43338972
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 59388671
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 60863117
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 80449205
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 87282292
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 94652329
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 111022107
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 115769278
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 117095234
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 133111131
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 142369640
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 143774610
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 185014122
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 185234751
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 185261804
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 190274278
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 192600571
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 204011433
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 204163974
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 207723197
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 210188731
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 211666533
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 215831786
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 216015441
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 219463575
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 219539989
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 222645783
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 222716233
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 225942776
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 228361045
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 228929295
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 231206055
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 244667110
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 248121319
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 248210773
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 248230856
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 249498304
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 263207191
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 268063710
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 269130917
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 285475424
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 289362119
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 290028242
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 304848703
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 308955558
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 309744153
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 329326033
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 334509144
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 335392789
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 354240367
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 360189555
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 361263406
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 378082288
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 382724514
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 395882789
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 412586665
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 428868268
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 445717284
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 463128152
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 480103886
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 496076572
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 513510195
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 529757424
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 621744948
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 681794185
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 742209948
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 802026836
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 862242652
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 922512850
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 983696477
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 1043685487
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 1103561994
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 1163076807
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 1223190678
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 1283276041
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 1433526308
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 1433572949
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 1436860662
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1437722726
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1443507456
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1443637975
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1446568118
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1446636761
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1449497170
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1449573023
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1452935715
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1454656812
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1455940616
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1459494907
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1459684478
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1462817973
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 1462910093
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 1464494611
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1471206955
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1487457353
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1504447410
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1520843735
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1541061016
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1557601784
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1575885741
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1595084651
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1607740689
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1622990418
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 1652998384
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 1653122447
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 1653154426
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1655150266
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1680184941
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 1686479762
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1688408764
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1704626561
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1708705455
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1709719785
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1727397049
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1730895209
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1731566928
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1750375634
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1755911191
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1756690852
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1774385084
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1779717429
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1780724257
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1797480313
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1802965445
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1819020026
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1835459766
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1853851897
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1869505957
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1885910143
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1903416899
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1920956668
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1935631183
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1953935352
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 2033958742
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 2154037325
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 2275494587
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 2394453030
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 2514678483
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 2634809867
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 2754853243
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 2875001100
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 2995101824
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 3115220932
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 3235358635
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 3355392373
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 3505638858
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 3505682057
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 3509176400
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 3510124485
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 3517463841
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 3517635730
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 3521186692
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 3521260072
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 3524351780
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 3524425200
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 3527413156
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3529064363
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 3530113112
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 3533793634
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 3533980507
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 3536406549
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 3536498255
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 3538193608
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3545496876
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3562105803
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3578412564
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3595156242
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3611802192
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3627874354
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3644721493
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3661252809
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3678225793
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3695117890
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3712275738
+        }
+      ]
+    },
+    {
+      "profile": "busy",
+      "trial": 2,
+      "bursts": [
+        {
+          "interval_ms": 60,
+          "first_key_ns": 609624495,
+          "last_key_ns": 1270913453,
+          "end_ns": 1635156640
+        },
+        {
+          "interval_ms": 120,
+          "first_key_ns": 2011766246,
+          "last_key_ns": 3333745493,
+          "end_ns": 3698279182
+        }
+      ],
+      "events": [
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 0
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1316837
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 34897131
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 41096442
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 43780447
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 44223760
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 44657481
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 45008535
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 45384710
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 45911447
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 46306244
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 46750257
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 47135902
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 47493994
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 47940025
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 85931023
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 92177631
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 93705253
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 117459238
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 138376510
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 139400693
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 160772124
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 168032042
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 175581828
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 194913308
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 201480780
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 202673881
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 202742896
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 205999449
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 215303301
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 217737757
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 218620233
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 222978433
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 223148525
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 226515018
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 226606325
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 230238647
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 230359927
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 233573492
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 235959103
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 239645011
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 239756839
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 239782947
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 241321234
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 257584134
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 266999835
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 271320128
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 302300692
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 309184375
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 310501137
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 330972621
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 336097501
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 337005349
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 352862770
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 357921516
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 358999006
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 380644988
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 387168390
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 388093911
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 402288555
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 406378542
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 420516577
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 436820176
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 453139513
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 470000772
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 486344562
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 503028627
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 519436555
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 536324457
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 552820695
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 569717761
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 610213990
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 670302656
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 730448724
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 790498830
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 850696170
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 910715847
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 970890622
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 1031013353
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 1091142369
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 1152137194
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 1211215782
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 1271776450
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 1422038931
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 1422083493
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 1425415454
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1426445000
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1433377758
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1433547050
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1436737915
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1436822223
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1439784290
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1439864215
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1443171588
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1444983581
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1446371767
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1450050492
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1450213358
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1453370935
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 1453457946
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 1455148310
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1461647327
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1478392602
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1494318011
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1511835401
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1528557419
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1545555878
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1562178985
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1579005526
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1595380743
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 1611853846
+        },
+        {
+          "stage": "entry_edited",
+          "value": 0,
+          "at_ns": 1636968046
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 0,
+          "at_ns": 1637075574
+        },
+        {
+          "stage": "generation",
+          "value": 0,
+          "at_ns": 1637097874
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 1638204654
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 1655653580
+        },
+        {
+          "stage": "paint",
+          "value": 11,
+          "at_ns": 1661261885
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 1662597058
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 1685898249
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1690134791
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 1690847318
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 1709703229
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1715801172
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 1716451055
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 1732096937
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1738024185
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 1738703756
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 1757806177
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1764178509
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 1768541990
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 1788423706
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1794023788
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1806374334
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1823598073
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1840001469
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1856389915
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1874051364
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1890483485
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1906950720
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1923358730
+        },
+        {
+          "stage": "paint",
+          "value": 12,
+          "at_ns": 1944113904
+        },
+        {
+          "stage": "entry_edited",
+          "value": 1,
+          "at_ns": 2013134270
+        },
+        {
+          "stage": "entry_edited",
+          "value": 2,
+          "at_ns": 2133555381
+        },
+        {
+          "stage": "entry_edited",
+          "value": 3,
+          "at_ns": 2252655071
+        },
+        {
+          "stage": "entry_edited",
+          "value": 4,
+          "at_ns": 2376377779
+        },
+        {
+          "stage": "entry_edited",
+          "value": 5,
+          "at_ns": 2493005289
+        },
+        {
+          "stage": "entry_edited",
+          "value": 6,
+          "at_ns": 2613534752
+        },
+        {
+          "stage": "entry_edited",
+          "value": 7,
+          "at_ns": 2733324173
+        },
+        {
+          "stage": "entry_edited",
+          "value": 8,
+          "at_ns": 2853605136
+        },
+        {
+          "stage": "entry_edited",
+          "value": 9,
+          "at_ns": 2977179288
+        },
+        {
+          "stage": "entry_edited",
+          "value": 10,
+          "at_ns": 3093992380
+        },
+        {
+          "stage": "entry_edited",
+          "value": 11,
+          "at_ns": 3215371597
+        },
+        {
+          "stage": "entry_edited",
+          "value": 12,
+          "at_ns": 3334680359
+        },
+        {
+          "stage": "edit_dispatched",
+          "value": 12,
+          "at_ns": 3485059869
+        },
+        {
+          "stage": "generation",
+          "value": 12,
+          "at_ns": 3485226081
+        },
+        {
+          "stage": "paint",
+          "value": 0,
+          "at_ns": 3503039154
+        },
+        {
+          "stage": "provider_start",
+          "value": "applications",
+          "at_ns": 3509298700
+        },
+        {
+          "stage": "provider_done",
+          "value": "applications",
+          "at_ns": 3565311589
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3578656365
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3585555294
+        },
+        {
+          "stage": "provider_start",
+          "value": "dock",
+          "at_ns": 3597088122
+        },
+        {
+          "stage": "provider_done",
+          "value": "dock",
+          "at_ns": 3607267335
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3612968091
+        },
+        {
+          "stage": "provider_start",
+          "value": "windows",
+          "at_ns": 3618031646
+        },
+        {
+          "stage": "provider_done",
+          "value": "windows",
+          "at_ns": 3625338529
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3627283974
+        },
+        {
+          "stage": "provider_start",
+          "value": "calculator",
+          "at_ns": 3629043881
+        },
+        {
+          "stage": "provider_done",
+          "value": "calculator",
+          "at_ns": 3633622087
+        },
+        {
+          "stage": "provider_start",
+          "value": "recent-files",
+          "at_ns": 3633712464
+        },
+        {
+          "stage": "provider_done",
+          "value": "recent-files",
+          "at_ns": 3636765018
+        },
+        {
+          "stage": "provider_start",
+          "value": "path",
+          "at_ns": 3636855900
+        },
+        {
+          "stage": "provider_done",
+          "value": "path",
+          "at_ns": 3639903839
+        },
+        {
+          "stage": "provider_start",
+          "value": "web",
+          "at_ns": 3639987941
+        },
+        {
+          "stage": "provider_done",
+          "value": "web",
+          "at_ns": 3641512986
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3643331241
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3660829602
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3680602418
+        },
+        {
+          "stage": "paint",
+          "value": 1,
+          "at_ns": 3697320509
+        }
+      ]
+    }
+  ]
+}

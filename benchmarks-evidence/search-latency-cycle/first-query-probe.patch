@@ -1,0 +1,134 @@
+diff --git a/docking/search/_latency_probe.py b/docking/search/_latency_probe.py
+new file mode 100644
+index 00000000..47910b6b
+--- /dev/null
++++ b/docking/search/_latency_probe.py
+@@ -0,0 +1,12 @@
++"""Monotonic checkpoints for the isolated Search latency experiment."""
++
++import json
++from time import perf_counter_ns
++
++
++def record(stage: str, value: int | str) -> None:
++    print(
++        "[DEBUG-search-latency] "
++        + json.dumps({"stage": stage, "value": value, "at_ns": perf_counter_ns()}),
++        flush=True,
++    )
+diff --git a/docking/search/controller.py b/docking/search/controller.py
+index 89e0ac32..67997a7c 100644
+--- a/docking/search/controller.py
++++ b/docking/search/controller.py
+@@ -37,6 +37,7 @@ from docking.platform.applications.registry import ApplicationRegistry
+ from docking.platform.icons import IconLoader
+ from docking.platform.shortcuts import ShortcutController
+ from docking.platform.targets import TargetService
++from docking.search._latency_probe import record
+ from docking.search.config import (
+     DEFAULT_GLOBAL_SEARCH_MAX_RESULTS,
+     DEFAULT_GLOBAL_SEARCH_PROVIDERS,
+@@ -325,6 +326,7 @@ class GlobalSearchController(ShortcutController):
+         """Route one entry value and schedule its providers in stable order."""
+         if not self.visible:
+             return
++        record("generation", len(text))
+         self._current_query = text
+         intent = parse_query_intent(text)
+         provider_ids = self._provider_ids_for_intent(intent)
+@@ -417,6 +419,7 @@ class GlobalSearchController(ShortcutController):
+         ):
+             return False
+         provider_id = provider_ids[index]
++        record("provider_start", provider_id)
+         is_web_fallback = (
+             provider_id == "web"
+             and request.query.context_value("intent_kind")
+@@ -443,6 +446,7 @@ class GlobalSearchController(ShortcutController):
+                     coordinator=coordinator,
+                 ),
+             )
++        record("provider_done", provider_id)
+         next_index = index + 1
+         if next_index < len(provider_ids) and coordinator.is_current(
+             request.generation
+diff --git a/docking/search/ui/window.py b/docking/search/ui/window.py
+index 89f58406..32265aa1 100644
+--- a/docking/search/ui/window.py
++++ b/docking/search/ui/window.py
+@@ -34,6 +34,7 @@ from gi.repository import Gdk, GLib, Gtk, Pango
+ 
+ from docking.i18n import _
+ from docking.platform.backends.base import Size, SurfaceService
++from docking.search._latency_probe import record
+ from docking.search.coordinator import ProviderError, SearchSnapshot
+ from docking.search.icons import SearchResultIcons
+ from docking.search.services.platform import WindowFocus
+@@ -222,6 +223,9 @@ class SearchWindow:
+         self.search_entry.set_margin_end(14)
+         self.search_entry.set_margin_top(12)
+         self.search_entry.set_margin_bottom(12)
++        self.search_entry.connect(
++            "changed", lambda entry: record("entry_edited", len(entry.get_text()))
++        )
+         self.search_entry.connect("search-changed", self._on_search_changed)
+         self.search_entry.connect("activate", self._activate_search)
+         self.search_entry.connect("stop-search", self._stop_search)
+@@ -231,6 +235,9 @@ class SearchWindow:
+ 
+         overlay = Gtk.Overlay()
+         self.results_list = Gtk.ListBox()
++        self.results_list.connect(
++            "draw", lambda widget, _ctx: record("paint", len(widget.get_children()))
++        )
+         self.results_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
+         self.empty_label = Gtk.Label()
+         self.empty_label.get_style_context().add_class("dim-label")
+@@ -822,6 +829,7 @@ class SearchWindow:
+ 
+     def _on_search_changed(self, entry: Gtk.SearchEntry) -> None:
+         if not self._syncing_query:
++            record("edit_dispatched", len(entry.get_text()))
+             self._on_query_changed(entry.get_text())
+ 
+     def _on_row_selected(
+diff --git a/tools/benchmarks/native.py b/tools/benchmarks/native.py
+index a3b37d94..41c9d9dc 100644
+--- a/tools/benchmarks/native.py
++++ b/tools/benchmarks/native.py
+@@ -82,6 +82,7 @@ class Desktop:
+         self.scratch = scratch
+         self.rows: list[dict[str, Any]] = []
+         self.motion_traces: list[dict[str, Any]] = []
++        self.search_traces: list[dict[str, Any]] = []
+         self.profile = "small"
+         self.trial = 0
+         self.env = dict(
+@@ -191,6 +192,19 @@ class Desktop:
+             if child.returncode != 0:
+                 raise RuntimeError(f"Docking exited with status {child.returncode}")
+             log_text = log.read_text(errors="replace")
++            trace_prefix = "[DEBUG-search-latency] "
++            if name == "search":
++                self.search_traces.append(
++                    {
++                        "profile": self.profile,
++                        "trial": self.trial,
++                        "events": [
++                            json.loads(line.removeprefix(trace_prefix))
++                            for line in log_text.splitlines()
++                            if line.startswith(trace_prefix)
++                        ],
++                    }
++                )
+             if "Selected session backend: x11 (" not in log_text:
+                 raise RuntimeError("Docking's X11 backend was not verified")
+             if "Traceback (most recent call last):" in log_text:
+@@ -759,6 +773,7 @@ def main() -> int:
+                     "complete": complete,
+                     "observations": desktop.rows,
+                     "motion_traces": desktop.motion_traces,
++                    "search_traces": desktop.search_traces,
+                 },
+                 indent=2,
+             )

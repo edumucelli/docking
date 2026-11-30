@@ -1,0 +1,78 @@
+diff --git a/tools/benchmarks/native.py b/tools/benchmarks/native.py
+index 41c9d9dc..db283137 100644
+--- a/tools/benchmarks/native.py
++++ b/tools/benchmarks/native.py
+@@ -83,6 +83,7 @@ class Desktop:
+         self.rows: list[dict[str, Any]] = []
+         self.motion_traces: list[dict[str, Any]] = []
+         self.search_traces: list[dict[str, Any]] = []
++        self.search_bursts: list[dict[str, int]] = []
+         self.profile = "small"
+         self.trial = 0
+         self.env = dict(
+@@ -198,6 +199,7 @@ class Desktop:
+                     {
+                         "profile": self.profile,
+                         "trial": self.trial,
++                        "bursts": self.search_bursts,
+                         "events": [
+                             json.loads(line.removeprefix(trace_prefix))
+                             for line in log_text.splitlines()
+@@ -205,6 +207,7 @@ class Desktop:
+                         ],
+                     }
+                 )
++                self.search_bursts = []
+             if "Selected session backend: x11 (" not in log_text:
+                 raise RuntimeError("Docking's X11 backend was not verified")
+             if "Traceback (most recent call last):" in log_text:
+diff --git a/tools/benchmarks/search_desktop.py b/tools/benchmarks/search_desktop.py
+index 1de9cf53..67a133c2 100644
+--- a/tools/benchmarks/search_desktop.py
++++ b/tools/benchmarks/search_desktop.py
+@@ -34,6 +34,15 @@ def seed(desktop: Desktop) -> None:
+     )
+     fixture = fixture.replace(f"Icon={applications / 'fixture.png'}", f"Icon={icon}")
+     (applications / "docking-bench-search.desktop").write_text(fixture)
++    if desktop.profile == "busy":
++        for index in range(320):
++            other = fixture.replace("Name=Benchfixture", f"Name=Benchmark tool {index}")
++            other = other.replace(
++                f"Icon={icon}", f"Icon={applications / 'fixture.png'}"
++            )
++            (applications / f"benchmark-search-tool-{index:03}.desktop").write_text(
++                other
++            )
+ 
+ 
+ def shortcut_ready(desktop: Desktop):
+@@ -117,3 +126,29 @@ def first_use(desktop: Desktop) -> None:
+             "ms",
+             (result_seen - start) / 1e6,
+         )
++        for interval_ms in (60, 120):
++            pointer.key_chord("Control_L", "a")
++            pointer.key_chord("BackSpace")
++            x11.wait_for(
++                lambda: not fixture_visible(), "Prior query fixture did not clear"
++            )
++            time.sleep(0.25)
++            first_key = time.perf_counter_ns()
++            last_key = first_key
++            for index, key in enumerate(QUERY):
++                if index:
++                    time.sleep(interval_ms / 1000)
++                last_key = time.perf_counter_ns()
++                pointer.key_chord(key)
++            time.sleep(0.35)
++            x11.wait_for(
++                fixture_visible, "Paced query did not paint the expected result"
++            )
++            desktop.search_bursts.append(
++                {
++                    "interval_ms": interval_ms,
++                    "first_key_ns": first_key,
++                    "last_key_ns": last_key,
++                    "end_ns": time.perf_counter_ns(),
++                }
++            )
