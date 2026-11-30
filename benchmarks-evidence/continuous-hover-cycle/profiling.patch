@@ -1,0 +1,226 @@
+diff --git a/docking/_hover_measure.py b/docking/_hover_measure.py
+new file mode 100644
+index 00000000..fb3dac5a
+--- /dev/null
++++ b/docking/_hover_measure.py
+@@ -0,0 +1,36 @@
++"""Diagnostic-only monotonic timings for the native hover sweep."""
++
++import json
++from collections.abc import Callable
++from functools import wraps
++from time import perf_counter_ns
++from typing import ParamSpec, TypeVar
++
++P = ParamSpec("P")
++T = TypeVar("T")
++events: list[tuple[str, int, int]] = []
++
++
++def stamp(name: str) -> None:
++    now = perf_counter_ns()
++    events.append((name, now, now))
++
++
++def span(name: str) -> Callable[[Callable[P, T]], Callable[P, T]]:
++    def decorate(function: Callable[P, T]) -> Callable[P, T]:
++        @wraps(function)
++        def timed(*args: P.args, **kwargs: P.kwargs) -> T:
++            started = perf_counter_ns()
++            try:
++                return function(*args, **kwargs)
++            finally:
++                events.append((name, started, perf_counter_ns()))
++
++        return timed
++
++    return decorate
++
++
++def dump() -> None:
++    if events:
++        print("hover-profile " + json.dumps(events), flush=True)
+diff --git a/docking/launcher.py b/docking/launcher.py
+index fda601e3..c492cf93 100644
+--- a/docking/launcher.py
++++ b/docking/launcher.py
+@@ -13,9 +13,13 @@ def prepare_display() -> bool:
+ def main() -> None:
+     """Prepare the platform display, then start the dock runtime."""
+     prepare_display()
++    from docking import _hover_measure
+     from docking.app import main as run_app
+ 
+-    run_app()
++    try:
++        run_app()
++    finally:
++        _hover_measure.dump()
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/docking/ui/dock_window.py b/docking/ui/dock_window.py
+index 9a64e8f1..1e8f6908 100644
+--- a/docking/ui/dock_window.py
++++ b/docking/ui/dock_window.py
+@@ -198,6 +198,7 @@ gi.require_version("Gtk", "3.0")
+ gi.require_version("Gdk", "3.0")
+ from gi.repository import Gdk, GLib, Gtk
+ 
++from docking import _hover_measure
+ from docking.applets.popup import PopupAnchor
+ from docking.core.position import Position
+ from docking.i18n import _
+@@ -481,6 +482,7 @@ class DockWindow(Gtk.Window):
+     def clear_scheduled_redraw(self) -> None:
+         self._redraw_source_id = None
+ 
++    @_hover_measure.span("redraw_timer")
+     def _flush_scheduled_redraw(self) -> bool:
+         self._redraw_source_id = None
+         self.drawing_area.queue_draw()
+@@ -489,6 +491,7 @@ class DockWindow(Gtk.Window):
+     def schedule_redraw(self) -> None:
+         if self._redraw_source_id is not None:
+             return
++        _hover_measure.stamp("redraw_armed")
+         self._redraw_source_id = GLib.timeout_add(
+             REDRAW_FRAME_INTERVAL_MS,
+             self._flush_scheduled_redraw,
+@@ -630,6 +633,7 @@ class DockWindow(Gtk.Window):
+             ),
+         )
+ 
++    @_hover_measure.span("input_region")
+     def update_input_region(self, frame: DockGeometryFrame | None = None) -> None:
+         """Define which part of the window responds to mouse events.
+ 
+diff --git a/docking/ui/geometry.py b/docking/ui/geometry.py
+index b591614f..e3345f74 100644
+--- a/docking/ui/geometry.py
++++ b/docking/ui/geometry.py
+@@ -240,6 +240,7 @@ from dataclasses import dataclass, field, replace
+ from itertools import pairwise
+ from typing import TYPE_CHECKING, NamedTuple
+ 
++from docking import _hover_measure
+ from docking.core.config import PULSE_MAX_SCALE, effective_edge_gap
+ from docking.core.layout import (
+     NO_CURSOR_SENTINEL,
+@@ -476,6 +477,7 @@ class DockGeometryBuilder:
+         self._window = window
+         self._zoom_cache = _AlignedZoomCache()
+ 
++    @_hover_measure.span("geometry")
+     def build_frame(
+         self,
+         *,
+diff --git a/docking/ui/input_controller.py b/docking/ui/input_controller.py
+index f4958471..17d10c77 100644
+--- a/docking/ui/input_controller.py
++++ b/docking/ui/input_controller.py
+@@ -24,6 +24,7 @@ gi.require_version("Gdk", "3.0")
+ gi.require_version("Gtk", "3.0")
+ from gi.repository import Gdk, GLib, Gtk
+ 
++from docking import _hover_measure
+ from docking.applets.identity import is_applet_desktop_id as is_applet
+ from docking.core.config import (
+     LeftClickAction,
+@@ -138,6 +139,7 @@ class DockInputController:
+     def _on_destroy(self, _window: Gtk.Window) -> None:
+         self.stop()
+ 
++    @_hover_measure.span("gtk_draw")
+     def _on_draw(self, widget: Gtk.DrawingArea, cr: cairo.Context) -> bool:
+         window = self._window
+         window.clear_scheduled_redraw()
+@@ -251,6 +253,7 @@ class DockInputController:
+         window.last_autohide_state = current_autohide_state
+         return True
+ 
++    @_hover_measure.span("pointer_motion")
+     def _on_motion(self, widget: Gtk.DrawingArea, event: Gdk.EventMotion) -> bool:
+         window = self._window
+         window.cursor_x = event.x
+diff --git a/docking/ui/renderer.py b/docking/ui/renderer.py
+index 63f414b4..5f67d23b 100644
+--- a/docking/ui/renderer.py
++++ b/docking/ui/renderer.py
+@@ -175,6 +175,7 @@ gi.require_version("Gtk", "3.0")
+ gi.require_version("GdkPixbuf", "2.0")
+ from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
+ 
++from docking import _hover_measure
+ from docking.applets.separator.state import STYLE_LINE
+ from docking.core.config import DockItemClickEffect
+ from docking.core.position import Position, is_horizontal
+@@ -732,6 +733,7 @@ class DockRenderer:
+         height = int(icon_size + theme.top_padding + theme.bottom_padding)
+         return max(width, 1), max(height, 1)
+ 
++    @_hover_measure.span("cairo_draw")
+     def draw(
+         self,
+         cr: cairo.Context,
+diff --git a/tools/benchmarks/native.py b/tools/benchmarks/native.py
+index a3b37d94..ef06a80e 100644
+--- a/tools/benchmarks/native.py
++++ b/tools/benchmarks/native.py
+@@ -82,6 +82,8 @@ class Desktop:
+         self.scratch = scratch
+         self.rows: list[dict[str, Any]] = []
+         self.motion_traces: list[dict[str, Any]] = []
++        self.hover_checkpoints: list[dict[str, Any]] = []
++        self.hover_interval: tuple[int, int] | None = None
+         self.profile = "small"
+         self.trial = 0
+         self.env = dict(
+@@ -170,6 +172,7 @@ class Desktop:
+     def dock(
+         self, name: str, overrides: dict[str, Any]
+     ) -> Generator[tuple[Any, int, int]]:
++        self.hover_interval = None
+         config = x11.dock_config(overrides)
+         x11.write_dock_config(self.env, config)
+         command = [
+@@ -191,6 +194,23 @@ class Desktop:
+             if child.returncode != 0:
+                 raise RuntimeError(f"Docking exited with status {child.returncode}")
+             log_text = log.read_text(errors="replace")
++            if self.hover_interval is not None:
++                first, last = self.hover_interval
++                for line in log_text.splitlines():
++                    if line.startswith("hover-profile "):
++                        self.hover_checkpoints.append(
++                            {
++                                "profile": self.profile,
++                                "trial": self.trial,
++                                "events": [
++                                    [name, start - first, end - start]
++                                    for name, start, end in json.loads(
++                                        line.removeprefix("hover-profile ")
++                                    )
++                                    if first <= start <= last
++                                ],
++                            }
++                        )
+             if "Selected session backend: x11 (" not in log_text:
+                 raise RuntimeError("Docking's X11 backend was not verified")
+             if "Traceback (most recent call last):" in log_text:
+@@ -410,6 +430,7 @@ class Desktop:
+         inputs = json.loads(output)
+         if len(inputs) != SWEEP_STEPS or not frames:
+             raise RuntimeError("The sweep did not observe the expected input and icon")
++        self.hover_interval = (inputs[0][0], inputs[-1][0] + SETTLE_NS)
+         self.motion_traces.append(
+             {
+                 "profile": self.profile,
+@@ -759,6 +780,7 @@ def main() -> int:
+                     "complete": complete,
+                     "observations": desktop.rows,
+                     "motion_traces": desktop.motion_traces,
++                    "hover_checkpoints": desktop.hover_checkpoints,
+                 },
+                 indent=2,
+             )

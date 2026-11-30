@@ -1,0 +1,31 @@
+diff --git a/docking/ui/input_controller.py b/docking/ui/input_controller.py
+index f4958471..6e3a6087 100644
+--- a/docking/ui/input_controller.py
++++ b/docking/ui/input_controller.py
+@@ -257,7 +257,8 @@ class DockInputController:
+         window.cursor_y = event.y
+         frame = window.build_and_store_geometry_frame()
+         window.update_input_region(frame=frame)
+-        window.schedule_redraw()
++        # Let GTK combine motion invalidations on its own frame clock.
++        widget.queue_draw()
+         hovered_item = frame.item_at_point(event.x, event.y)
+         if frame.cursor_rect.contains(event.x, event.y):
+             self._interactions.close_stack_unless_target(hovered_item)
+diff --git a/tests/ui/test_dock_window_integration.py b/tests/ui/test_dock_window_integration.py
+index f8846dbe..9d1172c8 100644
+--- a/tests/ui/test_dock_window_integration.py
++++ b/tests/ui/test_dock_window_integration.py
+@@ -2044,9 +2044,9 @@ class TestDockWindowDrawAndHelpers:
+         assert stub.dock_hovered is True
+         stub.update_input_region.assert_called_once()
+         stub.hover.update.assert_called_once_with(7.0, frame=stub._test_geometry_frame)
+-        assert stub._redraw_source_id == 77
+-        widget.queue_draw.assert_not_called()
+-        timeout_add.assert_called_once()
++        assert stub._redraw_source_id is None
++        widget.queue_draw.assert_called_once_with()
++        timeout_add.assert_not_called()
+         interactions.close_stack_unless_target.assert_called_once_with(None)
+ 
+     def test_on_motion_closes_folder_stack_after_leaving_source_folder(self):
