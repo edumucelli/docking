@@ -11,6 +11,7 @@ and behavior checks.
 - [Startup cycle 2 on both X11 reference hosts](startup-cycle-2/README.md)
 - [Native window preview latency on both X11 reference hosts](native-preview-cycle/README.md)
 - [Continuous hover on both X11 reference hosts](continuous-hover-cycle/README.md)
+- [First hover motion with coalesced redraws](hover-coalescing-cycle/README.md)
 - [Desktop candidate experiments](desktop/README.md)
 - [Verification on merged master commits](production/README.md)
 - [Wayland baseline](wayland/README.md)
