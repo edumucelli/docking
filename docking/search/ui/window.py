@@ -41,6 +41,7 @@ from docking.search.types import (
     SearchAction,
     SearchIdentity,
     SearchPreview,
+    SearchQuery,
     SearchResult,
 )
 from docking.search.ui.thumbnails import LoadedSearchImage, SearchImageCache
@@ -180,6 +181,7 @@ class SearchWindow:
         self._preedit_ended: dict[Gtk.Entry, int] = {}
         self._preedit_terminal: set[Gtk.Entry] = set()
         self._results: tuple[SearchResult, ...] = ()
+        self._result_query: tuple[int, SearchQuery] | None = None
         self._selected_identity: SearchIdentity | None = None
         self._syncing_query = False
         self._syncing_results = False
@@ -475,14 +477,33 @@ class SearchWindow:
             self._syncing_query = False
 
     def update(self, snapshot: SearchSnapshot) -> None:
-        """Replace visible rows from one authoritative coordinator snapshot."""
+        """Present one authoritative coordinator snapshot."""
+        result_query = (snapshot.generation, snapshot.query)
+        reuse_rows = (
+            self._result_query == result_query
+            and self._results == snapshot.results
+            and self._selected_identity == snapshot.selected_identity
+        )
+        self._result_query = result_query
         self._results = snapshot.results
         self._selected_identity = snapshot.selected_identity
-        self._result_generation += 1
-        result_generation = self._result_generation
         self.empty_label.set_label(
             "" if snapshot.query.is_empty else _("No matching results")
         )
+        if not reuse_rows:
+            self._rebuild_result_rows(snapshot.selected_identity)
+        self._sync_actions()
+        if self.preview_frame.get_visible():
+            self._sync_preview()
+        self._sync_status(
+            snapshot.pending_provider_ids,
+            snapshot.errors,
+            query_empty=snapshot.query.is_empty,
+        )
+
+    def _rebuild_result_rows(self, selected_identity: SearchIdentity | None) -> None:
+        self._result_generation += 1
+        result_generation = self._result_generation
         self._syncing_results = True
         try:
             for child in list(self.results_list.get_children()):
@@ -501,21 +522,13 @@ class SearchWindow:
                         path=result.preview.target,
                         generation=result_generation,
                     )
-                if result.identity == snapshot.selected_identity:
+                if result.identity == selected_identity:
                     selected_row = row
             self.results_list.show_all()
             if selected_row is not None:
                 self.results_list.select_row(selected_row)
         finally:
             self._syncing_results = False
-        self._sync_actions()
-        if self.preview_frame.get_visible():
-            self._sync_preview()
-        self._sync_status(
-            snapshot.pending_provider_ids,
-            snapshot.errors,
-            query_empty=snapshot.query.is_empty,
-        )
 
     def refresh_result_icons(self, desktop_id: str | None) -> None:
         """Update current images without rebuilding rows or disturbing typing."""

@@ -116,6 +116,26 @@ def input_palette():
         window.destroy()
 
 
+def test_provider_status_refresh_keeps_unchanged_result_rows(input_palette):
+    window, _activated = input_palette
+    snapshot = _snapshot()
+    window.update(replace(snapshot, pending_provider_ids=("windows",)))
+    row = window.results_list.get_selected_row()
+    assert row is not None
+    searching_status = window.status_label.get_text()
+
+    window.update(snapshot)
+
+    assert window.results_list.get_selected_row() is row
+    assert window.selected_result() == snapshot.results[0]
+    assert window.status_label.get_text() != searching_status
+
+    renamed = replace(snapshot.results[0], title="Renamed result")
+    window.update(replace(snapshot, results=(renamed,)))
+    assert window.results_list.get_selected_row() is not row
+    assert window.selected_result() == renamed
+
+
 def test_local_preview_defers_io_and_rejects_a_previous_selection(
     input_palette, monkeypatch
 ):
