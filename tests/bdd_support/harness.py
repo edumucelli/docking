@@ -175,6 +175,7 @@ def _controller(stub) -> SimpleNamespace:
         _click_x=getattr(stub, "_click_x", -1.0),
         _click_y=getattr(stub, "_click_y", -1.0),
         _click_button=getattr(stub, "_click_button", 0),
+        _last_pointer_motion_us=None,
         dnd=getattr(
             stub,
             "dnd",

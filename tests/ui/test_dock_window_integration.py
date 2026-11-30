@@ -116,6 +116,7 @@ def _controller(stub):
         _click_x=getattr(stub, "_click_x", -1.0),
         _click_y=getattr(stub, "_click_y", -1.0),
         _click_button=getattr(stub, "_click_button", 0),
+        _last_pointer_motion_us=None,
         dnd=getattr(
             stub,
             "dnd",
@@ -2004,6 +2005,10 @@ class TestDockWindowDrawAndHelpers:
         widget = MagicMock()
         timeout_add = MagicMock(return_value=77)
         monkeypatch.setattr(input_controller_mod.GLib, "timeout_add", timeout_add)
+        times = iter((1_000_000, 1_016_000, 1_032_000, 1_082_000))
+        monkeypatch.setattr(
+            input_controller_mod.GLib, "get_monotonic_time", times.__next__
+        )
         interactions = MagicMock()
         stub = _bind_geometry_signature(
             SimpleNamespace(
@@ -2031,10 +2036,11 @@ class TestDockWindowDrawAndHelpers:
         stub.surface_service = MagicMock()
         stub.interaction = DockInteractionCoordinator(stub)
         event = SimpleNamespace(x=7.0, y=9.0)
+        controller = _controller(stub)
 
         # When
         handled = input_controller_mod.DockInputController._on_motion(
-            _controller(stub), widget, event
+            controller, widget, event
         )
 
         # Then
@@ -2044,10 +2050,21 @@ class TestDockWindowDrawAndHelpers:
         assert stub.dock_hovered is True
         stub.update_input_region.assert_called_once()
         stub.hover.update.assert_called_once_with(7.0, frame=stub._test_geometry_frame)
-        assert stub._redraw_source_id == 77
-        widget.queue_draw.assert_not_called()
-        timeout_add.assert_called_once()
+        assert stub._redraw_source_id is None
+        widget.queue_draw.assert_called_once_with()
+        timeout_add.assert_not_called()
         interactions.close_stack_unless_target.assert_called_once_with(None)
+
+        input_controller_mod.DockInputController._on_motion(controller, widget, event)
+        input_controller_mod.DockInputController._on_motion(controller, widget, event)
+        assert stub._redraw_source_id == 77
+        timeout_add.assert_called_once()
+        widget.queue_draw.assert_called_once()
+
+        stub._redraw_source_id = None
+        input_controller_mod.DockInputController._on_motion(controller, widget, event)
+        assert widget.queue_draw.call_count == 2
+        timeout_add.assert_called_once()
 
     def test_on_motion_closes_folder_stack_after_leaving_source_folder(self):
         other_item = DockItem(desktop_id="firefox.desktop")
