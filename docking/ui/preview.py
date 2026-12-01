@@ -221,6 +221,7 @@ class PreviewPopup(Gtk.Window):
         self._pointer_inside_dock: Callable[[], bool] | None = None
         self._hide_timer_id: int = 0
         self._preview_refresh_timer_id: int = 0
+        self._unsubscribe_preview: Callable[[], None] | None = None
         self._anchor: tuple[float, float, float, Position] | None = None
         self._relayout: Callable[[], None] | None = None
         self._thumbnail_images: dict[
@@ -375,6 +376,9 @@ class PreviewPopup(Gtk.Window):
         self._relayout()
         self.show_all()
         if self._preview_service.asynchronous is True:
+            self._unsubscribe_preview = self._preview_service.subscribe_ready(
+                self._preview_ready
+            )
             self._preview_refresh_timer_id = GLib.timeout_add(
                 PREVIEW_REFRESH_INTERVAL_MS, self._refresh_preview_images
             )
@@ -651,23 +655,46 @@ class PreviewPopup(Gtk.Window):
             self._preview_refresh_timer_id = 0
             return False
         size_changed = False
-        for window_id, (image, width, height, previous) in tuple(
+        for window_id, (_, width, height, previous) in tuple(
             self._thumbnail_images.items()
         ):
             preview = self._preview_service.capture(
                 window_id, width=width, height=height
             )
             if preview is not None and preview is not previous:
-                size_changed |= previous is None or (preview.width, preview.height) != (
-                    previous.width,
-                    previous.height,
-                )
-                image.set_from_pixbuf(cast(GdkPixbuf.Pixbuf, preview.image))
-                self._thumbnail_images[window_id] = (image, width, height, preview)
-                self._fallback_icons.pop(window_id, None)
+                size_changed |= self._install_preview(window_id, width, height, preview)
         if size_changed and self._relayout is not None:
             self._relayout()
         return True
+
+    def _preview_ready(
+        self, window_id: WindowId, width: int, height: int, preview: PreviewImage
+    ) -> None:
+        if not self.get_visible():
+            return
+        size_changed = self._install_preview(window_id, width, height, preview)
+        if size_changed and self._relayout is not None:
+            self._relayout()
+
+    def _install_preview(
+        self, window_id: WindowId, width: int, height: int, preview: PreviewImage
+    ) -> bool:
+        current = self._thumbnail_images.get(window_id)
+        if current is None:
+            return False
+        image, requested_width, requested_height, previous = current
+        if (width, height) != (
+            requested_width,
+            requested_height,
+        ) or preview is previous:
+            return False
+        image.set_from_pixbuf(cast(GdkPixbuf.Pixbuf, preview.image))
+        self._thumbnail_images[window_id] = (image, width, height, preview)
+        self._fallback_icons.pop(window_id, None)
+        return previous is None or (preview.width, preview.height) != (
+            previous.width,
+            previous.height,
+        )
 
     def _fallback_icons_changed(self, desktop_id: str | None) -> None:
         if (
@@ -698,6 +725,9 @@ class PreviewPopup(Gtk.Window):
 
     def _stop_preview_updates(self) -> None:
         self._relayout = None
+        if self._unsubscribe_preview is not None:
+            self._unsubscribe_preview()
+            self._unsubscribe_preview = None
         if self._unsubscribe_icons is not None:
             self._unsubscribe_icons()
             self._unsubscribe_icons = None
