@@ -4,6 +4,7 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Added Previous, Play/Pause, and Next controls when hovering over the Music applet.
 - Added developer benchmarks for desktop Docking and an on-demand workflow
   that publishes advisory comparisons.
 - Reduced redundant rich-tooltip work during rapid hover.

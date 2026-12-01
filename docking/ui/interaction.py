@@ -186,6 +186,7 @@ from docking.log import get_logger
 from docking.platform.environment import is_x11_backend
 from docking.ui.display import get_pointer_position, window_screen_position
 from docking.ui.geometry import current_input_rect, point_inside_input_rect
+from docking.ui.hover_actions import HoverActionsPopup
 
 if TYPE_CHECKING:
     from gi.repository import Gdk, Gtk
@@ -209,6 +210,7 @@ class DockInteractionCoordinator:
     def __init__(self, window: DockWindow) -> None:
         self._window = window
         self._menu_popup_visible = False
+        self.hover_actions = HoverActionsPopup(window)
 
     @property
     def dock_hovered(self) -> bool:
@@ -225,6 +227,7 @@ class DockInteractionCoordinator:
     def menu_popup_opened(self) -> None:
         """Track that a dock context menu popup is currently active."""
         self._menu_popup_visible = True
+        self.hover_actions.close()
         self._window.tooltip.hide()
         if self._window.autohide.enabled:
             self._window.autohide.set_disabled(True, reason="menu-open")
@@ -350,6 +353,10 @@ class DockInteractionCoordinator:
 
     def on_effective_leave(self, widget: Gtk.DrawingArea) -> None:
         self._window.surface_service.set_pointer_leave_handler(None)
+        if self.hover_actions.dock_left():
+            self._window.dock_hovered = False
+            self._window.tooltip.hide()
+            return
         self._window.zoom_animator.on_leave()
         preview_visible = bool(
             self._window.preview and self._window.preview.get_visible()

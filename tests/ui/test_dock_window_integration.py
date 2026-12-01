@@ -106,6 +106,8 @@ def _bind_geometry_signature(stub):
 def _controller(stub):
     if not hasattr(stub, "surface_service"):
         stub.surface_service = SimpleNamespace(input_region_alpha=0.0)
+    if not hasattr(stub, "interaction"):
+        stub.interaction = MagicMock()
     interactions = getattr(stub, "_interactions", MagicMock())
     interactions.show_applet_stack.return_value = False
     controller = SimpleNamespace(
@@ -1353,11 +1355,13 @@ class TestDockWindowSetupAndGeometry:
         dodge_monitor = MagicMock()
         stub = SimpleNamespace(
             dodge_monitor=dodge_monitor,
+            interaction=MagicMock(),
         )
 
         dock_window_mod.DockWindow._on_destroy(stub, MagicMock())
 
         dodge_monitor.stop.assert_called_once_with()
+        stub.interaction.hover_actions.close.assert_called_once_with(reconcile=False)
         assert stub.dodge_monitor is None
 
     @pytest.mark.parametrize("bounce_ratio", [0.625, 44739241.5])

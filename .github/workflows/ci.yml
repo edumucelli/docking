@@ -11,6 +11,9 @@ on:
     tags: ["v*"]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   quality:
     name: Quality (ruff + ty)

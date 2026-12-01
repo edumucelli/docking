@@ -533,6 +533,10 @@ using it when they can be identified
 
 Control music playback from an icon that shows the current album art.
 
+Hover over Music during an active media session to reveal **Previous**,
+**Play/Pause**, and **Next** in a horizontal row just off the icon. The controls
+stay open while you use them.
+
 **Click:** Play/pause the active player, or open the preferred app when no player is active
 **Scroll:** Player volume ±5%
 **Right-click options:**
