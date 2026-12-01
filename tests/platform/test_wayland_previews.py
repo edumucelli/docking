@@ -161,6 +161,10 @@ def test_wayland_preview_service_starts_once_and_returns_cached_frame(monkeypatc
         preview_mod, "_pixbuf_from_request", MagicMock(return_value=image)
     )
     service = WaylandPreviewService(protocol=protocol, handles=handles)
+    completed = MagicMock()
+    cancelled = MagicMock()
+    service.subscribe_ready(completed)
+    service.subscribe_ready(cancelled)()
 
     assert service.capture(window_id, width=100, height=60) is None
     assert service.capture(window_id, width=100, height=60) is None
@@ -175,6 +179,8 @@ def test_wayland_preview_service_starts_once_and_returns_cached_frame(monkeypatc
     assert service.capture(window_id, width=100, height=60) is image
 
     session.frame.dispatcher["failed"](session.frame, 1)
+    completed.assert_called_once_with(window_id, 100, 60, image)
+    cancelled.assert_not_called()
     assert service.capture(window_id, width=100, height=60) is image
     assert session.frame.destroy.call_count == 1
 

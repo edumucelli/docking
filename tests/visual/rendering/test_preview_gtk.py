@@ -97,6 +97,37 @@ def test_thumbnail_highlight_touches_image_on_every_side(preview, size):
     assert label_style.get_border(label_style.get_state()).top == 0
 
 
+def test_preview_completions_update_only_the_matching_open_card(preview):
+    capture = preview.popup._preview_service
+    capture.asynchronous = True
+    capture.capture.return_value = None
+    preview.show(2)
+    (first, (image, width, height, _)), (second, (other, *_)) = (
+        preview.popup._thumbnail_images.items()
+    )
+    (completed,), _ = capture.subscribe_ready.call_args
+    calls = capture.capture.call_count
+    pixbuf = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, True, 8, 20, 10)
+    frame = PreviewImage(pixbuf, 20, 10)
+
+    completed(first, width + 1, height, frame)
+    assert image.get_pixbuf() is None
+    completed(first, width, height, frame)
+    assert image.get_pixbuf() == pixbuf
+    assert other.get_pixbuf() is None
+    assert capture.capture.call_count == calls
+
+    preview.popup._do_hide()
+    capture.subscribe_ready.return_value.assert_called_once_with()
+    completed(second, width, height, frame)
+    assert other.get_pixbuf() is None
+
+    preview.show(1)
+    ((replacement, *_),) = preview.popup._thumbnail_images.values()
+    completed(second, width, height, frame)
+    assert replacement.get_pixbuf() is None
+
+
 def test_synchronous_preview_does_not_add_capture_polling(preview):
     capture = preview.popup._preview_service
     capture.asynchronous = False

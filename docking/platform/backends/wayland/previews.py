@@ -34,6 +34,7 @@ from docking.platform.applications.types import ApplicationMatch
 from docking.platform.backends.base import (
     DisplayServer,
     PreviewImage,
+    PreviewReadyCallback,
     PreviewService,
     WindowId,
 )
@@ -332,6 +333,11 @@ class WaylandPreviewService(PreviewService):
         self._clock = time.monotonic
         self._retry_after: dict[WindowId, float] = {}
         self._pending: dict[_PreviewKey, _CaptureRequest] = {}
+        self._ready_callbacks: set[PreviewReadyCallback] = set()
+
+    def subscribe_ready(self, callback: PreviewReadyCallback) -> Callable[[], None]:
+        self._ready_callbacks.add(callback)
+        return lambda: self._ready_callbacks.discard(callback)
 
     def start(self) -> None:
         """Start receiving ext-foreign-toplevel-list events."""
@@ -466,11 +472,16 @@ class WaylandPreviewService(PreviewService):
     def _on_frame_ready(self, request: _CaptureRequest) -> None:
         if self._pending.get(_request_key(request)) is not request:
             return
-        with suppress(Exception):
-            self._cache[_request_key(request)] = _PreviewCacheEntry(
-                _pixbuf_from_request(request), self._clock()
-            )
-        self._finish_request(request)
+        key = _request_key(request)
+        try:
+            preview = _pixbuf_from_request(request)
+            self._cache[key] = _PreviewCacheEntry(preview, self._clock())
+        except Exception:
+            return
+        finally:
+            self._finish_request(request)
+        for callback in tuple(self._ready_callbacks):
+            callback(*key, preview)
 
     def _on_stopped(self, request: _CaptureRequest) -> None:
         self._finish_failed(request)
