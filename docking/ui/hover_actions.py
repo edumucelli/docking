@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from docking.applets.popup import PopupAnchor
     from docking.core.items import DockItem
     from docking.ui.dock_window import DockWindow
+    from docking.ui.geometry import DockGeometryFrame
 
 SHOW_DELAY_MS = 150
 LEAVE_DELAY_MS = 200
@@ -63,6 +64,7 @@ class HoverActionsPopup:
         self._applet: Applet | None = None
         self._popup: Gtk.Window | None = None
         self._row: Gtk.Box | None = None
+        self._anchor: PopupAnchor | None = None
         self._actions: tuple[HoverAction, ...] = ()
         self._timer_id = 0
         self._pointer_in_popup = False
@@ -102,6 +104,20 @@ class HoverActionsPopup:
             else:
                 self.close()
 
+    def reposition(self, frame: DockGeometryFrame) -> None:
+        popup, row, applet = self._popup, self._row, self._applet
+        if popup is None or row is None or applet is None:
+            return
+        autohide = self._dock.autohide
+        if autohide.enabled and autohide.state != HideState.VISIBLE:
+            self.close()
+            return
+        anchor = self._dock.popup_anchor_for_item(applet.item, frame)
+        if anchor is None or anchor.bounds is None:
+            self.close()
+        elif anchor != self._anchor:
+            self._position(popup, row, anchor)
+
     def tooltip_gap(self, item: DockItem) -> int:
         if self._row is None or self._applet is None or item is not self._applet.item:
             return 0
@@ -122,6 +138,7 @@ class HoverActionsPopup:
         self._cancel_timer()
         popup, self._popup = self._popup, None
         self._applet = self._row = None
+        self._anchor = None
         self._actions = ()
         self._pointer_in_popup = False
         if popup is not None:
@@ -207,6 +224,7 @@ class HoverActionsPopup:
     def _position(self, popup: Gtk.Window, row: Gtk.Box, anchor: PopupAnchor) -> None:
         bounds = anchor.bounds
         assert bounds is not None
+        self._anchor = anchor
         if self._dock.surface_service.popups_use_parent_relative_coordinates:
             rect = Gdk.Rectangle()
             rect.x, rect.y = bounds.x, bounds.y
@@ -217,6 +235,13 @@ class HoverActionsPopup:
                 Position.LEFT: (Gdk.Gravity.EAST, Gdk.Gravity.WEST, GAP_PX, 0),
                 Position.RIGHT: (Gdk.Gravity.WEST, Gdk.Gravity.EAST, -GAP_PX, 0),
             }[anchor.position]
+            # GTK 3 applies a Wayland popup's positioner when mapping it.
+            mapped = popup.get_mapped()
+            if mapped:
+                popup.hide()
+                if self._pointer_in_popup:
+                    self._pointer_in_popup = False
+                    self._schedule_close()
             popup.realize()
             native = popup.get_window()
             if native is not None:
@@ -228,6 +253,8 @@ class HoverActionsPopup:
                     dx,
                     dy,
                 )
+            if mapped:
+                popup.show()
             return
 
         size = row.get_preferred_size()[1]

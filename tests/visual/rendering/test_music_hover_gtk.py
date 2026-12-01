@@ -9,7 +9,7 @@ from gi.repository import Gtk
 
 import docking.applets.music.applet as music_mod
 from docking.core.config import Config, HideMode
-from docking.core.position import Position
+from docking.core.position import Position, is_horizontal
 from docking.core.theme import Theme
 from docking.platform.environment import is_x11_backend
 from docking.platform.model import AnimationTickResult
@@ -103,6 +103,20 @@ def test_hover_controls_stay_clickable_until_the_pointer_leaves(monkeypatch, pos
             "Pause",
             "Next",
         ]
+        frame = dock.current_or_build_geometry_frame()
+        icon = frame.geometry_for_item(applet.item).draw_rect
+        initial_anchor = dock.popup_anchor_for_item(applet.item, frame)
+        if is_horizontal(pos=position):
+            pointer.move(origin_x + icon.x + icon.w // 6, y)
+        else:
+            pointer.move(x, origin_y + icon.y + icon.h // 6)
+        settle_gtk()
+        anchor = dock.popup_anchor_for_item(
+            applet.item, dock.current_or_build_geometry_frame()
+        )
+        assert anchor != initial_anchor
+        assert controls._popup is popup
+
         _, popup_x, popup_y = popup.get_window().get_origin()
         width, height = popup.get_size()
         pixels = cairo.ImageSurface(cairo.FORMAT_ARGB32, width, height)
@@ -112,9 +126,6 @@ def test_hover_controls_stay_clickable_until_the_pointer_leaves(monkeypatch, pos
             assert alpha.getpixel((side, 0)) < 16
             assert alpha.getpixel((side, height - 1)) < 16
             assert alpha.getpixel((side, height // 2)) > 64
-        anchor = dock.popup_anchor_for_item(
-            applet.item, dock.current_or_build_geometry_frame()
-        )
         gap = {
             Position.BOTTOM: anchor.y - popup_y - height,
             Position.TOP: popup_y - anchor.y,
@@ -122,6 +133,10 @@ def test_hover_controls_stay_clickable_until_the_pointer_leaves(monkeypatch, pos
             Position.RIGHT: anchor.x - popup_x - width,
         }[position]
         assert gap == GAP_PX
+        if is_horizontal(pos=position):
+            assert abs(anchor.x - (popup_x + width / 2)) <= 1
+        else:
+            assert abs(anchor.y - (popup_y + height / 2)) <= 1
         gap_x, gap_y = {
             Position.BOTTOM: (anchor.x, anchor.y - gap // 2),
             Position.TOP: (anchor.x, anchor.y + gap // 2),

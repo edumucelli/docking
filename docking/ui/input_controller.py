@@ -212,6 +212,7 @@ class DockInputController:
             render_state,
         )
         window.update_input_region(frame=frame)
+        window.interaction.hover_actions.reposition(frame)
 
         if window.autohide.state == HideState.HIDDEN:
             window.cursor_x = -1.0
