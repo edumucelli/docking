@@ -4,8 +4,81 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Added developer benchmarks for desktop Docking and an on-demand workflow
+  that publishes advisory comparisons.
+- Reduced redundant rich-tooltip work during rapid hover.
+- Improved the dock's initial hover response when pointer movement resumes.
+- Reduced Global Search redraws when providers finish without changing results.
+- Show captured window thumbnails sooner on Wayland compositors using standard
+  image-copy capture.
+- Fixed pin removal after a cancelled drag, incorrect insertion after drag
+  re-entry, and pinning apps that already have a running or recent dock item.
+- Fixed duplicate auto-hide timers, stale folder contents and window previews,
+  and incomplete urgent bounces in custom themes.
+- Reused sorted folder listings for faster repeat opens.
+- Fixed **Close Focused** closing inactive windows and **Most Recent Window**
+  leaving a focused Windows app active.
+- Fixed **Current Workspace Only** and **Cycle Windows** on GNOME, Hyprland,
+  and Niri, and kept open apps out of recent history when tracking changes.
+- Recovered from unusable theme geometry and invalid saved update timestamps,
+  and handled executable drops with filenames that cannot be written to a
+  desktop entry.
+- Removed the extra sentence below the website homepage heading.
+- Simplified website copy in all four languages, the README, and the user and
+  developer guides.
+- Added an opt-in **Start at Login** switch in Preferences for native Linux
+  installations.
+- Added a Nix flake for x86_64 and aarch64 Linux and a FreeBSD Ports recipe for
+  source builds.
+- Added Fedora 44 and 45 release RPMs for x86_64 and aarch64, with applet
+  development files and PyWayland debug packages.
+- Documented the Fedora, Arch, Nix, and FreeBSD installation options on the website.
+- Added a Docking Launchpad PPA for Ubuntu 22.04, 24.04, and 26.04 on amd64 and
+  arm64, with packages built for each release.
+- Enabled opt-in amd64v3 builds for Ubuntu 26.04 in the Launchpad PPA.
+- Separated standalone downloads from package-manager setup and added one
+  installer for APT, DNF, and Zypper, with a link to read the source.
+- Aligned the standalone download buttons and architecture toggle above the BSD
+  installation panel and removed the Nix download note from the website.
+- Removed the promotional section before the website FAQ.
+- Kept the final install and GitHub buttons side by side on the website.
+- Simplified the website introduction and features heading.
+- Made package-manager setup safe to retry after interrupted writes and
+  refreshed APT package lists before resolving dependencies.
+- Clarified how to preserve other repositories when resolving setup conflicts.
+- Added APT release checks for Linux Mint 22.3 with Cinnamon, MATE, and Xfce.
+- Added **Previous Headline** to the Hacker News applet's right-click menu.
+- Reduced repeated X11 legacy tray lookup work.
+- Completed the gettext catalogs for all 74 supported locales and repaired plural rules.
+
+## [2.35.0](https://github.com/edumucelli/docking/releases/tag/v2.35.0) (2026-11-24)
+
+- Added a SignPath test-signing workflow for the Windows installer.
+- Added Music setup tips for Rhythmbox track details and mpv playback controls.
+- Fixed the Music play/pause badge when pausing Rhythmbox.
+- Added a Music applet menu for choosing which installed app to open when playback is idle.
+- Temporarily disabled the Reddit applet while its RSS feeds are unreliable.
+  Existing Reddit pins and preferences are retained.
 - Added contributor guidance, a code of conduct, and a security reporting policy.
 - Moved developer requirements under `tools/` and updated setup commands.
+- Consolidated the user and developer guides and moved testing instructions
+  alongside the visual suites.
+- Added a tool to regenerate Docking's Overview, Applets, Preferences, and Search tour
+  videos. The overview follows the website demo shelf from left to right, adds
+  WhatsApp and Telegram, and shows the certificate status for `www.eduar.do`.
+  It demonstrates System Monitor, Music, Keyboard Layout, and two forecast
+  cities, and shows mouse buttons and the scroll wheel as they are used.
+  It demonstrates Volume controls and adds News from the dock menu.
+  The Preferences tour shows the Ctrl+right-click dock menu shortcut and scrolls
+  through the full Applets tab. The Search tour demonstrates its global shortcut
+  from the desktop, app lookup, world time, arithmetic, and unit conversions.
+  The applet tour highlights both mouse buttons, moves directly between
+  applets, and groups the complete catalog by category. Recordings support custom
+  desktop wallpaper and optional GIF export with Gifski. The README links to all
+  four tours.
+- Fixed stale dock tooltips when opening or using a context menu.
+- Added Checklist with inline editing, struck-through completed items, and an unchecked count in the dock.
+- Fixed the applet count on the website.
 
 ## [2.34.0](https://github.com/edumucelli/docking/releases/tag/v2.34.0) (2026-11-21)
 

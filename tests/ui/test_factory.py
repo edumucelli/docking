@@ -171,6 +171,7 @@ class TestBuildDockWindow:
         application_launcher = MagicMock()
         icon_loader = MagicMock()
         target_service = MagicMock()
+        login_startup = MagicMock()
         preview_service = MagicMock()
         surface_service = MagicMock()
         visibility_service = MagicMock()
@@ -198,6 +199,7 @@ class TestBuildDockWindow:
             application_launcher=application_launcher,
             icon_loader=icon_loader,
             target_service=target_service,
+            login_startup=login_startup,
         )
 
         assert result.window is window
@@ -278,6 +280,7 @@ class TestBuildDockWindow:
             model=model,
             config=config,
             application_registry=application_registry,
+            login_startup=login_startup,
             window_outline_supported=(
                 session_backend.capabilities.supports_window_outline
             ),
@@ -303,9 +306,16 @@ class TestBuildDockWindow:
             menu=components.menu,
             folder_stack=components.folder_stack,
         )
-        window.tooltip.set_stack_owner_provider.assert_called_once_with(
-            components.interactions.open_stack_owner_id
-        )
+        window.tooltip.set_popup_visibility_provider.assert_called_once()
+        (popup_visible,) = window.tooltip.set_popup_visibility_provider.call_args.args
+        window.interaction.menu_popup_visible = False
+        components.interactions.open_stack_owner_id.return_value = None
+        assert not popup_visible()
+        window.interaction.menu_popup_visible = True
+        assert popup_visible()
+        window.interaction.menu_popup_visible = False
+        components.interactions.open_stack_owner_id.return_value = "applet://clippy"
+        assert popup_visible()
         factory_mod.DockInputController.assert_called_once_with(
             window=window,
             interactions=components.interactions,

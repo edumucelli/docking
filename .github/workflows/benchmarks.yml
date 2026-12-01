@@ -1,0 +1,112 @@
+name: Benchmarks
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Baseline branch, tag, or commit
+        required: true
+        default: master
+        type: string
+      candidate:
+        description: Candidate branch, tag, or commit (defaults to the workflow revision)
+        type: string
+      topic:
+        description: Benchmark topic
+        default: all
+        type: choice
+        options:
+          - all
+          - hover
+          - startup
+          - idle
+          - popups
+          - search
+          - catalog
+          - files
+          - applets
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DOCKING_BENCHMARK_TOPIC: ${{ inputs.topic || 'all' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.baseline }}
+          path: benchmark-sources/baseline
+          persist-credentials: false
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          path: benchmark-sources/candidate
+          persist-credentials: false
+
+      - name: Install benchmark dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            python3-venv python3-gi python3-gi-cairo python3-cairo python3-psutil \
+            gir1.2-gtk-3.0 gir1.2-wnck-3.0 gir1.2-nm-1.0 gir1.2-gstreamer-1.0 \
+            librsvg2-common hicolor-icon-theme adwaita-icon-theme fonts-dejavu-core \
+            dbus-daemon xvfb xauth metacity libxtst6
+          python3 -m venv --system-site-packages .venv
+          . .venv/bin/activate
+          export PIP_UPLOADED_PRIOR_TO="$(python tools/dependency_policy.py cutoff)"
+          python tools/dependency_policy.py bootstrap
+          python -m pip install -e '.[dev]' -r tools/benchmarks/requirements.txt
+
+      - name: Benchmark baseline
+        id: baseline
+        continue-on-error: true
+        run: |
+          .venv/bin/python -m tools.benchmarks run --host ci --topic "$DOCKING_BENCHMARK_TOPIC" \
+            --target benchmark-sources/baseline --output artifacts/benchmarks/baseline
+
+      - name: Benchmark candidate
+        id: candidate
+        continue-on-error: true
+        run: |
+          .venv/bin/python -m tools.benchmarks run --host ci --topic "$DOCKING_BENCHMARK_TOPIC" \
+            --target benchmark-sources/candidate --output artifacts/benchmarks/candidate
+
+      - name: Repeat baseline
+        id: repeat
+        continue-on-error: true
+        run: |
+          .venv/bin/python -m tools.benchmarks run --host ci --topic "$DOCKING_BENCHMARK_TOPIC" \
+            --target benchmark-sources/baseline --output artifacts/benchmarks/baseline-repeat
+
+      - name: Compare runs
+        if: always()
+        run: |
+          mkdir -p artifacts/benchmarks
+          .venv/bin/python -m tools.benchmarks compare \
+            artifacts/benchmarks/baseline artifacts/benchmarks/candidate \
+            --baseline-repeat artifacts/benchmarks/baseline-repeat \
+            > artifacts/benchmarks/comparison.md
+          cat artifacts/benchmarks/comparison.md >> "$GITHUB_STEP_SUMMARY"
+          if [[ "${{ steps.baseline.outcome }}" != success ||
+                "${{ steps.candidate.outcome }}" != success ||
+                "${{ steps.repeat.outcome }}" != success ]]; then
+            echo "One or more workloads did not complete. See the raw observations." \
+              >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Upload measurements
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: docking-benchmarks
+          path: artifacts/benchmarks/

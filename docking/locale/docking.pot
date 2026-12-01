@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: docking\n"
 "Report-Msgid-Bugs-To: edumucelli@gmail.com\n"
-"POT-Creation-Date: 2026-11-20 20:56+0100\n"
+"POT-Creation-Date: 2026-11-23 00:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -330,7 +330,7 @@ msgstr ""
 #: docking/applets/apod/applet.py:131 docking/applets/certwatch/applet.py:139
 #: docking/applets/crypto/applet.py:153
 #: docking/applets/currencyfx/applet.py:203
-#: docking/applets/hackernews/applet.py:193
+#: docking/applets/hackernews/applet.py:191
 #: docking/applets/lastfm/applet.py:173 docking/applets/news/applet.py:276
 #: docking/applets/reddit/applet.py:198 docking/applets/speedtest/applet.py:114
 #: docking/applets/thermals/applet.py:156 docking/applets/tooltip.py:46
@@ -352,7 +352,7 @@ msgstr ""
 #: docking/applets/capslock/applet.py:108
 #: docking/applets/certwatch/applet.py:156 docking/applets/crypto/applet.py:156
 #: docking/applets/currencyfx/applet.py:211 docking/applets/docker/applet.py:96
-#: docking/applets/hackernews/applet.py:210
+#: docking/applets/hackernews/applet.py:211
 #: docking/applets/kdeconnect/applet.py:274
 #: docking/applets/lastfm/applet.py:197 docking/applets/micshield/applet.py:164
 #: docking/applets/moon/applet.py:136 docking/applets/news/applet.py:304
@@ -741,7 +741,8 @@ msgstr ""
 #: docking/applets/caffeine/applet.py:100
 #: docking/applets/caffeine/applet.py:127 docking/applets/crypto/state.py:559
 #: docking/applets/currencyfx/state.py:725 docking/applets/live_state.py:93
-#: docking/applets/music/applet.py:133 docking/applets/music/applet.py:217
+#: docking/applets/music/applet.py:138 docking/applets/music/applet.py:224
+#: docking/applets/music/applet.py:320
 #: docking/applets/network/implementations/windows/connections.py:85
 #: docking/applets/screenshot/applet.py:125
 #: docking/applets/screenshot/preview.py:163
@@ -765,7 +766,8 @@ msgid "Caffeine"
 msgstr ""
 
 #: docking/applets/caffeine/applet.py:98 docking/applets/caffeine/applet.py:125
-#: docking/applets/live_state.py:90 docking/applets/music/applet.py:131
+#: docking/applets/live_state.py:90 docking/applets/music/applet.py:136
+#: docking/applets/music/applet.py:316
 #: docking/applets/notifications/applet.py:108
 #: docking/applets/screenshot/applet.py:123 docking/platform/model.py:692
 #: docking/platform/model.py:745
@@ -997,6 +999,30 @@ msgstr ""
 
 #: docking/applets/cities.py:173
 msgid "Type city name..."
+msgstr ""
+
+#: docking/applets/checklist/applet.py:32
+msgid "Checklist"
+msgstr ""
+
+#: docking/applets/checklist/applet.py:46
+#, python-brace-format
+msgid "{count} unchecked item"
+msgid_plural "{count} unchecked items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: docking/applets/checklist/applet.py:100
+#: docking/applets/checklist/applet.py:101
+msgid "Add an item"
+msgstr ""
+
+#: docking/applets/checklist/applet.py:108
+msgid "Clear Completed"
+msgstr ""
+
+#: docking/applets/checklist/applet.py:139
+msgid "Item text"
 msgstr ""
 
 #: docking/applets/clippy/applet.py:70
@@ -1567,30 +1593,30 @@ msgstr ""
 msgid "Refreshes"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:177
+#: docking/applets/hackernews/applet.py:176
 #: docking/applets/hackernews/state.py:197
 #, python-brace-format
 msgid "{score} points, {comments} comments"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:198
+#: docking/applets/hackernews/applet.py:195
 msgid "Open Story"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:202
+#: docking/applets/hackernews/applet.py:199
 msgid "Open Comments"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:206 docking/applets/news/applet.py:291
+#: docking/applets/hackernews/applet.py:207 docking/applets/news/applet.py:291
 #: docking/applets/reddit/applet.py:209
 msgid "Next Headline"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:215
+#: docking/applets/hackernews/applet.py:216
 msgid "Page"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:360
+#: docking/applets/hackernews/applet.py:359
 msgid "No Hacker News stories"
 msgstr ""
 
@@ -2016,37 +2042,74 @@ msgstr ""
 msgid "3rd Quarter"
 msgstr ""
 
-#: docking/applets/music/applet.py:79 docking/applets/music/state.py:81
-#: docking/applets/music/state.py:95
+#: docking/applets/music/applet.py:82 docking/applets/music/state.py:82
+#: docking/applets/music/state.py:96
 msgid "Music"
 msgstr ""
 
-#: docking/applets/music/applet.py:217 docking/applets/music/state.py:82
+#: docking/applets/music/applet.py:224 docking/applets/music/state.py:83
 msgid "No active player"
 msgstr ""
 
-#: docking/applets/music/applet.py:221
+#: docking/applets/music/applet.py:230
 msgid "Previous"
 msgstr ""
 
-#: docking/applets/music/applet.py:229
+#: docking/applets/music/applet.py:238
 msgid "Next"
 msgstr ""
 
-#: docking/applets/music/applet.py:233
+#: docking/applets/music/applet.py:242
 msgid "Volume Up"
 msgstr ""
 
-#: docking/applets/music/applet.py:240
+#: docking/applets/music/applet.py:249
 msgid "Volume Down"
 msgstr ""
 
-#: docking/applets/music/state.py:74
+#: docking/applets/music/applet.py:282
+msgid "System Default"
+msgstr ""
+
+#: docking/applets/music/applet.py:288
+#, python-format
+msgid "%(name)s (%(id)s)"
+msgstr ""
+
+#: docking/applets/music/applet.py:295
+msgid "Preferred app unavailable"
+msgstr ""
+
+#: docking/applets/music/applet.py:322
+msgid "No compatible apps found"
+msgstr ""
+
+#: docking/applets/music/applet.py:325
+msgid "Launch App"
+msgstr ""
+
+#: docking/applets/music/applet.py:309
+#, python-format
+msgid ""
+"Install or enable %(plugin)s and restart mpv for playback controls and track "
+"details."
+msgstr ""
+
+#: docking/applets/music/implementations/unix/backend.py:961
+msgid "Enable Rhythmbox’s MPRIS plugin to see track details."
+msgstr ""
+
+#: docking/applets/music/implementations/unix/backend.py:968
+#, python-format
+msgid "Install %(package)s and restart Rhythmbox."
+msgstr ""
+
+#: docking/applets/music/state.py:75
 #: docking/applets/webapp/implementations/windows/companion/downloads.py:94
 msgid "Pause"
 msgstr ""
 
-#: docking/applets/music/state.py:74
+#: docking/applets/music/state.py:75
 msgid "Play"
 msgstr ""
 
@@ -2158,7 +2221,8 @@ msgstr ""
 msgid "Open Publication"
 msgstr ""
 
-#: docking/applets/news/applet.py:281 docking/applets/reddit/applet.py:203
+#: docking/applets/hackernews/applet.py:203 docking/applets/news/applet.py:281
+#: docking/applets/reddit/applet.py:203
 msgid "Previous Headline"
 msgstr ""
 
@@ -2186,6 +2250,7 @@ msgstr ""
 msgid "Update List"
 msgstr ""
 
+#: docking/applets/checklist/applet.py:102
 #: docking/applets/news/applet.py:510 docking/applets/reddit/applet.py:418
 #: docking/ui/dock_layout.py:121 docking/ui/dock_layout.py:358
 #: docking/ui/dock_layout.py:386
@@ -6508,4 +6573,20 @@ msgstr ""
 
 #: docking/ui/update_popup.py:241
 msgid "Ignore"
+msgstr ""
+
+#: docking/ui/settings.py:990
+msgid "Start at Login"
+msgstr ""
+
+#: docking/ui/settings.py:992
+msgid "Open Docking automatically when you sign in."
+msgstr ""
+
+#: docking/ui/settings.py:1288
+msgid "Could not change whether Docking starts at login."
+msgstr ""
+
+#: docking/ui/settings.py:1893
+msgid "Docking could not manage this startup entry."
 msgstr ""

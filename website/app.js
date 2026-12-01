@@ -87,13 +87,32 @@ if (mobileDockToggle && mobileDockMenu) {
   });
 }
 
+if (navigator.clipboard?.writeText) {
+  for (const installer of document.querySelectorAll("[data-package-installer]")) {
+    const button = installer.querySelector("[data-copy-install]");
+    const command = installer.querySelector("pre code");
+    const success = installer.querySelector("[data-install-copied]");
+    const error = installer.querySelector("[data-install-copy-error]");
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      success.hidden = true;
+      error.hidden = true;
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        success.hidden = false;
+      } catch {
+        error.hidden = false;
+      }
+    });
+  }
+}
+
 (function () {
   const toggle = document.querySelector("[data-install-arch-toggle]");
   if (!toggle) return;
 
   const buttons = toggle.querySelectorAll("[data-install-arch-option]");
   const links = document.querySelectorAll("[data-install-link]");
-  const storePath = document.querySelector("[data-install-store-path]");
   const inactiveClasses = ["text-slate-300", "hover:text-white"];
   const paletteByArch = {
     x64: {
@@ -156,10 +175,6 @@ if (mobileDockToggle && mobileDockMenu) {
       link.style.backgroundImage = "none";
       link.style.backgroundColor = palette.linkBg;
     });
-
-    if (storePath) {
-      storePath.href = arch === "arm64" ? storePath.dataset.hrefArm64 : storePath.dataset.hrefX64;
-    }
   }
 
   buttons.forEach((button) => {

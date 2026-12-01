@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -16,6 +17,14 @@ from docking.ui.preview import POPUP_PADDING
 from tests.ui.preview_support import PreviewHarness, settle_gtk
 
 pytestmark = pytest.mark.visual
+
+
+def _wait_for_gtk(condition: Callable[[], bool]) -> None:
+    for _ in range(25):
+        if condition():
+            return
+        settle_gtk()
+    assert condition(), "GTK condition did not converge"
 
 
 @pytest.fixture
@@ -86,6 +95,37 @@ def test_thumbnail_highlight_touches_image_on_every_side(preview, size):
     assert label_y >= frame_y + frame.get_allocated_height()
     label_style = label.get_style_context()
     assert label_style.get_border(label_style.get_state()).top == 0
+
+
+def test_preview_completions_update_only_the_matching_open_card(preview):
+    capture = preview.popup._preview_service
+    capture.asynchronous = True
+    capture.capture.return_value = None
+    preview.show(2)
+    (first, (image, width, height, _)), (second, (other, *_)) = (
+        preview.popup._thumbnail_images.items()
+    )
+    (completed,), _ = capture.subscribe_ready.call_args
+    calls = capture.capture.call_count
+    pixbuf = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, True, 8, 20, 10)
+    frame = PreviewImage(pixbuf, 20, 10)
+
+    completed(first, width + 1, height, frame)
+    assert image.get_pixbuf() is None
+    completed(first, width, height, frame)
+    assert image.get_pixbuf() == pixbuf
+    assert other.get_pixbuf() is None
+    assert capture.capture.call_count == calls
+
+    preview.popup._do_hide()
+    capture.subscribe_ready.return_value.assert_called_once_with()
+    completed(second, width, height, frame)
+    assert other.get_pixbuf() is None
+
+    preview.show(1)
+    ((replacement, *_),) = preview.popup._thumbnail_images.values()
+    completed(second, width, height, frame)
+    assert replacement.get_pixbuf() is None
 
 
 def test_synchronous_preview_does_not_add_capture_polling(preview):
@@ -273,6 +313,54 @@ def test_same_icon_handback_keeps_real_popup_and_scroll_position(
     assert preview.popup.get_visible()
     assert preview.scroller is scroller
     assert adjustment.get_value() == previous
+
+
+def test_model_change_updates_window_cards_and_restores_tooltip(preview, preview_hover):
+    hover, _config = preview_hover
+    preview.show(8)
+    scroller = preview.scroller
+    adjustment = scroller.get_hadjustment()
+    _wait_for_gtk(lambda: adjustment.get_upper() > adjustment.get_page_size() > 0)
+    adjustment.set_value(adjustment.get_upper() - adjustment.get_page_size())
+    scroll = adjustment.get_value()
+    assert scroll > 0
+
+    hover.on_model_changed()
+    assert preview.scroller is scroller
+    assert scroller.get_hadjustment().get_value() == scroll
+
+    preview.tracker.list_preview_windows.return_value = (
+        preview.tracker.list_preview_windows.return_value[:1]
+    )
+    hover.on_model_changed()
+    assert len(preview.cards) == 1
+
+    preview.tracker.list_preview_windows.return_value = []
+    hover.hovered_item.is_running = False
+    hover.hovered_item.instance_count = 0
+    hover.on_model_changed()
+    hover.update(600)
+    assert not preview.popup.get_visible()
+    hover._tooltip.update.assert_called_once()
+
+
+def test_window_reconciliation_keeps_pending_preview_hide(preview):
+    # Leave the Xvfb pointer outside the popup while the hide is pending.
+    preview.show(2, Position.TOP)
+    autohide = MagicMock()
+    preview.popup.set_autohide(autohide)
+    preview.popup.schedule_hide()
+    source_id = preview.popup._hide_timer_id
+    assert source_id != 0
+
+    windows = preview.tracker.list_preview_windows.return_value
+    preview.tracker.list_preview_windows.return_value = windows[:1]
+    preview.popup.reconcile_windows()
+
+    assert len(preview.cards) == 1
+    assert preview.popup._hide_timer_id == source_id
+    _wait_for_gtk(lambda: not preview.popup.get_visible())
+    autohide.on_mouse_leave.assert_called_once_with()
 
 
 @pytest.mark.parametrize("position", list(Position))

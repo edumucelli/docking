@@ -326,17 +326,11 @@ class TooltipManager:
         self._last_item: DockItem | None = None
         self._last_name: str = ""
         self._pending_show_source: int = 0
-        self._stack_owner_provider: Callable[[], str | None] | None = None
+        self._popup_visible: Callable[[], bool] = lambda: False
 
-    def set_stack_owner_provider(self, provider: Callable[[], str | None]) -> None:
-        """Connect shared-stack visibility after the UI graph is assembled."""
-        self._stack_owner_provider = provider
-
-    def _stack_popup_visible(self) -> bool:
-        return (
-            self._stack_owner_provider is not None
-            and self._stack_owner_provider() is not None
-        )
+    def set_popup_visibility_provider(self, provider: Callable[[], bool]) -> None:
+        """Connect the dock's menu and stack visibility policy."""
+        self._popup_visible = provider
 
     def set_theme(self, theme: Theme) -> None:
         """Update the theme used for tooltip spacing."""
@@ -353,7 +347,7 @@ class TooltipManager:
         tooltip visible to avoid flicker. The dock's _on_leave hides it
         when the mouse actually exits the dock.
         """
-        if not self._config.tooltips_enabled or self._stack_popup_visible():
+        if not self._config.tooltips_enabled or self._popup_visible():
             self.hide()
             return
 
@@ -369,14 +363,7 @@ class TooltipManager:
         if geometry is None:
             return
 
-        # Build the display text, including recent-app context when applicable.
-        display_text = item.name
-        if item.is_recent and item.last_closed > 0:
-            closed_dt = dt.datetime.fromtimestamp(item.last_closed, tz=dt.timezone.utc)
-            rel = relative_time_label(closed_dt)
-            if rel:
-                display_text = f"{item.name}\n{rel}"
-
+        display_text = self._display_text(item)
         # Check if content needs rebuilding (expensive: show_all triggers
         # crossing events) vs just repositioning (cheap: move only).
         content_changed = not (
@@ -406,33 +393,41 @@ class TooltipManager:
         # Content rebuilds are the expensive branch. Coalesce them through an
         # idle callback so rapid hover churn across adjacent items only shows
         # the final stable item instead of briefly flashing stale tooltips.
-        widget = item.tooltip_builder() if item.tooltip_builder else None
         self._schedule_show(
             item=item,
-            text=display_text,
             pos=pos,
             anchor_x=anchor_x,
             anchor_y=anchor_y,
-            widget=widget,
         )
+
+    @staticmethod
+    def _display_text(item: DockItem) -> str:
+        if item.name and item.is_recent and item.last_closed > 0:
+            closed_dt = dt.datetime.fromtimestamp(item.last_closed, tz=dt.timezone.utc)
+            relative = relative_time_label(closed_dt)
+            if relative:
+                return f"{item.name}\n{relative}"
+        return item.name
 
     def _schedule_show(
         self,
         *,
         item: DockItem,
-        text: str,
         pos: Position,
         anchor_x: float,
         anchor_y: float,
-        widget: Gtk.Widget | None,
     ) -> None:
         self._cancel_pending_show()
 
         def run() -> bool:
             self._pending_show_source = 0
-            if self._stack_popup_visible():
+            if self._popup_visible():
                 self.hide()
                 return False
+            text = self._display_text(item)
+            if not text:
+                return False
+            widget = item.tooltip_builder() if item.tooltip_builder else None
             self._last_item = item
             self._last_name = text
             self._show_tooltip(

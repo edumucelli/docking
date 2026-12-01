@@ -64,6 +64,7 @@ from docking.applets.capslock.render import render_icon as render_capslock
 from docking.applets.capslock.state import LockKeyState
 from docking.applets.certwatch.render import render_icon as render_certwatch
 from docking.applets.certwatch.state import CertStatus
+from docking.applets.checklist.render import render_icon as render_checklist
 from docking.applets.clippy.render import create_icon as render_clippy
 from docking.applets.clock.render import render_icon as render_clock
 from docking.applets.colorpicker.render import create_icon as render_colorpicker
@@ -104,7 +105,6 @@ from docking.applets.powerprofiles.render import create_power_profiles_icon
 from docking.applets.quicknote.render import render_icon as render_quicknote
 from docking.applets.quote.render import draw_bulb_icon
 from docking.applets.recentfiles.render import render_icon as render_recentfiles
-from docking.applets.reddit.render import render_icon as render_reddit
 from docking.applets.runcommand.render import create_icon as render_runcommand
 from docking.applets.screenshot.applet import draw_screenshot_icon
 from docking.applets.search.render import render_icon as render_search
@@ -298,6 +298,7 @@ def _build_pixbufs(*, size: int) -> dict[AppletId, GdkPixbuf.Pixbuf | None]:
             status=CertStatus.OK,
             label="60",
         ),
+        AppletId.CHECKLIST: render_checklist(size=size),
         AppletId.CLIPPY: render_clippy(size=size),
         AppletId.CLOCK: render_clock(
             size=size,
@@ -413,11 +414,6 @@ def _build_pixbufs(*, size: int) -> dict[AppletId, GdkPixbuf.Pixbuf | None]:
         ),
         AppletId.QUICKNOTE: render_quicknote(size=size, has_content=True),
         AppletId.QUOTE: _quote_pixbuf(size=size),
-        AppletId.REDDIT: render_reddit(
-            size=size,
-            index=0,
-            count=12,
-        ),
         AppletId.RUNCOMMAND: render_runcommand(size=size),
         AppletId.RECENTFILES: render_recentfiles(size=size, has_files=True),
         AppletId.SEARCH: render_search(size=size),
