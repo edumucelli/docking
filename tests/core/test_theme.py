@@ -222,6 +222,40 @@ class TestThemeLoad:
         assert t.roundness == 14.0
         assert t.stroke_width == 3.0
 
+    @pytest.mark.parametrize("internal", [True, False])
+    def test_theme_migration_preserves_alias_and_writes_only_internal_target(
+        self, tmp_path, monkeypatch, internal
+    ):
+        monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
+        directory = user_themes_dir()
+        directory.mkdir(parents=True)
+        target = (directory if internal else tmp_path) / "base.json"
+        legacy = json.dumps({"roundness": 11})
+        target.write_text(legacy)
+        alias = directory / "alias.json"
+        try:
+            alias.symlink_to(target.name if internal else target)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) == 1314:
+                pytest.skip(
+                    "Symbolic links require Windows Developer Mode or elevation"
+                )
+            raise
+
+        assert Theme.load("alias").roundness == 11
+        assert alias.is_symlink()
+        assert not alias.with_suffix(".json.pre-nested-schema.bak").exists()
+        if internal:
+            assert json.loads(target.read_text()) == {"shelf": {"corner_radius_px": 11}}
+            assert (
+                target.with_suffix(".json.pre-nested-schema.bak").read_text() == legacy
+            )
+            target.write_text(json.dumps({"shelf": {"corner_radius_px": 15}}))
+            assert Theme.load("alias").roundness == 15
+        else:
+            assert target.read_text() == legacy
+            assert not target.with_suffix(".json.pre-nested-schema.bak").exists()
+
     def test_user_theme_overrides_builtin_theme(self, tmp_path, monkeypatch):
         monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
         directory = user_themes_dir()
@@ -234,6 +268,28 @@ class TestThemeLoad:
         t = Theme.load("default", 48)
 
         assert t.roundness == 22.0
+
+    def test_unwritable_template_does_not_block_theme_reads(
+        self, tmp_path, monkeypatch
+    ):
+        monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
+        directory = user_themes_dir()
+        directory.mkdir(parents=True)
+        (directory / "custom.json").write_text(
+            json.dumps({"shelf": {"corner_radius_px": 11}})
+        )
+        template = directory / "template.json"
+        write_text = type(template).write_text
+
+        def write(path, *args, **kwargs):
+            if path == template:
+                raise PermissionError("read-only theme directory")
+            return write_text(path, *args, **kwargs)
+
+        monkeypatch.setattr(type(template), "write_text", write)
+        assert {"slate", "custom"} <= set(list_theme_names())
+        assert Theme.load("slate", 96) != Theme()
+        assert Theme.load("custom", 55).roundness == 11
 
     def test_user_theme_template_is_created_but_not_listed(self, tmp_path, monkeypatch):
         monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
@@ -1108,26 +1164,6 @@ class TestMigrationEdgeCases:
         data = {"outer": "not-a-dict"}
         _theme_path_pop(data, "outer.missing")
         assert data == {"outer": "not-a-dict"}
-
-    def test_is_user_theme_path_oserror_fallback(self, tmp_path):
-        from docking.core.theme.migration import _is_user_theme_path
-
-        class BadPath:
-            def resolve(self):
-                raise OSError("broken")
-
-            parent = tmp_path
-
-        assert _is_user_theme_path(path=BadPath(), user_theme_dir=tmp_path) is True
-
-    def test_is_user_theme_path_mismatch(self, tmp_path):
-        from docking.core.theme.migration import _is_user_theme_path
-
-        other_dir = tmp_path / "other"
-        other_dir.mkdir()
-        file_path = tmp_path / "theme.json"
-        file_path.write_text("{}")
-        assert _is_user_theme_path(path=file_path, user_theme_dir=other_dir) is False
 
     def test_create_migration_backup_no_existing_path(self, tmp_path):
         from docking.core.theme.migration import _create_theme_migration_backup

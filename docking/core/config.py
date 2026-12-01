@@ -143,9 +143,11 @@ state that was never persisted.
 
 from __future__ import annotations
 
+import errno
 import json
 import math
 import os
+import stat
 import tempfile
 import threading
 from collections.abc import Callable, Generator, Iterable
@@ -539,6 +541,7 @@ class PinnedEntry:
 
     kind: ItemKind
     target: str
+    unresolved_file_uri: bool = False
 
     @property
     def id(self) -> str:
@@ -566,9 +569,11 @@ class PinnedEntry:
             # Infer ItemKind from string shape: file:// URIs -> FILE/FOLDER,
             # applet prefix -> APPLET, everything else -> APP.
             if raw.startswith("file://"):
+                kind = _legacy_file_kind(raw)
                 return cls(
-                    kind=FOLDER_KIND if _uri_is_dir(raw) else FILE_KIND,
+                    kind=kind or FILE_KIND,
                     target=raw,
+                    unresolved_file_uri=kind is None,
                 )
             return cls(
                 kind=APPLET_KIND if is_applet_desktop_id(desktop_id=raw) else APP_KIND,
@@ -590,19 +595,17 @@ class PinnedEntry:
         return None
 
 
-def _uri_is_dir(target: str) -> bool:
-    if not target.startswith("file://"):
-        return False
+def _legacy_file_kind(target: str) -> ItemKind | None:
     path = local_path_from_uri_or_path(target)
     if path is None:
-        return False
+        return None
     try:
-        return path.is_dir()
+        return FOLDER_KIND if stat.S_ISDIR(path.stat().st_mode) else FILE_KIND
+    except (FileNotFoundError, NotADirectoryError):
+        return None
     except (ValueError, OSError) as exc:
-        # is_dir() raises PermissionError for an untraversable parent, and
-        # letting that escape aborts the whole config load over one bad pin.
         logger.warning("Unusable file URI in persisted config: %r (%s)", target, exc)
-        return False
+        return None
 
 
 def _normalize_int(
@@ -1082,8 +1085,19 @@ class Config:
         original_path = path
         # Resolve as save() does, or the backup is written beside the target
         # while recovery looks for one beside the link and restores stale values.
-        if path.is_symlink():
-            path = Path(os.path.realpath(path))
+        try:
+            path = _resolve_config_path(path)
+        except OSError as exc:
+            # Win32 reports ERROR_CANT_RESOLVE_FILENAME for reparse-point loops.
+            if exc.errno != errno.ELOOP and getattr(exc, "winerror", None) != 1921:
+                raise
+            logger.warning("Cannot resolve linked config %s: %s", path, exc)
+            try:
+                config = cls._load_existing_file(path=_backup_path_for(path))
+            except (ValueError, OSError, RecursionError):
+                config = cls()
+            config._path = path
+            return config
         backup_paths = [_backup_path_for(path)]
         if original_path != path:
             # Older versions kept the backup beside the symlink.
@@ -1197,8 +1211,7 @@ class Config:
         path = Path(path) if path else self._path
         # Dotfiles setups symlink the config into a repository, and replacing
         # the link would leave the repo silently untracking it, so write through.
-        if path.is_symlink():
-            path = Path(os.path.realpath(path))
+        path = _resolve_config_path(path)
         ensure_parent_dir(path)
         # Write to a sibling temp file and replace in one step so Ctrl+C or
         # process death never leaves the real config half-written.
@@ -1267,7 +1280,12 @@ class Config:
         return config
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        data = asdict(self)
+        data["pinned"] = [
+            entry.target if entry.unresolved_file_uri else entry.to_dict()
+            for entry in self.pinned
+        ]
+        return data
 
 
 def migrate_config_fields(data: dict[str, Any]) -> None:
@@ -1315,6 +1333,20 @@ def normalize_pinned_entries(raw_entries: object) -> list[PinnedEntry]:
         seen.add(identity)
         entries.append(entry)
     return entries
+
+
+def _resolve_config_path(path: Path) -> Path:
+    try:
+        mode = path.lstat().st_mode
+    except FileNotFoundError:
+        return path
+    if not stat.S_ISLNK(mode):
+        return path
+    try:
+        return Path(os.path.realpath(path, strict=True))
+    except FileNotFoundError:
+        # A dangling link can still be written through to its missing target.
+        return Path(os.path.realpath(path))
 
 
 def _backup_path_for(path: Path) -> Path:

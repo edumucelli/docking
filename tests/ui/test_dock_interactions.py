@@ -54,6 +54,7 @@ def test_folder_stack_uses_anchor_value_object():
         icon_w=48,
         position=Position.BOTTOM,
         toggle_if_same_item=False,
+        opened_by_hover=False,
     )
 
 
@@ -110,6 +111,7 @@ def test_declarative_applet_stack_uses_shared_controller():
         position=Position.BOTTOM,
         parent=parent,
         toggle_if_same_owner=True,
+        opened_by_hover=False,
     )
 
 

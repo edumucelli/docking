@@ -87,6 +87,7 @@ class DockInteractions:
         item: DockItem,
         anchor: StackAnchor,
         toggle_if_same_item: bool = True,
+        opened_by_hover: bool = False,
     ) -> None:
         """Show a folder stack popup for the provided dock item."""
         self._folder_stack.show(
@@ -96,6 +97,7 @@ class DockInteractions:
             icon_w=anchor.icon_w,
             position=anchor.position,
             toggle_if_same_item=toggle_if_same_item,
+            opened_by_hover=opened_by_hover,
         )
 
     def close_folder_stack_for_item(self, desktop_id: str) -> None:
@@ -131,6 +133,7 @@ class DockInteractions:
         anchor: StackAnchor,
         parent: Gtk.Window | None,
         toggle_if_same_owner: bool = True,
+        opened_by_hover: bool = False,
     ) -> bool:
         """Show declarative stack content supplied by an applet."""
         return self._folder_stack.show_applet_stack(
@@ -142,6 +145,7 @@ class DockInteractions:
             position=anchor.position,
             parent=parent,
             toggle_if_same_owner=toggle_if_same_owner,
+            opened_by_hover=opened_by_hover,
         )
 
     def refresh_open_applet_stack(self, applet: Applet | None) -> None:

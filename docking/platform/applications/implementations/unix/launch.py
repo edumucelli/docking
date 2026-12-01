@@ -13,13 +13,13 @@ from docking.platform.applications.backend import ApplicationLaunchBackend
 
 gi.require_version("Gio", "2.0")
 gi.require_version("GLib", "2.0")
-from gi.repository import GLib
+from gi.repository import Gio, GLib
 
 from docking.log import get_logger, with_context
 from docking.platform.environment import flatpak, is_flatpak
 
 from ...backend import ApplicationHandleSource, LaunchResult
-from ...types import ApplicationInfo, ApplicationLocation
+from ...types import ApplicationInfo, ApplicationLocation, ApplicationOrigin
 from . import entries as desktop_entries
 from .desktop_launch import DesktopExecLauncher
 
@@ -29,7 +29,7 @@ log = with_context(get_logger(name="application_launcher"))
 class NativeApplicationHandle(Protocol):
     def launch_action(self, action_id: str, context: object | None) -> None: ...
     def launch_uris(self, uris: list[str], context: object | None) -> None: ...
-    def launch(self, files: list[object], context: object | None) -> None: ...
+    def launch(self, files: list[object], context: object | None) -> bool: ...
 
 
 class UnixApplicationLaunchBackend(DesktopExecLauncher, ApplicationLaunchBackend):
@@ -40,7 +40,27 @@ class UnixApplicationLaunchBackend(DesktopExecLauncher, ApplicationLaunchBackend
         application: ApplicationInfo,
         handle: ApplicationHandleSource | None = None,
     ) -> LaunchResult:
-        """Launch a selected desktop application through its direct Exec line."""
+        """Launch a selected desktop application using its declared method."""
+        if application.origin is ApplicationOrigin.RUNTIME:
+            return LaunchResult(False)
+        if application.dbus_activatable:
+            if application.location is ApplicationLocation.HOST:
+                return self._launch_host_desktop_file(application=application)
+            try:
+                source = handle() if handle is not None else None
+                if source is None and application.desktop_file is not None:
+                    source = Gio.DesktopAppInfo.new_from_filename(
+                        str(application.desktop_file)
+                    )
+                return LaunchResult(
+                    source is not None
+                    and cast(NativeApplicationHandle, source).launch([], None)
+                )
+            except GLib.Error as exc:
+                log.bind(desktop_id=application.desktop_id, action="launch").warning(
+                    "Failed to activate application through D-Bus: %s", exc
+                )
+                return LaunchResult(False)
         return self._launch_exec_line(
             application=application,
             exec_line=application.exec_line,
@@ -106,7 +126,7 @@ class UnixApplicationLaunchBackend(DesktopExecLauncher, ApplicationLaunchBackend
             return LaunchResult(False)
 
         if application.location is ApplicationLocation.HOST and is_flatpak():
-            return self._launch_host_app_uris(
+            return self._launch_host_desktop_file(
                 application=application,
                 uris=launchable,
             )
@@ -129,13 +149,13 @@ class UnixApplicationLaunchBackend(DesktopExecLauncher, ApplicationLaunchBackend
             return LaunchResult(False)
         return LaunchResult(True)
 
-    def _launch_host_app_uris(
+    def _launch_host_desktop_file(
         self,
         *,
         application: ApplicationInfo,
-        uris: list[str],
+        uris: Iterable[str] = (),
     ) -> LaunchResult:
-        """Launch host-owned desktop metadata on the host side of Flatpak."""
+        """Activate a host desktop entry through Gio on the host side of Flatpak."""
         desktop_file = application.desktop_file
         if desktop_file is None:
             return LaunchResult(False)
@@ -150,9 +170,9 @@ class UnixApplicationLaunchBackend(DesktopExecLauncher, ApplicationLaunchBackend
         if argv is None:
             log.bind(
                 desktop_id=application.desktop_id,
-                action="launch_app_uris",
+                action="launch_host_desktop_file",
             ).warning(
-                "Cannot open URIs with host desktop file without flatpak-spawn: %s",
+                "Cannot launch host desktop file without flatpak-spawn: %s",
                 desktop_file,
             )
             return LaunchResult(False)
@@ -168,9 +188,9 @@ class UnixApplicationLaunchBackend(DesktopExecLauncher, ApplicationLaunchBackend
         except OSError as exc:
             log.bind(
                 desktop_id=application.desktop_id,
-                action="launch_app_uris",
+                action="launch_host_desktop_file",
             ).warning(
-                "Failed to open URI list with host application %s: %s",
+                "Failed to launch host application %s: %s",
                 application.desktop_id,
                 exc,
             )

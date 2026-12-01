@@ -10,6 +10,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from tests.platform.application_fakes import application, identity_services
+from tests.platform_factories import make_dock_model
 
 try:
     import gi  # noqa: F401
@@ -20,8 +21,13 @@ except ModuleNotFoundError:  # pragma: no cover - fallback for non-GI environmen
     sys.modules.setdefault("gi.repository", gi_mock.repository)
 
 import docking.platform.backends.x11.impl.window_tracker as window_tracker_mod
+from docking.applets.services import AppletServices
 from docking.core.config import Config
 from docking.platform.applications.identity import ProcessIdentity
+from docking.platform.applications.recents import (
+    RecentApplications,
+    RecentApplicationsPersistence,
+)
 from docking.platform.applications.types import (
     ApplicationMatch,
     MatchEvidence,
@@ -33,7 +39,9 @@ from docking.platform.backends.diagnostics import (
     WindowIdentityHint,
     WindowReason,
 )
+from docking.platform.backends.x11.services.windows import X11WindowService
 from docking.platform.model import DockItem
+from docking.ui.runtime import DockRuntime
 
 
 def _match(desktop_id: str) -> ApplicationMatch:
@@ -221,12 +229,14 @@ def test_diagnostics_exclusions_do_not_query_shell_identities(tracker_env):
     ]
     tracker._screen = FakeScreen(windows, None)
     tracker._update_running()
-    assert [row.reason for row in tracker.diagnostic_snapshot().windows] == [
-        WindowReason.DESKTOP_OR_DOCK,
-        WindowReason.DESKTOP_OR_DOCK,
-        WindowReason.SKIP_TASKLIST,
-        WindowReason.OWN_PROCESS,
-    ]
+    assert {
+        row.window_id: row.reason for row in tracker.diagnostic_snapshot().windows
+    } == {
+        "x11:1": WindowReason.DESKTOP_OR_DOCK,
+        "x11:2": WindowReason.DESKTOP_OR_DOCK,
+        "x11:3": WindowReason.SKIP_TASKLIST,
+        "x11:4": WindowReason.OWN_PROCESS,
+    }
 
 
 def test_diagnostics_workspace_and_property_errors(tracker_env):
@@ -271,8 +281,6 @@ def test_diagnostics_record_failed_enumeration_without_publishing(tracker_env):
 
 
 def test_x11_window_service_stop_clears_scan(tracker_env):
-    from docking.platform.backends.x11.services.windows import X11WindowService
-
     _tracker, model, _registry = tracker_env
     service = X11WindowService(model=model, config=Config(), **identity_services())
     service._screen = FakeScreen([FakeWindow(1, class_group="firefox")], None)
@@ -293,6 +301,7 @@ def _matched_desktop_id(matcher, window) -> str | None:
 def tracker_env(monkeypatch):
     class WindowState(IntFlag):
         MINIMIZED = 1
+        SKIP_TASKLIST = 8
         DEMANDS_ATTENTION = 512
         URGENT = 1024
 
@@ -328,6 +337,25 @@ def tracker_env(monkeypatch):
         **services,
     )
     return tracker, model, services["application_registry"]
+
+
+def _service_with_model(config):
+    services = identity_services(
+        application("firefox.desktop", wm_class="Firefox"),
+        application("code.desktop", wm_class="Code"),
+    )
+    model = make_dock_model(
+        config=config,
+        applet_services=AppletServices(),
+        recent_applications=RecentApplications(
+            services["application_registry"], RecentApplicationsPersistence(config)
+        ),
+        application_registry=services["application_registry"],
+        application_launcher=MagicMock(),
+        icon_loader=MagicMock(),
+        target_service=MagicMock(),
+    )
+    return X11WindowService(model=model, config=config, **services), model
 
 
 class TestWindowTrackerInit:
@@ -469,7 +497,7 @@ class TestWindowTrackerRunningAggregation:
 
         model.update_running.assert_not_called()
 
-    def test_window_state_handlers_follow_tasklist_membership(self, tracker_env):
+    def test_window_state_handlers_follow_live_windows(self, tracker_env):
         tracker, _model, _launcher = tracker_env
         first = FakeWindow(1, class_group="Firefox")
         second = FakeWindow(2, class_group="Firefox")
@@ -485,14 +513,15 @@ class TestWindowTrackerRunningAggregation:
 
         tracker._update_running()
 
-        assert set(tracker._window_state_signal_ids) == {1, 2}
-        assert skipped.connections == {}
+        assert set(tracker._window_state_signal_ids) == {1, 2, 3}
+        assert len(skipped.connections) == 1
 
         screen._windows = [second]
         tracker._update_running()
 
         assert set(tracker._window_state_signal_ids) == {2}
         assert first.disconnected == [1]
+        assert skipped.disconnected == [1]
         assert len(second.connections) == 1
 
         replacement = FakeWindow(2, class_group="Firefox")
@@ -581,38 +610,88 @@ class TestWindowTrackerRunningAggregation:
         assert runtime_info.runtime_app is not None
         assert runtime_info.runtime_app.executable_path == running.resolve()
 
-    def test_update_running_filters_to_current_workspace(self, tracker_env):
-        tracker, model, _launcher = tracker_env
-        tracker._config = SimpleNamespace(current_workspace_only=True)
+    def test_workspace_preference_refreshes_model_and_preview_immediately(
+        self, tracker_env
+    ):
+        _tracker, _, _registry = tracker_env
+        config = Config(pinned=[], show_recent_apps=True)
+        service, model = _service_with_model(config)
         active_workspace = object()
 
         class WorkspaceWindow(FakeWindow):
-            def __init__(self, xid: int, *, on_active_workspace: bool) -> None:
-                super().__init__(xid=xid, class_group="Firefox")
+            def __init__(self, xid, name, on_active_workspace):
+                super().__init__(xid, class_group=name)
                 self._on_active_workspace = on_active_workspace
 
-            def is_on_workspace(self, workspace: object) -> bool:
+            def is_on_workspace(self, workspace):
                 assert workspace is active_workspace
                 return self._on_active_workspace
 
-        current = WorkspaceWindow(1, on_active_workspace=True)
-        other = WorkspaceWindow(2, on_active_workspace=False)
-        tracker._screen = FakeScreen(
-            windows=[current, other],
-            active_window=current,
-            active_workspace=active_workspace,
+        current = WorkspaceWindow(1, "Code", True)
+        other = WorkspaceWindow(2, "Firefox", False)
+        service._screen = FakeScreen([current, other], current, active_workspace)
+        runtime = DockRuntime(
+            SimpleNamespace(
+                surface_service=MagicMock(),
+                window_tracker=service,
+                queue_redraw=MagicMock(),
+            ),
+            update_checker=MagicMock(),
         )
-        tracker._matcher.match_result = MagicMock(
-            side_effect=lambda window, identity_hints: (
-                _match("firefox.desktop") if window in {current, other} else None
+
+        service._update_running()
+        for enabled, expected in [(True, []), (False, [WindowId.x11(2)])]:
+            config.current_workspace_only = enabled
+            runtime.set_current_workspace_only(enabled)
+            assert [
+                row.id for row in service.list_preview_windows("firefox.desktop")
+            ] == expected
+            assert [
+                row.id for row in service.list_windows("firefox.desktop")
+            ] == expected
+            assert {
+                item.desktop_id for item in model.visible_items() if item.is_running
+            } == ({"code.desktop"} if enabled else {"code.desktop", "firefox.desktop"})
+            assert config.recent_apps == []
+
+    def test_skip_tasklist_updates_counts_without_recording_a_closure(
+        self, tracker_env
+    ):
+        config = Config(pinned=[], show_recent_apps=True)
+        config.save()
+        service, model = _service_with_model(config)
+        window = FakeWindow(1, class_group="Firefox")
+        skipped = FakeWindow(2, class_group="Firefox", skip_tasklist=True)
+        screen = FakeScreen([window, skipped], None)
+        service._screen = screen
+        service._update_running()
+
+        def running_count():
+            return sum(
+                item.instance_count for item in model.visible_items() if item.is_running
             )
-        )
 
-        tracker._update_running()
+        def set_skipped(window, skip):
+            window._skip_tasklist = skip
+            state = window_tracker_mod.Wnck.WindowState.SKIP_TASKLIST
+            window.emit_state_changed(state, state if skip else 0)
 
-        running = model.update_running.call_args.kwargs["running"]
-        assert running["firefox.desktop"].xids == (1,)
-        assert tracker._running_xids_by_desktop == {"firefox.desktop": [1]}
+        assert running_count() == 1
+        set_skipped(window, True)
+        assert running_count() == 0
+        assert config.recent_apps == Config.load(config._path).recent_apps == []
+        set_skipped(skipped, False)
+        assert running_count() == 1
+        set_skipped(window, False)
+        assert running_count() == 2
+
+        set_skipped(window, True)
+        set_skipped(skipped, True)
+        screen._windows = []
+        service._on_window_changed(screen)
+        assert [
+            entry["desktop_id"] for entry in Config.load(config._path).recent_apps
+        ] == ["firefox.desktop"]
 
     def test_internal_get_windows_for_uses_cached_xids_and_filters(self, tracker_env):
         # Given

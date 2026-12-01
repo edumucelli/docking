@@ -175,16 +175,17 @@ def migrate_loaded_theme_data(
                 change.new_path,
             )
 
-    if _is_user_theme_path(path=path, user_theme_dir=user_theme_dir):
-        try:
-            _persist_migrated_user_theme(path=path, data=migration.data)
-        except Exception as exc:
-            log.warning(
-                "Failed to rewrite migrated user theme %s; using in-memory "
-                "migration for this session: %s",
-                path,
-                exc,
-            )
+    try:
+        target = path.resolve(strict=True)
+        if target.parent == user_theme_dir.resolve():
+            _persist_migrated_user_theme(path=target, data=migration.data)
+    except Exception as exc:
+        log.warning(
+            "Failed to rewrite migrated user theme %s; using in-memory "
+            "migration for this session: %s",
+            path,
+            exc,
+        )
     return migration.data
 
 
@@ -241,13 +242,6 @@ def _theme_path_set(data: dict[str, Any], path: str, value: Any) -> tuple[str, .
         current = child
     current[parts[-1]] = value
     return tuple(warnings)
-
-
-def _is_user_theme_path(*, path: Path, user_theme_dir: Path) -> bool:
-    try:
-        return path.resolve().parent == user_theme_dir.resolve()
-    except OSError:
-        return path.parent == user_theme_dir
 
 
 def _persist_migrated_user_theme(*, path: Path, data: dict[str, Any]) -> None:

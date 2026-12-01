@@ -507,6 +507,80 @@ def test_niri_window_service_handles_focus_change():
     service.stop()
 
 
+def test_niri_most_recent_uses_timestamps_from_snapshots_and_events():
+    client = KeyedFakeIpcClient(
+        {
+            "Workspaces": [{"id": 1, "is_active": True}, {"id": 2, "is_active": False}],
+            "Windows": [
+                {
+                    "id": window_id,
+                    "app_id": "Alacritty",
+                    "workspace_id": workspace,
+                    "focus_timestamp": {"secs": 20, "nanos": nanos},
+                }
+                for window_id, workspace, nanos in [(1, 1, 3), (2, 1, 4), (3, 2, 5)]
+            ],
+        }
+    )
+    config = Config(current_workspace_only=True)
+    service = NiriWindowService(
+        model=_model(),
+        config=config,
+        client=client,
+        event_stream_factory=FakeEventStream,
+        **identity_services(),
+    )
+    service.start()
+    stream = service._event_stream
+    app = "Alacritty.desktop"
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.actions[-1] == {"FocusWindow": {"id": 2}}
+    stream.emit(
+        "WindowFocusTimestampChanged",
+        {"id": 1, "focus_timestamp": {"secs": 21, "nanos": 0}},
+    )
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.actions[-1] == {"FocusWindow": {"id": 1}}
+    stream.emit("WindowFocusChanged", {"id": 2})
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.actions[-1] == {"FocusWindow": {"id": 2}}
+    stream.emit("WindowClosed", {"id": 2})
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.actions[-1] == {"FocusWindow": {"id": 1}}
+
+
+def test_niri_most_recent_falls_back_to_observed_focus_for_live_windows():
+    windows = [
+        {"id": 1, "app_id": "Alacritty"},
+        {"id": 2, "app_id": "Alacritty", "is_focused": True},
+        {"id": 3, "app_id": "firefox"},
+    ]
+    client = FakeIpcClient([windows])
+    service = NiriWindowService(
+        model=_model(),
+        client=client,
+        event_stream_factory=FakeEventStream,
+        **identity_services(),
+    )
+    service.start()
+    stream = service._event_stream
+    app = "Alacritty.desktop"
+
+    stream.emit("WindowFocusChanged", {"id": 3})
+    stream.emit(
+        "WindowOpenedOrChanged",
+        {"window": {**windows[1], "is_focused": False, "title": "Changed"}},
+    )
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.actions[-1] == {"FocusWindow": {"id": 2}}
+
+    stream.emit("WindowClosed", {"id": 2})
+    stream.emit("WindowOpenedOrChanged", {"window": {"id": 2, "app_id": "Alacritty"}})
+    stream.emit("WindowFocusChanged", {"id": None})
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.actions[-1] == {"FocusWindow": {"id": 1}}
+
+
 def test_niri_window_service_close_all():
     client = FakeIpcClient(
         [

@@ -26,6 +26,7 @@ import os
 import socket
 import tempfile
 import threading
+import time
 from collections import deque
 from collections.abc import Callable, Mapping, Sequence
 from contextlib import suppress
@@ -75,6 +76,7 @@ _NIRI_WINDOW_EVENTS = {
     "WindowOpenedOrChanged",
     "WindowClosed",
     "WindowFocusChanged",
+    "WindowFocusTimestampChanged",
     "WindowUrgencyChanged",
     "WorkspacesChanged",
     "WorkspaceActivated",
@@ -117,6 +119,8 @@ class NiriWindowRecord:
     workspace_id: int | None
     pid: int | None
     layout: JsonObject | None = None
+    focus_timestamp: tuple[int, int] | None = None
+    last_observed_focus_ns: int = 0
 
     @property
     def window_id(self) -> WindowId:
@@ -429,8 +433,16 @@ class NiriWindowService(WindowService):
         return self._client.action({"FocusWindow": {"id": niri_id}})
 
     def activate_most_recent(self, desktop_id: str) -> ActionResult:
-        """Activate the active or first known window for an app."""
-        record = self._first_record_for_desktop(desktop_id)
+        """Activate the focused or most recently focused window in scope."""
+        record = max(
+            self._records_for_desktop(desktop_id),
+            key=lambda row: (
+                row.active,
+                row.focus_timestamp or (-1, -1),
+                row.last_observed_focus_ns,
+            ),
+            default=None,
+        )
         if record is None:
             return ActionResult.NOT_FOUND
         return self.activate(record.window_id)
@@ -561,6 +573,15 @@ class NiriWindowService(WindowService):
                     self._records.pop(window_id, None)
             elif event.name == "WindowFocusChanged":
                 self._apply_focus_change(event.data.get("id"))
+            elif event.name == "WindowFocusTimestampChanged":
+                window_id = event.data.get("id")
+                if isinstance(window_id, int) and (
+                    record := self._records.get(window_id)
+                ):
+                    self._records[window_id] = replace(
+                        record, focus_timestamp=_focus_timestamp(event.data)
+                    )
+                return
             elif event.name == "WindowUrgencyChanged":
                 self._apply_urgency_change(event.data)
             elif event.name == "WorkspaceActivated":
@@ -620,22 +641,38 @@ class NiriWindowService(WindowService):
                 continue
             record = _record_from_window(item_object, matcher=self._matcher)
             if record is not None:
-                records[record.id] = record
+                records[record.id] = self._with_observed_focus(record)
         self._records = records
 
     def _upsert_window(self, item: Mapping[str, JsonValue]) -> None:
         record = _record_from_window(item, matcher=self._matcher)
         if record is not None:
-            self._records[record.id] = record
+            self._records[record.id] = self._with_observed_focus(record)
+            if record.active:
+                self._apply_focus_change(record.id)
+
+    def _with_observed_focus(self, record: NiriWindowRecord) -> NiriWindowRecord:
+        if record.active:
+            return replace(record, last_observed_focus_ns=time.monotonic_ns())
+        previous = self._records.get(record.id)
+        if previous is not None and (previous.pid, previous.app_id) == (
+            record.pid,
+            record.app_id,
+        ):
+            return replace(
+                record, last_observed_focus_ns=previous.last_observed_focus_ns
+            )
+        return record
 
     def _apply_focus_change(self, focused_id: object) -> None:
         if not isinstance(focused_id, int | type(None)):
             return
         for record in self._records.values():
-            record = self._records[record.id]
             active = record.id == focused_id
             if record.active != active:
-                self._records[record.id] = replace(record, active=active)
+                self._records[record.id] = self._with_observed_focus(
+                    replace(record, active=active)
+                )
 
     def _apply_urgency_change(self, data: Mapping[str, JsonValue]) -> None:
         window_id = data.get("id")
@@ -1222,6 +1259,23 @@ def _parse_event_line(line: str) -> NiriEvent | None:
     return NiriEvent(name=name, data=data)
 
 
+def _focus_timestamp(item: Mapping[str, JsonValue]) -> tuple[int, int] | None:
+    value = as_json_object(item.get("focus_timestamp"))
+    if value is None:
+        return None
+    secs, nanos = value.get("secs"), value.get("nanos")
+    if (
+        isinstance(secs, int)
+        and not isinstance(secs, bool)
+        and secs >= 0
+        and isinstance(nanos, int)
+        and not isinstance(nanos, bool)
+        and 0 <= nanos < 1_000_000_000
+    ):
+        return secs, nanos
+    return None
+
+
 def _record_from_window(
     item: Mapping[str, JsonValue],
     *,
@@ -1253,6 +1307,7 @@ def _record_from_window(
         workspace_id=workspace_id,
         pid=pid,
         layout=as_json_object(item.get("layout")),
+        focus_timestamp=_focus_timestamp(item),
     )
 
 

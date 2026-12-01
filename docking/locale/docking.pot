@@ -6459,6 +6459,10 @@ msgstr ""
 msgid "Shortcut Status: {status}"
 msgstr ""
 
+#: docking/ui/settings.py:2101
+msgid "Update check failed"
+msgstr ""
+
 #: docking/ui/settings.py:2049
 #, python-brace-format
 msgid "Last seen version: {version}"

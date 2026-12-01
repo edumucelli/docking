@@ -217,6 +217,7 @@ class _ReorderDock:
         self.surface_service = SimpleNamespace(compositor_sizes_main_axis=False)
         self.geometry = DockGeometryBuilder(cast(Any, self))
         self.drawing_area = MagicMock()
+        self.invalidate_current_geometry_frame = MagicMock()
         self.dnd = DnDHandler(
             drawing_area=self.drawing_area,
             window=cast(Any, self),
@@ -238,6 +239,7 @@ class _ReorderDock:
 
     def reset(self) -> None:
         """Restore the initial pinned order, as a fresh drag would find it."""
+        self.model.finish_drag_reorder(commit=False)
         self.model.pinned_items = [
             DockItem(desktop_id=did, name=did, kind=APP_KIND, is_pinned=True)
             for did in _DRAG_IDS
@@ -285,7 +287,7 @@ class TestInternalReorderDragMotion:
     def test_refused_reorder_keeps_the_actual_drag_index(self):
         dock = _ReorderDock()
         dock.start_drag(0)
-        dock.model.reorder_visible = MagicMock()
+        dock.model.preview_drag_reorder = MagicMock(return_value=False)
 
         dock.drag_to(dock.slot_centres()[-1] + 100)
 

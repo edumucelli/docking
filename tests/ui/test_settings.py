@@ -2141,7 +2141,9 @@ class TestSettingsWindowController:
         monkeypatch.setattr(
             settings_mod,
             "load_state",
-            lambda: SimpleNamespace(last_seen_version="", last_checked_at=""),
+            lambda: SimpleNamespace(
+                last_seen_version="", last_checked_at="", last_result=""
+            ),
         )
         runtime = MagicMock()
         config = _config()
@@ -2726,7 +2728,7 @@ class TestSettingsRuntimeCallbacks:
         # Should not raise
         controller._update_hide_mode_description()
 
-    def test_update_updates_status_without_label(self, monkeypatch):
+    def test_refresh_update_status_without_label(self, monkeypatch):
         monkeypatch.setattr(settings_mod, "Gtk", FakeGtk)
         monkeypatch.setattr(settings_mod, "Gdk", FakeGdk)
         monkeypatch.setattr(
@@ -2741,7 +2743,97 @@ class TestSettingsRuntimeCallbacks:
         )
         controller._update_status_label = None
         # Should not raise
-        controller._update_updates_status()
+        controller.refresh_update_status()
+
+
+@pytest.mark.skipif(not settings_mod.Gtk.init_check()[0], reason="GTK display required")
+def test_check_now_updates_the_open_preferences_and_persisted_error(
+    tmp_path, monkeypatch, _fake_info_icon, _fake_shortcut_capture
+):
+    from queue import Queue
+
+    from docking import __version__
+    from docking.core import updates
+    from docking.ui import update_popup
+    from docking.ui.runtime import DockRuntime
+
+    completions = Queue()
+    monkeypatch.setattr(
+        update_popup,
+        "GLib",
+        SimpleNamespace(
+            idle_add=lambda callback, *args: completions.put((callback, args))
+        ),
+    )
+    monkeypatch.setattr(updates, "DEFAULT_STATE_FILE", tmp_path / "updates.json")
+    monkeypatch.setattr(settings_mod, "_InfoIcon", _fake_info_icon)
+    monkeypatch.setattr(settings_mod, "ShortcutCaptureButton", _fake_shortcut_capture)
+    monkeypatch.setattr(settings_mod, "get_applet_catalog", dict)
+    gtk = settings_mod.Gtk
+    parent = gtk.Window()
+    config = _config()
+    checker = update_popup.UpdateCheckController(window=parent, config=config)
+    current = updates.ReleaseInfo(
+        version=__version__,
+        name="Installed release",
+        url="https://example.test/installed",
+    )
+    newer = updates.ReleaseInfo(
+        version="999.0.0", name="New release", url="https://example.test/new"
+    )
+    monkeypatch.setattr(
+        update_popup,
+        "fetch_latest_release",
+        MagicMock(side_effect=[current, RuntimeError("offline"), newer]),
+    )
+    show_popup = MagicMock()
+    monkeypatch.setattr(checker, "_show_popup", show_popup)
+    runtime = DockRuntime(parent, update_checker=checker)
+    actions = MagicMock()
+    actions.search_shortcut_status.return_value = ""
+    actions.check_for_updates_now.side_effect = runtime.check_for_updates_now
+    controller = _settings_controller(
+        parent=parent,
+        actions=actions,
+        model=SimpleNamespace(pinned_items=[], get_applet=lambda _id: None),
+        config=config,
+    )
+    checker.on_state_changed = controller.refresh_update_status
+
+    def find_check_now(widget):
+        if isinstance(widget, gtk.Button) and widget.get_label() == "Check Now":
+            return widget
+        if isinstance(widget, gtk.Container):
+            for child in widget.get_children():
+                if button := find_check_now(child):
+                    return button
+        return None
+
+    try:
+        controller.show()
+        assert controller._update_status_label.get_label() == "Not checked yet"
+        for expected in (
+            f"Last seen version: {__version__}",
+            "Update check failed",
+            "Last seen version: 999.0.0",
+        ):
+            button = find_check_now(controller._window)
+            assert button is not None
+            button.clicked()
+            complete, args = completions.get(timeout=2)
+            complete(*args)
+            assert controller._update_status_label.get_label() == expected
+            if expected == "Update check failed":
+                state = updates.load_state()
+                assert state.last_result == "error"
+                assert state.last_seen_version == __version__
+                controller._window.destroy()
+                controller.show()
+                assert controller._update_status_label.get_label() == expected
+        show_popup.assert_called_once_with(release=newer)
+    finally:
+        controller.close()
+        parent.destroy()
 
 
 @pytest.mark.skipif(not settings_mod.Gtk.init_check()[0], reason="GTK display required")

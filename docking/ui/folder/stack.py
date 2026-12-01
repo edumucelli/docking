@@ -162,6 +162,7 @@ class FolderStackController(StackPopupController):
         icon_w: int,
         position: Any,
         toggle_if_same_item: bool = True,
+        opened_by_hover: bool = False,
     ) -> None:
         """Show the selected folder through the reusable stack controller."""
         was_open_for_item = self.open_owner_id() == item.desktop_id
@@ -190,6 +191,7 @@ class FolderStackController(StackPopupController):
             ),
             anchor=centered_anchor,
             toggle_if_same_owner=toggle_if_same_item,
+            opened_by_hover=opened_by_hover,
             on_closed=self._cleanup_folder_state,
         )
         if shown and self.open_owner_id() == item.desktop_id:
@@ -208,6 +210,7 @@ class FolderStackController(StackPopupController):
         position: Position,
         parent: Gtk.Window | None,
         toggle_if_same_owner: bool = True,
+        opened_by_hover: bool = False,
     ) -> bool:
         """Expose the generic stack surface to declarative applets."""
         pos = Position(position)
@@ -230,6 +233,7 @@ class FolderStackController(StackPopupController):
             provider=provider,
             anchor=centered_anchor,
             toggle_if_same_owner=toggle_if_same_owner,
+            opened_by_hover=opened_by_hover,
         )
 
     def open_item_id(self) -> str | None:

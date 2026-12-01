@@ -218,14 +218,17 @@ def ensure_user_theme_template() -> None:
     """Create the user theme directory and editable template if missing."""
     directory = user_themes_dir()
     template = directory / f"{_USER_THEME_TEMPLATE_NAME}.json"
-    if template.exists():
-        _migrate_existing_user_theme_template(path=template, directory=directory)
-        return
-    ensure_dir(directory)
-    template.write_text(
-        json.dumps(_USER_THEME_TEMPLATE, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    try:
+        if template.exists():
+            _migrate_existing_user_theme_template(path=template, directory=directory)
+            return
+        ensure_dir(directory)
+        template.write_text(
+            json.dumps(_USER_THEME_TEMPLATE, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    except OSError as exc:
+        log.warning("Could not prepare user theme template %s: %s", template, exc)
 
 
 def _migrate_existing_user_theme_template(*, path: Path, directory: Path) -> None:

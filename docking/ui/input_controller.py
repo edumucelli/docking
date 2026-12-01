@@ -304,6 +304,7 @@ class DockInputController:
         fallback_x: float,
         fallback_y: float,
         toggle_if_same_item: bool,
+        opened_by_hover: bool = False,
     ) -> None:
         anchor = self._stack_anchor_for_item(
             item=item,
@@ -315,6 +316,7 @@ class DockInputController:
             item=item,
             anchor=anchor,
             toggle_if_same_item=toggle_if_same_item,
+            opened_by_hover=opened_by_hover,
         )
 
     def _show_hover_stack_for_item(
@@ -333,6 +335,7 @@ class DockInputController:
                 fallback_x=fallback_x,
                 fallback_y=fallback_y,
                 toggle_if_same_item=False,
+                opened_by_hover=True,
             )
             return True
         if not is_applet(desktop_id=item.desktop_id):
@@ -355,6 +358,7 @@ class DockInputController:
             anchor=stack_anchor,
             parent=(popup_anchor.parent if popup_anchor is not None else window),
             toggle_if_same_owner=False,
+            opened_by_hover=True,
         )
 
     def _stack_anchor_for_item(
@@ -499,7 +503,9 @@ class DockInputController:
                 if play_effect:
                     item.last_launched = now
                 if action == MiddleClickAction.NEW_WINDOW.value:
-                    self._application_launcher.launch_new_window(item.desktop_id)
+                    self._application_launcher.launch_new_window(
+                        item.desktop_id, runtime_app=item.application_info
+                    )
                 else:
                     self._application_launcher.launch(item.desktop_id)
                 window.hover.start_anim_pump(

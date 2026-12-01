@@ -625,6 +625,43 @@ class TestConfigLoad:
 
         assert config.hide_mode == "none"
 
+    def test_offline_legacy_folder_keeps_its_type_across_preference_saves(
+        self, tmp_path
+    ):
+        path = tmp_path / "dock.json"
+        folder = tmp_path / "offline"
+        explicit_file = {"kind": "file", "target": (tmp_path / "explicit").as_uri()}
+        file = tmp_path / "notes.txt"
+        file.touch()
+        path.write_text(
+            json.dumps({"pinned": [folder.as_uri(), explicit_file, file.as_uri()]})
+        )
+
+        config = Config.load(path)
+        assert config.pinned[0].kind == FILE_KIND
+        config.tooltips_enabled = False
+        config.save()
+        config.save()
+
+        assert json.loads(path.read_text())["pinned"] == [
+            folder.as_uri(),
+            explicit_file,
+            {"kind": "file", "target": file.as_uri()},
+        ]
+        folder.mkdir()
+        (tmp_path / "explicit").mkdir()
+        restored = Config.load(path)
+        assert [entry.kind for entry in restored.pinned] == [
+            FOLDER_KIND,
+            FILE_KIND,
+            FILE_KIND,
+        ]
+        restored.save()
+        assert json.loads(path.read_text())["pinned"][0] == {
+            "kind": "folder",
+            "target": folder.as_uri(),
+        }
+
     def test_load_migrates_legacy_string_pins_to_typed_entries(self, tmp_path):
         path = tmp_path / "dock.json"
         file_uri = (tmp_path / "notes.txt").as_uri()
@@ -939,6 +976,44 @@ class TestConfigSave:
         assert link.is_symlink()
         assert json.loads(target.read_text())["icon_size"] == 32
 
+    @pytest.mark.parametrize("downstream", [False, True])
+    @pytest.mark.parametrize("has_backup", [False, True])
+    def test_cyclic_config_link_uses_recovery_without_replacing_links(
+        self, tmp_path, downstream, has_backup
+    ):
+        link = tmp_path / "dock.json"
+        target = tmp_path / "target"
+        if downstream:
+            create_symlink(link, target)
+            create_symlink(target, tmp_path / "other")
+            create_symlink(tmp_path / "other", target)
+        else:
+            create_symlink(link, link)
+        if has_backup:
+            (tmp_path / "dock.json.bak").write_text(json.dumps({"icon_size": 96}))
+
+        config = Config.load(link)
+
+        assert config.icon_size == (96 if has_backup else Config().icon_size)
+        assert config._path == link
+        with pytest.raises(OSError):
+            config.save()
+        assert link.is_symlink()
+        if downstream:
+            assert target.is_symlink()
+            assert (tmp_path / "other").is_symlink()
+
+    def test_dangling_config_link_creates_its_missing_target(self, tmp_path):
+        link = tmp_path / "dock.json"
+        target = tmp_path / "dotfiles" / "tracked.json"
+        create_symlink(link, target)
+
+        config = Config.load(link)
+
+        assert link.is_symlink()
+        assert target.is_file()
+        assert config._path == target
+
     def test_backup_of_a_symlinked_config_is_found_again_through_the_link(
         self, tmp_path
     ):
@@ -1220,13 +1295,13 @@ class TestNormalizeHideMode:
         assert Config(hide_mode=["autohide"]).hide_mode == "none"
 
 
-class TestUriIsDir:
-    def test_non_file_uri_returns_false(self):
-        assert config_mod._uri_is_dir("http://example.com") is False
-        assert config_mod._uri_is_dir("") is False
-        assert config_mod._uri_is_dir("not-a-uri") is False
+class TestLegacyFileKind:
+    def test_non_file_uri_returns_none(self):
+        assert config_mod._legacy_file_kind("http://example.com") is None
+        assert config_mod._legacy_file_kind("") is None
+        assert config_mod._legacy_file_kind("not-a-uri") is None
 
-    def test_invalid_uri_returns_false_logs_warning(self, monkeypatch, tmp_path):
+    def test_invalid_uri_returns_none_logs_warning(self, monkeypatch, tmp_path):
         import docking.core.config as config_mod
 
         warnings: list[str] = []
@@ -1240,18 +1315,18 @@ class TestUriIsDir:
         def _raise_valueerror(_path):
             raise ValueError("unsupported path encoding")
 
-        monkeypatch.setattr(config_mod.Path, "is_dir", _raise_valueerror)
-        result = config_mod._uri_is_dir((tmp_path / "bad-path").as_uri())
-        assert result is False
+        monkeypatch.setattr(config_mod.Path, "stat", _raise_valueerror)
+        result = config_mod._legacy_file_kind((tmp_path / "bad-path").as_uri())
+        assert result is None
         assert any("file URI in persisted config" in w for w in warnings)
 
     def test_unreadable_path_is_not_fatal_to_the_whole_config(
         self, monkeypatch, tmp_path
     ):
-        """A parent directory that cannot be traversed makes is_dir() raise.
+        """A parent directory that cannot be traversed makes stat() raise.
 
         That is an OSError, not a ValueError, so it escaped and aborted the
-        whole load; is_dir() is patched because the suite also runs as root.
+        whole load; stat() is patched because the suite also runs as root.
         """
         warnings: list[str] = []
 
@@ -1264,10 +1339,10 @@ class TestUriIsDir:
         def _raise_permissionerror(_path):
             raise PermissionError(13, "Permission denied")
 
-        monkeypatch.setattr(config_mod.Path, "is_dir", _raise_permissionerror)
-        result = config_mod._uri_is_dir((tmp_path / "locked" / "secret").as_uri())
+        monkeypatch.setattr(config_mod.Path, "stat", _raise_permissionerror)
+        result = config_mod._legacy_file_kind((tmp_path / "locked" / "secret").as_uri())
 
-        assert result is False
+        assert result is None
         assert any("file URI in persisted config" in w for w in warnings)
 
 

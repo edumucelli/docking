@@ -106,6 +106,7 @@ def test_application_id_drop_pins_registry_identity_and_never_opens_or_generates
     handler._try_drop_on_applet = MagicMock()
     handler._try_open_with_launcher = MagicMock()
     handler.drop_insert_index = 2
+    handler._model.pinned_index_before.return_value = 2
     selection = MagicMock()
     selection.get_data.return_value = identifier.encode("utf-8")
     info = APPLICATION_DRAG_INFO
@@ -191,6 +192,8 @@ def _make_handler(
 
     model = MagicMock()
     model.find_by_desktop_id.return_value = None
+    model.pinned_index_before.return_value = 0
+    model.finish_drag_reorder.return_value = True
     config = SimpleNamespace(
         lock_icons=lock_icons,
         pos=Position.BOTTOM,
@@ -255,6 +258,7 @@ def _make_handler(
     window = SimpleNamespace(
         cursor_x=20.0,
         cursor_y=8.0,
+        invalidate_current_geometry_frame=MagicMock(),
         autohide=autohide,
         is_pointer_inside_dock=MagicMock(return_value=False),
         get_display=MagicMock(return_value=display),
@@ -380,6 +384,238 @@ def test_host_uri_drop_flows_through_real_launcher_without_pinning(
     handler._model.insert_pinned_application.assert_not_called()
     handler._target_service.resolve_file.assert_not_called()
     finish.assert_called_once_with(ANY, not launch_fails, False, 77)
+
+
+def _handler_with_live_layout(monkeypatch, path, config, applications):
+    from docking.applets.services import AppletServices
+    from docking.platform.applications.recents import (
+        RecentApplications,
+        RecentApplicationsPersistence,
+    )
+    from tests.platform_factories import make_dock_model
+
+    config.save(path)
+    config = Config.load(path)
+    handler = _make_handler(monkeypatch)
+    registry = handler._application_registry
+    registry.initial_discovery_pending = False
+    registry.get.side_effect = applications.get
+    handler._icon_loader.load_icon.return_value = None
+    handler._icon_loader.load_desktop_icon.return_value = None
+    handler._target_service.resolve_file.side_effect = lambda *, target, size: (
+        SimpleNamespace(
+            target=target,
+            name=target,
+            icon_name="text-x-generic",
+            icon=None,
+            is_dir=False,
+        )
+    )
+    model = make_dock_model(
+        config=config,
+        applet_services=AppletServices(),
+        recent_applications=RecentApplications(
+            registry, RecentApplicationsPersistence(config)
+        ),
+        application_registry=registry,
+        application_launcher=handler._application_launcher,
+        icon_loader=handler._icon_loader,
+        target_service=handler._target_service,
+    )
+    handler._model = model
+    handler._config = config
+    handler._theme = Theme()
+    handler._geometry_builder = SimpleNamespace(
+        build_frame=lambda **kwargs: build_geometry_frame(
+            items=model.visible_items(),
+            config=config,
+            theme=handler._theme,
+            window_w=480,
+            window_h=80,
+            cursor_main=kwargs.get("main_cursor", -1.0),
+            autohide_state=None,
+            drop_insert_index=kwargs.get("drop_insert_index", -1),
+        )
+    )
+    monkeypatch.setattr(dnd_mod.Gdk, "drag_status", MagicMock())
+    monkeypatch.setattr(dnd_mod.Gtk, "drag_finish", MagicMock())
+    return handler
+
+
+@pytest.mark.parametrize(
+    "outcome", ["escape", "inside-drop", "drag-off", "layout-changed"]
+)
+def test_drag_reorder_stages_runtime_promotion_until_drop(
+    monkeypatch, tmp_path, outcome
+):
+    from dataclasses import replace
+
+    from docking.platform.applications.running import RunningAppInfo
+
+    path = tmp_path / "dock.json"
+    app = "a.desktop"
+    portable = "runtime.desktop"
+    other = "other.desktop"
+    installed = _application(portable)
+    runtime = replace(
+        installed,
+        origin=ApplicationOrigin.RUNTIME,
+        executable_path=tmp_path / "portable",
+        has_gio_source=False,
+    )
+    handler = _handler_with_live_layout(
+        monkeypatch,
+        path,
+        Config(pinned=[PinnedEntry(APP_KIND, app)]),
+        {app: _application(app), other: _application(other)},
+    )
+    model = handler._model
+    registry = handler._application_registry
+
+    def register_executable(*_args, **_kwargs):
+        registry.get.side_effect = {
+            app: _application(app),
+            portable: installed,
+            other: _application(other),
+        }.get
+        return installed
+
+    registry.register_executable.side_effect = register_executable
+    model.update_running({portable: RunningAppInfo(count=1, runtime_app=runtime)})
+    shown = model.visible_items()
+    temporary = shown[1]
+    frame = handler._geometry_builder.build_frame()
+    source, destination = [entry.draw_rect for entry in frame.item_geometries]
+    handler._window.cursor_x = source.x + source.w / 2
+    handler._window.cursor_y = source.y + source.h / 2
+    widget, context = handler._drawing_area, MagicMock()
+    handler._on_drag_begin(widget, context)
+    handler._on_drag_motion(
+        widget,
+        context,
+        int(destination.x + destination.w - 1),
+        int(destination.y + 3),
+        1,
+    )
+
+    assert [item.desktop_id for item in model.visible_items()] == [portable, app]
+    assert model.pinned_items == [shown[0]]
+    assert not temporary.is_pinned and temporary.application_info is runtime
+    registry.register_executable.assert_not_called()
+    assert Config.load(path).pinned == [app]
+
+    if outcome == "layout-changed":
+        assert model.pin_application(other)
+    if outcome in {"inside-drop", "layout-changed"}:
+        handler._on_drag_drop(widget, context, 0, 0, 2)
+        handler._on_drag_data_received(widget, context, 0, 0, MagicMock(), 0, 2)
+        assert dnd_mod.Gtk.drag_finish.call_args.args[1] is (outcome == "inside-drop")
+    else:
+        handler._on_drag_leave(widget, context, 2)
+        monkeypatch.setattr(
+            dnd_mod,
+            "get_pointer_position",
+            lambda _display: SimpleNamespace(x=200, y=0),
+        )
+        monkeypatch.setattr(
+            dnd_mod,
+            "window_screen_position",
+            lambda _window: SimpleNamespace(x=0, y=200),
+        )
+        handler._on_drag_failed(
+            widget,
+            context,
+            dnd_mod.Gtk.DragResult.NO_TARGET
+            if outcome == "drag-off"
+            else dnd_mod.Gtk.DragResult.USER_CANCELLED,
+        )
+    handler._on_drag_end(widget, context)
+
+    expected = {
+        "escape": [app],
+        "inside-drop": [portable, app],
+        "drag-off": [],
+        "layout-changed": [app, other],
+    }[outcome]
+    assert Config.load(path).pinned == expected
+    assert [item.desktop_id for item in model.pinned_items] == expected
+    if outcome == "inside-drop":
+        assert model.pinned_items[0] is temporary and temporary.is_pinned
+        registry.register_executable.assert_called_once()
+    else:
+        assert not temporary.is_pinned and temporary.application_info is runtime
+        registry.register_executable.assert_not_called()
+
+
+@pytest.mark.parametrize("drop", ["running-app", "between-files", "after-files"])
+def test_anchored_external_gap_translates_to_saved_order(monkeypatch, tmp_path, drop):
+    from docking.platform.applications.running import RunningAppInfo
+
+    path = tmp_path / "dock.json"
+    a, b, app = "a.desktop", "b.desktop", "new.desktop"
+    f1, f2, f3, f4 = [(tmp_path / f"note{n}.txt").as_uri() for n in range(1, 5)]
+    handler = _handler_with_live_layout(
+        monkeypatch,
+        path,
+        Config(
+            anchor_files=True,
+            pinned=[
+                PinnedEntry(FILE_KIND, f1),
+                PinnedEntry(APP_KIND, a),
+                PinnedEntry(FILE_KIND, f2),
+                PinnedEntry(APP_KIND, b),
+            ],
+        ),
+        {desktop_id: _application(desktop_id) for desktop_id in (a, b, app)},
+    )
+    model = handler._model
+    widget, context, selection = handler._drawing_area, MagicMock(), MagicMock()
+    info = 1
+    if drop == "running-app":
+        model.update_running({app: RunningAppInfo(count=1)})
+        temporary = model.find_by_desktop_id(app)
+        context.list_targets.return_value = [
+            SimpleNamespace(name=lambda: APPLICATION_DRAG_MIME)
+        ]
+        selection.get_data.return_value = app.encode()
+        info = APPLICATION_DRAG_INFO
+    else:
+        selection.get_uris.return_value = [f3, f4]
+    geometries = handler._geometry_builder.build_frame().item_geometries
+    index = (
+        0
+        if drop == "running-app"
+        else len(geometries) - (2 if drop == "between-files" else 1)
+    )
+    left = geometries[index].draw_rect
+    x = (
+        int((left.x + left.w + geometries[index + 1].draw_rect.x) / 2)
+        if index + 1 < len(geometries)
+        else int(left.x + left.w)
+    )
+    y = int(left.y + left.h / 2)
+    handler._on_drag_motion(widget, context, x, y, 1)
+    handler._on_drag_data_received(widget, context, x, y, selection, info, 2)
+
+    assert dnd_mod.Gtk.drag_finish.call_args.args[1] is True
+    if drop == "running-app":
+        assert model.find_by_desktop_id(app) is temporary and temporary.is_pinned
+        assert [item.desktop_id for item in model.visible_items()] == [
+            a,
+            app,
+            b,
+            f1,
+            f2,
+        ]
+        assert Config.load(path).pinned == [f1, a, f2, app, b]
+    else:
+        files = [f1, f3, f4, f2] if drop == "between-files" else [f1, f2, f3, f4]
+        assert [item.desktop_id for item in model.visible_items()] == [a, b, *files]
+        assert Config.load(path).pinned == (
+            [f1, a, f3, f4, f2, b]
+            if drop == "between-files"
+            else [f1, a, f2, f3, f4, b]
+        )
 
 
 class _FakeResponseDialog:
@@ -666,7 +902,7 @@ class TestDragBeginMotion:
         handled = handler._on_drag_motion(handler._drawing_area, MagicMock(), 200, 5, 1)
         # Then
         assert handled is True
-        handler._model.reorder_visible.assert_called_once_with(0, 1)
+        handler._model.preview_drag_reorder.assert_called_once_with(0, 1)
         assert handler.drag_index == 0
 
 
@@ -680,7 +916,7 @@ class TestDropAndReceive:
         )
 
         assert not handler._insert_pinned_uri(
-            uri=(tmp_path / "app.exe").as_uri(), index=0
+            uri=(tmp_path / "app.exe").as_uri(), following=()
         )
 
         handler._target_service.resolve_file.assert_not_called()
@@ -717,6 +953,7 @@ class TestDropAndReceive:
         # Given
         handler = _make_handler(monkeypatch)
         handler._drag_from = 0
+        handler._drop_committed = True
         finish = MagicMock()
         monkeypatch.setattr(dnd_mod.Gtk, "drag_finish", finish)
 
@@ -966,7 +1203,7 @@ class TestDropAndReceive:
             is_dir=True,
         )
 
-        inserted = handler._insert_pinned_uri(uri=folder_uri, index=0)
+        inserted = handler._insert_pinned_uri(uri=folder_uri, following=())
 
         assert inserted is True
         item = handler._model.insert_pinned_item.call_args.kwargs["item"]
@@ -994,12 +1231,12 @@ class TestDropAndReceive:
             icon_loader=icon_loader,
         )
 
-        inserted = handler._insert_pinned_uri(uri=nested_path.as_uri(), index=3)
+        inserted = handler._insert_pinned_uri(uri=nested_path.as_uri(), following=())
 
         assert inserted is True
         handler._model.insert_pinned_application.assert_called_once_with(
             desktop_id="kde-org.kde.kwrite.desktop",
-            index=3,
+            index=0,
         )
         registry.resolve_by_desktop_file.assert_called_once_with(nested_path)
         icon_loader.load_desktop_icon.assert_not_called()
@@ -1016,7 +1253,7 @@ class TestDropAndReceive:
             is_dir=False,
         )
 
-        inserted = handler._insert_pinned_uri(uri=file_uri, index=0)
+        inserted = handler._insert_pinned_uri(uri=file_uri, following=())
 
         assert inserted is True
         item = handler._model.insert_pinned_item.call_args.kwargs["item"]
@@ -1044,12 +1281,12 @@ class TestDropAndReceive:
         handler._application_registry.get.side_effect = lambda target: (
             resolved if target == generated.desktop_id else None
         )
-        inserted = handler._insert_pinned_uri(uri=binary.as_uri(), index=2)
+        inserted = handler._insert_pinned_uri(uri=binary.as_uri(), following=())
 
         assert inserted is True
         handler._model.insert_pinned_application.assert_called_once_with(
             desktop_id=generated.desktop_id,
-            index=2,
+            index=0,
         )
         handler._application_registry.register_executable.assert_called_once_with(
             binary.as_uri()
@@ -1083,7 +1320,7 @@ class TestDropAndReceive:
         )
         handler = _make_handler(monkeypatch, application_registry=registry)
 
-        inserted = handler._insert_pinned_uri(uri=appimage.as_uri(), index=0)
+        inserted = handler._insert_pinned_uri(uri=appimage.as_uri(), following=())
 
         assert inserted is True
         desktop_id = handler._model.insert_pinned_application.call_args.kwargs[
@@ -1111,7 +1348,7 @@ class TestDropAndReceive:
             lambda **_kwargs: dialog,
         )
 
-        inserted = handler._insert_pinned_uri(uri=appimage.as_uri(), index=0)
+        inserted = handler._insert_pinned_uri(uri=appimage.as_uri(), following=())
 
         assert inserted is False
         assert not (appimage.stat().st_mode & stat.S_IXUSR)
@@ -1340,7 +1577,7 @@ class TestDragLeaveEnd:
             dnd_mod.show_poof.assert_not_called()
         assert handler._renderer.slide_offsets == {}
         assert handler._renderer.prev_positions == {}
-        handler._config.save.assert_called()
+        handler._config.save.assert_not_called()
         handler._window.autohide.set_hovered.assert_called_once_with(False)
         handler._window.autohide.set_disabled.assert_called_once_with(
             False, reason="drag-end-outside"
@@ -1492,5 +1729,5 @@ class TestDragLeaveEnd:
             widget, context, 180, 8, selection, APPLICATION_DRAG_INFO, 6
         )
         handler._model.insert_pinned_application.assert_called_once_with(
-            desktop_id="tool.desktop", index=2
+            desktop_id="tool.desktop", index=0
         )

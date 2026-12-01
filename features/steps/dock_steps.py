@@ -207,6 +207,11 @@ def step_drag_to_insertion_index(context, index: int) -> None:
     context.harness.drag_to_index(index)
 
 
+@when("I drop the dock item")
+def step_drop_dock_item(context) -> None:
+    context.harness.drop_dock_item()
+
+
 @when('I drag the "{desktop_id}" dock item outside the dock and release it')
 def step_drag_item_outside_and_release(context, desktop_id: str) -> None:
     context.harness.drag_outside_and_release(desktop_id)
