@@ -24,7 +24,7 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import Gdk, GdkPixbuf
 
-from docking.applets.draw import rounded_rect
+from docking.applets.draw import ROUNDED_TILE_RADIUS_RATIO, rounded_rect
 from docking.ui.overlays import draw_circle_badge
 
 _NO_PLAYER_ICON_CACHE: dict[int, GdkPixbuf.Pixbuf] = {}
@@ -59,7 +59,7 @@ def _draw_album_art(cr: cairo.Context, size: int, art: GdkPixbuf.Pixbuf) -> None
         return
     x = margin
     y = margin
-    radius = tile_size * 0.14
+    radius = tile_size * ROUNDED_TILE_RADIUS_RATIO
 
     rounded_rect(cr=cr, x=x, y=y, width=tile_size, height=tile_size, radius=radius)
     cr.clip()

@@ -434,6 +434,11 @@ folders and per-entry context menus.
 
 The hover-or-click preference for opening folder and device stacks.
 
+**Music playback controls**
+
+The row of Previous, Play/Pause, and Next buttons shown when hovering over the
+Music applet while a media session is active.
+
 ### Applets and tray
 
 **Applet**
