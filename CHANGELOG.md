@@ -24,6 +24,7 @@ Docking versions are listed in descending version order. Dates are in UTC.
   and handled executable drops with filenames that cannot be written to a
   desktop entry.
 - Removed the extra sentence below the website homepage heading.
+- Added a Simplified Chinese version of the website.
 - Simplified website copy in all four languages, the README, and the user and
   developer guides.
 - Added an opt-in **Start at Login** switch in Preferences for native Linux

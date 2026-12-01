@@ -21,4 +21,9 @@
     <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://docking.cc/hero.gif</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://docking.cc/zh/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://docking.cc/hero.gif</image:loc></image:image>
+  </url>
 </urlset>

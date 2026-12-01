@@ -5,6 +5,7 @@ import path from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { languages } from "../build.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../dist");
 const types = {
@@ -46,14 +47,14 @@ async function newContext(options) {
 }
 
 for (const javaScriptEnabled of [true, false]) {
-  for (const lang of ["en", "pt", "fr", "es"]) {
+  for (const [lang, route] of Object.entries(languages)) {
     test(`${lang}: desktop and mobile with JavaScript ${javaScriptEnabled ? "on" : "off"}`, async (t) => {
       const context = await newContext({ javaScriptEnabled, locale: lang, viewport: { width: 1365, height: 900 } });
       t.after(() => context.close());
       const page = await context.newPage();
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
-      await page.goto(origin + (lang === "en" ? "/" : `/${lang}/`));
+      await page.goto(`${origin}/${route}`);
       assert.equal(await page.locator("html").getAttribute("lang"), lang);
       assert.equal(await page.locator("[data-applet-card]:visible").count(), 65);
       assert.equal(await page.locator("h1").evaluate((el) => getComputedStyle(el).opacity), "1");
@@ -95,7 +96,7 @@ for (const javaScriptEnabled of [true, false]) {
       await windowsInstall.locator("summary").press("Enter");
       assert.equal(await windowsInstall.evaluate((el) => el.open), false);
       if (javaScriptEnabled) {
-        const query = { en: "weather", pt: "relogio", fr: "meteo", es: "bluetooth" }[lang];
+        const query = { en: "weather", pt: "relogio", fr: "meteo", es: "bluetooth", "zh-Hans": "天气预报" }[lang];
         await page.locator("#applet-search").fill(query);
         assert.equal(await page.locator("[data-applet-card]:visible").count(), 1);
         await page.locator("#applet-search").fill("no-matching-applet-xyz");
@@ -169,19 +170,19 @@ test("compiled styles preserve the custom theme and keyboard focus", async (t) =
   assert.equal(await page.locator("#applet-search").evaluate((el) => getComputedStyle(el).outlineWidth), "2px");
 });
 
-for (const locale of ["pt-BR", "fr-CA", "es-MX", "de-DE"]) {
+for (const [locale, language] of [["pt-BR", "pt"], ["fr-CA", "fr"], ["es-MX", "es"], ["zh-CN", "zh-Hans"], ["de-DE", null]]) {
   test(`${locale}: language suggestions respect URLs and explicit choices`, async (t) => {
     const context = await newContext({ locale });
     t.after(() => context.close());
     const page = await context.newPage();
     await page.goto(`${origin}/?test=1#features`);
     assert.equal(new URL(page.url()).pathname, "/", "browser language must not force a redirect");
-    const language = locale.slice(0, 2);
-    assert.equal(await page.locator("#language-suggestion").isVisible(), language !== "de");
-    if (language !== "de") {
-      assert.equal(await page.locator("#language-suggestion-link").getAttribute("href"), `/${language}/?test=1#features`);
+    assert.equal(await page.locator("#language-suggestion").isVisible(), Boolean(language));
+    if (language) {
+      const route = `/${languages[language]}`;
+      assert.equal(await page.locator("#language-suggestion-link").getAttribute("href"), `${route}?test=1#features`);
       await page.locator("#language-suggestion-link").click();
-      assert.equal(new URL(page.url()).pathname, `/${language}/`);
+      assert.equal(new URL(page.url()).pathname, route);
       assert.equal(await page.evaluate(() => localStorage.getItem("docking-language")), language);
       await page.goto(`${origin}/`);
       await page.locator("#language-suggestion-dismiss").click();
