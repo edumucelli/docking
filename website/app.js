@@ -1,10 +1,11 @@
 // Detect preferences without redirecting or changing the language of an indexed URL.
-const languageRoutes = { en: "/", pt: "/pt/", fr: "/fr/", es: "/es/" };
+const languageRoutes = { en: "/", pt: "/pt/", fr: "/fr/", es: "/es/", "zh-Hans": "/zh/" };
 const languagePrompts = {
   en: "Read this page in English",
   pt: "Ler esta página em português",
   fr: "Lire cette page en français",
   es: "Leer esta página en español",
+  "zh-Hans": "阅读此页面的简体中文版",
 };
 const preferenceKey = "docking-language";
 let preferredLanguage;
@@ -15,7 +16,10 @@ try {
 }
 if (!Object.hasOwn(languageRoutes, preferredLanguage)) {
   preferredLanguage = (navigator.languages || [navigator.language])
-    .map((language) => language.toLowerCase().split("-")[0])
+    .map((locale) => {
+      const language = locale.toLowerCase().split("-")[0];
+      return language === "zh" ? "zh-Hans" : language;
+    })
     .find((language) => Object.hasOwn(languageRoutes, language));
 }
 function rememberLanguage(language) {

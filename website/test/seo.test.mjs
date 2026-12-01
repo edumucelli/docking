@@ -22,8 +22,9 @@ const byTag = (document, tag) => find(document, (node) => node.tagName === tag);
 const byAttr = (document, name, value) => find(document, (node) => attribute(node, name)?.value === value);
 
 test("translations cover all visible copy and accessible labels", () => {
+  const translatedLanguages = Object.keys(languages).filter((lang) => lang !== "en");
   for (const message of collectMessages(source).filter((value) => /[a-zA-Z]/.test(value))) {
-    for (const lang of ["pt", "fr", "es"]) assert.ok(catalog[message]?.[lang], `${lang}: ${message}`);
+    for (const lang of translatedLanguages) assert.ok(catalog[message]?.[lang], `${lang}: ${message}`);
   }
 });
 
@@ -42,6 +43,10 @@ for (const [lang, route] of Object.entries(languages)) {
     const url = `https://docking.cc/${route}`;
     assert.equal(byAttr(document, "rel", "canonical").length, 1);
     assert.equal(attribute(byAttr(document, "rel", "canonical")[0], "href").value, url);
+    const selectedLanguage = byAttr(document, "aria-current", "page");
+    assert.equal(selectedLanguage.length, 1);
+    assert.equal(attribute(selectedLanguage[0], "hreflang").value, lang);
+    assert.equal(attribute(selectedLanguage[0], "href").value, `/${route}`);
     assert.equal(attribute(byAttr(document, "property", "og:url")[0], "content").value, url);
     assert.equal(attribute(byAttr(document, "property", "og:title")[0], "content").value, title);
     assert.equal(attribute(byAttr(document, "name", "twitter:title")[0], "content").value, title);
@@ -50,7 +55,7 @@ for (const [lang, route] of Object.entries(languages)) {
       assert.equal(attribute(byAttr(document, name, key)[0], "content").value, description);
     }
     const alternates = byAttr(document, "rel", "alternate");
-    assert.equal(alternates.length, 5);
+    assert.equal(alternates.length, Object.keys(languages).length + 1);
     for (const [alternate, target] of Object.entries({ ...languages, "x-default": "" })) {
       const link = alternates.find((node) => attribute(node, "hreflang").value === alternate);
       assert.equal(attribute(link, "href").value, `https://docking.cc/${target}`);
