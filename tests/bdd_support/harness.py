@@ -175,6 +175,7 @@ def _controller(stub) -> SimpleNamespace:
         _click_x=getattr(stub, "_click_x", -1.0),
         _click_y=getattr(stub, "_click_y", -1.0),
         _click_button=getattr(stub, "_click_button", 0),
+        _last_pointer_motion_us=None,
         dnd=getattr(
             stub,
             "dnd",
@@ -1425,6 +1426,7 @@ class DockHarness:
         )
         self._preview_popup._hide_timer_id = 0
         self._preview_popup._preview_refresh_timer_id = 0
+        self._preview_popup._unsubscribe_preview = None
         self._preview_popup._thumbnail_images = {}
         self._preview_popup._current_desktop_id = ""
         self._preview_popup._application_icons = None

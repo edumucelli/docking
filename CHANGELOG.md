@@ -6,10 +6,16 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 - Added developer benchmarks for desktop Docking and an on-demand workflow
   that publishes advisory comparisons.
+- Reduced redundant rich-tooltip work during rapid hover.
+- Improved the dock's initial hover response when pointer movement resumes.
+- Reduced Global Search redraws when providers finish without changing results.
+- Show captured window thumbnails sooner on Wayland compositors using standard
+  image-copy capture.
 - Fixed pin removal after a cancelled drag, incorrect insertion after drag
   re-entry, and pinning apps that already have a running or recent dock item.
 - Fixed duplicate auto-hide timers, stale folder contents and window previews,
   and incomplete urgent bounces in custom themes.
+- Reused sorted folder listings for faster repeat opens.
 - Fixed **Close Focused** closing inactive windows and **Most Recent Window**
   leaving a focused Windows app active.
 - Fixed **Current Workspace Only** and **Cycle Windows** on GNOME, Hyprland,
@@ -29,6 +35,7 @@ Docking versions are listed in descending version order. Dates are in UTC.
 - Documented the Fedora, Arch, Nix, and FreeBSD installation options on the website.
 - Added a Docking Launchpad PPA for Ubuntu 22.04, 24.04, and 26.04 on amd64 and
   arm64, with packages built for each release.
+- Enabled opt-in amd64v3 builds for Ubuntu 26.04 in the Launchpad PPA.
 - Separated standalone downloads from package-manager setup and added one
   installer for APT, DNF, and Zypper, with a link to read the source.
 - Aligned the standalone download buttons and architecture toggle above the BSD
@@ -41,6 +48,7 @@ Docking versions are listed in descending version order. Dates are in UTC.
 - Clarified how to preserve other repositories when resolving setup conflicts.
 - Added APT release checks for Linux Mint 22.3 with Cinnamon, MATE, and Xfce.
 - Added **Previous Headline** to the Hacker News applet's right-click menu.
+- Reduced repeated X11 legacy tray lookup work.
 - Completed the gettext catalogs for all 74 supported locales and repaired plural rules.
 
 ## [2.35.0](https://github.com/edumucelli/docking/releases/tag/v2.35.0) (2026-11-24)

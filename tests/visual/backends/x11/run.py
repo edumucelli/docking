@@ -182,6 +182,8 @@ class Pointer:
         ]
         self.xlib.XKeysymToKeycode.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
         self.xlib.XKeysymToKeycode.restype = ctypes.c_uint
+        self.xlib.XStringToKeysym.argtypes = [ctypes.c_char_p]
+        self.xlib.XStringToKeysym.restype = ctypes.c_ulong
 
     def move(self, x: int, y: int):
         if not self.xtst.XTestFakeMotionEvent(self.display, -1, x, y, 0):
@@ -195,9 +197,21 @@ class Pointer:
         self.xlib.XFlush(self.display)
 
     def escape(self):
-        keycode = self.xlib.XKeysymToKeycode(self.display, 0xFF1B)
-        for pressed in (1, 0):
-            self.xtst.XTestFakeKeyEvent(self.display, keycode, pressed, 0)
+        self.key_chord("Escape")
+
+    def key_chord(self, *names: str) -> None:
+        keycodes = [
+            self.xlib.XKeysymToKeycode(
+                self.display, self.xlib.XStringToKeysym(name.encode())
+            )
+            for name in names
+        ]
+        for pressed, codes in ((True, keycodes), (False, reversed(keycodes))):
+            for code in codes:
+                if not code or not self.xtst.XTestFakeKeyEvent(
+                    self.display, code, pressed, 0
+                ):
+                    raise RuntimeError(f"XTest could not send shortcut {names!r}")
         self.xlib.XFlush(self.display)
 
     def close(self):

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import platform
 import shlex
@@ -13,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPONENT_TOPICS = ("hover", "search", "catalog", "files", "applets")
-NATIVE_TOPICS = ("hover", "startup", "idle", "popups", "search")
+NATIVE_TOPICS = ("hover", "startup", "idle", "popups", "search", "applets")
 TOPICS = ("all", *dict.fromkeys((*COMPONENT_TOPICS, *NATIVE_TOPICS)))
 PUBLIC_PYPERF_METADATA = {
     "aslr",
@@ -70,13 +71,24 @@ def run(
     topic: str = "all",
     *,
     paired: bool = False,
+    idle_seconds: float | None = None,
 ) -> int:
     components = suite in {"all", "components"} and topic in ("all", *COMPONENT_TOPICS)
     native = suite in {"all", "native"} and topic in ("all", *NATIVE_TOPICS)
     if not (components or native):
         raise ValueError(f"The {topic} topic has no {suite} workloads")
-    trials = 1 if quick or (paired and topic == "idle") else 3 if paired else 6
-    idle_seconds = 0.25 if quick else 10.0 if topic == "idle" else 2.0
+    long_idle = idle_seconds is not None
+    if idle_seconds is not None and (
+        topic != "idle" or quick or not math.isfinite(idle_seconds) or idle_seconds <= 0
+    ):
+        raise ValueError(
+            "--idle-seconds needs a regular idle run and a positive duration"
+        )
+    trials = (
+        1 if quick or long_idle or (paired and topic == "idle") else 3 if paired else 6
+    )
+    if idle_seconds is None:
+        idle_seconds = 0.25 if quick else 10.0 if topic == "idle" else 2.0
     target = target.resolve()
     output = output.resolve()
     if not (target / "docking" / "launcher.py").is_file():

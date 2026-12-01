@@ -66,6 +66,11 @@ sudo apt update
 sudo apt install docking
 ```
 
+On Ubuntu 26.04 with a compatible x86-64-v3 CPU, follow
+[Ubuntu's architecture variant instructions](https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/#architecture-variants-and-amd64v3)
+to opt in to `amd64v3`. Once Launchpad publishes the variant, APT selects it
+when installing or upgrading Docking from the PPA.
+
 The Cloudsmith package can take priority over the PPA package. Run
 `apt-cache policy docking` and find the version listed above the
 `docking/docking` Launchpad entry. Substitute that exact version for `VERSION`.
