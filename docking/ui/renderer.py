@@ -192,6 +192,7 @@ from docking.ui.effects import (
     average_icon_color,
     click_effect_angle,
     click_effect_scale,
+    ease_out_cubic,
     easing_bounce,
 )
 from docking.ui.geometry import DockGeometryFrame, dock_edge_padding, map_icon_position
@@ -208,7 +209,7 @@ if TYPE_CHECKING:
 
 SHELF_SMOOTH_FACTOR = 0.3
 SLIDE_MOVE_THRESHOLD = 2.0
-SLIDE_DECAY_FACTOR = 0.75
+SLIDE_DURATION_US = 140_000
 SLIDE_CLEAR_THRESHOLD = 0.5
 INDICATOR_SPACING_MULT = 3
 INDICATOR_GLOW_RADIUS_MULT = 4.0  # glow extends N x the solid-dot radius
@@ -688,6 +689,7 @@ class DockRenderer:
 
     def __init__(self) -> None:
         self.slide_offsets: dict[str, float] = {}
+        self._slide_starts: dict[str, tuple[int, float]] = {}
         self.prev_positions: dict[str, float] = {}
         self.prev_widths: dict[str, int] = {}
         self._slide_layout_context: tuple[object, ...] | None = None
@@ -771,8 +773,21 @@ class DockRenderer:
             state=state,
         )
         if state.input_region_alpha > 0:
-            # Some window systems derive input from rendered alpha. Apply the
-            # backend's alpha floor behind content before the atomic blit.
+            # Win32 tests the alpha of a layered window to decide whether a
+            # pointer event passes through. Put the alpha floor behind the
+            # dock pixels so transparent corners can still take dock input.
+            #
+            #   alpha in a transparent pixel   outside cursor_rect  0
+            #                                   inside cursor_rect  1 / 255
+            #
+            #   CLEAR offscreen -> paint dock -> DEST_OVER the input floor
+            #                                        |
+            #                                        v
+            #                         SOURCE the full frame to the window
+            #
+            # DEST_OVER keeps existing icon and shelf colors in front.
+            # SOURCE replaces the old frame so a displaced input region
+            # cannot leave event-catching pixels behind.
             rect = frame.cursor_rect
             ocr.save()
             ocr.set_operator(cairo.OPERATOR_DEST_OVER)
@@ -806,6 +821,10 @@ class DockRenderer:
         height = frame.window_rect.h
         items = [item_geometry.item for item_geometry in frame.item_geometries]
         if not items:
+            self.slide_offsets.clear()
+            self._slide_starts.clear()
+            self.prev_positions.clear()
+            self.prev_widths.clear()
             return
         self._cache.prune_icon_surfaces(items=items)
 
@@ -859,6 +878,20 @@ class DockRenderer:
         bg_height = frame.shelf_cross_extent
         as_bottom_bg_y = frame.shelf_as_bottom_y
 
+        # Two nested Cairo states keep the shelf clip away from icons, which
+        # are free to zoom and bounce beyond the rounded background.
+        #
+        #   window coordinates
+        #     + save and transform to shelf coordinates
+        #     |   paint shelf fill and strokes
+        #     |   + save and clip to the shelf path
+        #     |   | paint active and drop-target glows
+        #     |   + restore the previous clip
+        #     + restore the window transform
+        #   paint icons and indicators in window coordinates
+        #
+        # Apply the same transform to the clip and shelf path so their
+        # corners match on every edge.
         cr.save()
         self._apply_shelf_transform(
             cr=cr,
@@ -1236,6 +1269,21 @@ class DockRenderer:
         - LEFT: rotate so horizontal becomes vertical, square edge at left
         - RIGHT: rotate so horizontal becomes vertical, square edge at right
         """
+        # Author shelf paths in (u, v), with u increasing along the row and
+        # v increasing toward the edge. Let W and H be the window dimensions.
+        #
+        #   Dock edge     window x   window y     +u points   +v points
+        #   ---------     --------   --------     ---------   ---------
+        #   BOTTOM           u          v           right        down
+        #   TOP              u        H - v         right        up
+        #   LEFT           W - v        u           down         left
+        #   RIGHT            v          u           down         right
+        #
+        # Both vertical docks keep item order from top to bottom. RIGHT needs
+        # an axis swap to preserve that order while pointing +v toward the
+        # right edge. Geometry mirrors the shelf interval for TOP and LEFT,
+        # so shelf_as_bottom_y subtracts both the shelf's cross position and
+        # its cross extent for those edges.
         if pos == Position.TOP:
             cr.translate(0, height)
             cr.scale(1, -1)
@@ -1243,8 +1291,6 @@ class DockRenderer:
             cr.translate(width, 0)
             cr.rotate(math.pi / 2)
         elif pos == Position.RIGHT:
-            # Swap axes without reversing the main axis: top-aligned icons
-            # and their shelf must both remain at the top of a right dock.
             cr.transform(cairo.Matrix(0, 1, 1, 0, 0, 0))
         # BOTTOM: identity -- no transform needed
 
@@ -1279,7 +1325,7 @@ class DockRenderer:
         layout: list[LayoutItem],
         icon_offset: float,
         *,
-        layout_context: tuple[object, ...] | None = None,
+        layout_context: tuple[object, ...],
     ) -> None:
         """Detect items that changed position and set slide animation offsets."""
         new_positions: dict[str, float] = {}
@@ -1289,8 +1335,7 @@ class DockRenderer:
             new_widths[item.desktop_id] = li.width
 
         if (
-            layout_context is not None
-            and self._slide_layout_context is not None
+            self._slide_layout_context is not None
             and layout_context != self._slide_layout_context
         ):
             log.debug(
@@ -1303,8 +1348,7 @@ class DockRenderer:
             self.prev_widths = new_widths
             self._slide_layout_context = layout_context
             return
-        if layout_context is not None:
-            self._slide_layout_context = layout_context
+        self._slide_layout_context = layout_context
 
         previous_ids = set(self.prev_positions)
         new_ids = set(new_positions)
@@ -1326,11 +1370,28 @@ class DockRenderer:
             self.prev_widths = new_widths
             return
 
+        # Drag and drop can clear the rendered offsets to snap into place.
+        if not self.slide_offsets:
+            self._slide_starts.clear()
+        now_us = GLib.get_monotonic_time()
+        for desktop_id, (started_us, initial_offset) in list(
+            self._slide_starts.items()
+        ):
+            progress = (now_us - started_us) / SLIDE_DURATION_US
+            offset = initial_offset * (1.0 - ease_out_cubic(progress))
+            if abs(offset) < SLIDE_CLEAR_THRESHOLD:
+                del self.slide_offsets[desktop_id]
+                del self._slide_starts[desktop_id]
+            else:
+                self.slide_offsets[desktop_id] = offset
+
         for desktop_id, new_x in new_positions.items():
             old_x = self.prev_positions.get(desktop_id)
             if old_x is not None and abs(old_x - new_x) > SLIDE_MOVE_THRESHOLD:
                 current_slide = self.slide_offsets.get(desktop_id, 0.0)
-                self.slide_offsets[desktop_id] = current_slide + (old_x - new_x)
+                offset = current_slide + (old_x - new_x)
+                self.slide_offsets[desktop_id] = offset
+                self._slide_starts[desktop_id] = (now_us, offset)
                 log.debug(
                     "slide offset updated: id=%s old=%.2f new=%.2f offset=%.2f",
                     desktop_id,
@@ -1338,15 +1399,6 @@ class DockRenderer:
                     new_x,
                     self.slide_offsets[desktop_id],
                 )
-
-        decay = SLIDE_DECAY_FACTOR
-        dead = []
-        for desktop_id in self.slide_offsets:
-            self.slide_offsets[desktop_id] *= decay
-            if abs(self.slide_offsets[desktop_id]) < SLIDE_CLEAR_THRESHOLD:
-                dead.append(desktop_id)
-        for d in dead:
-            del self.slide_offsets[d]
 
         if self.slide_offsets:
             summary = ", ".join(

@@ -22,9 +22,10 @@ class ConfiguredLayerDock:
         self.items = [DockItem(desktop_id=f"item-{i}") for i in range(count)]
         self.layer_shell = SimpleNamespace(
             Edge=SimpleNamespace(TOP=0, BOTTOM=1, LEFT=2, RIGHT=3),
-            Layer=SimpleNamespace(TOP=2),
+            Layer=SimpleNamespace(TOP=2, BOTTOM=1),
             KeyboardMode=SimpleNamespace(NONE=0),
             init_for_window=MagicMock(),
+            set_layer=MagicMock(),
             set_anchor=MagicMock(),
             set_exclusive_zone=MagicMock(),
         )
@@ -39,7 +40,7 @@ class ConfiguredLayerDock:
             autohide=SimpleNamespace(enabled=False),
             zoom_animator=SimpleNamespace(progress=1.0),
         )
-        self.surface.configure_before_realize(self.window)
+        self.surface.configure_before_realize(self.window, keep_above=True)
         self.builder = DockGeometryBuilder(self.window)
         self.place(position)
 

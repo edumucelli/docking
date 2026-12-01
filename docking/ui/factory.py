@@ -38,7 +38,7 @@ from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from docking.core.config import Config, effective_edge_gap
+from docking.core.config import Config
 from docking.core.theme import Theme
 from docking.platform.application_icons import ApplicationIcons
 from docking.platform.backends.base import (
@@ -59,6 +59,7 @@ from docking.ui.dnd import DnDHandler
 from docking.ui.dock_interactions import DockInteractions
 from docking.ui.dock_shortcut import DockShortcutController
 from docking.ui.dock_window import DockWindow
+from docking.ui.file_actions import FileActionsController
 from docking.ui.folder.stack import FolderStackController
 from docking.ui.input_controller import DockInputController
 from docking.ui.menu import MenuHandler
@@ -73,6 +74,7 @@ from docking.ui.update_popup import UpdateCheckController
 if TYPE_CHECKING:
     from docking.platform.applications.launcher import ApplicationLauncher
     from docking.platform.applications.registry import ApplicationRegistry
+    from docking.platform.desktop.base import LoginStartup
     from docking.platform.icons import IconLoader
     from docking.platform.targets import TargetService
 
@@ -93,6 +95,7 @@ class DockUi:
     search: GlobalSearchController
     settings: SettingsWindowController
     dock_shortcuts: DockShortcutController
+    file_actions: FileActionsController
 
     def start(self) -> None:
         """Start the composed dock UI lifecycle."""
@@ -112,6 +115,7 @@ class DockUi:
             cleanup.callback(self.dock_shortcuts.stop)
             cleanup.callback(self.settings.close)
             cleanup.callback(self.startup_popups.stop)
+            cleanup.callback(self.file_actions.stop)
 
 
 def build_dock_window(
@@ -130,6 +134,7 @@ def build_dock_window(
     application_launcher: ApplicationLauncher,
     icon_loader: IconLoader,
     target_service: TargetService,
+    login_startup: LoginStartup | None = None,
 ) -> DockUi:
     """Build a fully wired dock window and its UI collaborators.
 
@@ -155,8 +160,6 @@ def build_dock_window(
     diagnostics = DiagnosticsDialogController(
         parent=window,
         backend=session_backend,
-        config=config,
-        edge_gap_provider=lambda: effective_edge_gap(window.theme, config),
         application_registry=application_registry,
     )
     search = GlobalSearchController(
@@ -204,8 +207,11 @@ def build_dock_window(
         actions=settings_actions,
         model=model,
         config=config,
+        application_registry=application_registry,
+        login_startup=login_startup,
         window_outline_supported=(session_backend.capabilities.supports_window_outline),
     )
+    file_actions = FileActionsController(parent=window, target_service=target_service)
     menu = MenuHandler(
         about=about,
         settings=settings,
@@ -221,12 +227,18 @@ def build_dock_window(
         application_registry=application_registry,
         application_launcher=application_launcher,
         target_service=target_service,
+        file_actions=file_actions,
     )
     interactions = DockInteractions(
         menu=menu,
         folder_stack=folder_stack,
     )
-    window.tooltip.set_stack_owner_provider(interactions.open_stack_owner_id)
+    window.tooltip.set_popup_visibility_provider(
+        lambda: (
+            window.interaction.menu_popup_visible
+            or interactions.open_stack_owner_id() is not None
+        )
+    )
     input_controller = DockInputController(
         window=window,
         interactions=interactions,
@@ -274,4 +286,5 @@ def build_dock_window(
         search=search,
         settings=settings,
         dock_shortcuts=dock_shortcuts,
+        file_actions=file_actions,
     )

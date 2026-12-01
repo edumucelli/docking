@@ -71,7 +71,9 @@ def pending_bootstrap(monkeypatch, tmp_path):
 
         class TrackedConfig(config_type):
             @classmethod
-            def load(cls, _path=None, *, initial_pinned_factory=None):
+            def load(
+                cls, _path=None, *, initial_pinned_factory=None, first_run_import=None
+            ):
                 state.config = super().load(
                     path, initial_pinned_factory=initial_pinned_factory
                 )
@@ -326,6 +328,7 @@ def _load_app_module(monkeypatch, *, vendor_exists: bool = False):
         desktop=lambda: SimpleNamespace(
             install_quit_handlers=install_quit_handlers,
             create_icon_source=MagicMock(),
+            login_startup=lambda: None,
         ),
     )
 
@@ -714,6 +717,7 @@ class TestAppMain:
             application_launcher=application_launcher,
             icon_loader=icon_loader,
             target_service=target_service,
+            login_startup=None,
         )
         backend.start.assert_called_once()
         backend.stop.assert_called_once()
@@ -816,7 +820,9 @@ class TestAppMain:
 
         class MissingConfig(config_type):
             @classmethod
-            def load(cls, _path=None, *, initial_pinned_factory=None):
+            def load(
+                cls, _path=None, *, initial_pinned_factory=None, first_run_import=None
+            ):
                 load_config()
                 return super().load(
                     missing_config,

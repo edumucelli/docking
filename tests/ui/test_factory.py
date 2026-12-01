@@ -30,6 +30,7 @@ def _patch_ui_components(monkeypatch):
         startup_tips=MagicMock(),
         runtime=MagicMock(),
         folder_stack=MagicMock(),
+        file_actions=MagicMock(),
         dnd=MagicMock(),
         settings_actions=MagicMock(),
         menu=MagicMock(),
@@ -90,6 +91,11 @@ def _patch_ui_components(monkeypatch):
     )
     monkeypatch.setattr(
         factory_mod,
+        "FileActionsController",
+        MagicMock(return_value=components.file_actions),
+    )
+    monkeypatch.setattr(
+        factory_mod,
         "FolderStackController",
         MagicMock(return_value=components.folder_stack),
     )
@@ -145,6 +151,7 @@ class TestBuildDockWindow:
             search=search,
             settings=settings,
             dock_shortcuts=MagicMock(),
+            file_actions=MagicMock(),
         )
 
         with pytest.raises(RuntimeError, match="settings failed"):
@@ -164,6 +171,7 @@ class TestBuildDockWindow:
         application_launcher = MagicMock()
         icon_loader = MagicMock()
         target_service = MagicMock()
+        login_startup = MagicMock()
         preview_service = MagicMock()
         surface_service = MagicMock()
         visibility_service = MagicMock()
@@ -191,6 +199,7 @@ class TestBuildDockWindow:
             application_launcher=application_launcher,
             icon_loader=icon_loader,
             target_service=target_service,
+            login_startup=login_startup,
         )
 
         assert result.window is window
@@ -198,14 +207,11 @@ class TestBuildDockWindow:
         assert result.input_controller is components.input_controller
         assert result.search is components.search
         assert result.settings is components.settings
-        diagnostics_kwargs = factory_mod.DiagnosticsDialogController.call_args.kwargs
-        assert diagnostics_kwargs["application_registry"] is application_registry
-        assert diagnostics_kwargs["config"] is config
-        config.additional_distance_from_edge = 3
-        window.theme = SimpleNamespace(distance_from_edge=5)
-        assert diagnostics_kwargs["edge_gap_provider"]() == 8
-        window.theme = SimpleNamespace(distance_from_edge=7)
-        assert diagnostics_kwargs["edge_gap_provider"]() == 10
+        factory_mod.DiagnosticsDialogController.assert_called_once_with(
+            parent=window,
+            backend=session_backend,
+            application_registry=application_registry,
+        )
         factory_mod.DockWindow.assert_called_once_with(
             config=config,
             model=model,
@@ -273,6 +279,8 @@ class TestBuildDockWindow:
             actions=components.settings_actions,
             model=model,
             config=config,
+            application_registry=application_registry,
+            login_startup=login_startup,
             window_outline_supported=(
                 session_backend.capabilities.supports_window_outline
             ),
@@ -292,14 +300,22 @@ class TestBuildDockWindow:
             application_registry=application_registry,
             application_launcher=application_launcher,
             target_service=target_service,
+            file_actions=components.file_actions,
         )
         factory_mod.DockInteractions.assert_called_once_with(
             menu=components.menu,
             folder_stack=components.folder_stack,
         )
-        window.tooltip.set_stack_owner_provider.assert_called_once_with(
-            components.interactions.open_stack_owner_id
-        )
+        window.tooltip.set_popup_visibility_provider.assert_called_once()
+        (popup_visible,) = window.tooltip.set_popup_visibility_provider.call_args.args
+        window.interaction.menu_popup_visible = False
+        components.interactions.open_stack_owner_id.return_value = None
+        assert not popup_visible()
+        window.interaction.menu_popup_visible = True
+        assert popup_visible()
+        window.interaction.menu_popup_visible = False
+        components.interactions.open_stack_owner_id.return_value = "applet://clippy"
+        assert popup_visible()
         factory_mod.DockInputController.assert_called_once_with(
             window=window,
             interactions=components.interactions,
@@ -545,6 +561,7 @@ def test_start_initializes_autohide_without_a_pointer_crossing_event(pointer_ins
         search=MagicMock(),
         settings=MagicMock(),
         dock_shortcuts=MagicMock(),
+        file_actions=MagicMock(),
     )
     try:
         ui.start()

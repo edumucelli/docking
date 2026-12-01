@@ -43,7 +43,7 @@ class WindowSearchProvider:
     provider_id = "windows"
 
     def __init__(
-        self, *, windows: WindowService, registry: ApplicationRegistry | None = None
+        self, *, windows: WindowService, registry: ApplicationRegistry
     ) -> None:
         """Retain the active backend-neutral service used for window actions."""
         self._windows = windows
@@ -93,11 +93,7 @@ class WindowSearchProvider:
                 )
             if not result_actions:
                 continue
-            application = (
-                self._registry.get(window.desktop_id)
-                if self._registry is not None
-                else None
-            )
+            application = self._registry.get(window.desktop_id)
             application_name = application.name if application is not None else ""
             results.append(
                 SearchResult(
@@ -131,12 +127,8 @@ class WindowSearchProvider:
         action_identity: SearchIdentity,
     ) -> bool:
         """Activate or close the cached window behind a validated action."""
-        parts = action_parts(action_identity)
-        if (
-            result_identity.provider_id != self.provider_id
-            or parts is None
-            or parts[0] != result_identity.key
-        ):
+        parts = action_parts(self.provider_id, result_identity, action_identity)
+        if parts is None:
             return False
         window_id = self._window_ids.get(parts[0])
         if window_id is None:

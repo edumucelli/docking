@@ -18,6 +18,96 @@ from docking.platform.desktop.implementations.windows.geometry import (
 )
 
 
+@pytest.fixture
+def always_behind_stack(monkeypatch):
+    monkeypatch.setattr(
+        appbar.windows_ctypes, "WINFUNCTYPE", ctypes.CFUNCTYPE, raising=False
+    )
+    monkeypatch.setattr(appbar, "window_handle", lambda _window: 100)
+    state = {"handles": [10, 100, 20, 30], "topmost": set(), "hidden": set()}
+
+    def enumerate_windows(callback, data):
+        for handle in state["handles"]:
+            assert callback(handle, data)
+        return True
+
+    def name(handle, buffer, _length):
+        buffer.value = "WorkerW" if handle == 30 else "Application"
+        return len(buffer.value)
+
+    bar = appbar.WindowsAppBar.__new__(appbar.WindowsAppBar)
+    bar._closed = False
+    bar._set_position = Mock(return_value=True)
+    bar._user = SimpleNamespace(
+        EnumWindows=Mock(side_effect=enumerate_windows),
+        GetClassNameW=Mock(side_effect=name),
+        IsWindowVisible=Mock(side_effect=lambda handle: handle not in state["hidden"]),
+        IsIconic=Mock(return_value=False),
+        GetWindowLongPtrW=Mock(
+            side_effect=lambda handle, _index: 8 if handle in state["topmost"] else 0
+        ),
+    )
+    return bar, state
+
+
+@pytest.mark.parametrize(
+    "handles,sibling",
+    [
+        ([10, 100, 20, 30], 20),
+        ([10, 20, 100, 30], None),
+        ([10, 20, 30, 100], 20),
+        ([30, 100], 0),
+        ([100, 30], None),
+    ],
+)
+def test_always_behind_dock_stays_below_applications_and_above_desktop(
+    always_behind_stack, handles, sibling
+):
+    bar, state = always_behind_stack
+    state["handles"] = handles
+    assert bar.ensure_keep_below(Mock())
+    if sibling is None:
+        bar._set_position.assert_not_called()
+    else:
+        bar._set_position.assert_called_once_with(100, sibling, 0, 0, 0, 0, 0x13)
+
+
+def test_always_behind_stacking_never_inherits_topmost_from_an_application(
+    always_behind_stack,
+):
+    bar, state = always_behind_stack
+    state["topmost"] = {20, 100}
+    assert bar.ensure_keep_below(Mock())
+    assert bar._set_position.call_args_list == [
+        call(100, -2, 0, 0, 0, 0, 0x13),
+        call(100, 10, 0, 0, 0, 0, 0x13),
+    ]
+
+
+def test_always_behind_stacking_ignores_hidden_applications(always_behind_stack):
+    bar, state = always_behind_stack
+    state["hidden"] = {20}
+    assert bar.ensure_keep_below(Mock())
+    bar._set_position.assert_not_called()
+
+
+@pytest.mark.parametrize("failure", ["closed", "enumeration", "class-name"])
+def test_always_behind_stacking_leaves_unknown_native_state_unchanged(
+    always_behind_stack, failure
+):
+    bar, _state = always_behind_stack
+    if failure == "closed":
+        bar._closed = True
+    elif failure == "enumeration":
+        bar._user.EnumWindows.side_effect = None
+        bar._user.EnumWindows.return_value = False
+    else:
+        bar._user.GetClassNameW.side_effect = None
+        bar._user.GetClassNameW.return_value = 0
+    assert not bar.ensure_keep_below(Mock())
+    bar._set_position.assert_not_called()
+
+
 def test_monitor_removed_before_native_mapping_is_reported_as_unavailable():
     geometry = WindowsMonitorGeometry.__new__(WindowsMonitorGeometry)
     geometry._monitor_from_point = Mock()
@@ -205,6 +295,32 @@ def test_foreign_window_geometry_rounds_outward_relative_to_the_dock_monitor():
 )
 def test_all_edges_use_the_available_desktop_beyond_external_panels(position, expected):
     assert edge_strip(Rect(-1920, 24, 1920, 1000), position, 60) == expected
+
+
+def test_dock_activation_style_preserves_native_bits_and_allows_menu_focus(monkeypatch):
+    monkeypatch.setattr(appbar, "window_handle", lambda _window: 123)
+    monkeypatch.setattr(appbar.windows_ctypes, "set_last_error", Mock(), raising=False)
+    layered_topmost = 0x00080008
+    no_activate = 0x08000000
+    bar = appbar.WindowsAppBar.__new__(appbar.WindowsAppBar)
+    bar._closed = False
+    bar._user = SimpleNamespace(
+        GetWindowLongPtrW=Mock(
+            side_effect=[layered_topmost, layered_topmost | no_activate]
+        ),
+        SetWindowLongPtrW=Mock(return_value=1),
+    )
+    bar._set_position = Mock()
+    window = Mock()
+
+    bar.set_dock_accept_focus(window, False)
+    bar.set_dock_accept_focus(window, True)
+
+    assert bar._user.SetWindowLongPtrW.call_args_list == [
+        call(123, -20, layered_topmost | no_activate),
+        call(123, -20, layered_topmost),
+    ]
+    assert bar._set_position.call_args_list == [call(123, None, 0, 0, 0, 0, 0x37)] * 2
 
 
 def test_native_topmost_repair_ignores_stale_gtk_hint_and_waits_for_confirmation(

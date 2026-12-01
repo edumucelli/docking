@@ -90,7 +90,6 @@ from docking.platform.applications.recents import (
     RecentApplicationsPersistence,
 )
 from docking.platform.applications.registry import ApplicationRegistry
-from docking.platform.composition.base import PlatformProvider
 from docking.platform.composition.selection import platform_provider
 from docking.platform.environment import apply_tweaks, detect_desktop
 from docking.platform.icons import IconLoader
@@ -151,9 +150,9 @@ def _refresh_application_icon(model: DockModel, desktop_id: str) -> None:
         model.refresh_item_icons(item)
 
 
-def main(provider: PlatformProvider | None = None) -> None:
+def main() -> None:
     """Entry point for the docking application."""
-    provider = platform_provider() if provider is None else provider
+    provider = platform_provider()
     apply_tweaks(desktop=detect_desktop())
 
     with ExitStack() as providers, ExitStack() as cleanup:
@@ -195,7 +194,22 @@ def main(provider: PlatformProvider | None = None) -> None:
                 pending_initial_pinned = tuple(entries)
             return entries
 
-        config = Config.load(initial_pinned_factory=initial_pinned)
+        def first_run_import() -> Config | None:
+            from docking.platform.dock_import import dock_import_supported
+            from docking.ui.dock_import import review_dock_import
+
+            if not dock_import_supported():
+                return None
+            imported = review_dock_import(None, Config(), registry, first_run=True)
+            if imported is None:
+                return None
+            if not imported.added and not imported.empty_layout:
+                imported.config.pinned = initial_pinned()
+            return imported.config
+
+        config = Config.load(
+            initial_pinned_factory=initial_pinned, first_run_import=first_run_import
+        )
         recent_applications = RecentApplications(
             registry,
             RecentApplicationsPersistence(config),
@@ -295,6 +309,7 @@ def main(provider: PlatformProvider | None = None) -> None:
             application_launcher=application_launcher,
             icon_loader=icon_loader,
             target_service=target_service,
+            login_startup=desktop.login_startup(),
         )
         cleanup.callback(_safe_stop, "UI", ui.stop)
 

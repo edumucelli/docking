@@ -38,7 +38,7 @@ That check confirms:
 
 ```bash
 # Install build dependencies
-sudo apt install debhelper dh-python python3-dev python3-setuptools python3-wheel python3-pip python3-all pybuild-plugin-pyproject libwayland-dev wayland-protocols gettext
+sudo apt install debhelper dh-python python3-dev python3-setuptools python3-wheel python3-pip python3-venv python3-all pybuild-plugin-pyproject libwayland-dev wayland-protocols gettext
 
 # Build .deb
 ./packaging/deb/build.sh
@@ -75,9 +75,12 @@ docking
 - **Assets**: theme JSON files, clock SVG layers, and weather city database are
   declared as package data in `pyproject.toml`. Installed to
   `/usr/lib/docking/python/docking/assets/`.
-- **Application icon**: add `org.docking.Docking` icon files under
-  `packaging/deb/icons/hicolor/<size>x<size>/apps/org.docking.Docking.png` (and
-  optional `packaging/deb/icons/hicolor/scalable/apps/org.docking.Docking.svg`).
+- **Application icon**: the [desktop entry](shared/org.docking.Docking.desktop)
+  uses `Icon=org.docking.Docking`. Generate app PNGs from
+  [`images/docking.png`](../images/docking.png) at 16, 24, 32, 48, 64, 128, 256
+  and 512 px. Store them as `hicolor/<size>x<size>/apps/org.docking.Docking.png`
+  under `packaging/deb/icons/`. The symbolic SVG is shipped in
+  `hicolor/symbolic/apps/` and `hicolor/symbolic/status/`.
   The deb build copies this tree to `/usr/share/icons/hicolor/`.
   Do not ship `status/org.docking.Docking.png`; status icons should use
   `org.docking.Docking-symbolic` only to avoid launcher/app-menu icon collisions.
@@ -106,29 +109,15 @@ including manual publication retries.
 User installation instructions live in the
 [APT](../docs/INSTALLATION.md#debian-and-ubuntu-apt) and
 [RPM](../docs/INSTALLATION.md#fedora-and-opensuse-rpm) sections.
-The [website](https://docking.cc/#install) presents both sets of instructions in
-expandable panels. The RPM repository requires its first verified publication
-before users can install from it; release downloads remain available.
+The [website](https://docking.cc/#install) offers both repositories and standalone
+release downloads.
 
 ## PPA (Launchpad)
 
-```bash
-# Install tooling
-sudo apt install devscripts dput-ng
-
-# Build signed source package for a Ubuntu series
-./packaging/ppa/build.sh noble
-
-# Upload to your Launchpad PPA
-./packaging/ppa/upload.sh <launchpad-id>/<ppa-name>
-```
-
-Notes:
-
-- PPA uploads reuse the Debian metadata in `packaging/deb/debian/`.
-- Launchpad accepts signed source packages, not prebuilt `.deb` files.
-- Built source artifacts are copied to `artifacts/ppa/`.
-- See `packaging/ppa/README.md` for versioning and upload examples.
+Launchpad builds amd64 and arm64 packages for Ubuntu 22.04, 24.04, and 26.04
+from signed source uploads on each Docking release. Ubuntu 26.04 also gets an
+opt-in amd64v3 build. See the
+[PPA guide](ppa/README.md) for local builds and release troubleshooting.
 
 ## PyPI
 
@@ -288,11 +277,26 @@ Notes:
 Stable releases also publish the RPM to the `docking-rpm` Cloudsmith repository; see the
 [RPM installation instructions](../docs/INSTALLATION.md#fedora-and-opensuse-rpm).
 
+### Fedora-specific builds
+
+The Fedora 44 and 45 jobs build on x86_64 and aarch64. Each GitHub release includes
+their distro-tagged runtime, `-devel`, `-debuginfo`, and `-debugsource` RPMs. The
+debug packages contain symbols and build sources for the bundled PyWayland extension.
+
+Run these commands from a checkout on the target Fedora release.
+
+```bash
+sudo dnf install git-core rpm-build redhat-rpm-config gettext gcc \
+  python3-devel python3-pip python3-setuptools python3-wheel python3-cffi \
+  pkgconf-pkg-config wayland-devel wayland-protocols-devel
+bash packaging/rpm/build.sh --fedora
+```
+
 ## Arch
 
 ```bash
 # Install tooling
-sudo pacman -S --needed base-devel git python python-pip gettext
+sudo pacman -S --needed base-devel git python python-pip python-setuptools python-wheel gettext
 
 # Build package
 ./packaging/arch/build.sh
@@ -310,13 +314,17 @@ only to the test container; it does not change the installed launcher.
 ## Nix
 
 ```bash
-# Build package output
-./packaging/nix/build.sh
+# Build from the checkout
+nix --extra-experimental-features 'nix-command flakes' build .#docking
 
 # Run from the build output
-./result-nix/bin/docking
+./result/bin/docking
 ```
 
+Add `inputs.docking.url = "github:edumucelli/docking";` to use the package in
+another flake. Use `inputs.docking.packages.${system}.docking` in your package
+list. `packaging/nix/build.sh` builds the same flake and exports the release
+artifacts.
 
 ## BSD packages
 
@@ -330,3 +338,15 @@ installed before its visual tests run.
 The main CI release job requires these checks and stages the original package
 bytes, manifests, latest aliases, and `SHA256SUMS-bsd` through
 `packaging/bsd/release.py`. Distribution uses GitHub Releases.
+
+### FreeBSD port
+
+Copy the contents of [`bsd/freebsd-port`](bsd/freebsd-port) into `x11/docking`
+in a FreeBSD Ports checkout. From that directory, install with `make install
+clean` as root. The port uses the system's Python packages and installs under
+`/usr/local` with the same package origin as the standalone FreeBSD release.
+
+To update the port for a new release, update `DISTVERSION` and run
+`make makesum` followed by `make stage-qa check-plist package`. The BSD workflow
+checks the port in a FreeBSD VM. Official `pkg install docking` availability
+depends on acceptance into FreeBSD Ports.

@@ -8,8 +8,22 @@ from unittest.mock import MagicMock
 import pytest
 
 import docking.ui.placement as placement_mod
+from docking.core.config import Config
 from docking.core.items import DockItem
 from docking.core.position import Position
+from docking.core.theme import Theme
+from tests.platform_factories import make_windows_surface
+
+
+class FakeDisplay(SimpleNamespace):
+    def get_default_screen(self):
+        return SimpleNamespace(
+            get_monitor_plug_name=lambda index: self.connectors.get(index)
+        )
+
+    def __init__(self, *, connectors=None, **kwargs):
+        super().__init__(**kwargs)
+        self.connectors = connectors or {}
 
 
 def _make_window(**overrides):
@@ -52,6 +66,7 @@ def _make_window(**overrides):
         drawing_area=SimpleNamespace(queue_draw=MagicMock()),
         invalidate_current_geometry_frame=MagicMock(),
         update_input_region=MagicMock(),
+        dodge_monitor=None,
         surface_service=surface_service,
     )
     for key, value in overrides.items():
@@ -73,12 +88,97 @@ def _make_controller(window):
     )
 
 
+@pytest.mark.parametrize(
+    ("additional_gap", "invalid_default"), [(8, False), (9, False), (9, True)]
+)
+def test_position_dock_checks_the_whole_surface_at_the_native_limit(
+    monkeypatch, additional_gap, invalid_default
+):
+    max_dimension = (1 << 31) - 1
+    config = Config(
+        icon_size=32,
+        zoom_percent=1.5,
+        theme="near-limit",
+        additional_distance_from_edge=additional_gap,
+        transparency=0.65,
+    )
+    item = DockItem("applet://separator", main_size=48)
+    theme = Theme(
+        bottom_padding=3.2,
+        distance_from_edge=7,
+        # 72 px zoomed item, 3.2 px padding and 15 px effective edge gap.
+        launch_bounce_height=(max_dimension - 76 - 15) / config.icon_size,
+        urgent_bounce_height=0,
+    )
+    if invalid_default:
+        monkeypatch.setattr(Theme, "load", lambda **_kwargs: theme)
+    geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
+    monitor = _fake_monitor(geometry=geom, workarea=geom)
+    display = FakeDisplay(
+        get_n_monitors=lambda: 1,
+        get_primary_monitor=lambda: monitor,
+        get_monitor=lambda _index: monitor,
+    )
+    window = _make_window(
+        config=config,
+        theme=theme,
+        model=SimpleNamespace(visible_items=lambda: [item]),
+        get_display=lambda: display,
+        set_theme=MagicMock(),
+    )
+
+    _make_controller(window).position_dock()
+
+    request = window.surface_service.position_or_anchor.call_args.args[0]
+    if additional_gap == 8:
+        assert request.size.height == max_dimension
+        window.set_theme.assert_not_called()
+    else:
+        assert 0 < request.size.height < max_dimension
+        assert request.gap == additional_gap
+        expected = (
+            Theme() if invalid_default else Theme.load("default", config.icon_size)
+        )
+        window.set_theme.assert_called_once_with(
+            expected.with_opacity(config.transparency)
+        )
+    assert config.theme == "near-limit"
+
+
+@pytest.mark.parametrize("position", list(Position))
+def test_always_behind_placement_clears_reservations_and_barriers_and_restores_top(
+    position,
+):
+    geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
+    monitor = _fake_monitor(geometry=geom, workarea=geom)
+    display = FakeDisplay(
+        get_n_monitors=lambda: 1,
+        get_primary_monitor=lambda: monitor,
+        get_monitor=lambda _index: monitor,
+    )
+    window = _make_window(get_display=lambda: display)
+    window.config.pos = position
+    controller = _make_controller(window)
+    controller.set_struts()
+    window.config.hide_mode = "always-behind"
+    controller.position_dock()
+    controller.update_struts()
+    request = window.surface_service.position_or_anchor.call_args.args[0]
+    assert not request.keep_above
+    window.surface_service.clear_reservation.assert_called_once_with()
+    assert not window.surface_service.update_pointer_barrier.call_args.kwargs["enabled"]
+    window.config.hide_mode = "none"
+    controller.position_dock()
+    controller.update_struts()
+    assert window.surface_service.position_or_anchor.call_args.args[0].keep_above
+    assert window.surface_service.set_reservation.call_count == 2
+
+
 def _fake_monitor(
     *,
     geometry,
     workarea=None,
     model: str | None = None,
-    connector: str | None = None,
 ):
     kwargs = {
         "get_geometry": lambda: geometry,
@@ -86,8 +186,6 @@ def _fake_monitor(
     }
     if workarea is not None:
         kwargs["get_workarea"] = lambda: workarea
-    if connector is not None:
-        kwargs["get_connector"] = lambda: connector
     return SimpleNamespace(**kwargs)
 
 
@@ -207,7 +305,7 @@ class TestPlacementControllerLifecycle:
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         work = SimpleNamespace(x=0, y=24, width=1920, height=1056)
         monitor = _fake_monitor(geometry=geom, workarea=work)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -252,12 +350,11 @@ class TestPlacementControllerGeometry:
     @pytest.mark.parametrize("position", list(Position))
     @pytest.mark.parametrize("icon_size", [48, 64])
     def test_windows_resize_stays_above_explorer_taskbar(self, position, icon_size):
-        from docking.platform.backends.windows.surface import WindowsSurfaceService
 
         geometry = SimpleNamespace(x=0, y=0, width=1280, height=800)
         workarea = SimpleNamespace(x=0, y=0, width=1280, height=752)
         monitor = _fake_monitor(geometry=geometry, workarea=workarea)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -266,7 +363,7 @@ class TestPlacementControllerGeometry:
         window.config.pos = position
         window.config.icon_size = icon_size
         window.surface_service.external_workarea.side_effect = (
-            WindowsSurfaceService().external_workarea
+            make_windows_surface().external_workarea
         )
         controller = _make_controller(window)
         controller.update_barrier = MagicMock()
@@ -293,7 +390,7 @@ class TestPlacementControllerGeometry:
     ):
         geom = SimpleNamespace(x=0, y=0, width=1000, height=700)
         monitor = _fake_monitor(geometry=geom, workarea=geom)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -328,7 +425,7 @@ class TestPlacementControllerGeometry:
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         own_strut_workarea = SimpleNamespace(x=0, y=53, width=1920, height=1027)
         monitor = _fake_monitor(geometry=geom, workarea=own_strut_workarea)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -363,7 +460,7 @@ class TestPlacementControllerGeometry:
         controller = _make_controller(window)
         assert controller.current_monitor_choice() == -1
 
-        zero_display = SimpleNamespace(get_n_monitors=lambda: 0)
+        zero_display = FakeDisplay(get_n_monitors=lambda: 0)
         window = _make_window(
             get_display=lambda: zero_display,
             config=SimpleNamespace(
@@ -377,7 +474,7 @@ class TestPlacementControllerGeometry:
         controller = _make_controller(window)
         assert controller.current_monitor_choice() == -1
 
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 2,
             get_primary_monitor=lambda: "primary",
             get_monitor=lambda idx: "primary" if idx == 0 else "secondary",
@@ -396,7 +493,7 @@ class TestPlacementControllerGeometry:
         assert controller.current_monitor_choice() == 0
 
     def test_current_monitor_choice_returns_selected_monitor(self):
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 3,
             get_primary_monitor=lambda: "primary",
             get_monitor=lambda idx: f"monitor-{idx}",
@@ -416,9 +513,10 @@ class TestPlacementControllerGeometry:
         assert controller.current_monitor_choice() == 2
 
     def test_current_monitor_choice_prefers_configured_connector(self):
-        primary = SimpleNamespace(get_connector=lambda: "eDP-1")
-        selected = SimpleNamespace(get_connector=lambda: "DP-1")
-        display = SimpleNamespace(
+        primary = object()
+        selected = object()
+        display = FakeDisplay(
+            connectors={0: "eDP-1", 1: "DP-1"},
             get_n_monitors=lambda: 2,
             get_primary_monitor=lambda: primary,
             get_monitor=lambda idx: selected if idx == 1 else primary,
@@ -442,13 +540,13 @@ class TestPlacementControllerGeometry:
         controller = _make_controller(_make_window(get_display=lambda: None))
         assert controller.primary_monitor_index() == 0
 
-        zero_display = SimpleNamespace(get_n_monitors=lambda: 0)
+        zero_display = FakeDisplay(get_n_monitors=lambda: 0)
         controller = _make_controller(_make_window(get_display=lambda: zero_display))
         assert controller.primary_monitor_index() == 0
 
     def test_primary_monitor_index_uses_primary_fallbacks(self):
         primary = object()
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 2,
             get_primary_monitor=lambda: None,
             get_monitor=lambda idx: primary if idx == 0 else object(),
@@ -456,7 +554,7 @@ class TestPlacementControllerGeometry:
         controller = _make_controller(_make_window(get_display=lambda: display))
         assert controller.primary_monitor_index() == 0
 
-        fallback_display = SimpleNamespace(
+        fallback_display = FakeDisplay(
             get_n_monitors=lambda: 2,
             get_primary_monitor=lambda: object(),
             get_monitor=lambda _idx: object(),
@@ -466,25 +564,27 @@ class TestPlacementControllerGeometry:
         )
         assert controller.primary_monitor_index() == 0
 
-    def test_get_monitor_menu_choices_skips_missing_monitors(self):
+    def test_get_monitor_choices_skips_missing_monitors(self):
         geom1 = SimpleNamespace(width=1920, height=1080)
         mon1 = _fake_monitor(geometry=geom1)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 2,
             get_primary_monitor=lambda: mon1,
             get_monitor=lambda idx: mon1 if idx == 0 else None,
         )
         controller = _make_controller(_make_window(get_display=lambda: display))
 
-        assert controller.get_monitor_menu_choices() == [
-            ("Display 1: 1920x1080 (Primary)", 0)
+        assert controller.get_monitor_choices() == [
+            placement_mod.MonitorChoice(
+                label="Display 1: 1920x1080 (Primary)", index=0, connector=None
+            )
         ]
 
     def test_position_dock_horizontal_bottom(self):
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         work = SimpleNamespace(x=0, y=24, width=1920, height=1056)
         monitor = _fake_monitor(geometry=geom, workarea=work)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -507,7 +607,7 @@ class TestPlacementControllerGeometry:
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         work = SimpleNamespace(x=0, y=24, width=1920, height=1056)
         monitor = _fake_monitor(geometry=geom, workarea=work)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -556,7 +656,7 @@ class TestPlacementControllerGeometry:
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         work = SimpleNamespace(x=0, y=24, width=1920, height=1000)
         monitor = _fake_monitor(geometry=geom, workarea=work)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -604,7 +704,7 @@ class TestPlacementControllerGeometry:
         work_secondary = SimpleNamespace(x=1920, y=24, width=1280, height=1000)
         primary = _fake_monitor(geometry=geom_primary, workarea=work_primary)
         secondary = _fake_monitor(geometry=geom_secondary, workarea=work_secondary)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 2,
             get_primary_monitor=lambda: primary,
             get_monitor=lambda idx: secondary if idx == 1 else primary,
@@ -643,41 +743,46 @@ class TestPlacementControllerGeometry:
         window.move.assert_not_called()
         window.resize.assert_not_called()
 
-    def test_get_monitor_menu_choices_only_for_multiple_monitors(self):
+    def test_get_monitor_choices_includes_single_primary_monitor(self):
         geom = SimpleNamespace(width=1920, height=1080)
         primary = _fake_monitor(geometry=geom)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: primary,
             get_monitor=lambda _idx: primary,
         )
         controller = _make_controller(_make_window(get_display=lambda: display))
 
-        assert controller.get_monitor_menu_choices() == []
+        assert controller.get_monitor_choices() == [
+            placement_mod.MonitorChoice(
+                label="Display 1: 1920x1080 (Primary)", index=0, connector=None
+            )
+        ]
 
-    def test_get_monitor_menu_choices_does_not_duplicate_primary(self):
+    def test_get_monitor_choices_does_not_duplicate_primary(self):
         geom1 = SimpleNamespace(width=1920, height=1080)
         geom2 = SimpleNamespace(width=2560, height=1440)
         mon1 = _fake_monitor(geometry=geom1)
         mon2 = _fake_monitor(geometry=geom2)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 2,
             get_primary_monitor=lambda: mon1,
             get_monitor=lambda idx: mon1 if idx == 0 else mon2,
         )
         controller = _make_controller(_make_window(get_display=lambda: display))
 
-        choices = controller.get_monitor_menu_choices()
+        choices = controller.get_monitor_choices()
 
-        labels = [label for label, _ in choices]
+        labels = [choice.label for choice in choices]
         assert labels == ["Display 1: 1920x1080 (Primary)", "Display 2: 2560x1440"]
 
     def test_get_monitor_choices_includes_connector_when_available(self):
         geom1 = SimpleNamespace(width=1920, height=1080)
         geom2 = SimpleNamespace(width=2560, height=1440)
-        mon1 = _fake_monitor(geometry=geom1, model="Built-in", connector="eDP-1")
-        mon2 = _fake_monitor(geometry=geom2, model="Dell", connector="DP-1")
-        display = SimpleNamespace(
+        mon1 = _fake_monitor(geometry=geom1, model="Built-in")
+        mon2 = _fake_monitor(geometry=geom2, model="Dell")
+        display = FakeDisplay(
+            connectors={0: "eDP-1", 1: "DP-1"},
             get_n_monitors=lambda: 2,
             get_primary_monitor=lambda: mon1,
             get_monitor=lambda idx: mon1 if idx == 0 else mon2,
@@ -735,7 +840,7 @@ class TestPlacementControllerStruts:
     def test_external_panel_offset_and_final_shelf_span_are_reserved(self):
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         monitor = _fake_monitor(geometry=geom, workarea=geom)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -786,7 +891,7 @@ class TestPlacementControllerStruts:
     def test_identical_reservation_is_not_republished(self):
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         monitor = _fake_monitor(geometry=geom, workarea=geom)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -803,7 +908,7 @@ class TestPlacementControllerStruts:
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         workarea = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         monitor = _fake_monitor(geometry=geom, workarea=workarea)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -859,7 +964,7 @@ class TestPlacementControllerStruts:
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         work = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         monitor = _fake_monitor(geometry=geom, workarea=work)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -897,7 +1002,7 @@ class TestPlacementControllerStruts:
     def test_set_struts_rounds_visible_fractional_extent_up(self):
         geom = SimpleNamespace(x=0, y=0, width=1920, height=1080)
         monitor = _fake_monitor(geometry=geom, workarea=geom)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _idx: monitor,
@@ -932,7 +1037,7 @@ class TestPlacementControllerStruts:
         active_work = SimpleNamespace(x=1920, y=0, width=2560, height=1440)
         primary = _fake_monitor(geometry=primary_geom, workarea=primary_work)
         active = _fake_monitor(geometry=active_geom, workarea=active_work)
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: primary,
             get_monitor=lambda _idx: primary,
@@ -1213,16 +1318,12 @@ class TestPlacementControllerStruts:
         controller = _make_controller(_make_window(get_display=lambda: None))
         assert controller._poll_active_display() is True
 
-        display = SimpleNamespace(
-            get_default_seat=lambda: None, get_n_monitors=lambda: 0
-        )
+        display = FakeDisplay(get_default_seat=lambda: None, get_n_monitors=lambda: 0)
         controller = _make_controller(_make_window(get_display=lambda: display))
         assert controller._poll_active_display() is True
 
         seat = SimpleNamespace(get_pointer=lambda: None)
-        display = SimpleNamespace(
-            get_default_seat=lambda: seat, get_n_monitors=lambda: 0
-        )
+        display = FakeDisplay(get_default_seat=lambda: seat, get_n_monitors=lambda: 0)
         controller = _make_controller(_make_window(get_display=lambda: display))
         assert controller._poll_active_display() is True
 
@@ -1232,7 +1333,7 @@ class TestPlacementControllerStruts:
         monitor = SimpleNamespace(
             get_geometry=lambda: SimpleNamespace(x=0, y=0, width=1920, height=1080)
         )
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 1,
             get_monitor=lambda idx: monitor if idx == 0 else None,
             get_default_seat=lambda: seat,
@@ -1283,11 +1384,11 @@ class TestPlacementControllerStruts:
         )
         assert controller._resolve_target_monitor(display=no_get_n) is primary
 
-        empty_display = SimpleNamespace(get_n_monitors=lambda: 0)
+        empty_display = FakeDisplay(get_n_monitors=lambda: 0)
         assert controller._resolve_target_monitor(display=empty_display) is None
 
         selected = object()
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 2,
             get_monitor=lambda idx: selected if idx == 1 else None,
             get_primary_monitor=lambda: None,
@@ -1307,7 +1408,7 @@ class TestPlacementControllerStruts:
         assert controller._resolve_target_monitor(display=display) is selected
 
         fallback = object()
-        display = SimpleNamespace(
+        display = FakeDisplay(
             get_n_monitors=lambda: 2,
             get_monitor=lambda idx: fallback if idx == 0 else None,
             get_primary_monitor=lambda: None,
@@ -1327,9 +1428,10 @@ class TestPlacementControllerStruts:
         assert controller._resolve_target_monitor(display=display) is fallback
 
     def test_resolve_target_monitor_prefers_connector_over_index(self):
-        indexed = SimpleNamespace(get_connector=lambda: "eDP-1")
-        connected = SimpleNamespace(get_connector=lambda: "DP-1")
-        display = SimpleNamespace(
+        indexed = object()
+        connected = object()
+        display = FakeDisplay(
+            connectors={0: "eDP-1", 1: "DP-1"},
             get_n_monitors=lambda: 2,
             get_monitor=lambda idx: connected if idx == 1 else indexed,
             get_primary_monitor=lambda: indexed,
@@ -1350,9 +1452,10 @@ class TestPlacementControllerStruts:
         assert controller._resolve_target_monitor(display=display) is connected
 
     def test_resolve_target_monitor_falls_back_to_index_when_connector_missing(self):
-        primary = SimpleNamespace(get_connector=lambda: "HDMI-A-1")
-        indexed = SimpleNamespace(get_connector=lambda: "eDP-1")
-        display = SimpleNamespace(
+        primary = object()
+        indexed = object()
+        display = FakeDisplay(
+            connectors={0: "HDMI-A-1", 1: "eDP-1"},
             get_n_monitors=lambda: 2,
             get_monitor=lambda idx: indexed if idx == 1 else primary,
             get_primary_monitor=lambda: primary,
@@ -1373,7 +1476,7 @@ class TestPlacementControllerStruts:
         assert controller._resolve_target_monitor(display=display) is indexed
 
     def test_reposition_updates_input_region_and_redraw(self):
-        window = _make_window()
+        window = _make_window(dodge_monitor=MagicMock())
         controller = _make_controller(window)
         controller.position_dock = MagicMock()
         controller.set_struts = MagicMock()
@@ -1385,3 +1488,4 @@ class TestPlacementControllerStruts:
         controller.set_struts.assert_called_once()
         window.update_input_region.assert_called_once()
         window.drawing_area.queue_draw.assert_called_once()
+        window.dodge_monitor.evaluate_now.assert_called_once()

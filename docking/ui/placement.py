@@ -174,7 +174,9 @@ from gi.repository import Gdk, GLib, Gtk
 
 from docking.core.config import effective_edge_gap
 from docking.core.layout import resting_content_extent
+from docking.core.math import MAX_SIGNED_INT32
 from docking.core.position import Position, aligned_main_axis_start, is_horizontal
+from docking.core.theme import Theme
 from docking.i18n import _
 from docking.log import get_logger
 from docking.platform.backends.base import (
@@ -185,16 +187,49 @@ from docking.platform.backends.base import (
     Size,
     SurfaceService,
 )
-from docking.ui.display import get_pointer_position
+from docking.ui.display import get_pointer_position, monitor_connector
 from docking.ui.geometry import (
+    DockCrossMetrics,
     compute_dock_cross_metrics,
     resting_dock_cross_extent,
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from docking.core.config import Config
+    from docking.core.items import DockItem
     from docking.ui.dock_window import DockWindow
 
 log = get_logger(name="placement")
+
+
+def measure_dock_surface(
+    *, config: Config, theme: Theme, items: Sequence[DockItem]
+) -> tuple[Theme, DockCrossMetrics, int]:
+    """Measure the native surface and replace a theme that cannot fit it."""
+    zoom = config.zoom_percent if config.zoom_enabled else 1.0
+
+    def measure(candidate: Theme) -> tuple[DockCrossMetrics, int]:
+        metrics = compute_dock_cross_metrics(
+            icon_size=config.icon_size, zoom=zoom, theme=candidate, items=items
+        )
+        gap = effective_edge_gap(candidate, config)
+        if metrics.surface_extent + gap > MAX_SIGNED_INT32:
+            raise OverflowError("dock surface exceeds native window dimensions")
+        return metrics, gap
+
+    try:
+        return theme, *measure(theme)
+    except OverflowError as exc:
+        log.warning("Invalid dock surface for theme %r: %s", config.theme, exc)
+    fallback = Theme.load(icon_size=config.icon_size).with_opacity(config.transparency)
+    try:
+        return fallback, *measure(fallback)
+    except OverflowError:
+        # A user-provided default theme may fail placement as well.
+        fallback = Theme().with_opacity(config.transparency)
+        return fallback, *measure(fallback)
 
 
 @dataclass(frozen=True)
@@ -246,14 +281,6 @@ class DockPlacementController:
             return self.primary_monitor_index()
         return selected
 
-    def get_monitor_menu_choices(self) -> list[tuple[str, int]]:
-        """Monitor choices for menu display. Empty when only one monitor."""
-        display = self._window.get_display()
-        if not display or display.get_n_monitors() <= 1:
-            return []
-        choices = self.get_monitor_choices()
-        return [(choice.label, choice.index) for choice in choices]
-
     def get_monitor_choices(self) -> list[MonitorChoice]:
         """Monitor choices with connector identity when GDK exposes it."""
         display = self._window.get_display()
@@ -276,7 +303,7 @@ class DockPlacementController:
             if monitor is None:
                 continue
             geom = monitor.get_geometry()
-            connector = self._monitor_connector(monitor)
+            connector = monitor_connector(display, idx)
             model = self._monitor_model(monitor)
             label = _("Display {display}: {width}x{height}").format(
                 display=idx + 1,
@@ -388,18 +415,15 @@ class DockPlacementController:
         external = self._external_workarea(snapshot)
 
         config = self._window.config
-        theme = self._window.theme
-        icon_size = config.icon_size
-        zoom = config.zoom_percent if config.zoom_enabled else 1.0
-        cross_metrics = compute_dock_cross_metrics(
-            icon_size=icon_size,
-            zoom=zoom,
-            theme=theme,
+        theme, cross_metrics, gap = measure_dock_surface(
+            config=config,
+            theme=self._window.theme,
             items=self._window.model.visible_items(),
         )
+        if theme is not self._window.theme:
+            self._window.set_theme(theme)
         cross = cross_metrics.surface_extent
         pos = config.pos
-        gap = effective_edge_gap(theme, config)
         if external is not None:
             if is_horizontal(pos=pos):
                 win_w, win_h = external.width, cross + gap
@@ -451,7 +475,7 @@ class DockPlacementController:
                 y=win_y,
                 size=Size(width=win_w, height=win_h),
                 gap=gap,
-                keep_above=True,
+                keep_above=config.hide_mode != "always-behind",
             )
         )
 
@@ -478,6 +502,24 @@ class DockPlacementController:
         external = self._external_workarea(snapshot)
         icon_size = self._window.config.icon_size
         gap = effective_edge_gap(self._window.theme, self._window.config)
+        # A bottom dock illustrates why placement and reservation need
+        # separate sizes. The surface spans the placement area's full width
+        # and has enough cross-axis headroom for zoom and bounce. The
+        # reservation stays at the resting thickness plus the configured gap.
+        #
+        #   +--------------------------------------------------+
+        #   |         headroom inside the GTK surface          |
+        #   |            +---- requested span ---+             |
+        #   |            |   [ A ] [ B ] [ C ]   |             |
+        #   |            |     configured gap    |             |
+        #   +------------+-----------------------+-------------+ external edge
+        #                foreign inset (if present)
+        #   ---------------------------------------------------- monitor edge
+        #
+        # The partial reservation span shown here is available when the
+        # backend supplies an external workarea and supports partial spans.
+        # Report the foreign inset separately so a backend can express the
+        # reservation relative to the monitor edge without adding it twice.
         strut_height = (
             resting_dock_cross_extent(
                 icon_size=icon_size,
@@ -514,7 +556,7 @@ class DockPlacementController:
     def update_barrier(self) -> None:
         """Create or destroy the pointer barrier based on autohide state."""
         position = self._window.config.pos
-        if self._window.config.hide_mode in ("none", "always-on-top"):
+        if self._window.config.hide_mode in ("none", "always-on-top", "always-behind"):
             self._surface.update_pointer_barrier(
                 monitor=None,
                 position=position,
@@ -594,6 +636,8 @@ class DockPlacementController:
         self.set_struts()
         self._window.update_input_region()
         self._window.drawing_area.queue_draw()
+        if self._window.dodge_monitor is not None:
+            self._window.dodge_monitor.evaluate_now()
 
     def _poll_active_display(self) -> bool:
         """Poll cursor position and move dock to the monitor under cursor."""
@@ -683,17 +727,9 @@ class DockPlacementController:
             return None
         for idx in range(n_monitors):
             monitor = display.get_monitor(idx)
-            if monitor is not None and cls._monitor_connector(monitor) == connector:
+            if monitor is not None and monitor_connector(display, idx) == connector:
                 return monitor
         return None
-
-    @staticmethod
-    def _monitor_connector(monitor: Gdk.Monitor) -> str | None:
-        getter = getattr(monitor, "get_connector", None)
-        if not callable(getter):
-            return None
-        text = str(getter() or "").strip()
-        return text or None
 
     @staticmethod
     def _monitor_model(monitor: Gdk.Monitor) -> str | None:
@@ -730,7 +766,7 @@ class DockPlacementController:
             scale=self._window.get_scale_factor(),
             primary=primary,
             name=self._monitor_model(monitor),
-            connector=self._monitor_connector(monitor),
+            connector=monitor_connector(display, monitor_idx),
         )
 
     def _external_workarea(self, monitor: MonitorSnapshot) -> Rect | None:

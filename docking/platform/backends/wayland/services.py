@@ -34,6 +34,7 @@ support, when available, separately provides running and active app state.
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import replace
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Protocol, cast
 from weakref import WeakKeyDictionary
@@ -46,8 +47,10 @@ from docking.platform.backends.base import (
     PlacementRequest,
     Rect,
     ReservationRequest,
+    Size,
     SurfaceService,
 )
+from docking.platform.environment import is_gamescope_session
 
 if TYPE_CHECKING:
     from gi.repository import Gdk
@@ -57,6 +60,7 @@ class _LayerShell(Protocol):
     """Required entry point of the optional native layer-shell module."""
 
     def init_for_window(self, window: object) -> None: ...
+    def set_layer(self, window: object, layer: object) -> None: ...
 
 
 def load_gtk_layer_shell() -> object | None:
@@ -91,16 +95,11 @@ OVERLAY_LAYER = "TOP"
 class WaylandLayerShellSurfaceService(SurfaceService):
     """Layer-shell implementation for the main dock surface."""
 
-    def __init__(
-        self,
-        *,
-        layer_shell: object,
-        on_layer_surface_ready: Callable[[object], None] | None = None,
-    ) -> None:
+    def __init__(self, *, layer_shell: object) -> None:
         self._layer_shell = cast(_LayerShell, layer_shell)
         self._window: object | None = None
+        self._keep_above = True
         self._exclusive_zone: int = 0
-        self._on_layer_surface_ready = on_layer_surface_ready
         self._surface_x: int | None = None
         self._surface_y: int | None = None
         self._monitor: MonitorSnapshot | None = None
@@ -131,9 +130,10 @@ class WaylandLayerShellSurfaceService(SurfaceService):
             return self._surface_x, self._surface_y
         return None
 
-    def configure_before_realize(self, window: object) -> None:
+    def configure_before_realize(self, window: object, *, keep_above: bool) -> None:
         """Assign the layer-shell role before the GTK window is mapped."""
         self._window = window
+        self._keep_above = keep_above
         call_if_available(window, "set_decorated", False)
         call_if_available(window, "set_app_paintable", True)
         call_if_available(window, "set_accept_focus", False)
@@ -149,7 +149,7 @@ class WaylandLayerShellSurfaceService(SurfaceService):
             layer_shell,
             "set_layer",
             window,
-            enum_member(layer_shell, "Layer", "TOP"),
+            enum_member(layer_shell, "Layer", "TOP" if keep_above else "BOTTOM"),
         )
         call_if_available(
             layer_shell,
@@ -168,12 +168,8 @@ class WaylandLayerShellSurfaceService(SurfaceService):
         # commit.
 
     def on_realize(self, window: object) -> None:
-        """Remember the realized GTK window and signal layer-surface readiness."""
+        """Remember the realized GTK window."""
         self._window = window
-        if self._on_layer_surface_ready is not None:
-            layer_surface = get_layer_surface(self._layer_shell, window)
-            if layer_surface is not None:
-                self._on_layer_surface_ready(layer_surface)
 
     def set_workspace_scope(self, *, current_workspace_only: bool) -> None:
         """Layer-shell surfaces are compositor-managed shell components."""
@@ -188,6 +184,24 @@ class WaylandLayerShellSurfaceService(SurfaceService):
         if position is None:
             return
 
+        layer_changed = self._keep_above != request.keep_above
+        self._keep_above = request.keep_above
+        self._layer_shell.set_layer(
+            window,
+            enum_member(
+                self._layer_shell, "Layer", "TOP" if request.keep_above else "BOTTOM"
+            ),
+        )
+        if is_gamescope_session():
+            # GameScope overlays ignore anchors and place every buffer at (0, 0).
+            # Fill the output so the renderer can place the dock on its real edge.
+            geometry = request.monitor.geometry
+            request = replace(
+                request,
+                x=geometry.x,
+                y=geometry.y,
+                size=Size(geometry.width, geometry.height),
+            )
         self._surface_x = request.x
         self._surface_y = request.y
         self._monitor = request.monitor
@@ -205,6 +219,15 @@ class WaylandLayerShellSurfaceService(SurfaceService):
             request.size.height if horizontal else -1,
         )
         call_if_available(window, "resize", 1, 1)
+        if layer_changed:
+            # Occluded bottom surfaces receive no frame callbacks to commit a new layer.
+            commit = getattr(self._layer_shell, "try_force_commit", None)
+            if callable(commit):
+                commit(window)
+            else:
+                # GtkLayerShell before 0.9 needs a remap to commit while occluded.
+                call_if_available(window, "hide")
+                call_if_available(window, "show")
 
     def set_reservation(self, request: ReservationRequest) -> None:
         """Reserve edge space using layer-shell exclusive zones."""
@@ -378,6 +401,8 @@ class WaylandLayerShellSurfaceService(SurfaceService):
             window,
             self._exclusive_zone,
         )
+        # Occluded bottom-layer surfaces may receive no frame callbacks.
+        call_if_available(self._layer_shell, "try_force_commit", window)
 
 
 def layer_shell_edges(layer_shell: object) -> object:
@@ -403,18 +428,3 @@ def call_if_available(
     if callable(method):
         return method(*args)
     return None
-
-
-def get_layer_surface(layer_shell: object, window: object) -> object | None:
-    """Return the zwlr_layer_surface_v1 for a layer-shell GTK window.
-
-    Returns None before layer-shell initialization or when the compositor
-    does not support the protocol.
-    """
-    getter = getattr(layer_shell, "get_zwlr_layer_surface_v1", None)
-    if not callable(getter):
-        return None
-    try:
-        return getter(window)
-    except Exception:
-        return None

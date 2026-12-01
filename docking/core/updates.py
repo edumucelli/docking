@@ -22,14 +22,13 @@ from __future__ import annotations
 
 import json
 import re
-import tempfile
 import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import cast
 
-from docking.core.paths import ensure_parent_dir
+from docking.core.paths import write_json_atomically
 from docking.log import get_logger
 from docking.platform.environment import docking_state_dir
 
@@ -103,31 +102,17 @@ def load_state(path: Path | str | None = None) -> UpdateState:
 def save_state(state: UpdateState, *, path: Path | str | None = None) -> None:
     """Persist update state atomically."""
     state_path = Path(path) if path is not None else DEFAULT_STATE_FILE
-    ensure_parent_dir(state_path)
-    with tempfile.NamedTemporaryFile(
-        "w",
-        encoding="utf-8",
-        dir=state_path.parent,
-        prefix=f".{state_path.name}.",
-        suffix=".tmp",
-        delete=False,
-    ) as handle:
-        tmp_path = Path(handle.name)
-        json.dump(
-            {
-                "ignored_version": state.ignored_version,
-                "last_checked_at": state.last_checked_at,
-                "last_error": state.last_error,
-                "last_result": state.last_result,
-                "last_seen_version": state.last_seen_version,
-                "remind_after": state.remind_after,
-            },
-            handle,
-            indent=2,
-            sort_keys=True,
-        )
-        handle.write("\n")
-    tmp_path.replace(state_path)
+    write_json_atomically(
+        state_path,
+        {
+            "ignored_version": state.ignored_version,
+            "last_checked_at": state.last_checked_at,
+            "last_error": state.last_error,
+            "last_result": state.last_result,
+            "last_seen_version": state.last_seen_version,
+            "remind_after": state.remind_after,
+        },
+    )
 
 
 def should_check_for_updates(
@@ -135,7 +120,7 @@ def should_check_for_updates(
     enabled: bool,
     interval_hours: int,
     state: UpdateState,
-    now: datetime | None = None,
+    now: datetime,
 ) -> bool:
     """Return true when an automatic update check is due."""
     if not enabled:
@@ -153,7 +138,7 @@ def decide_update_popup(
     current_version: str,
     release: ReleaseInfo | None,
     state: UpdateState,
-    now: datetime | None = None,
+    now: datetime,
 ) -> UpdateDecision:
     """Decide whether a fetched release should be shown to the user."""
     if release is None:
@@ -168,20 +153,16 @@ def decide_update_popup(
     return UpdateDecision(True, "newer", release)
 
 
-def fetch_latest_release(
-    *,
-    url: str = GITHUB_LATEST_RELEASE_URL,
-    timeout: int = DEFAULT_UPDATE_TIMEOUT_S,
-) -> ReleaseInfo:
+def fetch_latest_release() -> ReleaseInfo:
     """Fetch latest GitHub release metadata."""
     request = urllib.request.Request(
-        url,
+        GITHUB_LATEST_RELEASE_URL,
         headers={
             "Accept": "application/vnd.github+json",
             "User-Agent": UPDATE_USER_AGENT,
         },
     )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    with urllib.request.urlopen(request, timeout=DEFAULT_UPDATE_TIMEOUT_S) as response:
         payload = response.read()
     data = json.loads(payload.decode("utf-8"))
     return parse_github_release(data)
@@ -250,13 +231,12 @@ def parse_timestamp(value: str | None) -> datetime | None:
     if not text:
         return None
     try:
-        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
-    except ValueError:
+        return _aware_utc(datetime.fromisoformat(text.replace("Z", "+00:00")))
+    except (ValueError, OverflowError):
         return None
-    return _aware_utc(parsed)
 
 
-def utc_now_iso(now: datetime | None = None) -> str:
+def utc_now_iso(now: datetime) -> str:
     """Return a UTC ISO timestamp suitable for update state."""
     return _aware_utc(now).isoformat()
 
@@ -274,11 +254,10 @@ def _version_parts(version: str) -> tuple[int, ...]:
     return tuple(parts)
 
 
-def _aware_utc(value: datetime | None) -> datetime:
-    timestamp = datetime.now(timezone.utc) if value is None else value
-    if timestamp.tzinfo is None:
-        timestamp = timestamp.replace(tzinfo=timezone.utc)
-    return timestamp.astimezone(timezone.utc)
+def _aware_utc(value: datetime) -> datetime:
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
 
 
 def _coerce_str(value: object) -> str:

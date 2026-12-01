@@ -53,6 +53,7 @@ from docking.applets.live_state import (
 )
 from docking.applets.menu import disabled_menu_item, menu_sections, radio_submenu
 from docking.applets.selection import retained_index
+from docking.applets.timer import OneShotTimer
 from docking.applets.worker import BackgroundWorker
 from docking.i18n import _
 from docking.log import get_logger, with_context
@@ -86,7 +87,7 @@ class HackerNewsApplet(Applet):
         )
         self._error = ""
         self._refresh_timer_id = 0
-        self._startup_fetch_timer_id = 0
+        self._startup_fetch = OneShotTimer()
         self._fetch_request_id = 0
         self._worker = BackgroundWorker(logger=log)
 
@@ -132,20 +133,13 @@ class HackerNewsApplet(Applet):
             REFRESH_INTERVAL_S,
             self._refresh_tick,
         )
-        self._startup_fetch_timer_id = GLib.timeout_add_seconds(
-            STARTUP_FETCH_DELAY_S,
-            self._run_startup_fetch,
-        )
+        self._startup_fetch.schedule(STARTUP_FETCH_DELAY_S, self._fetch_async)
 
     def stop(self) -> None:
-        for attr in (
-            "_refresh_timer_id",
-            "_startup_fetch_timer_id",
-        ):
-            timer_id = getattr(self, attr, 0)
-            if timer_id:
-                GLib.source_remove(timer_id)
-                setattr(self, attr, 0)
+        if self._refresh_timer_id:
+            GLib.source_remove(self._refresh_timer_id)
+            self._refresh_timer_id = 0
+        self._startup_fetch.cancel()
         super().stop()
 
     def on_clicked(self) -> None:
@@ -159,11 +153,10 @@ class HackerNewsApplet(Applet):
 
     def get_menu_items(self) -> list[Gtk.MenuItem]:
         status: list[Gtk.MenuItem] = [
-            disabled_menu_item(HN_SOURCE_LABEL, gtk=Gtk),
-            disabled_menu_item(feed_label(self._feed), gtk=Gtk),
+            disabled_menu_item(HN_SOURCE_LABEL),
+            disabled_menu_item(feed_label(self._feed)),
             disabled_menu_item(
                 cadence_label(seconds=REFRESH_INTERVAL_S, verb=_("Refreshes")),
-                gtk=Gtk,
             ),
         ]
 
@@ -172,26 +165,24 @@ class HackerNewsApplet(Applet):
         if current is not None:
             status.extend(
                 [
-                    disabled_menu_item(current.title, gtk=Gtk),
+                    disabled_menu_item(current.title),
                     disabled_menu_item(
                         _("{score} points, {comments} comments").format(
                             score=current.score,
                             comments=current.comments,
                         ),
-                        gtk=Gtk,
                     ),
                 ]
             )
             state_status = self._live_status()
             state_label = live_state_label(state_status)
             if state_label:
-                status.append(disabled_menu_item(state_label, gtk=Gtk))
+                status.append(disabled_menu_item(state_label))
             error = live_state_error(status=state_status, error=self._error)
             if error:
                 status.append(
                     disabled_menu_item(
                         _("Error: {msg}").format(msg=error),
-                        gtk=Gtk,
                     )
                 )
 
@@ -202,6 +193,10 @@ class HackerNewsApplet(Applet):
             open_comments = Gtk.MenuItem(label=_("Open Comments"))
             open_comments.connect("activate", lambda _w: self._open_current_comments())
             primary.append(open_comments)
+
+        previous = Gtk.MenuItem(label=_("Previous Headline"))
+        previous.set_sensitive(current is not None and self._active_index > 0)
+        previous.connect("activate", lambda _w: self._move_story(step=-1))
 
         next_item = Gtk.MenuItem(label=_("Next Headline"))
         next_item.set_sensitive(bool(self._stories))
@@ -216,17 +211,15 @@ class HackerNewsApplet(Applet):
                 choices=tuple((feed_label(feed), feed) for feed in HackerNewsFeed),
                 active_value=self._feed,
                 on_selected=lambda _widget, feed: self._set_feed(feed=feed),
-                gtk=Gtk,
             )
         ]
 
         return menu_sections(
             status=status,
             primary=primary,
-            navigation=[next_item],
+            navigation=[previous, next_item],
             refresh=[refresh],
             display=display,
-            gtk=Gtk,
         )
 
     def _live_status(self):
@@ -241,11 +234,6 @@ class HackerNewsApplet(Applet):
     def _refresh_tick(self) -> bool:
         self._fetch_async()
         return True
-
-    def _run_startup_fetch(self) -> bool:
-        self._startup_fetch_timer_id = 0
-        self._fetch_async()
-        return False
 
     def _advance_story(self) -> None:
         if not self._stories:
@@ -294,9 +282,7 @@ class HackerNewsApplet(Applet):
         self._fetch_async()
 
     def _fetch_async(self) -> None:
-        if self._startup_fetch_timer_id:
-            GLib.source_remove(self._startup_fetch_timer_id)
-            self._startup_fetch_timer_id = 0
+        self._startup_fetch.cancel()
         self._fetch_request_id += 1
         request_id = self._fetch_request_id
         feed = self._feed

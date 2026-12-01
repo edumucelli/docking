@@ -2,6 +2,7 @@
 
 import json
 import os
+from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -39,7 +40,6 @@ class TestConfigDefaults:
         assert c.icon_size == 48
         assert c.zoom_enabled is True
         assert c.zoom_percent == 1.5
-        assert c.zoom_range == 3
         assert c.position == "bottom"
         assert c.dock_alignment == 0.5
         assert c.monitor_index == -1
@@ -169,7 +169,6 @@ class TestConfigDefaults:
         c = Config(
             icon_size="bad",
             zoom_percent="bad",
-            zoom_range="bad",
             position=object(),
             monitor_index="bad",
             hide_delay_ms="bad",
@@ -190,7 +189,6 @@ class TestConfigDefaults:
 
         assert c.icon_size == 48
         assert c.zoom_percent == 1.5
-        assert c.zoom_range == 3
         assert c.position == "bottom"
         assert c.monitor_index == -1
         assert c.hide_delay_ms == 0
@@ -519,7 +517,6 @@ class TestConfigLoad:
                 {
                     "icon_size": 999,
                     "zoom_percent": 0.1,
-                    "zoom_range": -4,
                     "hide_delay_ms": -50,
                     "unhide_delay_ms": "-10",
                     "hide_time_ms": -1,
@@ -532,11 +529,31 @@ class TestConfigLoad:
 
         assert config.icon_size == 128
         assert config.zoom_percent == 1.0
-        assert config.zoom_range == 0
         assert config.hide_delay_ms == 0
         assert config.unhide_delay_ms == 0
         assert config.hide_time_ms == 0
         assert config.transparency == 1.0
+
+    @pytest.mark.parametrize("legacy_range", [8, -4, "bad", {"nested": []}, None])
+    def test_legacy_zoom_range_is_discarded_from_saves_and_backup_loads(
+        self, tmp_path, legacy_range
+    ):
+        path = tmp_path / "dock.json"
+        backup = tmp_path / "dock.json.bak"
+        original = {"zoom_range": legacy_range, "icon_size": 64, "zoom_percent": 2.0}
+        path.write_text(json.dumps(original), encoding="utf-8")
+
+        config = Config.load(path)
+        config.save()
+
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        assert saved["icon_size"] == 64
+        assert saved["zoom_percent"] == 2.0
+        assert "zoom_range" not in saved
+        assert json.loads(backup.read_text(encoding="utf-8")) == original
+
+        path.write_text("{", encoding="utf-8")
+        assert Config.load(path).to_dict() == saved
 
     def test_load_normalizes_bool_like_values(self, tmp_path):
         path = tmp_path / "dock.json"
@@ -1194,14 +1211,13 @@ class TestNormalizeHideMode:
                 warnings.append(msg % args)
 
         monkeypatch.setattr(config_mod, "logger", _Capture())
-        result = config_mod._normalize_hide_mode("bogus_mode")
-        assert result == "none"
+        assert Config(hide_mode="bogus_mode").hide_mode == "none"
         assert any("Invalid hide mode" in w for w in warnings)
 
     def test_normalize_hide_mode_non_string_returns_default(self):
-        assert config_mod._normalize_hide_mode(42) == "none"
-        assert config_mod._normalize_hide_mode(None) == "none"
-        assert config_mod._normalize_hide_mode(["autohide"]) == "none"
+        assert Config(hide_mode=42).hide_mode == "none"
+        assert Config(hide_mode=None).hide_mode == "none"
+        assert Config(hide_mode=["autohide"]).hide_mode == "none"
 
 
 class TestUriIsDir:
@@ -1533,3 +1549,138 @@ def test_dock_shortcut_round_trips_without_changing_default_hide_mode(tmp_path):
     restored = Config.load(path=path)
     assert restored.dock_shortcut == "CTRL+ALT+d"
     assert restored.hide_mode == "none"
+
+
+def test_always_behind_mode_round_trips_without_changing_other_preferences(tmp_path):
+    config = Config(
+        hide_mode="always-behind", pressure_reveal_enabled=True, hide_delay_ms=80
+    )
+    config._path = tmp_path / "dock.json"
+    config.save()
+    assert json.loads(config._path.read_text())["hide_mode"] == "always-behind"
+    restored = Config.load(path=config._path)
+    assert restored.hide_mode_enum is HideMode.ALWAYS_BEHIND
+    assert restored.pressure_reveal_enabled
+    assert restored.hide_delay_ms == 80
+    assert Config().hide_mode_enum is HideMode.NONE
+
+
+def test_first_run_import_saves_empty_layout_and_is_never_offered_again(tmp_path):
+    path = tmp_path / "dock.json"
+    migrate = MagicMock(return_value=Config(icon_size=80))
+    seed = MagicMock(
+        side_effect=AssertionError("An empty imported layout must stay empty")
+    )
+    assert (
+        Config.load(path, initial_pinned_factory=seed, first_run_import=migrate).pinned
+        == []
+    )
+    reloaded = Config.load(path, initial_pinned_factory=seed, first_run_import=migrate)
+    assert reloaded.icon_size == 80
+    assert reloaded.pinned == []
+    migrate.assert_called_once_with()
+    seed.assert_not_called()
+
+
+@pytest.mark.parametrize("error", [OSError, RuntimeError, ValueError])
+def test_failed_first_run_import_saves_defaults(tmp_path, caplog, error):
+    path = tmp_path / "dock.json"
+    pins = [PinnedEntry("applet", "applet://clock")]
+    seed = MagicMock(return_value=pins)
+    migrate = MagicMock(side_effect=error("Simulated import failure"))
+
+    config = Config.load(path, initial_pinned_factory=seed, first_run_import=migrate)
+    reloaded = Config.load(path, initial_pinned_factory=seed, first_run_import=migrate)
+
+    assert path.is_file()
+    assert config.pinned == reloaded.pinned == pins
+    assert f"First-run dock import failed ({error.__name__})" in caplog.text
+    migrate.assert_called_once_with()
+    seed.assert_called_once_with()
+
+
+def test_first_run_import_protects_backup_and_config_created_during_review(tmp_path):
+    path = tmp_path / "dock.json"
+    backup = tmp_path / "dock.json.bak"
+    Config(icon_size=72).save(backup)
+    migrate = MagicMock()
+    assert Config.load(path, first_run_import=migrate).icon_size == 72
+    migrate.assert_not_called()
+
+    backup.unlink()
+
+    def create_config_during_review():
+        Config(icon_size=96).save(path)
+        return Config(icon_size=64)
+
+    config = Config.load(path, first_run_import=create_config_during_review)
+    assert config.icon_size == 96
+    assert Config.load(path).icon_size == 96
+
+
+def test_missing_primary_ignores_backup_that_exceeds_json_recursion_limit(tmp_path):
+    path = tmp_path / "dock.json"
+    backup = tmp_path / "dock.json.bak"
+    backup.write_text("[" * 3000 + "]" * 3000, encoding="utf-8")
+    seed = [PinnedEntry("applet", "applet://clock")]
+    migrate = MagicMock()
+    config = Config.load(
+        path, initial_pinned_factory=lambda: seed, first_run_import=migrate
+    )
+
+    assert config.pinned == Config.load(path).pinned == seed
+    migrate.assert_not_called()
+
+
+def test_first_run_reloads_a_config_published_before_it_acquires_the_lock(
+    tmp_path, monkeypatch
+):
+    path = tmp_path / "dock.json"
+    host = config_mod.host_services()
+    migrate = MagicMock(return_value=Config(icon_size=64))
+
+    @contextmanager
+    def writer_lock(fd, *, path):
+        with host.writer_lock(fd, path=path):
+            Config(icon_size=96).save(tmp_path / "dock.json")
+            yield
+
+    monkeypatch.setattr(
+        config_mod,
+        "host_services",
+        lambda: SimpleNamespace(
+            writer_lock=writer_lock, flush_directory=host.flush_directory
+        ),
+    )
+
+    assert Config.load(path, first_run_import=migrate).icon_size == 96
+    assert Config.load(path).icon_size == 96
+    migrate.assert_called_once_with()
+
+
+def test_save_replacement_updates_live_config_only_after_commit(tmp_path, monkeypatch):
+    path = tmp_path / "dock.json"
+    Config(icon_size=64).save(path)
+    base = Config.load(path)
+    candidate = Config(icon_size=96)
+
+    def fail(*_args, **_kwargs):
+        raise OSError("Simulated storage error")
+
+    with monkeypatch.context() as scoped:
+        scoped.setattr(config_mod, "_write_json_atomic_candidate", fail)
+        with pytest.raises(OSError, match="Simulated storage error"):
+            base.save_replacement(candidate)
+    assert base.icon_size == 64
+    assert Config.load(path).icon_size == 64
+
+    with monkeypatch.context() as scoped:
+        scoped.setattr(
+            config_mod,
+            "_fsync_directory",
+            MagicMock(side_effect=[None, OSError("Simulated storage error")]),
+        )
+        base.save_replacement(candidate)
+    assert base.icon_size == 96
+    assert Config.load(path).icon_size == 96
+    assert Config.load(tmp_path / "dock.json.bak").icon_size == 64

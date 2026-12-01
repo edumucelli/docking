@@ -22,6 +22,7 @@ from docking.platform.backends.base import (
     WindowId,
     WindowSnapshot,
 )
+from docking.platform.backends.reduced.services import ReducedSurfaceService
 from docking.search.app_identity import application_id
 from docking.search.controller import GlobalSearchController
 from docking.search.services.global_shortcuts import GlobalShortcutService
@@ -228,6 +229,7 @@ def _make_controller(
         application_launcher=MagicMock(),
         icon_loader=icon_loader,
         target_service=target_service,
+        surface_service=ReducedSurfaceService(),
     )
     return controller, created[0], active_registry, recent, shortcuts
 
@@ -564,6 +566,21 @@ def test_plain_text_keeps_all_providers_and_ranks_local_match(monkeypatch) -> No
     window.callbacks["on_query_changed"]("What is a Linux dockbar?")
     assert window.snapshots[-1].results[0].source == "Web"
     assert window.snapshots[-1].results[0].score == 250
+
+
+def test_local_provider_skips_web_fallback_snapshot(monkeypatch) -> None:
+    controller, _window, _apps, _recent, _shortcuts = _make_controller(monkeypatch)
+    coordinator = controller._coordinator
+    request = coordinator.begin("Firefox")
+    run_provider = MagicMock()
+    snapshot = MagicMock()
+    monkeypatch.setattr(coordinator, "run_provider", run_provider)
+    monkeypatch.setattr(coordinator, "snapshot", snapshot)
+
+    controller._run_provider(coordinator, request, ("applications",), 0)
+
+    snapshot.assert_not_called()
+    run_provider.assert_called_once()
 
 
 def test_hostless_http_urls_use_conditional_web_fallback(monkeypatch) -> None:

@@ -90,7 +90,7 @@ class HyprlandSessionBackend(SessionBackend):
         protocol_runtime: WaylandProtocolRuntime | None = None,
         screen_capture: ScreenCaptureService | None = None,
         window_service: WindowService | None = None,
-        config: Config | None = None,
+        config: Config,
     ) -> None:
         runtime = protocol_runtime
         if runtime is None:
@@ -116,6 +116,7 @@ class HyprlandSessionBackend(SessionBackend):
             application_registry=application_registry,
             process_identity_service=process_identity_service,
             preview_handle_source=preview_handles,
+            config=config,
         )
         if windows is None:
             windows = ReducedWindowService()

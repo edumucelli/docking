@@ -30,11 +30,10 @@ import gi
 
 gi.require_version("Gdk", "3.0")
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gdk, GdkPixbuf, GLib, Gtk, Pango
+from gi.repository import Gdk, GLib, Gtk, Pango
 
 from docking.i18n import _
 from docking.platform.backends.base import Size, SurfaceService
-from docking.platform.icons import IconLoader
 from docking.search.coordinator import ProviderError, SearchSnapshot
 from docking.search.icons import SearchResultIcons
 from docking.search.services.platform import WindowFocus
@@ -42,6 +41,7 @@ from docking.search.types import (
     SearchAction,
     SearchIdentity,
     SearchPreview,
+    SearchQuery,
     SearchResult,
 )
 from docking.search.ui.thumbnails import LoadedSearchImage, SearchImageCache
@@ -77,21 +77,13 @@ class _ResultRow(Gtk.ListBoxRow):
         self,
         result: SearchResult,
         *,
-        icon_loader: IconLoader,
-        resolve_icon: Callable[[SearchResult, int], GdkPixbuf.Pixbuf | None]
-        | None = None,
+        result_icons: SearchResultIcons,
     ) -> None:
         super().__init__()
         self.result = result
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         box.set_border_width(8)
-        icon = (
-            resolve_icon(result, SEARCH_ICON_SIZE)
-            if resolve_icon is not None
-            else icon_loader.load_icon(
-                icon_name=result.icon_name or "system-search", size=SEARCH_ICON_SIZE
-            )
-        )
+        icon = result_icons.load(result, SEARCH_ICON_SIZE)
         image = Gtk.Image.new_from_pixbuf(icon) if icon is not None else Gtk.Image()
         image.set_pixel_size(SEARCH_ICON_SIZE)
         image.set_size_request(SEARCH_ICON_SIZE, SEARCH_ICON_SIZE)
@@ -152,7 +144,7 @@ class SearchWindow:
     def __init__(
         self,
         *,
-        icon_loader: IconLoader,
+        result_icons: SearchResultIcons,
         on_query_changed: Callable[[str], None],
         on_result_selected: Callable[[SearchIdentity | None], None],
         on_result_activated: Callable[[SearchResult], None],
@@ -163,17 +155,14 @@ class SearchWindow:
             Callable[[SearchPreview, int, int], LoadedSearchImage | None]
         ),
         preview_resolver: Callable[[SearchResult], SearchPreview | None],
+        surface_service: SurfaceService,
         refresh_dynamic_previews: bool = False,
         opaque_action_panel: bool = False,
-        result_icons: SearchResultIcons | None = None,
         window_focus: WindowFocus | None = None,
-        surface_service: SurfaceService | None = None,
     ) -> None:
         """Construct the reusable toplevel and bind controller callbacks."""
-        self._icon_loader = icon_loader
         self._result_icons = result_icons
         self._destroyed = False
-        self._unsubscribe_icons: Callable[[], None] | None = None
         self._window_focus = window_focus
         self._surface_service = surface_service
         self._on_query_changed = on_query_changed
@@ -192,6 +181,7 @@ class SearchWindow:
         self._preedit_ended: dict[Gtk.Entry, int] = {}
         self._preedit_terminal: set[Gtk.Entry] = set()
         self._results: tuple[SearchResult, ...] = ()
+        self._result_query: tuple[int, SearchQuery] | None = None
         self._selected_identity: SearchIdentity | None = None
         self._syncing_query = False
         self._syncing_results = False
@@ -351,8 +341,9 @@ class SearchWindow:
         self.surface = wrap_startup_popup_content(outer)
         window.add(self.surface)
         overlay.connect("size-allocate", self._constrain_actions)
-        if result_icons is not None:
-            self._unsubscribe_icons = result_icons.subscribe(self.refresh_result_icons)
+        self._unsubscribe_icons: Callable[[], None] | None = result_icons.subscribe(
+            self.refresh_result_icons
+        )
 
     @property
     def visible(self) -> bool:
@@ -486,27 +477,40 @@ class SearchWindow:
             self._syncing_query = False
 
     def update(self, snapshot: SearchSnapshot) -> None:
-        """Replace visible rows from one authoritative coordinator snapshot."""
+        """Present one authoritative coordinator snapshot."""
+        result_query = (snapshot.generation, snapshot.query)
+        reuse_rows = (
+            self._result_query == result_query
+            and self._results == snapshot.results
+            and self._selected_identity == snapshot.selected_identity
+        )
+        self._result_query = result_query
         self._results = snapshot.results
         self._selected_identity = snapshot.selected_identity
-        self._result_generation += 1
-        result_generation = self._result_generation
         self.empty_label.set_label(
             "" if snapshot.query.is_empty else _("No matching results")
         )
+        if not reuse_rows:
+            self._rebuild_result_rows(snapshot.selected_identity)
+        self._sync_actions()
+        if self.preview_frame.get_visible():
+            self._sync_preview()
+        self._sync_status(
+            snapshot.pending_provider_ids,
+            snapshot.errors,
+            query_empty=snapshot.query.is_empty,
+        )
+
+    def _rebuild_result_rows(self, selected_identity: SearchIdentity | None) -> None:
+        self._result_generation += 1
+        result_generation = self._result_generation
         self._syncing_results = True
         try:
             for child in list(self.results_list.get_children()):
                 self.results_list.remove(child)
             selected_row: _ResultRow | None = None
             for result in self._results:
-                row = _ResultRow(
-                    result,
-                    icon_loader=self._icon_loader,
-                    resolve_icon=self._result_icons.load
-                    if self._result_icons is not None
-                    else None,
-                )
+                row = _ResultRow(result, result_icons=self._result_icons)
                 self.results_list.add(row)
                 if (
                     result.preview is not None
@@ -518,25 +522,17 @@ class SearchWindow:
                         path=result.preview.target,
                         generation=result_generation,
                     )
-                if result.identity == snapshot.selected_identity:
+                if result.identity == selected_identity:
                     selected_row = row
             self.results_list.show_all()
             if selected_row is not None:
                 self.results_list.select_row(selected_row)
         finally:
             self._syncing_results = False
-        self._sync_actions()
-        if self.preview_frame.get_visible():
-            self._sync_preview()
-        self._sync_status(
-            snapshot.pending_provider_ids,
-            snapshot.errors,
-            query_empty=snapshot.query.is_empty,
-        )
 
-    def refresh_result_icons(self, desktop_id: str | None = None) -> None:
+    def refresh_result_icons(self, desktop_id: str | None) -> None:
         """Update current images without rebuilding rows or disturbing typing."""
-        if self._destroyed or not self.visible or self._result_icons is None:
+        if self._destroyed or not self.visible:
             return
         for row in self.results_list.get_children():
             if not isinstance(row, _ResultRow):

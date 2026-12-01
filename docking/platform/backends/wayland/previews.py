@@ -19,7 +19,7 @@ import mmap
 import os
 import tempfile
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from contextlib import suppress
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Protocol
@@ -34,6 +34,7 @@ from docking.platform.applications.types import ApplicationMatch
 from docking.platform.backends.base import (
     DisplayServer,
     PreviewImage,
+    PreviewReadyCallback,
     PreviewService,
     WindowId,
 )
@@ -233,6 +234,20 @@ class WaylandPreviewHandleTracker:
     def identifier_changed(self, handle: object, identifier: str) -> None:
         self._ensure_state(handle).identifier = identifier.strip()
 
+    # The wlr listing also sends window state and output/parent relationships;
+    # preview matching uses identity only, including while a window is hidden.
+    def state_changed(self, handle: object, states: Iterable[object]) -> None:
+        pass
+
+    def output_entered(self, handle: object, output: object) -> None:
+        pass
+
+    def output_left(self, handle: object, output: object) -> None:
+        pass
+
+    def parent_changed(self, handle: object, parent: object | None) -> None:
+        pass
+
     def done(self, handle: object) -> None:
         self._refresh_match(self._ensure_state(handle))
 
@@ -318,6 +333,11 @@ class WaylandPreviewService(PreviewService):
         self._clock = time.monotonic
         self._retry_after: dict[WindowId, float] = {}
         self._pending: dict[_PreviewKey, _CaptureRequest] = {}
+        self._ready_callbacks: set[PreviewReadyCallback] = set()
+
+    def subscribe_ready(self, callback: PreviewReadyCallback) -> Callable[[], None]:
+        self._ready_callbacks.add(callback)
+        return lambda: self._ready_callbacks.discard(callback)
 
     def start(self) -> None:
         """Start receiving ext-foreign-toplevel-list events."""
@@ -452,11 +472,16 @@ class WaylandPreviewService(PreviewService):
     def _on_frame_ready(self, request: _CaptureRequest) -> None:
         if self._pending.get(_request_key(request)) is not request:
             return
-        with suppress(Exception):
-            self._cache[_request_key(request)] = _PreviewCacheEntry(
-                _pixbuf_from_request(request), self._clock()
-            )
-        self._finish_request(request)
+        key = _request_key(request)
+        try:
+            preview = _pixbuf_from_request(request)
+            self._cache[key] = _PreviewCacheEntry(preview, self._clock())
+        except Exception:
+            return
+        finally:
+            self._finish_request(request)
+        for callback in tuple(self._ready_callbacks):
+            callback(*key, preview)
 
     def _on_stopped(self, request: _CaptureRequest) -> None:
         self._finish_failed(request)

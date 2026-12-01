@@ -4,7 +4,7 @@
 # Usage: ./packaging/deb/build.sh
 #
 # Prerequisites:
-#   sudo apt install debhelper dh-python python3-dev python3-setuptools python3-wheel python3-pip libwayland-dev wayland-protocols gettext
+#   sudo apt install debhelper dh-python python3-dev python3-setuptools python3-wheel python3-pip python3-venv libwayland-dev wayland-protocols gettext
 #
 # Output: ../docking_<version>-<debian_revision>_<arch>.deb
 
@@ -101,8 +101,8 @@ if [ ! -e debian ]; then
     ln -s packaging/deb/debian debian
 fi
 
-# Build (unsigned source + binary)
-dpkg-buildpackage -us -uc -b
+# Build the standalone binary package with bundled Wayland support.
+dpkg-buildpackage -Ppkg.docking.release -us -uc -b
 
 echo ""
 echo "Build complete. Package:"

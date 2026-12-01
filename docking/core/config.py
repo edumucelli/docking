@@ -148,7 +148,9 @@ import math
 import os
 import tempfile
 import threading
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Generator, Iterable
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import asdict, dataclass, field
 from enum import Enum
 from pathlib import Path
@@ -263,7 +265,6 @@ DEFAULT_PINNED: list[PinnedEntry] = []
 DEFAULT_ICON_SIZE = 48
 DEFAULT_ZOOM_ENABLED = True
 DEFAULT_ZOOM_PERCENT = 1.5
-DEFAULT_ZOOM_RANGE = 3
 DEFAULT_POSITION = Position.BOTTOM.value
 DEFAULT_DOCK_ALIGNMENT = 0.5
 DEFAULT_MONITOR_INDEX = -1
@@ -311,6 +312,9 @@ MAX_RECENT_APPS_RETENTION_DAYS = 90
 
 logger = get_logger("config")
 _SAVE_LOCK = threading.RLock()
+_MEMORY_ONLY_CONFIG: ContextVar[Config | None] = ContextVar(
+    "memory_only_config", default=None
+)
 
 
 class HideMode(str, Enum):
@@ -322,6 +326,8 @@ class HideMode(str, Enum):
                     avoid the dock area.
     ALWAYS_ON_TOP   Never hides, but does not reserve struts - maximized
                     windows fill the full screen and the dock floats above.
+    ALWAYS_BEHIND   Stays above the desktop and below application windows,
+                    without hiding, reserving space, or revealing on hover.
     AUTOHIDE        Hides when the mouse leaves the dock area.
     SHORTCUT_ONLY   Reveals by shortcut, then hides after pointer use.
     INTELLIGENT     Hides when any window from the active app overlaps
@@ -343,6 +349,7 @@ class HideMode(str, Enum):
 
     NONE = "none"
     ALWAYS_ON_TOP = "always-on-top"
+    ALWAYS_BEHIND = "always-behind"
     AUTOHIDE = "autohide"
     SHORTCUT_ONLY = "shortcut-only"
     INTELLIGENT = "intelligent"
@@ -435,20 +442,6 @@ def _resolve_initial_desktop_id(
     return None
 
 
-def _normalize_hide_mode(value: object) -> str:
-    if isinstance(value, str):
-        try:
-            return HideMode(value=value).value
-        except ValueError as exc:
-            logger.warning(
-                "Invalid hide mode %r; using default %r (%s)",
-                value,
-                HideMode.NONE.value,
-                exc,
-            )
-    return HideMode.NONE.value
-
-
 class LeftClickAction(str, Enum):
     """Primary-click behavior for running applications.
 
@@ -522,69 +515,22 @@ DEFAULT_SHOW_LAUNCHER_BADGES = True
 DEFAULT_SHOW_LAUNCHER_PROGRESS = True
 
 
-def _normalize_left_click_action(value: object) -> str:
+def _normalize_enum(value: object, default: Enum, *, setting: str) -> str:
+    member = default
     if isinstance(value, str):
         try:
-            return LeftClickAction(value=value).value
+            member = type(default)(value=value)
         except ValueError as exc:
             logger.warning(
-                "Invalid left click action %r; using default %r (%s)",
+                "Invalid %s %r; using default %r (%s)",
+                setting,
                 value,
-                LeftClickAction.TOGGLE.value,
+                default.value,
                 exc,
             )
-    return LeftClickAction.TOGGLE.value
-
-
-def _normalize_middle_click_action(value: object) -> str:
-    if isinstance(value, str):
-        try:
-            return MiddleClickAction(value=value).value
-        except ValueError as exc:
-            logger.warning(
-                "Invalid middle click action %r; using default %r (%s)",
-                value,
-                MiddleClickAction.NEW_WINDOW.value,
-                exc,
-            )
-    return MiddleClickAction.NEW_WINDOW.value
-
-
-def _normalize_dock_item_click_effect(value: object) -> str:
-    if isinstance(value, str):
-        try:
-            return DockItemClickEffect(value=value).value
-        except ValueError:
-            logger.warning("Invalid dock item click effect %r; using bounce", value)
-    return DEFAULT_DOCK_ITEM_CLICK_EFFECT
-
-
-def _normalize_stack_unfold(value: object) -> str:
-    if isinstance(value, str):
-        try:
-            return StackUnfold(value=value).value
-        except ValueError as exc:
-            logger.warning(
-                "Invalid stack unfold mode %r; using default %r (%s)",
-                value,
-                DEFAULT_STACK_UNFOLD,
-                exc,
-            )
-    return DEFAULT_STACK_UNFOLD
-
-
-def _normalize_window_list_sort(value: object) -> str:
-    if isinstance(value, str):
-        try:
-            return WindowListSort(value=value).value
-        except ValueError as exc:
-            logger.warning(
-                "Invalid window list sort %r; using default %r (%s)",
-                value,
-                DEFAULT_WINDOW_LIST_SORT,
-                exc,
-            )
-    return DEFAULT_WINDOW_LIST_SORT
+    normalized = member.value
+    assert isinstance(normalized, str)
+    return normalized
 
 
 @dataclass
@@ -728,21 +674,6 @@ def _normalize_float(
     return parsed
 
 
-def _normalize_position(value: object) -> str:
-    if isinstance(value, str):
-        try:
-            return Position(value=value).value
-        except ValueError as exc:
-            logger.warning(
-                "Invalid dock position %r; using default %r (%s)",
-                value,
-                Position.BOTTOM.value,
-                exc,
-            )
-            return Position.BOTTOM.value
-    return Position.BOTTOM.value
-
-
 def _normalize_theme(value: object) -> str:
     return value if isinstance(value, str) and value else "default"
 
@@ -807,8 +738,6 @@ class Config:
     zoom_enabled: bool = DEFAULT_ZOOM_ENABLED
     # Max zoom multiplier (1.0-4.0, default 1.5 = 150%)
     zoom_percent: float = DEFAULT_ZOOM_PERCENT
-    # Number of icon widths over which the zoom tapers off
-    zoom_range: int = DEFAULT_ZOOM_RANGE
     # Screen edge where the dock is placed
     position: str = DEFAULT_POSITION
     # Relative position along the edge: left/top (0), center (0.5), right/bottom (1)
@@ -949,12 +878,9 @@ class Config:
             minimum=MIN_ZOOM_PERCENT,
             maximum=MAX_ZOOM_PERCENT,
         )
-        self.zoom_range = _normalize_int(
-            self.zoom_range,
-            default=DEFAULT_ZOOM_RANGE,
-            minimum=0,
+        self.position = _normalize_enum(
+            self.position, Position.BOTTOM, setting="dock position"
         )
-        self.position = _normalize_position(self.position)
         self.dock_alignment = _normalize_float(
             self.dock_alignment,
             default=DEFAULT_DOCK_ALIGNMENT,
@@ -970,7 +896,9 @@ class Config:
             ),
         )
         self.monitor_connector = _normalize_optional_text(self.monitor_connector)
-        self.hide_mode = _normalize_hide_mode(self.hide_mode)
+        self.hide_mode = _normalize_enum(
+            self.hide_mode, HideMode.NONE, setting="hide mode"
+        )
         self.hide_delay_ms = _normalize_milliseconds(
             self.hide_delay_ms,
             default=DEFAULT_HIDE_DELAY_MS,
@@ -1042,24 +970,28 @@ class Config:
             self.startup_tips_enabled,
             default=DEFAULT_STARTUP_TIPS_ENABLED,
         )
-        self.left_click_action = _normalize_left_click_action(
-            self.left_click_action,
+        self.left_click_action = _normalize_enum(
+            self.left_click_action, LeftClickAction.TOGGLE, setting="left click action"
         )
-        self.middle_click_action = _normalize_middle_click_action(
+        self.middle_click_action = _normalize_enum(
             self.middle_click_action,
+            MiddleClickAction.NEW_WINDOW,
+            setting="middle click action",
         )
         self.dock_item_click_effects_enabled = coerce_bool(
             self.dock_item_click_effects_enabled,
             default=DEFAULT_DOCK_ITEM_CLICK_EFFECTS_ENABLED,
         )
-        self.dock_item_click_effect = _normalize_dock_item_click_effect(
+        self.dock_item_click_effect = _normalize_enum(
             self.dock_item_click_effect,
+            DockItemClickEffect.BOUNCE,
+            setting="dock item click effect",
         )
-        self.stack_unfold = _normalize_stack_unfold(
-            self.stack_unfold,
+        self.stack_unfold = _normalize_enum(
+            self.stack_unfold, StackUnfold.HOVER, setting="stack unfold mode"
         )
-        self.window_list_sort = _normalize_window_list_sort(
-            self.window_list_sort,
+        self.window_list_sort = _normalize_enum(
+            self.window_list_sort, WindowListSort.DEFAULT, setting="window list sort"
         )
         self.show_window_count_numbers = coerce_bool(
             self.show_window_count_numbers,
@@ -1143,6 +1075,7 @@ class Config:
         path: Path | str | None = None,
         *,
         initial_pinned_factory: Callable[[], Iterable[PinnedEntry]] | None = None,
+        first_run_import: Callable[[], Config | None] | None = None,
     ) -> Config:
         """Load config from JSON file, falling back to defaults for missing keys."""
         path = Path(path) if path else DEFAULT_CONFIG_FILE
@@ -1151,25 +1084,68 @@ class Config:
         # while recovery looks for one beside the link and restores stale values.
         if path.is_symlink():
             path = Path(os.path.realpath(path))
+        backup_paths = [_backup_path_for(path)]
+        if original_path != path:
+            # Older versions kept the backup beside the symlink.
+            backup_paths.append(_backup_path_for(original_path))
         if not path.exists():
-            factory = (
-                build_initial_pinned
-                if initial_pinned_factory is None
-                else initial_pinned_factory
+            found_backups = [backup for backup in backup_paths if backup.exists()]
+            for backup_path in found_backups:
+                try:
+                    config = cls._load_existing_file(path=backup_path)
+                except (ValueError, OSError, RecursionError):
+                    continue
+                config._path = path
+                return config
+            imported = None
+            if (
+                first_run_import is not None
+                and not original_path.is_symlink()
+                and not found_backups
+            ):
+                try:
+                    imported = first_run_import()
+                except (OSError, RuntimeError, ValueError) as exc:
+                    logger.warning(
+                        "First-run dock import failed (%s). Using the default layout.",
+                        type(exc).__name__,
+                    )
+            ensure_parent_dir(path)
+            lock_path = path.with_name(f".{path.name}.lock")
+            # Serialize publication without holding a lock during the review dialog.
+            with (
+                lock_path.open("a+b") as lock_file,
+                host_services().writer_lock(lock_file.fileno(), path=lock_path),
+            ):
+                if not (
+                    path.exists()
+                    or (original_path == path and path.is_symlink())
+                    or any(
+                        backup.exists()
+                        for backup in backup_paths
+                        if backup not in found_backups
+                    )
+                ):
+                    factory = (
+                        build_initial_pinned
+                        if initial_pinned_factory is None
+                        else initial_pinned_factory
+                    )
+                    config = (
+                        imported
+                        if imported is not None
+                        else cls(pinned=list(factory()))
+                    )
+                    config._path = path
+                    config.save(path=path)
+                    return config
+            return cls.load(
+                original_path, initial_pinned_factory=initial_pinned_factory
             )
-            config = cls(pinned=list(factory()))
-            config._path = path
-            config.save(path=path)
-            return config
 
         try:
             config = cls._load_existing_file(path=path)
         except Exception as exc:
-            backup_paths = [_backup_path_for(path)]
-            if original_path != path:
-                # Older versions kept the backup beside the symlink. Prefer
-                # the target's newer backup, but retain recovery after upgrade.
-                backup_paths.append(_backup_path_for(original_path))
             logger.warning("Failed to load config %s: %s", path, exc)
             for backup_path in backup_paths:
                 if not backup_path.exists():
@@ -1203,8 +1179,21 @@ class Config:
         config._path = path
         return config
 
-    def save(self, path: Path | str | None = None) -> None:
+    @contextmanager
+    def memory_only(self) -> Generator[None, None, None]:
+        """Keep incidental preference changes in memory during live projection."""
+        token = _MEMORY_ONLY_CONFIG.set(self)
+        try:
+            yield
+        finally:
+            _MEMORY_ONLY_CONFIG.reset(token)
+
+    def save(
+        self, path: Path | str | None = None, *, preserve_backup: bool = False
+    ) -> None:
         """Save config to JSON file."""
+        if path is None and _MEMORY_ONLY_CONFIG.get() is self:
+            return
         path = Path(path) if path else self._path
         # Dotfiles setups symlink the config into a repository, and replacing
         # the link would leave the repo silently untracking it, so write through.
@@ -1219,7 +1208,7 @@ class Config:
             try:
                 _write_json_atomic_candidate(path=tmp_path, payload=self.to_dict())
                 self._load_existing_file(path=tmp_path)
-                if path.exists():
+                if not preserve_backup and path.exists():
                     if _is_valid_config_file(path=path):
                         _write_backup_copy(source=path, backup_path=backup_path)
                     else:
@@ -1241,18 +1230,30 @@ class Config:
                     )
                 raise
 
+    def save_replacement(
+        self, candidate: Config, *, preserve_backup: bool = False
+    ) -> None:
+        """Save a prepared replacement before updating this shared config."""
+        candidate._path = self._path
+        try:
+            candidate.save(preserve_backup=preserve_backup)
+        except OSError as exc:
+            # The replace may have committed before the directory flush failed.
+            try:
+                saved = self._load_existing_file(self._path)
+            except (OSError, ValueError):
+                raise exc from None
+            if saved.to_dict() != candidate.to_dict():
+                raise
+            logger.warning(
+                "Dock import was saved, but flushing the config directory failed."
+            )
+        self.__dict__.update(candidate.__dict__)
+
     @classmethod
     def _load_existing_file(cls, path: Path) -> Config:
         data = _read_config_data(path=path)
-        if "stack_unfold" not in data and "folder_stack_unfold" in data:
-            data["stack_unfold"] = data["folder_stack_unfold"]
-        legacy_window_preview_keys = {
-            "previews_enabled": "window_preview_thumbnails_enabled",
-            "preview_thumbnail_outline": "window_preview_highlight_thumbnails_on_hover",
-        }
-        for old_key, new_key in legacy_window_preview_keys.items():
-            if new_key not in data and old_key in data:
-                data[new_key] = data[old_key]
+        migrate_config_fields(data)
         valid_fields = {f.name for f in cls.__dataclass_fields__.values()}
         filtered = {k: v for k, v in data.items() if k in valid_fields}
         if "pinned" in filtered:
@@ -1267,6 +1268,18 @@ class Config:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def migrate_config_fields(data: dict[str, Any]) -> None:
+    """Migrate settings from older Docking configurations."""
+    data.pop("zoom_range", None)
+    for old_key, new_key in {
+        "folder_stack_unfold": "stack_unfold",
+        "previews_enabled": "window_preview_thumbnails_enabled",
+        "preview_thumbnail_outline": "window_preview_highlight_thumbnails_on_hover",
+    }.items():
+        if new_key not in data and old_key in data:
+            data[new_key] = data[old_key]
 
 
 def effective_edge_gap(theme: Theme, config: Config) -> int:

@@ -310,6 +310,10 @@ class FakeSeparatorMenuItem(FakeMenuItem):
         super().__init__(label="---")
 
 
+class FakeDirectoryMenuRow(FakeMenuItem):
+    pass
+
+
 class FakeWindowMenuRow(FakeMenuItem):
     pass
 
@@ -630,6 +634,10 @@ class FakeDrawingArea:
         self.shown = False
         self.draw_queued = False
 
+    def destroy(self) -> None:
+        if self.parent is not None:
+            self.parent.remove(self)
+
     def set_size_request(self, width: int, height: int) -> None:
         self.size_request = (width, height)
 
@@ -757,6 +765,7 @@ def _frame(*, item=None, item_index: int = -1, insert_index: int = 0):
 def handler(monkeypatch):
     monkeypatch.setattr(menu_mod, "Gtk", FakeGtk)
     monkeypatch.setattr(menu_mod, "_WindowMenuRow", FakeWindowMenuRow)
+    monkeypatch.setattr(menu_mod, "_DirectoryMenuRow", FakeDirectoryMenuRow)
     monkeypatch.setattr(menu_mod, "_WindowRowsSeparator", FakeWindowRowsSeparator)
     monkeypatch.setattr(menu_mod, "Pango", FakePango)
     monkeypatch.setattr(folder_stack_mod, "Gtk", FakeGtk)
@@ -834,6 +843,7 @@ def handler(monkeypatch):
         application_registry=application_registry,
         application_launcher=application_launcher,
         target_service=target_service,
+        file_actions=MagicMock(),
     )
 
 
@@ -1084,7 +1094,9 @@ class TestItemMenus:
 
         handler._build_item_menu(menu=menu, item=item)
 
-        row = menu.children[0]
+        row = next(
+            row for row in menu.children if row.get_label().startswith("this-is-a-very")
+        )
         assert isinstance(row.get_child(), FakeBox)
         text = row.get_child().children[0]
         assert isinstance(text, FakeLabel)
@@ -1327,7 +1339,7 @@ class TestItemMenus:
         handler._runtime.hide_hover_ui.assert_called_once()
         assert row in menu.children
         assert row.hidden is False
-        assert idle_calls == [(handler._remove_window_row_deferred, (row, close_event))]
+        assert idle_calls == [(handler._remove_window_row_deferred, (row,))]
 
         assert idle_calls[0][0](*idle_calls[0][1]) is False
         assert row.hidden is True
@@ -1356,7 +1368,7 @@ class TestItemMenus:
             menu, "popdown", lambda: (menu.emit("hide"), menu.emit("deactivate"))
         )
 
-        handler._remove_window_row(row)
+        handler._remove_window_row(row, event=SimpleNamespace())
 
         assert len(pending) == 1
         callback, args = pending.pop()
@@ -1969,7 +1981,8 @@ class TestMenuCallbacks:
         monkeypatch.setattr(
             handler._folder_stack._browser, "target_state", lambda _target: "ok"
         )
-        handler._target_service.default_directory_app_name.return_value = None
+        app_name = handler._target_service.default_directory_app_name
+        app_name.side_effect = [None, "Caja"]
         monkeypatch.setattr(
             handler._folder_stack,
             "_list_directory_rows",
@@ -1989,6 +2002,12 @@ class TestMenuCallbacks:
         )
 
         assert cards[0].label == "5 More in Folder"
+        app_name.assert_called_once_with()
+        cards, _popup_w, _popup_h = handler._folder_stack._folder_stack_cards_for_item(
+            item
+        )
+        assert cards[0].label == "5 More in Caja"
+        assert app_name.call_count == 2
 
     def test_folder_stack_short_labels_fit_chip_width(self, handler, monkeypatch):
         item = DockItem(
@@ -2185,27 +2204,30 @@ class TestMenuCallbacks:
         )
         window = FakeWindow()
         revealer = FakeRevealer()
-        old_child = object()
-        revealer.add(old_child)
-        built: list[object] = []
+        stack = handler._folder_stack
         monkeypatch.setattr(
-            handler._folder_stack,
-            "_replace_folder_stack_content",
-            lambda item: built.append(object()),
+            stack,
+            "_stack_content_for_item",
+            MagicMock(
+                side_effect=[
+                    stack_mod.StackContent(empty_label="Before refresh"),
+                    stack_mod.StackContent(empty_label="After refresh"),
+                ]
+            ),
         )
-        monkeypatch.setattr(
-            handler._folder_stack,
-            "_position_stack_window",
-            lambda: built.append(object()) or built[-1],
-        )
-        handler._folder_stack._folder_stack_window = window
-        handler._folder_stack._folder_stack_revealer = revealer
-        handler._folder_stack._folder_stack_item = item
+        monkeypatch.setattr(stack, "_track_folder_stack", MagicMock())
+        stack._folder_stack_window = window
+        stack._folder_stack_revealer = revealer
+        stack.show(item=item, anchor_x=100, anchor_y=200, icon_w=48, position="bottom")
+        previous_child = revealer.get_child()
 
-        result = handler._folder_stack._refresh_folder_stack()
+        result = stack._refresh_folder_stack()
 
         assert result is False
         assert window.visible is True
+        assert revealer.get_child() is not previous_child
+        assert revealer.get_child().shown is True
+        stack.close()
 
     def test_schedule_folder_stack_prewarm_deduplicates_target(
         self, handler, monkeypatch, tmp_path
@@ -2248,22 +2270,6 @@ class TestMenuCallbacks:
             handler._folder_stack._stack_transition_type()
             == menu_mod.Gtk.RevealerTransitionType.SLIDE_LEFT
         )
-
-    def test_replace_folder_stack_content_replaces_existing_child(self, handler):
-        item = DockItem(
-            desktop_id="file:///tmp/docs",
-            kind=FOLDER_KIND,
-            target="file:///tmp/docs",
-        )
-        revealer = FakeRevealer()
-        stale = FakeBox()
-        revealer.add(stale)
-        handler._folder_stack._folder_stack_revealer = revealer
-
-        handler._folder_stack._replace_folder_stack_content(item=item)
-
-        assert revealer.get_child() is not stale
-        assert revealer.get_child().shown is True
 
     def test_position_folder_stack_window_supports_all_edges(self, handler):
         child = FakeBox()
@@ -2825,8 +2831,6 @@ class TestMenuCallbacks:
         assert handler._folder_stack._browser.sort_key(row, "modified") == (4, "b")
         assert handler._folder_stack._browser.sort_key(row, "name") == ("b",)
 
-        assert handler._folder_stack.icon_px(folder_item) == 16
-
     def test_directory_has_visible_children_and_sort_callback_paths(
         self, handler, monkeypatch
     ):
@@ -2933,6 +2937,117 @@ def test_asynchronous_menu_thumbnail_updates_after_mapping_and_cleans_timer(
     assert removed == [101]
 
 
+def test_folder_actions_precede_all_entries_and_keep_root_preferences(
+    handler, monkeypatch
+):
+    item = DockItem(
+        desktop_id="file:///owned/root",
+        kind=FOLDER_KIND,
+        target="file:///owned/root",
+        is_pinned=True,
+    )
+    monkeypatch.setattr(
+        handler._folder_stack,
+        "list_directory",
+        lambda **kw: [
+            _folder_row(name=f"Entry {index}", target=f"file:///owned/root/{index}")
+            for index in range(100)
+        ],
+    )
+    menu = FakeMenu()
+    handler._build_folder_item_menu(menu, item)
+    labels = _labels(menu)
+    assert labels[:3] == ["Open Folder", "Open in Terminal", "Open With…"]
+    assert labels.index("Sort By") < labels.index("Entry 0")
+    assert labels.index("Show Hidden Files") < labels.index("Entry 0")
+    assert "Entry 99" in labels
+    menu.children[0].activate()
+    handler._target_service.open_target.assert_called_once_with(item.target)
+    menu.children[1].activate()
+    handler._file_actions.open_in_terminal.assert_called_once_with(item.target)
+    menu.children[2].activate()
+    handler._file_actions.open_with.assert_called_once_with(item.target)
+    nested = FakeMenu()
+    handler._build_directory_menu(nested, item, "file:///owned/root/nested")
+    assert _labels(nested)[:3] == labels[:3]
+    nested.children[0].activate()
+    assert handler._target_service.open_target.call_args.args == (
+        "file:///owned/root/nested",
+    )
+    assert "Remove from Dock" not in _labels(nested)
+
+
+def test_directory_secondary_click_and_primary_activation_are_independent(handler):
+    menu = FakeMenu()
+    item = DockItem(
+        desktop_id="file:///owned/root", kind=FOLDER_KIND, target="file:///owned/root"
+    )
+    handler._append_directory_row(
+        menu, item, _folder_row(name="File", target="file:///owned/root/file")
+    )
+    row = menu.children[0]
+    handler._show_entry_actions = MagicMock()
+    press = SimpleNamespace(button=3)
+    assert row.emit("button-press-event", press)
+    assert row.emit("button-release-event", press)
+    handler._show_entry_actions.assert_called_once_with(
+        "file:///owned/root/file", False, press
+    )
+    handler._target_service.open_target.assert_not_called()
+    assert not row.emit("button-press-event", SimpleNamespace(button=1))
+    row.activate()
+    handler._target_service.open_target.assert_called_once_with(
+        "file:///owned/root/file"
+    )
+
+
+@pytest.mark.parametrize(
+    "key,shift",
+    [
+        (menu_mod.Gdk.KEY_Menu, 0),
+        (menu_mod.Gdk.KEY_F10, menu_mod.Gdk.ModifierType.SHIFT_MASK),
+    ],
+)
+def test_keyboard_commands_target_selected_directory_entry(handler, key, shift):
+    row = FakeDirectoryMenuRow("Selected")
+    row.target, row.is_dir = "file:///owned/selected", True
+    menu = SimpleNamespace(get_selected_item=lambda: row)
+    event = SimpleNamespace(keyval=key, state=shift)
+    handler._show_entry_actions = MagicMock()
+    assert handler._on_directory_menu_key(menu, event)
+    handler._show_entry_actions.assert_called_once_with(row.target, True, event)
+    menu.get_selected_item = lambda: FakeMenuItem("Sort By")
+    assert not handler._on_directory_menu_key(menu, event)
+
+
+def test_windows_folder_menu_omits_unsupported_chooser(handler, monkeypatch):
+    handler._target_service.open_with_mode.side_effect = lambda *, is_dir: (
+        None if is_dir else "native"
+    )
+    menu = FakeMenu()
+    handler._append_file_actions(menu, "file:///owned/folder", is_dir=True)
+    assert _labels(menu) == ["Open in Terminal"]
+    menu = FakeMenu()
+    handler._append_file_actions(menu, "file:///owned/file", is_dir=False)
+    assert _labels(menu) == ["Open With…"]
+
+
+def test_keyboard_commands_follow_mapped_submenu_selection(handler):
+    parent = FakeDirectoryMenuRow("Parent")
+    parent.target, parent.is_dir = "file:///owned/parent", True
+    child = FakeDirectoryMenuRow("Child")
+    child.target, child.is_dir = "file:///owned/parent/child", False
+    submenu = FakeMenu()
+    submenu.get_mapped = lambda: True
+    submenu.get_selected_item = lambda: child
+    parent.set_submenu(submenu)
+    root = SimpleNamespace(get_selected_item=lambda: parent)
+    event = SimpleNamespace(keyval=menu_mod.Gdk.KEY_Menu, state=0)
+    handler._show_entry_actions = MagicMock()
+    assert handler._on_directory_menu_key(root, event)
+    handler._show_entry_actions.assert_called_once_with(child.target, False, event)
+
+
 @pytest.mark.skipif(not menu_mod.Gtk.init_check()[0], reason="GTK display required")
 def test_closing_the_last_window_removes_its_separator_after_gtk_takes_ownership():
     menu = menu_mod.Gtk.Menu()
@@ -2945,7 +3060,7 @@ def test_closing_the_last_window_removes_its_separator_after_gtk_takes_ownership
     try:
         row = menu.get_children()[0]
         handler = object.__new__(menu_mod.MenuHandler)
-        handler._remove_window_row(row, refresh_popup=False)
+        handler._remove_window_row(row, event=None)
         assert menu.get_children() == []
     finally:
         menu.destroy()

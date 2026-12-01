@@ -5,6 +5,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import Callable
 from dataclasses import dataclass
+from enum import Enum
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -39,6 +40,28 @@ class IconLocations:
     host_filesystem_root: Path | None
 
 
+class OpenWithMode(Enum):
+    GTK = "gtk"
+    PORTAL = "portal"
+    NATIVE = "native"
+
+
+class OpenWithResult(Enum):
+    ACCEPTED = "accepted"
+    COMPLETED = "completed"
+    CANCELLED = "cancelled"
+    UNSUPPORTED = "unsupported"
+    FAILED = "failed"
+
+
+class LoginStartup(ABC):
+    @abstractmethod
+    def enabled(self) -> bool: ...
+
+    @abstractmethod
+    def set_enabled(self, enabled: bool) -> None: ...
+
+
 class DesktopServices(ABC):
     @abstractmethod
     def compositor_active(self, *, display: object | None = None) -> bool | None: ...
@@ -51,9 +74,23 @@ class DesktopServices(ABC):
     @abstractmethod
     def open_uri(self, uri: str) -> bool: ...
     @abstractmethod
+    def open_in_terminal(self, path: Path) -> bool: ...
+    @abstractmethod
+    def open_with_mode(self, *, is_dir: bool) -> OpenWithMode | None: ...
+    @abstractmethod
+    def request_open_with(
+        self,
+        uri: str,
+        *,
+        parent: object,
+        on_result: Callable[[OpenWithResult], None],
+    ) -> Callable[[], None]: ...
+    @abstractmethod
     def prepare_display(self) -> bool: ...
     @abstractmethod
     def install_quit_handlers(self, quit: Callable[[], bool]) -> Callable[[], None]: ...
+    @abstractmethod
+    def login_startup(self) -> LoginStartup | None: ...
     @abstractmethod
     def text_modifier_active(self) -> bool: ...
     @abstractmethod

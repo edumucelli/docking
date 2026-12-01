@@ -74,11 +74,10 @@ def build_upgrade_fixture(
         inputs = (
             "pyproject.toml",
             "setup.py",
-            "setup.cfg",
             "MANIFEST.in",
             "README.md",
             "LICENSE",
-            "requirements-windows-browser.txt",
+            "tools/windows/requirements-windows-browser.txt",
             "tools/windows/__init__.py",
             "tools/windows/input_runtime.py",
         )

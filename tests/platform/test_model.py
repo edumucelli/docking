@@ -1,5 +1,6 @@
 """Tests for the dock data model."""
 
+import logging
 import sys
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -40,7 +41,13 @@ from docking.platform.applications.types import (
     ApplicationLocation,
     ApplicationOrigin,
 )
-from docking.platform.model import DockItem, DockModel, LauncherEntryState
+from docking.platform.model import (
+    DockItem,
+    DockModel,
+    LauncherEntryState,
+    LayoutConflictError,
+)
+from docking.platform.targets import FileTargetInfo
 from tests.platform.application_fakes import application
 
 
@@ -945,6 +952,30 @@ class TestCustomIcons:
         assert config.pinned == [PinnedEntry(kind=APP_KIND, target="tool.desktop")]
         config.save.assert_called_once()
 
+    @pytest.mark.parametrize("recent", [False, True], ids=["running", "recent"])
+    def test_insert_pinned_application_promotes_an_existing_temporary_item(
+        self, tmp_path, recent
+    ):
+        path = tmp_path / "dock.json"
+        other, tool = "other.desktop", "tool.desktop"
+        Config(pinned=[PinnedEntry(APP_KIND, other)], show_recent_apps=True).save(path)
+        config = Config.load(path)
+        model = _make_model(config, _make_dependencies(other, tool))
+        model.update_running({tool: _running(count=2)})
+        if recent:
+            model.update_running({})
+        existing = model.find_by_desktop_id(tool)
+        assert existing is not None and not existing.is_pinned
+
+        assert model.insert_pinned_application(desktop_id=tool, index=0)
+        assert [entry.id for entry in Config.load(path).pinned] == [tool, other]
+        assert model.pinned_items[0] is existing
+        assert sum(item.desktop_id == tool for item in model.visible_items()) == 1
+        assert existing.instance_count == (0 if recent else 2)
+
+        assert not model.insert_pinned_application(desktop_id=tool, index=1)
+        assert [entry.id for entry in Config.load(path).pinned] == [tool, other]
+
 
 class TestPinnedOnly:
     def test_hides_running_and_overlay_apps_without_losing_live_state(self):
@@ -967,14 +998,11 @@ class TestPinnedOnly:
         for desktop_id in ("pinned.desktop", "overlay.desktop"):
             state = LauncherEntryState(
                 sender_name=f":1.{7 if desktop_id == 'pinned.desktop' else 8}",
-                app_uri=f"application://{desktop_id}",
                 desktop_id=desktop_id,
                 badge_count=7,
                 badge_visible=True,
             )
             assert model.apply_launcher_entry(
-                sender_name=state.sender_name,
-                app_uri=state.app_uri,
                 state=state,
                 create_transient=True,
             )
@@ -1286,7 +1314,316 @@ class TestCallbacks:
         assert calls == ["first", "second", "second"]
 
 
+class TestPinnedOrderPreview:
+    def test_only_retained_positions_are_previewed_and_cancel_restores_order(
+        self, tmp_path
+    ):
+        first, middle, last, added = (
+            PinnedEntry(APP_KIND, f"{name}.desktop")
+            for name in ("first", "middle", "last", "added")
+        )
+        path = tmp_path / "dock.json"
+        Config(pinned=[first, middle, last]).save(path)
+        config = Config.load(path)
+        model = _make_model(
+            config, _make_dependencies(first.id, middle.id, last.id, added.id)
+        )
+        original = tuple(config.pinned)
+        live = model.pinned_items[:]
+        listener = MagicMock()
+        model.add_change_listener(listener)
+
+        model.preview_pinned_order(
+            [last, added, first],
+            expected_pins=original,
+            expected_anchors=(False, False),
+        )
+
+        assert model.visible_items() == [live[2], live[1], live[0]]
+        assert model.pinned_items == model.tracked_items() == live
+        assert tuple(config.pinned) == original
+        assert tuple(Config.load(path).pinned) == original
+        assert listener.call_count == 1
+
+        model.clear_pinned_order_preview()
+        assert model.visible_items() == live
+        assert listener.call_count == 2
+
+    def test_preview_yields_to_changed_anchors_and_committed_pins(self, tmp_path):
+        first, last, external = (
+            PinnedEntry(APP_KIND, f"{name}.desktop")
+            for name in ("first", "last", "external")
+        )
+        path = tmp_path / "dock.json"
+        Config(pinned=[first, last], anchor_applets=True).save(path)
+        config = Config.load(path)
+        model = _make_model(config, _make_dependencies(first.id, last.id, external.id))
+        model.preview_pinned_order(
+            [last, first], expected_pins=(first, last), expected_anchors=(False, True)
+        )
+        assert [item.desktop_id for item in model.visible_items()] == [
+            last.id,
+            first.id,
+        ]
+
+        config.anchor_applets = False
+        assert [item.desktop_id for item in model.visible_items()] == [
+            first.id,
+            last.id,
+        ]
+
+        model.preview_pinned_order(
+            [last, first], expected_pins=(first, last), expected_anchors=(False, False)
+        )
+        assert model.pin_application(external.id)
+        assert [item.desktop_id for item in model.visible_items()] == [
+            first.id,
+            last.id,
+            external.id,
+        ]
+        assert Config.load(path).pinned == [first, last, external]
+
+
+class TestApplyPinnedLayout:
+    def test_applet_initialization_does_not_overwrite_the_previous_layout_backup(
+        self, tmp_path
+    ):
+        clock = PinnedEntry(APPLET_KIND, "applet://clock")
+        path = tmp_path / "dock.json"
+        Config(pinned=[], applet_prefs={"clock": {"alarm_target": 1}}).save(path)
+        config = Config.load(path)
+        model = _make_model(config, _make_dependencies())
+        try:
+            assert (
+                model.apply_pinned_layout(
+                    [clock], expected_pins=(), expected_anchors=(False, False)
+                )
+                == ()
+            )
+            assert config.applet_prefs["clock"]["alarm_target"] is None
+            assert Config.load(path).pinned == [clock]
+            assert Config.load(path.with_suffix(".json.bak")).pinned == []
+            config.save()
+            assert Config.load(path).applet_prefs["clock"]["alarm_target"] is None
+        finally:
+            model.stop_applets()
+
+    def test_adds_typed_files_and_folders_and_rejects_unavailable_new_paths(
+        self, tmp_path
+    ):
+        file = PinnedEntry(FILE_KIND, (tmp_path / "note.txt").as_uri())
+        folder = PinnedEntry(FOLDER_KIND, (tmp_path / "docs").as_uri())
+        missing = PinnedEntry(FILE_KIND, (tmp_path / "missing.txt").as_uri())
+        path = tmp_path / "dock.json"
+        Config(pinned=[]).save(path)
+        config = Config.load(path)
+        deps = _make_dependencies()
+        available = {
+            file.id: FileTargetInfo(
+                file.target, "note.txt", "text-x-generic", None, False
+            ),
+            folder.id: FileTargetInfo(folder.target, "docs", "folder", None, True),
+        }
+        deps.target_service.resolve_file.side_effect = lambda *, target, size: (
+            available.get(target)
+        )
+        model = _make_model(config, deps)
+
+        with pytest.raises(ValueError, match="file or folder is unavailable"):
+            model.apply_pinned_layout(
+                [file, missing], expected_pins=(), expected_anchors=(False, False)
+            )
+
+        assert config.pinned == model.pinned_items == []
+        assert (
+            model.apply_pinned_layout(
+                [folder, file], expected_pins=(), expected_anchors=(False, False)
+            )
+            == ()
+        )
+        assert [item.kind for item in model.pinned_items] == [FOLDER_KIND, FILE_KIND]
+        assert Config.load(path).pinned == [folder, file]
+
+    def test_saves_once_and_preserves_retained_and_running_items(
+        self, tmp_path, monkeypatch
+    ):
+        old = PinnedEntry(APP_KIND, "old.desktop")
+        kept = PinnedEntry(APPLET_KIND, "applet://separator#0")
+        new = PinnedEntry(APP_KIND, "new.desktop")
+        path = tmp_path / "dock.json"
+        Config(pinned=[old, kept]).save(path)
+        config = Config.load(path)
+        model = _make_model(config, _make_dependencies(old.id, new.id))
+        model.update_running({old.id: _running(active=True), new.id: _running()})
+        old_item = model.find_by_desktop_id(old.id)
+        new_item = model.find_by_desktop_id(new.id)
+        kept_applet = model.get_applet(kept.id)
+        save = MagicMock(wraps=config.save_replacement)
+        listener = MagicMock()
+        monkeypatch.setattr(config, "save_replacement", save)
+        model.add_change_listener(listener)
+        config.icon_size = 72
+
+        assert (
+            model.apply_pinned_layout(
+                [new, kept], expected_pins=(old, kept), expected_anchors=(False, False)
+            )
+            == ()
+        )
+
+        save.assert_called_once()
+        listener.assert_called_once_with()
+        assert model.pinned_items[0] is new_item
+        assert model.get_applet(kept.id) is kept_applet
+        assert model.find_by_desktop_id(old.id) is old_item
+        assert old_item is not None and old_item.is_running and not old_item.is_pinned
+        assert old_item.is_active
+        saved = Config.load(path)
+        assert saved.pinned == [new, kept]
+        assert saved.icon_size == 72
+
+    @pytest.mark.parametrize("problem", ["conflict", "anchors", "duplicate", "save"])
+    def test_failed_apply_preserves_live_and_saved_state(
+        self, tmp_path, monkeypatch, problem
+    ):
+        old = PinnedEntry(APP_KIND, "old.desktop")
+        path = tmp_path / "dock.json"
+        Config(pinned=[old]).save(path)
+        config = Config.load(path)
+        model = _make_model(config, _make_dependencies(old.id))
+        original = model.pinned_items[0]
+        listener = MagicMock()
+        model.add_change_listener(listener)
+        save = MagicMock(side_effect=OSError("disk full"))
+        monkeypatch.setattr(config, "save_replacement", save)
+        expected = () if problem == "conflict" else (old,)
+        anchors = (False, problem == "anchors")
+        entries = [old, old] if problem == "duplicate" else []
+        error = {
+            "conflict": LayoutConflictError,
+            "anchors": LayoutConflictError,
+            "duplicate": ValueError,
+            "save": OSError,
+        }[problem]
+
+        with pytest.raises(error):
+            model.apply_pinned_layout(
+                entries, expected_pins=expected, expected_anchors=anchors
+            )
+
+        assert model.pinned_items[0] is original
+        assert config.pinned == [old]
+        assert Config.load(path).pinned == [old]
+        assert save.call_count == int(problem == "save")
+        listener.assert_not_called()
+
+    def test_unavailable_applet_survives_ordinary_edits_and_can_be_removed(
+        self, tmp_path, monkeypatch
+    ):
+        first = PinnedEntry(APP_KIND, "first.desktop")
+        failed = PinnedEntry(APPLET_KIND, "applet://separator#0")
+        second = PinnedEntry(APP_KIND, "second.desktop")
+        path = tmp_path / "dock.json"
+        Config(pinned=[first]).save(path)
+        config = Config.load(path)
+        model = _make_model(config, _make_dependencies(first.id, second.id))
+        monkeypatch.setattr(model, "_start_applet", MagicMock(return_value=False))
+
+        assert model.apply_pinned_layout(
+            [first, failed], expected_pins=(first,), expected_anchors=(False, False)
+        ) == (failed,)
+        assert model.get_applet(failed.id) is None
+        assert model.pin_application(second.id)
+        model.unpin_item(first.id)
+        assert Config.load(path).pinned == [second, failed]
+
+        assert (
+            model.apply_pinned_layout(
+                [], expected_pins=tuple(config.pinned), expected_anchors=(False, False)
+            )
+            == ()
+        )
+        assert model.pinned_items == []
+        assert Config.load(path).pinned == []
+
+
 class TestAppletLifecycleIntegration:
+    def test_disabled_reddit_keeps_saved_pin_and_preferences(self, tmp_path):
+        reddit = PinnedEntry(APPLET_KIND, "applet://reddit")
+        prefs = {"reddit": {"subreddits": ["python"]}}
+        path = tmp_path / "dock.json"
+        Config(pinned=[reddit], applet_prefs=prefs).save(path)
+        config = Config.load(path)
+        model = _make_model(config, _make_dependencies("browser.desktop"))
+
+        assert model.pinned_items == []
+        model.add_applet("reddit")
+        assert model.get_applet(reddit.id) is None
+        assert model.pin_application("browser.desktop")
+        saved = Config.load(path)
+        assert saved.pinned == [reddit, PinnedEntry(APP_KIND, "browser.desktop")]
+        assert saved.applet_prefs == prefs
+
+    def test_import_starts_only_new_applets_and_reuses_existing_items(
+        self, monkeypatch
+    ):
+        original = PinnedEntry("applet", "applet://separator#0")
+        config = Config(pinned=[original])
+        model = _make_model(config, _make_dependencies("browser.desktop"))
+        first_item = model.pinned_items[0]
+        additions = [
+            PinnedEntry("app", "browser.desktop"),
+            PinnedEntry("applet", "applet://separator#1"),
+        ]
+        config.pinned.extend(additions)
+        start = MagicMock(return_value=True)
+        monkeypatch.setattr(model, "_start_applet", start)
+        monkeypatch.setattr(config, "save", MagicMock())
+
+        assert model.append_imported_pins(additions) == []
+
+        assert model.pinned_items[0] is first_item
+        assert [item.desktop_id for item in model.pinned_items] == [
+            "applet://separator#0",
+            "browser.desktop",
+            "applet://separator#1",
+        ]
+        start.assert_called_once_with(
+            desktop_id="applet://separator#1",
+            applet=model.get_applet("applet://separator#1"),
+        )
+        config.save.assert_not_called()
+
+    @pytest.mark.parametrize("construction_fails", [False, True])
+    def test_failed_applet_import_is_reported_and_can_be_retried(
+        self, monkeypatch, construction_fails
+    ):
+        config = Config(pinned=[])
+        model = _make_model(config, _make_dependencies())
+        entry = PinnedEntry("applet", "applet://separator#0")
+        instantiate = model._instantiate_applet
+        stop = MagicMock()
+
+        def fail_to_construct(**_kwargs):
+            raise RuntimeError("Applet constructor failed")
+
+        if construction_fails:
+            monkeypatch.setattr(model, "_instantiate_applet", fail_to_construct)
+        monkeypatch.setattr(
+            model, "_start_applet", MagicMock(return_value=construction_fails)
+        )
+        monkeypatch.setattr(model, "_stop_applet", stop)
+
+        assert model.append_imported_pins([entry]) == [entry]
+        assert model.get_applet(entry.id) is None
+        assert not model.pinned_items
+        assert stop.call_count == int(not construction_fails)
+
+        monkeypatch.setattr(model, "_instantiate_applet", instantiate)
+        monkeypatch.setattr(model, "_start_applet", MagicMock(return_value=True))
+        assert model.append_imported_pins([entry]) == []
+        assert [item.desktop_id for item in model.pinned_items] == [entry.id]
+
     @pytest.mark.parametrize("applet_id", ["applications", "runcommand", "music"])
     def test_constructs_application_applets_with_application_and_platform_services(
         self, monkeypatch, applet_id
@@ -1314,7 +1651,7 @@ class TestAppletLifecycleIntegration:
         finally:
             applet.stop()
 
-    def test_loads_pinned_applet_via_lazy_loader(self, monkeypatch):
+    def test_loads_pinned_applet_via_lazy_loader(self, monkeypatch, caplog):
         config = MagicMock()
         config.pinned = [PinnedEntry(kind="applet", target="applet://session")]
         config.icon_size = 48
@@ -1334,8 +1671,10 @@ class TestAppletLifecycleIntegration:
         monkeypatch.setattr(applets_mod, "load_applet_class", loader)
 
         services = AppletServices()
-        model = _make_model(config, dependencies, services)
+        with caplog.at_level(logging.INFO, logger="docking.model"):
+            model = _make_model(config, dependencies, services)
 
+        assert "Loaded applet session" in caplog.messages
         loader.assert_called_once_with("session")
         fake_applet.set_services.assert_called_once_with(services)
         assert model.pinned_items == [fake_item]
@@ -1676,11 +2015,8 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
 
         applied = model.apply_launcher_entry(
-            sender_name=":1.7",
-            app_uri="application://a.desktop",
             state=LauncherEntryState(
                 sender_name=":1.7",
-                app_uri="application://a.desktop",
                 desktop_id="a.desktop",
                 badge_count=4,
                 badge_visible=True,
@@ -1688,6 +2024,7 @@ class TestLauncherEntryState:
                 progress_visible=True,
                 urgent=True,
             ),
+            create_transient=False,
         )
 
         item = model.visible_items()[0]
@@ -1706,15 +2043,13 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
 
         model.apply_launcher_entry(
-            sender_name=":1.7",
-            app_uri="application://a.desktop",
             state=LauncherEntryState(
                 sender_name=":1.7",
-                app_uri="application://a.desktop",
                 desktop_id="a.desktop",
                 badge_count=4,
                 badge_visible=True,
             ),
+            create_transient=False,
         )
 
         item = model.visible_items()[0]
@@ -1728,15 +2063,13 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
 
         model.apply_launcher_entry(
-            sender_name=":1.7",
-            app_uri="application://a.desktop",
             state=LauncherEntryState(
                 sender_name=":1.7",
-                app_uri="application://a.desktop",
                 desktop_id="a.desktop",
                 progress=0.6,
                 progress_visible=True,
             ),
+            create_transient=False,
         )
 
         item = model.visible_items()[0]
@@ -1751,7 +2084,6 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         state = LauncherEntryState(
             sender_name=":1.9",
-            app_uri="application://mail.desktop",
             desktop_id="mail.desktop",
             badge_count=7,
             badge_visible=True,
@@ -1760,8 +2092,6 @@ class TestLauncherEntryState:
         )
 
         applied = model.apply_launcher_entry(
-            sender_name=":1.9",
-            app_uri=state.app_uri,
             state=state,
             create_transient=True,
         )
@@ -1786,15 +2116,12 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         state = LauncherEntryState(
             sender_name=":1.9",
-            app_uri="application://mail.desktop",
             desktop_id="mail.desktop",
             badge_count=0,
             badge_visible=True,
         )
 
         applied = model.apply_launcher_entry(
-            sender_name=":1.9",
-            app_uri=state.app_uri,
             state=state,
             create_transient=True,
         )
@@ -1808,14 +2135,11 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         state = LauncherEntryState(
             sender_name=":1.9",
-            app_uri="application://mail.desktop",
             desktop_id="mail.desktop",
             badge_count=7,
             badge_visible=True,
         )
         model.apply_launcher_entry(
-            sender_name=":1.9",
-            app_uri=state.app_uri,
             state=state,
             create_transient=True,
         )
@@ -1840,15 +2164,12 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         state = LauncherEntryState(
             sender_name=":1.9",
-            app_uri="application://mail.desktop",
             desktop_id="mail.desktop",
             badge_count=7,
             badge_visible=True,
             urgent=True,
         )
         model.apply_launcher_entry(
-            sender_name=":1.9",
-            app_uri=state.app_uri,
             state=state,
             create_transient=True,
         )
@@ -1869,31 +2190,26 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         urgent_state = LauncherEntryState(
             sender_name=":1.7",
-            app_uri="application://a.desktop",
             desktop_id="a.desktop",
             urgent=True,
         )
         badge_state = LauncherEntryState(
             sender_name=":1.8",
-            app_uri="application://a.desktop",
             desktop_id="a.desktop",
             badge_count=4,
             badge_visible=True,
         )
         model.apply_launcher_entry(
-            sender_name=urgent_state.sender_name,
-            app_uri=urgent_state.app_uri,
             state=urgent_state,
+            create_transient=False,
         )
         model.apply_launcher_entry(
-            sender_name=badge_state.sender_name,
-            app_uri=badge_state.app_uri,
             state=badge_state,
+            create_transient=False,
         )
         model.apply_launcher_entry(
-            sender_name=urgent_state.sender_name,
-            app_uri=urgent_state.app_uri,
             state=urgent_state,
+            create_transient=False,
         )
         assert model.visible_items()[0].launcher_entry_urgent is True
 
@@ -1910,14 +2226,12 @@ class TestLauncherEntryState:
         dependencies = _make_dependencies("a.desktop")
         model = _make_model(config, dependencies, AppletServices())
         model.apply_launcher_entry(
-            sender_name=":1.7",
-            app_uri="application://a.desktop",
             state=LauncherEntryState(
                 sender_name=":1.7",
-                app_uri="application://a.desktop",
                 desktop_id="a.desktop",
                 urgent=True,
             ),
+            create_transient=False,
         )
 
         model.update_running({"a.desktop": _running(urgent=False)})
@@ -1933,20 +2247,16 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         state = LauncherEntryState(
             sender_name=":1.9",
-            app_uri="application://mail.desktop",
             desktop_id="mail.desktop",
             badge_count=7,
             badge_visible=True,
         )
 
         first = model.apply_launcher_entry(
-            sender_name=":1.9",
-            app_uri=state.app_uri,
             state=state,
+            create_transient=False,
         )
         second = model.apply_launcher_entry(
-            sender_name=":1.9",
-            app_uri=state.app_uri,
             state=state,
             create_transient=True,
         )
@@ -1966,14 +2276,11 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         state = LauncherEntryState(
             sender_name=":1.9",
-            app_uri="application://mail.desktop",
             desktop_id="mail.desktop",
             urgent=True,
         )
 
         applied = model.apply_launcher_entry(
-            sender_name=":1.9",
-            app_uri=state.app_uri,
             state=state,
             create_transient=True,
         )
@@ -1992,14 +2299,11 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         state = LauncherEntryState(
             sender_name=":1.9",
-            app_uri="application://mail.desktop",
             desktop_id="mail.desktop",
             badge_count=7,
             badge_visible=True,
         )
         model.apply_launcher_entry(
-            sender_name=":1.9",
-            app_uri=state.app_uri,
             state=state,
             create_transient=True,
         )
@@ -2014,14 +2318,11 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         state = LauncherEntryState(
             sender_name=":1.9",
-            app_uri="application://mail.desktop",
             desktop_id="mail.desktop",
             badge_count=3,
             badge_visible=True,
         )
         model.apply_launcher_entry(
-            sender_name=":1.9",
-            app_uri=state.app_uri,
             state=state,
             create_transient=True,
         )
@@ -2040,13 +2341,10 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         state = LauncherEntryState(
             sender_name=":1.9",
-            app_uri="application://mail.desktop",
             desktop_id="mail.desktop",
             urgent=True,
         )
         model.apply_launcher_entry(
-            sender_name=":1.9",
-            app_uri=state.app_uri,
             state=state,
             create_transient=True,
         )
@@ -2065,15 +2363,13 @@ class TestLauncherEntryState:
         model = _make_model(config, dependencies, AppletServices())
         state = LauncherEntryState(
             sender_name=":1.7",
-            app_uri="application://a.desktop",
             desktop_id="a.desktop",
             badge_count=2,
             badge_visible=True,
         )
         model.apply_launcher_entry(
-            sender_name=":1.7",
-            app_uri=state.app_uri,
             state=state,
+            create_transient=False,
         )
 
         model.unpin_item("a.desktop")
@@ -2094,15 +2390,13 @@ class TestStatusNotifierOverlayState:
             source_id="tray", desktop_id="a.desktop", badge_count=2
         )
         model.apply_launcher_entry(
-            sender_name=":1.7",
-            app_uri="application://a.desktop",
             state=LauncherEntryState(
                 sender_name=":1.7",
-                app_uri="application://a.desktop",
                 desktop_id="a.desktop",
                 badge_count=99,
                 badge_visible=False,
             ),
+            create_transient=False,
         )
 
         item = model.visible_items()[0]
@@ -2198,15 +2492,13 @@ class TestStatusNotifierOverlayState:
             badge_count=5,
         )
         model.apply_launcher_entry(
-            sender_name=":1.7",
-            app_uri="application://slack.desktop",
             state=LauncherEntryState(
                 sender_name=":1.7",
-                app_uri="application://slack.desktop",
                 desktop_id="slack.desktop",
                 badge_count=2,
                 badge_visible=True,
             ),
+            create_transient=False,
         )
 
         item = model.visible_items()[0]

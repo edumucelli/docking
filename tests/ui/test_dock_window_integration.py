@@ -10,8 +10,10 @@ import pytest
 import docking.ui.dock_window as dock_window_mod
 import docking.ui.input_controller as input_controller_mod
 import docking.ui.renderer as renderer_mod
+from docking.core.config import Config
 from docking.core.items import FILE_KIND, FOLDER_KIND
 from docking.core.position import Position
+from docking.core.theme import Theme
 from docking.platform.model import AnimationTickResult, DockItem
 from docking.ui.autohide import HideState
 from docking.ui.geometry import Rect, build_geometry_frame
@@ -32,6 +34,18 @@ def _autohide(*, enabled: bool = False, state: HideState = HideState.VISIBLE):
         set_disabled=MagicMock(),
         reset=MagicMock(),
     )
+
+
+@pytest.mark.parametrize("subscribed", [False, True])
+def test_final_allocation_refreshes_overlap_after_geometry_is_available(subscribed):
+    monitor = MagicMock() if subscribed else None
+    window = SimpleNamespace(
+        dodge_monitor=monitor, invalidate_current_geometry_frame=MagicMock()
+    )
+    dock_window_mod.DockWindow._on_size_allocate(window, None, None)
+    window.invalidate_current_geometry_frame.assert_called_once()
+    if subscribed:
+        monitor.evaluate_now.assert_called_once()
 
 
 def _model_mock(
@@ -102,6 +116,7 @@ def _controller(stub):
         _click_x=getattr(stub, "_click_x", -1.0),
         _click_y=getattr(stub, "_click_y", -1.0),
         _click_button=getattr(stub, "_click_button", 0),
+        _last_pointer_motion_us=None,
         dnd=getattr(
             stub,
             "dnd",
@@ -522,6 +537,23 @@ class TestButtonReleaseFlow:
         )
         stub.window_tracker.toggle_focus.assert_not_called()
         assert item.last_launched == 0
+
+    def test_left_click_most_recent_minimizes_the_active_app(self):
+        item = DockItem(desktop_id="firefox.desktop", is_running=True)
+        stub, _ = _make_stub(item=item)
+        stub.config.left_click_action = "most-recent"
+        stub.window_tracker.list_windows.return_value = [
+            SimpleNamespace(active=True, can_minimize=True)
+        ]
+        event = SimpleNamespace(
+            x=12.0, y=6.0, button=dock_window_mod.MOUSE_LEFT, state=0
+        )
+
+        assert input_controller_mod.DockInputController._on_button_release(
+            _controller(stub), MagicMock(), event
+        )
+        stub.window_tracker.minimize_all.assert_called_once_with("firefox.desktop")
+        stub.window_tracker.activate_most_recent.assert_not_called()
 
     def test_middle_click_minimizes_when_configured(self, monkeypatch):
         item = DockItem(desktop_id="firefox.desktop", is_running=True)
@@ -1220,7 +1252,8 @@ class TestModelChangedFlow:
 
 
 class TestDockWindowSetupAndGeometry:
-    def test_setup_window_applies_hints_and_connects(self):
+    @pytest.mark.parametrize("mode", ["none", "always-behind"])
+    def test_setup_window_applies_hints_and_connects(self, mode):
         # Given
         screen = SimpleNamespace(
             get_rgba_visual=lambda: None,
@@ -1244,7 +1277,8 @@ class TestDockWindowSetupAndGeometry:
             set_visual=MagicMock(),
             connect=MagicMock(),
             _on_destroy=MagicMock(),
-            config=SimpleNamespace(current_workspace_only=True),
+            _on_size_allocate=MagicMock(),
+            config=SimpleNamespace(current_workspace_only=True, hide_mode=mode),
             surface_service=MagicMock(),
             placement=SimpleNamespace(
                 attach_screen_signals=MagicMock(),
@@ -1261,11 +1295,14 @@ class TestDockWindowSetupAndGeometry:
         # Then
         stub.set_title.assert_called_once_with("Docking")
         stub.set_visual.assert_called_once_with("sys-visual")
-        stub.surface_service.configure_before_realize.assert_called_once_with(stub)
+        stub.surface_service.configure_before_realize.assert_called_once_with(
+            stub, keep_above=mode != "always-behind"
+        )
         stub.surface_service.set_workspace_scope.assert_called_once_with(
             current_workspace_only=True
         )
-        assert stub.connect.call_count == 6
+        assert stub.connect.call_count == 7
+        stub.connect.assert_any_call("size-allocate", stub._on_size_allocate)
         stub.placement.attach_screen_signals.assert_called_once_with(screen)
 
     def test_setup_drawing_area_initializes_events(self, monkeypatch):
@@ -1323,11 +1360,23 @@ class TestDockWindowSetupAndGeometry:
         dodge_monitor.stop.assert_called_once_with()
         assert stub.dodge_monitor is None
 
-    def test_set_theme_propagates_to_theme_holders_and_invalidates_geometry(self):
+    @pytest.mark.parametrize("bounce_ratio", [0.625, 44739241.5])
+    def test_set_theme_propagates_to_theme_holders_and_invalidates_geometry(
+        self, bounce_ratio
+    ):
         old_theme = object()
-        new_theme = object()
+        new_theme = Theme(
+            bottom_padding=4.8,
+            launch_bounce_height=bounce_ratio,
+            urgent_bounce_height=0,
+        )
+        config = Config(
+            icon_size=48, zoom_percent=1.5, theme="custom", transparency=0.5
+        )
         frame = SimpleNamespace()
         stub = SimpleNamespace(
+            config=config,
+            model=SimpleNamespace(visible_items=list),
             theme=old_theme,
             tooltip=SimpleNamespace(set_theme=MagicMock()),
             hover=SimpleNamespace(set_theme=MagicMock()),
@@ -1344,9 +1393,16 @@ class TestDockWindowSetupAndGeometry:
 
         dock_window_mod.DockWindow.set_theme(stub, new_theme)
 
-        assert stub.theme is new_theme
-        stub.tooltip.set_theme.assert_called_once_with(new_theme)
-        stub.hover.set_theme.assert_called_once_with(new_theme)
+        expected = (
+            new_theme
+            if bounce_ratio == 0.625
+            else Theme.load("default", config.icon_size).with_opacity(
+                config.transparency
+            )
+        )
+        assert stub.theme == expected
+        stub.tooltip.set_theme.assert_called_once_with(expected)
+        stub.hover.set_theme.assert_called_once_with(expected)
         assert stub._cache.geometry_frame is None
 
 
@@ -1448,7 +1504,9 @@ class TestDockWindowDrawAndHelpers:
     def test_on_hide_mode_changed_resets_autohide_when_disabled(self):
         stub = SimpleNamespace(
             autohide=_autohide(enabled=False),
-            placement=SimpleNamespace(update_struts=MagicMock()),
+            placement=SimpleNamespace(
+                update_struts=MagicMock(), position_dock=MagicMock()
+            ),
             update_input_region=MagicMock(),
             queue_redraw=MagicMock(),
             dodge_monitor=MagicMock(),
@@ -1460,6 +1518,7 @@ class TestDockWindowDrawAndHelpers:
         stub.autohide.reset.assert_called_once_with()
         stub.autohide.set_hovered.assert_not_called()
         stub.placement.update_struts.assert_called_once_with()
+        stub.placement.position_dock.assert_called_once_with()
         stub.update_input_region.assert_called_once_with()
         stub.queue_redraw.assert_called_once_with()
         stub.dodge_monitor.evaluate_now.assert_called_once_with()
@@ -1467,7 +1526,9 @@ class TestDockWindowDrawAndHelpers:
     def test_on_hide_mode_changed_reconciles_pointer_inside_when_enabled(self):
         stub = SimpleNamespace(
             autohide=_autohide(enabled=True),
-            placement=SimpleNamespace(update_struts=MagicMock()),
+            placement=SimpleNamespace(
+                update_struts=MagicMock(), position_dock=MagicMock()
+            ),
             update_input_region=MagicMock(),
             queue_redraw=MagicMock(),
             dodge_monitor=MagicMock(),
@@ -1484,7 +1545,9 @@ class TestDockWindowDrawAndHelpers:
     def test_on_hide_mode_changed_is_safe_without_dodge_monitor(self):
         stub = SimpleNamespace(
             autohide=_autohide(enabled=True),
-            placement=SimpleNamespace(update_struts=MagicMock()),
+            placement=SimpleNamespace(
+                update_struts=MagicMock(), position_dock=MagicMock()
+            ),
             update_input_region=MagicMock(),
             queue_redraw=MagicMock(),
             dodge_monitor=None,
@@ -1497,10 +1560,16 @@ class TestDockWindowDrawAndHelpers:
         stub.autohide.reconcile.assert_called_once_with()
         stub.placement.update_struts.assert_called_once_with()
 
-    def test_on_draw_invokes_renderer_and_updates_region(self):
+    @pytest.mark.parametrize("sliding", [False, True])
+    def test_on_draw_invokes_renderer_and_updates_region(self, sliding):
         # Given
         renderer = renderer_mod.DockRenderer()
-        renderer.draw = MagicMock()
+
+        def draw(*_args):
+            if sliding:
+                renderer.slide_offsets["editor.desktop"] = 24.0
+
+        renderer.draw = MagicMock(side_effect=draw)
         geometry = SimpleNamespace()
         geometry.build_frame = MagicMock()
         stub = _bind_geometry_signature(
@@ -1545,6 +1614,7 @@ class TestDockWindowDrawAndHelpers:
             )
         )
         geometry.build_frame.side_effect = lambda **_kwargs: stub._test_geometry_frame
+        stub.schedule_redraw = MagicMock()
 
         # When
         result = input_controller_mod.DockInputController._on_draw(
@@ -1559,6 +1629,7 @@ class TestDockWindowDrawAndHelpers:
             frame=stub._cache.geometry_frame.frame
         )
         geometry.build_frame.assert_not_called()
+        assert stub.schedule_redraw.call_count == int(sliding)
 
     def test_on_draw_rebuilds_geometry_after_final_animation_mutation(self):
         stale_frame = SimpleNamespace(
@@ -1572,6 +1643,7 @@ class TestDockWindowDrawAndHelpers:
         geometry = SimpleNamespace(build_frame=MagicMock(return_value=current_frame))
         renderer = SimpleNamespace(
             draw=MagicMock(),
+            slide_offsets={},
             has_active_urgent_glow=lambda **_kwargs: False,
         )
         stub = _bind_geometry_signature(
@@ -1786,6 +1858,7 @@ class TestDockWindowDrawAndHelpers:
                 hover=SimpleNamespace(hovered_item=hovered),
                 renderer=SimpleNamespace(
                     draw=MagicMock(),
+                    slide_offsets={},
                     has_active_urgent_glow=lambda **_kwargs: False,
                 ),
                 model=_model_mock(),
@@ -1834,6 +1907,7 @@ class TestDockWindowDrawAndHelpers:
                 hover=SimpleNamespace(hovered_item=hovered, update=MagicMock()),
                 renderer=SimpleNamespace(
                     draw=MagicMock(),
+                    slide_offsets={},
                     has_active_urgent_glow=lambda **_kwargs: False,
                 ),
                 model=_model_mock(),
@@ -1885,6 +1959,7 @@ class TestDockWindowDrawAndHelpers:
                 hover=SimpleNamespace(hovered_item=hovered, update=MagicMock()),
                 renderer=SimpleNamespace(
                     draw=MagicMock(),
+                    slide_offsets={},
                     has_active_urgent_glow=lambda **_kwargs: False,
                 ),
                 model=_model_mock(),
@@ -1930,6 +2005,10 @@ class TestDockWindowDrawAndHelpers:
         widget = MagicMock()
         timeout_add = MagicMock(return_value=77)
         monkeypatch.setattr(input_controller_mod.GLib, "timeout_add", timeout_add)
+        times = iter((1_000_000, 1_016_000, 1_032_000, 1_082_000))
+        monkeypatch.setattr(
+            input_controller_mod.GLib, "get_monotonic_time", times.__next__
+        )
         interactions = MagicMock()
         stub = _bind_geometry_signature(
             SimpleNamespace(
@@ -1957,10 +2036,11 @@ class TestDockWindowDrawAndHelpers:
         stub.surface_service = MagicMock()
         stub.interaction = DockInteractionCoordinator(stub)
         event = SimpleNamespace(x=7.0, y=9.0)
+        controller = _controller(stub)
 
         # When
         handled = input_controller_mod.DockInputController._on_motion(
-            _controller(stub), widget, event
+            controller, widget, event
         )
 
         # Then
@@ -1970,10 +2050,21 @@ class TestDockWindowDrawAndHelpers:
         assert stub.dock_hovered is True
         stub.update_input_region.assert_called_once()
         stub.hover.update.assert_called_once_with(7.0, frame=stub._test_geometry_frame)
-        assert stub._redraw_source_id == 77
-        widget.queue_draw.assert_not_called()
-        timeout_add.assert_called_once()
+        assert stub._redraw_source_id is None
+        widget.queue_draw.assert_called_once_with()
+        timeout_add.assert_not_called()
         interactions.close_stack_unless_target.assert_called_once_with(None)
+
+        input_controller_mod.DockInputController._on_motion(controller, widget, event)
+        input_controller_mod.DockInputController._on_motion(controller, widget, event)
+        assert stub._redraw_source_id == 77
+        timeout_add.assert_called_once()
+        widget.queue_draw.assert_called_once()
+
+        stub._redraw_source_id = None
+        input_controller_mod.DockInputController._on_motion(controller, widget, event)
+        assert widget.queue_draw.call_count == 2
+        timeout_add.assert_called_once()
 
     def test_on_motion_closes_folder_stack_after_leaving_source_folder(self):
         other_item = DockItem(desktop_id="firefox.desktop")

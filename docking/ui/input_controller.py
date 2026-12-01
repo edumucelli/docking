@@ -54,7 +54,7 @@ if TYPE_CHECKING:
 log = get_logger(name="input_controller")
 
 CLICK_DRAG_THRESHOLD = 10
-REDRAW_FRAME_INTERVAL_MS = 16
+POINTER_BURST_PAUSE_US = 50_000
 SHORT_ANIMATION_PUMP_MS = 350
 MOUSE_LEFT = 1
 MOUSE_MIDDLE = 2
@@ -80,6 +80,7 @@ class DockInputController:
         self._click_x: float = -1.0
         self._click_y: float = -1.0
         self._click_button: int = 0
+        self._last_pointer_motion_us: int | None = None
         self.dnd = dnd
         self._started = False
         self._signal_handlers: list[tuple[Gtk.Widget, int]] = []
@@ -105,6 +106,7 @@ class DockInputController:
             return
         self._disconnect_signals()
         self._disconnect_model()
+        self._last_pointer_motion_us = None
         self._started = False
 
     def _connect_signals(self) -> None:
@@ -240,7 +242,7 @@ class DockInputController:
                     fallback_y=window.cursor_y,
                 )
 
-        if window.renderer.has_active_urgent_glow(
+        if window.renderer.slide_offsets or window.renderer.has_active_urgent_glow(
             model=window.model,
             theme=window.theme,
             autohide_state=current_autohide_state,
@@ -257,7 +259,13 @@ class DockInputController:
         window.cursor_y = event.y
         frame = window.build_and_store_geometry_frame()
         window.update_input_region(frame=frame)
-        window.schedule_redraw()
+        last_motion_us = self._last_pointer_motion_us
+        now_us = GLib.get_monotonic_time()
+        self._last_pointer_motion_us = now_us
+        if last_motion_us is None or now_us - last_motion_us >= POINTER_BURST_PAUSE_US:
+            widget.queue_draw()
+        else:
+            window.schedule_redraw()
         hovered_item = frame.item_at_point(event.x, event.y)
         if frame.cursor_rect.contains(event.x, event.y):
             self._interactions.close_stack_unless_target(hovered_item)
@@ -503,7 +511,11 @@ class DockInputController:
                 window.window_tracker.cycle(item.desktop_id)
                 window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
             elif action == LeftClickAction.MOST_RECENT.value:
-                window.window_tracker.activate_most_recent(item.desktop_id)
+                rows = window.window_tracker.list_windows(item.desktop_id)
+                if any(row.active and row.can_minimize for row in rows):
+                    window.window_tracker.minimize_all(item.desktop_id)
+                else:
+                    window.window_tracker.activate_most_recent(item.desktop_id)
                 window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
             elif action == MiddleClickAction.MINIMIZE.value:
                 window.window_tracker.minimize_all(item.desktop_id)

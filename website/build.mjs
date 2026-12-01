@@ -1,7 +1,8 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { parse, serialize } from "parse5";
+import { defaultTreeAdapter, parse, serialize } from "parse5";
+import { applets, renderAppletCards } from "./applets.mjs";
 
 export const languages = { en: "", pt: "pt/", fr: "fr/", es: "es/" };
 const origin = "https://docking.cc/";
@@ -19,9 +20,8 @@ export function attribute(node, name) {
 }
 
 function translateDocument(document, translate) {
-  function visit(node, ignored = false) {
-    ignored ||= ignoredTags.has(node.tagName);
-    if (ignored) return;
+  function visit(node) {
+    if (ignoredTags.has(node.tagName)) return;
     if (node.nodeName === "#text" && node.value.trim()) {
       node.value = node.value.replace(/\S[\s\S]*\S|\S/, (value) => translate(value));
     }
@@ -35,15 +35,19 @@ function translateDocument(document, translate) {
       }
     }
     if (!attribute(node, "data-language-nav")) {
-      for (const child of node.childNodes || []) visit(child, ignored);
+      for (const child of node.childNodes || []) visit(child);
     }
   }
   visit(document);
 }
 
+function parsePage(html) {
+  return parse(html.replace(/^ *<!-- applet-cards -->$/m, renderAppletCards));
+}
+
 export function collectMessages(html) {
   const messages = new Set();
-  translateDocument(parse(html), (text) => { messages.add(text); return text; });
+  translateDocument(parsePage(html), (text) => { messages.add(text); return text; });
   return [...messages];
 }
 
@@ -60,11 +64,14 @@ export async function build() {
       if (!value) throw new Error(`Missing ${language} translation: ${text}`);
       return value;
     };
-    const document = parse(html);
+    const document = parsePage(html);
     translateDocument(document, translate);
     const url = origin + route;
     walk(document, (node) => {
       if (node.tagName === "html") attribute(node, "lang").value = language;
+      if (attribute(node, "id")?.value === "applet-total-count") {
+        defaultTreeAdapter.insertText(node, String(applets.length));
+      }
       if (attribute(node, "rel")?.value === "canonical") attribute(node, "href").value = url;
       if (attribute(node, "property")?.value === "og:url") attribute(node, "content").value = url;
       if (attribute(node, "property")?.value === "og:locale") {
@@ -105,6 +112,13 @@ export async function build() {
   // Retain previously published image URLs for existing links and cached previews.
   for (const asset of ["app.js", "robots.txt", "sitemap.xml", "hero.gif", "hero.png", "hero-still.webp", "social-preview.png", "social-preview.jpg"]) {
     await cp(path.join(source, asset), path.join(output, asset));
+  }
+  for (const name of ["install.sh", "install.sh.txt"]) {
+    await cp(path.join(source, "../packaging/install.sh"), path.join(output, name));
+  }
+  await mkdir(path.join(output, "tours"));
+  for (const video of ["overview.mp4", "applets.mp4", "search.mp4", "preferences.mp4"]) {
+    await cp(path.join(source, "tours", video), path.join(output, "tours", video));
   }
   await cp(path.join(source, "../docking/assets/icons/applets"), path.join(output, "icons"), { recursive: true });
   for (const [size, name] of [[48, "favicon"], [256, "logo"]]) {

@@ -15,6 +15,7 @@ from docking.core.layout import LayoutItem
 from docking.core.position import Position
 from docking.platform.backends.base import Rect as SurfaceRect
 from docking.ui.geometry import DockGeometryFrame, ItemGeometry, Rect
+from docking.ui.interaction import DockInteractionCoordinator
 from docking.ui.tooltip import (
     TOOLTIP_BASE_GAP,
     WRAPPED_TOOLTIP_MAX_WIDTH_CHARS,
@@ -43,15 +44,15 @@ class TestTooltipManagerInit:
         assert 5 <= TOOLTIP_BASE_GAP <= 50
 
 
-def test_wrapped_tooltip_label_uses_readable_paragraph_width():
+def test_wrapped_tooltip_label_uses_readable_paragraph_width(monkeypatch):
     label = MagicMock()
+    create_label = MagicMock(return_value=label)
+    monkeypatch.setattr(tooltip_mod.Gtk, "Label", create_label)
 
-    result = tooltip_mod._configure_wrapped_tooltip_label(
-        label,
-        max_width_chars=WRAPPED_TOOLTIP_MAX_WIDTH_CHARS,
-    )
+    result = tooltip_mod.wrapped_tooltip_label("Title and explanation")
 
     assert result is label
+    create_label.assert_called_once_with(label="Title and explanation")
     label.set_xalign.assert_called_once_with(0.0)
     label.set_justify.assert_called_once_with(tooltip_mod.Gtk.Justification.LEFT)
     label.set_line_wrap.assert_called_once_with(True)
@@ -599,6 +600,8 @@ class TestTooltipContentCoalescing:
         tooltip = _make_tooltip()
         item_a = _make_item("Caja")
         item_b = _make_item("Terminator")
+        item_a.tooltip_builder = MagicMock()
+        item_b.tooltip_builder = MagicMock(side_effect=lambda: item_b.name)
         frame_a = _frame_for_item(item_a, anchor_x=20.0, anchor_y=10.0)
         frame_b = _frame_for_item(item_b, anchor_x=60.0, anchor_y=10.0)
         callbacks: dict[int, Callable[[], bool]] = {}
@@ -624,18 +627,29 @@ class TestTooltipContentCoalescing:
         tooltip.update(item_b, frame_b)
 
         show_tooltip.assert_not_called()
+        item_a.tooltip_builder.assert_not_called()
+        item_b.tooltip_builder.assert_not_called()
         assert removed == [1]
         assert tooltip._pending_show_source == 2
 
+        item_b.name = "Terminal"
         callbacks[2]()
 
         show_tooltip.assert_called_once()
+        item_a.tooltip_builder.assert_not_called()
+        item_b.tooltip_builder.assert_called_once_with()
         kwargs = show_tooltip.call_args.kwargs
-        assert kwargs["text"] == "Terminator"
+        assert kwargs["text"] == kwargs["widget"] == "Terminal"
         assert kwargs["anchor_x"] == 60.0
         assert kwargs["content_changed"] is True
         assert tooltip._last_item is item_b
-        assert tooltip._last_name == "Terminator"
+        assert tooltip._last_name == "Terminal"
+
+        item_b.name = "Terminator"
+        tooltip.update(item_b, frame_b)
+        callbacks[3]()
+        kwargs = show_tooltip.call_args.kwargs
+        assert kwargs["text"] == kwargs["widget"] == tooltip._last_name == "Terminator"
 
     def test_hide_cancels_pending_show(self, monkeypatch):
         tooltip = _make_tooltip()
@@ -860,10 +874,14 @@ class _FakeGdk:
 
 
 class TestTooltipIntegrationBranches:
-    def test_show_tooltip_creates_window_and_clamps_to_screen(self, monkeypatch):
+    @pytest.mark.parametrize("x11", [False, True])
+    def test_show_tooltip_creates_window_and_stacks_relative_to_dock(
+        self, monkeypatch, x11
+    ):
         # Given
         monkeypatch.setattr(tooltip_mod, "Gtk", _FakeGtk)
         monkeypatch.setattr(tooltip_mod, "Gdk", _FakeGdk)
+        monkeypatch.setattr(tooltip_mod, "is_x11_backend", lambda *, display: x11)
         window = MagicMock()
         dock_surface = window.get_window.return_value
         window.surface_service.popups_use_parent_relative_coordinates = False
@@ -889,7 +907,7 @@ class TestTooltipIntegrationBranches:
         assert tooltip._tooltip_window._accept_focus is False
         assert tooltip._tooltip_window._focus_on_map is False
         tooltip._tooltip_window._surface.restack.assert_called_once_with(
-            dock_surface, False
+            dock_surface, x11
         )
         moved = tooltip._tooltip_window._moved
         assert moved is not None
@@ -1157,11 +1175,42 @@ def test_open_applet_popup_suppresses_and_cancels_its_tooltip(monkeypatch):
     assert len(scheduled) == 1
 
 
+def test_dock_menu_hides_tooltip_and_blocks_hover_refresh(monkeypatch):
+    tooltip = _make_tooltip()
+    window = tooltip._window
+    window.tooltip = tooltip
+    window.autohide.enabled = False
+    window.dock_hovered = True
+    coordinator = DockInteractionCoordinator(window)
+    tooltip.set_popup_visibility_provider(lambda: coordinator.menu_popup_visible)
+    coordinator.pointer_inside_input_rect = MagicMock(return_value=True)
+    tooltip._tooltip_window = MagicMock()
+    tooltip._pending_show_source = 77
+    removed, scheduled = [], []
+    monkeypatch.setattr(tooltip_mod.GLib, "source_remove", removed.append)
+    monkeypatch.setattr(
+        tooltip_mod.GLib, "idle_add", lambda callback: scheduled.append(callback) or 78
+    )
+    item = _make_item("Telegram")
+    frame = _frame_for_item(item, anchor_x=20.0, anchor_y=10.0)
+
+    coordinator.menu_popup_opened()
+
+    assert removed == [77]
+    tooltip._tooltip_window.hide.assert_called_once()
+    tooltip.update(item, frame)
+    assert scheduled == []
+
+    coordinator.menu_popup_closed()
+    tooltip.update(item, frame)
+    assert len(scheduled) == 1
+
+
 @pytest.mark.parametrize("hovered", [False, True])
 def test_shared_stack_hides_and_cancels_tooltips_until_closed(monkeypatch, hovered):
     tooltip = _make_tooltip()
     owner = MagicMock(return_value="applet://clippy")
-    tooltip.set_stack_owner_provider(owner)
+    tooltip.set_popup_visibility_provider(lambda: owner() is not None)
     item = _make_item("report.txt")
     item.desktop_id = "applet://clippy"
     frame = _frame_for_item(item, anchor_x=20.0, anchor_y=10.0)
@@ -1186,7 +1235,7 @@ def test_shared_stack_hides_and_cancels_tooltips_until_closed(monkeypatch, hover
 def test_queued_tooltip_cannot_reappear_after_a_stack_opens(monkeypatch):
     tooltip = _make_tooltip()
     owner = MagicMock(return_value=None)
-    tooltip.set_stack_owner_provider(owner)
+    tooltip.set_popup_visibility_provider(lambda: owner() is not None)
     item = _make_item("report.txt")
     item.desktop_id = "applet://clippy"
     frame = _frame_for_item(item, anchor_x=20.0, anchor_y=10.0)

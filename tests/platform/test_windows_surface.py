@@ -1,6 +1,7 @@
 """Windows owns its surface lifecycle while reusing common GTK operations."""
 
 import os
+from dataclasses import replace
 from unittest.mock import Mock, call
 
 import pytest
@@ -9,17 +10,21 @@ from docking.core.position import Position
 from docking.platform.backends.base import MonitorSnapshot, PlacementRequest, Rect, Size
 from docking.platform.backends.reduced.services import ReducedSurfaceService
 from docking.platform.backends.windows.surface import WindowsSurfaceService
+from tests.platform_factories import (
+    make_unsupported_windows_workspaces,
+    make_windows_surface,
+)
 
 
 def test_interactive_windows_popups_use_managed_gtk_windows():
-    assert WindowsSurfaceService().popups_require_managed_windows()
+    assert make_windows_surface().popups_require_managed_windows()
     assert not ReducedSurfaceService().popups_require_managed_windows()
 
 
 def test_window_lost_after_geometry_observation_does_not_query_its_monitor(monkeypatch):
     from docking.platform.backends.windows import surface
 
-    service = WindowsSurfaceService()
+    service = make_windows_surface()
     service._appbar = Mock()
     rect = Rect(10, 20, 30, 40)
     monkeypatch.setattr(surface, "logical_screen_rectangle", lambda *_args: rect)
@@ -35,7 +40,7 @@ def popup_return(monkeypatch):
     from docking.platform.desktop.implementations.windows import menus
     from docking.platform.native.windows import ffi
 
-    service = WindowsSurfaceService()
+    service = make_windows_surface()
     service._window = Mock()
     service._appbar = Mock()
     focus = Mock(spec=menus.WindowsMenuFocus)
@@ -227,7 +232,7 @@ def test_ineligible_surface_cannot_consume_a_popup_return(popup_return, missing)
 
 
 def test_fullscreen_lowers_the_native_dock_and_exit_restores_topmost():
-    service = WindowsSurfaceService()
+    service = make_windows_surface()
     service._window = window = Mock()
 
     service._fullscreen_changed(True)
@@ -245,7 +250,7 @@ def test_fullscreen_lowers_the_native_dock_and_exit_restores_topmost():
 
 
 def test_fullscreen_notification_before_realization_has_no_native_window():
-    service = WindowsSurfaceService()
+    service = make_windows_surface()
     service._window = window = Mock()
     window.get_window.return_value = None
     service._fullscreen_changed(True)
@@ -253,7 +258,7 @@ def test_fullscreen_notification_before_realization_has_no_native_window():
 
 
 def test_initial_fullscreen_is_checked_after_the_mapped_window_is_placed():
-    service = WindowsSurfaceService()
+    service = make_windows_surface()
     service._window = window = Mock()
     service._appbar = appbar = Mock()
     service._mapping = mapping = Mock()
@@ -282,7 +287,7 @@ def test_initial_fullscreen_is_checked_after_the_mapped_window_is_placed():
 
 
 def test_unregistered_modes_do_not_inherit_appbar_fullscreen_stacking():
-    service = WindowsSurfaceService()
+    service = make_windows_surface()
     service._window = Mock()
     service._appbar = appbar = Mock()
     service._mapping = Mock()
@@ -297,6 +302,51 @@ def test_unregistered_modes_do_not_inherit_appbar_fullscreen_stacking():
     appbar.fullscreen_active.assert_not_called()
 
 
+def test_always_behind_stacking_survives_fullscreen_remapping_and_releases_timer(
+    monkeypatch,
+):
+    from docking.platform.backends.windows import surface
+
+    added = Mock(return_value=72)
+    removed = Mock()
+    monkeypatch.setattr(surface.GLib, "timeout_add", added)
+    monkeypatch.setattr(surface.GLib, "source_remove", removed)
+    service = make_windows_surface()
+    window = Mock()
+    service.configure_before_realize(window, keep_above=False)
+    service._appbar = appbar = Mock()
+    service._menus = Mock()
+    service.on_realize(window)
+    request = PlacementRequest(
+        monitor=MonitorSnapshot(0, Rect(0, 0, 1280, 800)),
+        position=Position.BOTTOM,
+        x=0,
+        y=700,
+        size=Size(1280, 100),
+        keep_above=False,
+    )
+    service.position_or_anchor(request)
+    service.position_or_anchor(request)
+    service._fullscreen_changed(True)
+    service._fullscreen_changed(False)
+    service._restore_placement()
+    assert service._poll_topmost() is False
+    assert service._poll_always_behind() is True
+    added.assert_called_once_with(250, service._poll_always_behind)
+    assert all(args == call(False) for args in window.set_keep_above.call_args_list)
+    appbar.ensure_keep_below.assert_called_with(window.get_window.return_value)
+    appbar.ensure_keep_above.assert_not_called()
+    service.position_or_anchor(replace(request, keep_above=True))
+    removed.assert_called_once_with(72)
+    assert service._always_behind_source == 0
+    assert service._poll_always_behind() is False
+    window.set_keep_above.assert_called_with(True)
+    service.position_or_anchor(request)
+    service.stop()
+    assert service._always_behind_source == 0
+    assert removed.call_count == 2
+
+
 @pytest.fixture
 def fullscreen_poll(monkeypatch):
     from docking.platform.backends.windows import surface
@@ -305,7 +355,7 @@ def fullscreen_poll(monkeypatch):
     removed = Mock()
     monkeypatch.setattr(surface.GLib, "timeout_add", added)
     monkeypatch.setattr(surface.GLib, "source_remove", removed)
-    service = WindowsSurfaceService()
+    service = make_windows_surface()
     service._window = Mock()
     service._appbar = Mock()
     service._mapping = Mock()
@@ -387,7 +437,7 @@ def test_windows_surface_preserves_gtk_hints_and_placement_without_reduced_servi
 ):
     forbidden = Mock(side_effect=AssertionError("Reduced surface must be independent"))
     monkeypatch.setattr(ReducedSurfaceService, "__init__", forbidden)
-    service = WindowsSurfaceService()
+    service = make_windows_surface()
     window = Mock()
     placement = PlacementRequest(
         monitor=MonitorSnapshot(index=0, geometry=Rect(0, 0, 1280, 800)),
@@ -399,11 +449,13 @@ def test_windows_surface_preserves_gtk_hints_and_placement_without_reduced_servi
     service.start()
     service.position_or_anchor(placement)
     window.move.assert_not_called()
-    service.configure_before_realize(window)
+    service.configure_before_realize(window, keep_above=True)
     # Native resources are tested separately; this check exercises the GTK
     # lifecycle on every host without loading Windows DLLs.
     service._appbar = appbar = Mock()
     service._menus = menus = Mock()
+    window.connect.side_effect = [8, 9]
+    window.get_accept_focus.return_value = False
     service.on_realize(window)
     assert window.set_skip_taskbar_hint.call_args_list == [call(True), call(True)]
     assert window.set_skip_pager_hint.call_args_list == [call(True), call(True)]
@@ -413,6 +465,13 @@ def test_windows_surface_preserves_gtk_hints_and_placement_without_reduced_servi
     assert window.set_keep_above.call_args_list == [call(True), call(True)]
     assert window.set_type_hint.call_count == 2
     menus.bind_parent.assert_called_once_with(window.get_window.return_value)
+    native = window.get_window.return_value
+    appbar.set_dock_accept_focus.assert_called_once_with(native, False)
+    signal, sync_focus = window.connect.call_args.args
+    assert signal == "notify::accept-focus"
+    window.get_accept_focus.return_value = True
+    sync_focus(window, None)
+    appbar.set_dock_accept_focus.assert_called_with(native, True)
     service.position_or_anchor(placement)
     window.set_size_request.assert_called_once_with(300, 40)
     window.resize.assert_called_once_with(300, 40)
@@ -421,6 +480,7 @@ def test_windows_surface_preserves_gtk_hints_and_placement_without_reduced_servi
     service.stop()
     appbar.close.assert_called_once_with()
     menus.stop.assert_called_once_with()
+    assert window.disconnect.call_args_list == [call(8), call(9)]
     forbidden.assert_not_called()
 
 
@@ -431,7 +491,7 @@ def topmost_poll(monkeypatch):
     added, removed = Mock(return_value=11), Mock()
     monkeypatch.setattr(surface.GLib, "timeout_add", added)
     monkeypatch.setattr(surface.GLib, "source_remove", removed)
-    service = WindowsSurfaceService()
+    service = make_windows_surface()
     service._window = Mock()
     service._appbar = Mock()
     service._mapping = Mock()
@@ -520,7 +580,10 @@ def test_application_drag_adapter_is_lazy_owned_and_recreated_for_a_surface_life
 
     source, second = Mock(), Mock()
     create = Mock(side_effect=(source, second))
-    surface = WindowsSurfaceService(file_drag_source_factory=create)
+    surface = WindowsSurfaceService(
+        workspaces=make_unsupported_windows_workspaces(),
+        file_drag_source_factory=create,
+    )
     widget, window = object(), object()
     data = (("Shell IDList Array", b"owned-shell-data"),)
     assert not surface.prepare_file_drag_source(widget, application_id="App", data=data)

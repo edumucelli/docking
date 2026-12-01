@@ -208,7 +208,7 @@ from docking.platform.backends.base import (
     SurfaceService,
     WindowService,
 )
-from docking.platform.environment import detect_desktop, log_runtime_snapshot
+from docking.platform.environment import log_runtime_snapshot
 from docking.ui import geometry
 from docking.ui.autohide import AutoHideController, HideState
 from docking.ui.display import window_screen_position, window_size
@@ -220,7 +220,7 @@ from docking.ui.geometry import (
 )
 from docking.ui.hover import HoverManager
 from docking.ui.interaction import DockInteractionCoordinator
-from docking.ui.placement import DockPlacementController
+from docking.ui.placement import DockPlacementController, measure_dock_surface
 from docking.ui.preview import PreviewPopup
 from docking.ui.tooltip import TooltipManager
 from docking.ui.window_outline import WindowOutline
@@ -372,7 +372,9 @@ class DockWindow(Gtk.Window):
         self.set_decorated(False)
         self.set_app_paintable(True)
         self.set_resizable(False)
-        self.surface_service.configure_before_realize(self)
+        self.surface_service.configure_before_realize(
+            self, keep_above=self.config.hide_mode != "always-behind"
+        )
         self.surface_service.set_workspace_scope(
             current_workspace_only=self.config.current_workspace_only
         )
@@ -381,15 +383,22 @@ class DockWindow(Gtk.Window):
         screen = self.get_screen()
         visual = screen.get_rgba_visual() or screen.get_system_visual()
         self.set_visual(visual)
-        log_runtime_snapshot(display=self.get_display(), desktop=detect_desktop())
+        log_runtime_snapshot(display=self.get_display())
 
         self.placement.attach_screen_signals(screen)
         self.connect("realize", self.placement.on_realize)
         self.connect("screen-changed", self.placement.on_screen_changed)
         self.connect("notify::scale-factor", self.placement.on_scale_factor_changed)
+        self.connect("size-allocate", self._on_size_allocate)
         self.connect("destroy", self.placement.on_destroy)
         self.connect("destroy", self._on_destroy)
         self.connect("destroy", Gtk.main_quit)
+
+    def _on_size_allocate(self, *_args: object) -> None:
+        # Native overlap subscriptions need the compositor's final allocation.
+        self.invalidate_current_geometry_frame()
+        if self.dodge_monitor is not None:
+            self.dodge_monitor.evaluate_now()
 
     def _setup_drawing_area(self) -> None:
         """Create the drawing surface and wire all mouse/scroll event handlers.
@@ -424,6 +433,9 @@ class DockWindow(Gtk.Window):
 
     def set_theme(self, theme: Theme) -> None:
         """Replace the runtime theme and notify collaborators that cache it."""
+        theme, _, _ = measure_dock_surface(
+            config=self.config, theme=theme, items=self.model.visible_items()
+        )
         self.theme = theme
         self.tooltip.set_theme(theme)
         self.hover.set_theme(theme)
@@ -576,6 +588,7 @@ class DockWindow(Gtk.Window):
             self.autohide.set_hovered(self.is_pointer_inside_dock())
             self.autohide.reconcile()
 
+        self.placement.position_dock()
         self.placement.update_struts()
         self.update_input_region()
         self.queue_redraw()

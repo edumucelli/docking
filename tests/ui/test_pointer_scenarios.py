@@ -319,6 +319,7 @@ def _controller(harness: _ScenarioHarness):
         _click_x=getattr(harness, "_click_x", -1.0),
         _click_y=getattr(harness, "_click_y", -1.0),
         _click_button=getattr(harness, "_click_button", 0),
+        _last_pointer_motion_us=None,
         dnd=harness.dnd,
     )
 
@@ -487,6 +488,7 @@ class TestMenuLifecycleScenarios:
             application_registry=harness.application_registry,
             application_launcher=harness.application_launcher,
             target_service=harness.target_service,
+            file_actions=MagicMock(),
         )
         created: list[_FakePopupMenu] = []
 

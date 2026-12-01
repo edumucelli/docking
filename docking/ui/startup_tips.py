@@ -42,6 +42,7 @@ from docking.log import get_logger
 from docking.ui.popup_surface import (
     create_startup_popup_window,
     position_startup_popup,
+    show_startup_popup_content,
     wrap_startup_popup_content,
 )
 
@@ -91,8 +92,8 @@ class StartupTipsController:
 
     def start(
         self,
-        request_show: Callable[[str], None] | None = None,
-        visibility_changed: Callable[[str, bool], None] | None = None,
+        request_show: Callable[[str], None],
+        visibility_changed: Callable[[str, bool], None],
     ) -> None:
         """Schedule the startup tip check once per process."""
         if self._start_source_id or not self._config.startup_tips_enabled:
@@ -115,10 +116,8 @@ class StartupTipsController:
         self._start_source_id = 0
         if not self._config.startup_tips_enabled:
             return False
-        if self._request_show is not None:
-            self._request_show(self.source_id)
-        else:
-            self.show_pending()
+        assert self._request_show is not None
+        self._request_show(self.source_id)
         return False
 
     def show_pending(self) -> bool:
@@ -144,13 +143,10 @@ class StartupTipsController:
             self._popup = create_startup_popup_window(
                 self._window, self._on_popup_destroy
             )
-        else:
-            child = self._popup.get_child()
-            if child is not None:
-                self._popup.remove(child)
 
-        self._popup.add(self._build_popup_content(tip=tip))
-        self._popup.show_all()
+        show_startup_popup_content(
+            self._popup, lambda: self._build_popup_content(tip=tip)
+        )
         self._notify_visible(True)
         self._position_popup()
         return True

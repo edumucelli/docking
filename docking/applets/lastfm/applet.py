@@ -58,6 +58,7 @@ from docking.applets.popup import (
     DEFAULT_DIALOG_MARGIN_PX,
     prepare_dialog_content,
 )
+from docking.applets.timer import OneShotTimer
 from docking.applets.worker import BackgroundWorker
 from docking.i18n import _
 from docking.log import get_logger, with_context
@@ -89,7 +90,7 @@ class LastfmApplet(Applet):
         self._error = ""
         self._loading = False
         self._refresh_timer_id = 0
-        self._startup_fetch_timer_id = 0
+        self._startup_fetch = OneShotTimer()
         self._fetch_request_id = 0
         self._worker = BackgroundWorker(logger=log)
 
@@ -125,17 +126,13 @@ class LastfmApplet(Applet):
             DEFAULT_REFRESH_SECONDS,
             self._refresh_tick,
         )
-        self._startup_fetch_timer_id = GLib.timeout_add_seconds(
-            STARTUP_FETCH_DELAY_S,
-            self._run_startup_fetch,
-        )
+        self._startup_fetch.schedule(STARTUP_FETCH_DELAY_S, self._fetch_async)
 
     def stop(self) -> None:
-        for attr in ("_refresh_timer_id", "_startup_fetch_timer_id"):
-            timer_id = getattr(self, attr, 0)
-            if timer_id:
-                GLib.source_remove(timer_id)
-                setattr(self, attr, 0)
+        if self._refresh_timer_id:
+            GLib.source_remove(self._refresh_timer_id)
+            self._refresh_timer_id = 0
+        self._startup_fetch.cancel()
         super().stop()
 
     def on_clicked(self) -> None:
@@ -149,7 +146,7 @@ class LastfmApplet(Applet):
     def get_menu_items(self) -> list[Gtk.MenuItem]:
         service_label = service_display_name(self._prefs.service)
         status: list[Gtk.MenuItem] = [
-            disabled_menu_item(service_label, gtk=Gtk),
+            disabled_menu_item(service_label),
         ]
         if not self._prefs.is_configured:
             hint = (
@@ -157,21 +154,18 @@ class LastfmApplet(Applet):
                 if self._prefs.service == LIBREFM_SERVICE
                 else _("Set API key and username...")
             )
-            status.append(disabled_menu_item(hint, gtk=Gtk))
+            status.append(disabled_menu_item(hint))
         else:
             status.append(
                 disabled_menu_item(
                     _("Recent tracks for {user} ({count})").format(
                         user=self._prefs.username, count=len(self._tracks)
                     ),
-                    gtk=Gtk,
                 )
             )
             if self._error:
                 status.append(
-                    disabled_menu_item(
-                        _("Error: {msg}").format(msg=self._error), gtk=Gtk
-                    )
+                    disabled_menu_item(_("Error: {msg}").format(msg=self._error))
                 )
 
         primary = [
@@ -203,7 +197,6 @@ class LastfmApplet(Applet):
             primary=primary,
             navigation=navigation,
             refresh=[refresh],
-            gtk=Gtk,
         )
 
     def _build_track_menu_item(self, track: PlayedTrack, index: int) -> Gtk.MenuItem:
@@ -286,11 +279,6 @@ class LastfmApplet(Applet):
     def _refresh_tick(self) -> bool:
         self._fetch_async()
         return True
-
-    def _run_startup_fetch(self) -> bool:
-        self._startup_fetch_timer_id = 0
-        self._fetch_async()
-        return False
 
     def _fetch_async(self) -> None:
         if not self._prefs.is_configured:

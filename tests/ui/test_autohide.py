@@ -263,8 +263,11 @@ class TestAutoHideUtilityBranches:
 
 
 class TestAutoHideTimersAndDelays:
-    def test_repeated_reconcile_does_not_leave_an_unhide_timer(self, monkeypatch):
-        ctrl = self._make_controller(unhide_delay=200)
+    @pytest.mark.parametrize("entering", [True, False], ids=["reveal", "hide"])
+    def test_repeated_reconcile_does_not_leave_an_old_timer(
+        self, monkeypatch, entering
+    ):
+        ctrl = self._make_controller(hide_delay=200, unhide_delay=200)
         pending = {}
         next_id = 0
 
@@ -280,18 +283,24 @@ class TestAutoHideTimersAndDelays:
 
         monkeypatch.setattr(autohide_mod.GLib, "timeout_add", schedule)
         monkeypatch.setattr(autohide_mod, "_clear_source", clear)
-        ctrl.state = HideState.HIDDEN
-        ctrl.hide_offset = 1.0
-
-        ctrl.on_mouse_enter()
+        if entering:
+            ctrl.state = HideState.HIDDEN
+            ctrl.hide_offset = 1.0
+            ctrl.on_mouse_enter()
+        else:
+            ctrl.on_mouse_enter()
+            ctrl.on_mouse_leave()
         ctrl.reconcile()
         ctrl.reconcile()
-        ctrl.on_mouse_leave()
+        if entering:
+            ctrl.on_mouse_leave()
+        else:
+            ctrl.on_mouse_enter()
 
         assert pending == {}
-        assert ctrl.state == HideState.HIDDEN
+        assert ctrl.state == (HideState.HIDDEN if entering else HideState.VISIBLE)
 
-    @pytest.mark.parametrize("mode", ["none", "always-on-top"])
+    @pytest.mark.parametrize("mode", ["none", "always-on-top", "always-behind"])
     def test_window_hide_request_cannot_hide_disabled_dock(self, monkeypatch, mode):
         ctrl = self._make_controller()
         ctrl._config.hide_mode = mode
@@ -302,6 +311,25 @@ class TestAutoHideTimersAndDelays:
 
         schedule.assert_not_called()
         assert ctrl.state == HideState.VISIBLE
+
+    def test_always_behind_mode_ignores_hover_and_pending_hide_inputs(
+        self, monkeypatch
+    ):
+        ctrl = self._make_controller(hide_delay=120, unhide_delay=120)
+        schedule = MagicMock()
+        monkeypatch.setattr(autohide_mod.GLib, "timeout_add", schedule)
+        ctrl._config.hide_mode = "always-behind"
+        ctrl.reset()
+        ctrl.on_mouse_enter()
+        ctrl.on_mouse_leave()
+        ctrl.set_disabled(True)
+        ctrl.set_window_should_hide(True)
+        ctrl.reconcile()
+        ctrl.toggle_shortcut()
+        assert not ctrl.enabled
+        assert ctrl.state == HideState.VISIBLE
+        assert ctrl.hide_offset == 0
+        schedule.assert_not_called()
 
     def _make_controller(self, hide_delay=0, unhide_delay=0):
         window = MagicMock()

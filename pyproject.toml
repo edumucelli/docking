@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docking"
-version = "2.32.0"
+version = "2.36.0"
 description = "A lightweight, feature-rich dock for Linux and BSD written in Python with GTK 3 and Cairo"
 requires-python = ">=3.10"
 license = {text = "GPL-3.0-or-later"}
@@ -34,8 +34,8 @@ dev = [
     "pytest-cov",
     "setuptools>=64.0",
     "wheel>=0.38.2",
-    "ruff==0.17.4",
-    "ty==0.0.99",
+    "ruff==0.17.6",
+    "ty==0.0.107",
     "vulture>=2.16",
 ]
 
@@ -92,6 +92,7 @@ omit = [
 ]
 
 [tool.ruff]
+extend-exclude = ["tests/visual/shared/linux/probes/generated/"]
 target-version = "py310"
 line-length = 88
 
@@ -148,13 +149,13 @@ allowed-unresolved-imports = [
 
 [tool.ty.rules]
 import-not-found = "error"
-unresolved-attribute = "error"
+missing-attribute = "error"
 invalid-argument-type = "error"
 no-matching-overload = "error"
 # Rules ty leaves off by default, turned on so the imprecision they describe
 # cannot creep back in. Keep the list to rules this codebase has cleared.
 missing-type-argument = "error"
-unsound-return-statement = "error"
+unsound-return = "error"
 unsound-assignment = "error"
 dynamic-function-decorator-return = "error"
 possibly-missing-attribute = "error"

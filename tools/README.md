@@ -5,39 +5,30 @@ platform-specific tools live under the corresponding platform directory.
 
 | Location | Purpose |
 | --- | --- |
-| `linux/visual/` | Linux desktop and compositor checks, including the matrix runner, adapters, probes, Docker images, and visual baselines. |
-| `linux/` | Live COSMIC protocol checks, GNOME bridge management, Wayfire IPC, and the XWayland redraw reproducer. |
-| `bsd/visual/` | Full-process X11 visual checks and BSD VM setup and execution helpers. |
-| `windows/visual/` | Native Windows desktop checks, fixtures, VM controls, captures and independent observations. |
-| `windows/` | Windows CI entry points and WebView2 loader setup. |
-| `tools/` root | Shared translation, packaging, versioning, test, benchmark, and asset-generation tools. |
+| [`../tests/visual/`](../tests/visual/README.md) | All renderer and native desktop visual suites, adapters, probes, fixtures and baselines. |
+| [`benchmarks/`](benchmarks/README.md) | Calibrated component timings and isolated X11 desktop benchmarks. |
+| `linux/` | Linux integration utilities and the pinned software-GPU VM controller. |
+| [`linux/tours/`](linux/tours/) | Record the Overview, Applets, Preferences, and Search tours as MP4s from a private X11 desktop. Add `--gif` for GIFs alongside the MP4s. |
+| `bsd/` | BSD VM/package setup, checksum pins and installed acceptance orchestration. |
+| [Windows](windows/README.md) | Native CI, packaging, release validation, runtime setup and desktop lab. |
+| [KDE Connect](kdeconnect/README.md) | Isolated daemon and private D-Bus tests. |
+| `tools/` root | Shared translation, packaging, versioning and asset-generation tools. |
 
-The visual harnesses serve related purposes with different coverage.
-The Linux harness exercises multiple Wayland compositors and Cinnamon/X11,
-including desktop integration and screenshot comparisons against baselines. The
-BSD harness runs the complete dock in a private Xvfb/Xfwm session on FreeBSD,
-OpenBSD, and NetBSD, and on Linux as a control. It checks placement and interaction using
-captured pixels and real XTest input.
-The Windows harness runs on the native Win32 desktop using MSYS2 UCRT64 GTK,
-with real input, desktop captures and independent native API observations.
+See [BSD package and desktop checks](../docs/DEVELOPMENT.md#bsd-package-and-desktop-checks)
+for VM setup and the local X11 control.
 
-```bash
-# Linux compositor matrix (Docker).
-bash tools/linux/visual/matrix.sh --compositor sway --case placement-bottom --geometry-only
+## Record tours
 
-# Linux installed compositor in an isolated local session.
-bash tools/linux/visual/local_run.sh matrix weston --case placement-bottom
+Run `python -m tools.linux.tours --tour overview --gif` from the checkout to
+write `overview.mp4` and `overview.gif` in `artifacts/tours/`. Use `--wallpaper`
+with a desktop image, or select `applets`, `preferences`, or `search` with
+`--tour`. The full Applets tour uses a prepared demo profile with `--profile`.
+The README's Watch links use the MP4s in `website/tours/`.
 
-# BSD X11 checks, also runnable on Linux with the same desktop dependencies.
-.venv/bin/python -m tools.bsd.visual.run --case placement-bottom
-
-# Windows desktop check (native Windows Python).
-python -m tools.windows.visual.smoke --output artifacts/windows/smoke
-```
-
-Linux visual evidence goes under `tools/linux/visual/evidence/`; BSD evidence goes
-under `artifacts/bsd-visual/` and Windows evidence under `artifacts/windows/`.
-These directories are ignored by Git. Setup and coverage details
-are in the [development guide](../docs/DEVELOPMENT.md#bsd-package-and-desktop-checks)
-and [compositor testing guide](../docs/VISUAL_COMPOSITOR_TESTING.md), with native
-Windows setup in [Windows support](../docs/WINDOWS.md).
+The recorder needs Xvfb, xauth, D-Bus, Marco, FFmpeg, and the usual Docking
+runtime dependencies. Overview, Applets, and Search need Caja. Overview and
+Search need `setxkbmap`. Overview also needs `gsettings`, VLC with D-Bus support,
+and `pulseaudio` with `pactl`. The recorder plays two generated demo tracks on
+its own virtual audio output. Other application launchers appear on the Overview
+shelf when installed.
+Install [Gifski 1.32 or later](https://gif.ski/) to use `--gif`.

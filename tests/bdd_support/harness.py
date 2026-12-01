@@ -175,6 +175,7 @@ def _controller(stub) -> SimpleNamespace:
         _click_x=getattr(stub, "_click_x", -1.0),
         _click_y=getattr(stub, "_click_y", -1.0),
         _click_button=getattr(stub, "_click_button", 0),
+        _last_pointer_motion_us=None,
         dnd=getattr(
             stub,
             "dnd",
@@ -387,6 +388,9 @@ class DockHarness:
             get_n_monitors=lambda: 1,
             get_primary_monitor=lambda: monitor,
             get_monitor=lambda _index: monitor,
+            get_default_screen=lambda: SimpleNamespace(
+                get_monitor_plug_name=lambda _index: None,
+            ),
         )
         theme = Theme.load("default", 48)
         config = SimpleNamespace(
@@ -422,6 +426,7 @@ class DockHarness:
             drawing_area=SimpleNamespace(queue_draw=MagicMock()),
             update_input_region=MagicMock(),
             invalidate_current_geometry_frame=MagicMock(),
+            dodge_monitor=None,
         )
         controller = placement_mod.DockPlacementController(
             window,
@@ -827,6 +832,7 @@ class DockHarness:
                 surface_service=surface_service,
                 drawing_area=SimpleNamespace(queue_draw=MagicMock()),
                 _cache=dock_window_mod._DockWindowCache(),
+                dodge_monitor=None,
             )
         )
         window.update_input_region = MethodType(
@@ -1068,6 +1074,11 @@ class DockHarness:
         self._drag_pointer.get_position.return_value = (None, 200, 50)
         self._drag_window.get_position.return_value = (100, 200)
         self._drag_window.get_size.return_value = (400, 60)
+        self._drag_handler._on_drag_failed(
+            self._drag_handler._drawing_area,
+            MagicMock(),
+            dnd_mod.Gtk.DragResult.NO_TARGET,
+        )
         self._drag_handler._on_drag_end(self._drag_handler._drawing_area, MagicMock())
 
     @property
@@ -1415,6 +1426,7 @@ class DockHarness:
         )
         self._preview_popup._hide_timer_id = 0
         self._preview_popup._preview_refresh_timer_id = 0
+        self._preview_popup._unsubscribe_preview = None
         self._preview_popup._thumbnail_images = {}
         self._preview_popup._current_desktop_id = ""
         self._preview_popup._application_icons = None

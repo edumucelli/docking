@@ -134,8 +134,12 @@ class WayfireEventWatcher:
             sock.sendall(struct.pack("I", len(payload)) + payload)
             response_text = _read_message(sock).decode("utf-8")
             response = as_json_object(cast(JsonValue, json.loads(response_text)))
-            if not isinstance(response, Mapping) or response.get("result") != "ok":
-                log.info("Wayfire event subscription rejected: %s", response)
+            if response is None or response.get("result") != "ok":
+                error = response.get("error") if response is not None else None
+                log.info(
+                    "Wayfire event subscription rejected: %s",
+                    error if isinstance(error, str) and error else "no error detail",
+                )
                 sock.close()
                 return False
         except (OSError, ValueError, RuntimeError) as exc:
@@ -367,7 +371,7 @@ class WayfireWindowService(WindowService):
         process_identity_service: ProcessIdentityService,
         client: WayfireIpcClient,
         watcher: WayfireEventWatcher | None = None,
-        config: Config | None = None,
+        config: Config,
     ) -> None:
         self._model = model
         self._matcher = AppIdMatcher(
@@ -406,7 +410,7 @@ class WayfireWindowService(WindowService):
         self._watcher_retry_after = 0.0
         self._records.clear()
         self._outputs.clear()
-        self._model.update_running(running={})
+        self._model.update_running(running={}, tracking_stopped=True)
 
     def list_all_windows(self) -> Sequence[WindowSnapshot]:
         return tuple(self._snapshot_for(record) for record in self._records.values())
@@ -543,8 +547,12 @@ class WayfireWindowService(WindowService):
 
     def _publish_running(self) -> None:
         windows_by_desktop: dict[str, list[RunningWindowInfo]] = {}
+        all_running_ids: set[str] = set()
         for record in self._records.values():
-            if record.desktop_id is None or not self._in_scope(record):
+            if record.desktop_id is None:
+                continue
+            all_running_ids.add(record.desktop_id)
+            if not self._in_scope(record):
                 continue
             windows_by_desktop.setdefault(record.desktop_id, []).append(
                 RunningWindowInfo(
@@ -565,7 +573,8 @@ class WayfireWindowService(WindowService):
             running={
                 desktop_id: RunningAppInfo.from_windows(items)
                 for desktop_id, items in windows_by_desktop.items()
-            }
+            },
+            all_running_ids=all_running_ids,
         )
 
     def _poll(self) -> bool:
@@ -646,8 +655,7 @@ class WayfireWindowService(WindowService):
 
     def _in_scope(self, record: WayfireWindowRecord) -> bool:
         return (
-            self._config is None
-            or not self._config.current_workspace_only
+            not self._config.current_workspace_only
             or self._snapshot_for(record).on_current_workspace is not False
         )
 
@@ -1130,7 +1138,7 @@ def load_wayfire_window_service(
     model,
     application_registry: ApplicationRegistry,
     process_identity_service: ProcessIdentityService,
-    config: Config | None = None,
+    config: Config,
 ) -> WayfireWindowService | None:
     """Return a Wayfire WindowService when the IPC socket is detectable."""
     socket_path = wayfire_socket_path()

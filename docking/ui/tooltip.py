@@ -177,6 +177,7 @@ from docking.applets.identity import is_applet_desktop_id as is_applet
 from docking.core.position import Position
 from docking.i18n import _
 from docking.log import get_logger
+from docking.platform.environment import is_x11_backend
 from docking.ui.display import clamp_popup, popup_workarea, window_screen_position
 from docking.ui.geometry import DockGeometryFrame
 
@@ -258,29 +259,14 @@ TOOLTIP_BOUNCE_HEADROOM_FACTOR = 0.5
 WRAPPED_TOOLTIP_MAX_WIDTH_CHARS = 48
 
 
-def wrapped_tooltip_label(
-    text: str,
-    *,
-    max_width_chars: int = WRAPPED_TOOLTIP_MAX_WIDTH_CHARS,
-) -> Gtk.Label:
+def wrapped_tooltip_label(text: str) -> Gtk.Label:
     """Build a reusable tooltip label whose text wraps within a readable width."""
     label = Gtk.Label(label=text)
-    return _configure_wrapped_tooltip_label(
-        label,
-        max_width_chars=max_width_chars,
-    )
-
-
-def _configure_wrapped_tooltip_label(
-    label: Gtk.Label,
-    *,
-    max_width_chars: int,
-) -> Gtk.Label:
     label.set_xalign(0.0)
     label.set_justify(Gtk.Justification.LEFT)
     label.set_line_wrap(True)
     label.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR)
-    label.set_max_width_chars(max_width_chars)
+    label.set_max_width_chars(WRAPPED_TOOLTIP_MAX_WIDTH_CHARS)
     label.override_color(Gtk.StateFlags.NORMAL, Gdk.RGBA(1, 1, 1, 1))
     return label
 
@@ -340,17 +326,11 @@ class TooltipManager:
         self._last_item: DockItem | None = None
         self._last_name: str = ""
         self._pending_show_source: int = 0
-        self._stack_owner_provider: Callable[[], str | None] | None = None
+        self._popup_visible: Callable[[], bool] = lambda: False
 
-    def set_stack_owner_provider(self, provider: Callable[[], str | None]) -> None:
-        """Connect shared-stack visibility after the UI graph is assembled."""
-        self._stack_owner_provider = provider
-
-    def _stack_popup_visible(self) -> bool:
-        return (
-            self._stack_owner_provider is not None
-            and self._stack_owner_provider() is not None
-        )
+    def set_popup_visibility_provider(self, provider: Callable[[], bool]) -> None:
+        """Connect the dock's menu and stack visibility policy."""
+        self._popup_visible = provider
 
     def set_theme(self, theme: Theme) -> None:
         """Update the theme used for tooltip spacing."""
@@ -367,7 +347,7 @@ class TooltipManager:
         tooltip visible to avoid flicker. The dock's _on_leave hides it
         when the mouse actually exits the dock.
         """
-        if not self._config.tooltips_enabled or self._stack_popup_visible():
+        if not self._config.tooltips_enabled or self._popup_visible():
             self.hide()
             return
 
@@ -383,21 +363,12 @@ class TooltipManager:
         if geometry is None:
             return
 
-        # Build the display text, including recent-app context when applicable.
-        display_text = item.name
-        if item.is_recent and item.last_closed > 0:
-            closed_dt = dt.datetime.fromtimestamp(item.last_closed, tz=dt.timezone.utc)
-            rel = relative_time_label(closed_dt)
-            if rel:
-                display_text = f"{item.name}\n{rel}"
-
+        display_text = self._display_text(item)
         # Check if content needs rebuilding (expensive: show_all triggers
         # crossing events) vs just repositioning (cheap: move only).
         content_changed = not (
             item is self._last_item and display_text == self._last_name
         )
-        if content_changed:
-            log.debug(f"content changed: {display_text}")
 
         item_geometry = geometry.geometry_for_item(item)
         if item_geometry is None:
@@ -422,33 +393,41 @@ class TooltipManager:
         # Content rebuilds are the expensive branch. Coalesce them through an
         # idle callback so rapid hover churn across adjacent items only shows
         # the final stable item instead of briefly flashing stale tooltips.
-        widget = item.tooltip_builder() if item.tooltip_builder else None
         self._schedule_show(
             item=item,
-            text=display_text,
             pos=pos,
             anchor_x=anchor_x,
             anchor_y=anchor_y,
-            widget=widget,
         )
+
+    @staticmethod
+    def _display_text(item: DockItem) -> str:
+        if item.name and item.is_recent and item.last_closed > 0:
+            closed_dt = dt.datetime.fromtimestamp(item.last_closed, tz=dt.timezone.utc)
+            relative = relative_time_label(closed_dt)
+            if relative:
+                return f"{item.name}\n{relative}"
+        return item.name
 
     def _schedule_show(
         self,
         *,
         item: DockItem,
-        text: str,
         pos: Position,
         anchor_x: float,
         anchor_y: float,
-        widget: Gtk.Widget | None,
     ) -> None:
         self._cancel_pending_show()
 
         def run() -> bool:
             self._pending_show_source = 0
-            if self._stack_popup_visible():
+            if self._popup_visible():
                 self.hide()
                 return False
+            text = self._display_text(item)
+            if not text:
+                return False
+            widget = item.tooltip_builder() if item.tooltip_builder else None
             self._last_item = item
             self._last_name = text
             self._show_tooltip(
@@ -584,11 +563,15 @@ class TooltipManager:
         self._tooltip_window.move(tx, ty)
         self._tooltip_window.show_all()
 
-        # Keep tooltips behind dialogs and other dock popups.
         tooltip_surface = self._tooltip_window.get_window()
         dock_surface = self._window.get_window()
         if tooltip_surface is not None and dock_surface is not None:
-            tooltip_surface.restack(dock_surface, False)
+            # The X11 dock backing window overlaps the tooltip. Stack directly
+            # above it, leaving any higher dialogs or popups above the tooltip.
+            tooltip_surface.restack(
+                dock_surface,
+                is_x11_backend(display=self._tooltip_window.get_display()),
+            )
 
     def hide(self) -> None:
         """Hide the tooltip window and clear tracking state."""

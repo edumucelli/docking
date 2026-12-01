@@ -68,7 +68,7 @@ jobs:
           import sys
           import winreg
           from pathlib import Path
-          from tools.windows.visual.input_environment import process_architecture
+          from tests.visual.backends.windows.input_environment import process_architecture
 
           def token_snapshot():
               # GetTokenInformation returns only this process's mandatory label
@@ -254,9 +254,16 @@ jobs:
       - name: Verify GTK and native input dependencies
         if: ${{ !cancelled() && steps.wheel.outcome == 'success' }}
         run: python -m tools.windows.ci --stage preflight
+      - name: Clear the hosted desktop before native input acceptance
+        if: ${{ !cancelled() && steps.wheel.outcome == 'success' }}
+        shell: powershell
+        run: (New-Object -ComObject Shell.Application).MinimizeAll()
       - name: Prepare the hosted desktop and verify the complete input domain
         if: ${{ !cancelled() && steps.wheel.outcome == 'success' }}
-        run: python -m tools.windows.visual.hosted_desktop --minimize-runner-terminals --installed-root artifacts/windows/runtime --wheel dist/*.whl --source-sha "$GITHUB_SHA" --output artifacts/windows
+        run: python -m tests.visual.backends.windows.hosted_desktop --visual-minimum --minimize-runner-terminals --installed-root artifacts/windows/runtime --wheel dist/*.whl --source-sha "$GITHUB_SHA" --output artifacts/windows
+      - name: Verify native application chooser cancellation
+        if: ${{ !cancelled() && steps.wheel.outcome == 'success' }}
+        run: python -m pytest tests/visual/rendering/test_file_menu_gtk.py -k windows_native_chooser -o addopts= --junitxml=artifacts/windows/file-actions-junit.xml
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -267,9 +274,12 @@ jobs:
             artifacts/windows/desktop-preparation.json
             artifacts/windows/desktop-*.png
             artifacts/windows/input-candidate.json
+            artifacts/windows/visual-minimum/
             artifacts/windows/input-domain.json
             artifacts/windows/search-layouts/
             artifacts/windows/input-profiles/
+            artifacts/windows/file-actions/
+            artifacts/windows/file-actions-junit.xml
             dist/*.whl
           if-no-files-found: error
           retention-days: 14

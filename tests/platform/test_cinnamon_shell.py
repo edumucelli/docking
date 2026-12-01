@@ -9,6 +9,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from docking.core.config import Config
 from docking.core.position import Position
 from docking.platform.backends import selection
 from docking.platform.backends.base import (
@@ -226,6 +227,34 @@ def test_shell_external_workarea_excludes_only_own_reservation_and_restores_it()
     assert "affectsStruts:true" in script
 
 
+@pytest.mark.parametrize("keep_above", [True, False])
+def test_native_x11_surface_uses_muffin_reservations_and_retains_pointer_barriers(
+    keep_above,
+):
+    client = MagicMock()
+    client.workarea.return_value = Rect(0, 0, 1920, 1040)
+    surface = shell.CinnamonX11SurfaceService(client=client)
+    window = MagicMock()
+    surface.configure_before_realize(window, keep_above=keep_above)
+    window.set_keep_above.assert_called_with(keep_above)
+    window.set_keep_below.assert_called_with(not keep_above)
+    title = window.set_title.call_args.args[0]
+    monitor = _request().monitor
+    assert surface.external_workarea(monitor) == Rect(0, 0, 1920, 1040)
+    client.workarea.assert_called_once_with(monitor, exclude_title=title)
+    request = ReservationRequest(monitor, Position.BOTTOM, 53)
+    surface.set_reservation(request)
+    client.reserve_dock.assert_called_once_with(title=title, request=request)
+    surface._barrier = MagicMock(supported=True)
+    surface.update_pointer_barrier(
+        monitor=monitor, position=Position.BOTTOM, enabled=True
+    )
+    surface._barrier.update.assert_called_once()
+    surface.stop()
+    client.clear_reservation.assert_called_once_with(title=title)
+    surface._barrier.shutdown.assert_called_once()
+
+
 def test_surface_retries_reservation_after_mapping_and_clears_on_stop(monkeypatch):
     monkeypatch.setattr(shell.GLib, "timeout_add", lambda *_: 42)
     monkeypatch.setattr(shell.GLib, "source_remove", lambda *_: None)
@@ -239,7 +268,7 @@ def test_surface_retries_reservation_after_mapping_and_clears_on_stop(monkeypatc
         clear_reservation=MagicMock(),
     )
     surface = shell.CinnamonShellSurfaceService(client=client)
-    surface.configure_before_realize(MagicMock())
+    surface.configure_before_realize(MagicMock(), keep_above=True)
     surface.position_or_anchor(_request())
     request = ReservationRequest(_request().monitor, Position.BOTTOM, 53)
     surface.set_reservation(request)
@@ -249,6 +278,34 @@ def test_surface_retries_reservation_after_mapping_and_clears_on_stop(monkeypatc
     surface.stop()
     client.clear_reservation.assert_called_once_with(title=surface._title)
     assert surface._reservation is None
+
+
+@pytest.mark.parametrize("cleanup", ["clear_reservation", "stop"])
+def test_x11_reservation_retries_mapping_without_native_placement(monkeypatch, cleanup):
+    schedule = MagicMock(return_value=42)
+    remove = MagicMock()
+    monkeypatch.setattr(shell.GLib, "timeout_add", schedule)
+    monkeypatch.setattr(shell.GLib, "source_remove", remove)
+    client = MagicMock(spec=shell.CinnamonShellClient)
+    client.reserve_dock.side_effect = [False, True]
+    surface = shell.CinnamonX11SurfaceService(client=client)
+    window = MagicMock()
+    surface.configure_before_realize(window, keep_above=True)
+    request = ReservationRequest(_request().monitor, Position.BOTTOM, 53)
+    surface.set_reservation(request)
+    callback = schedule.call_args.args[1]
+    assert callback() is True
+    assert client.reserve_dock.call_count == 2
+    assert client.reserve_dock.call_args == client.reserve_dock.call_args_list[0]
+    client.position_dock.assert_not_called()
+    if cleanup == "clear_reservation":
+        surface.clear_reservation()
+    else:
+        surface.stop()
+    remove.assert_called_once_with(42)
+    client.clear_reservation.assert_called_once_with(
+        title=window.set_title.call_args.args[0]
+    )
 
 
 def test_surface_retries_mapping_and_uses_latest_placement(monkeypatch):
@@ -265,7 +322,7 @@ def test_surface_retries_mapping_and_uses_latest_placement(monkeypatch):
     )
     surface = shell.CinnamonShellSurfaceService(client=client)
     window = MagicMock()
-    surface.configure_before_realize(window)
+    surface.configure_before_realize(window, keep_above=True)
     surface.position_or_anchor(_request())
     assert surface.get_surface_position() is None
     assert surface._retry_position() is True
@@ -289,7 +346,7 @@ def test_surface_bounds_retries_and_cancels_after_stop(monkeypatch):
         position_dock=MagicMock(return_value=None), clear_dock_visibility=MagicMock()
     )
     surface = shell.CinnamonShellSurfaceService(client=client)
-    surface.configure_before_realize(MagicMock())
+    surface.configure_before_realize(MagicMock(), keep_above=True)
     surface.position_or_anchor(_request())
     for _ in range(19):
         assert surface._retry_position() is True
@@ -309,7 +366,7 @@ def test_surface_keeps_workspace_scope_and_popup_coordinates(monkeypatch):
         rows=(),
     )
     surface = shell.CinnamonShellSurfaceService(client=client)
-    surface.configure_before_realize(MagicMock())
+    surface.configure_before_realize(MagicMock(), keep_above=True)
     surface.position_or_anchor(_request())
     surface.set_workspace_scope(current_workspace_only=True)
     assert client.position_dock.call_args.kwargs["current_workspace_only"] is True
@@ -325,7 +382,10 @@ def test_selection_uses_shell_when_layer_shell_is_unsupported(monkeypatch):
     client.features = shell.NATIVE_FEATURES
     monkeypatch.setattr(shell.CinnamonShellClient, "connect", lambda: client)
     backend = selection._create_cinnamon_wayland_backend(
-        model=MagicMock(), reason="native Wayland", **identity_services()
+        config=Config(),
+        model=MagicMock(),
+        reason="native Wayland",
+        **identity_services(),
     )
     assert isinstance(backend, CinnamonShellSessionBackend)
     assert backend.name == "cinnamon-shell"
@@ -363,7 +423,10 @@ def test_xwayland_surface_retains_native_cinnamon_services(monkeypatch):
     client = MagicMock(features=shell.NATIVE_FEATURES)
     monkeypatch.setattr(shell.CinnamonShellClient, "connect", lambda: client)
     backend = selection._create_cinnamon_wayland_backend(
-        model=MagicMock(), reason="Cinnamon XWayland", **identity_services()
+        config=Config(),
+        model=MagicMock(),
+        reason="Cinnamon XWayland",
+        **identity_services(),
     )
     assert isinstance(backend, CinnamonXWaylandSessionBackend)
     assert isinstance(backend.surface, shell.CinnamonXWaylandSurfaceService)
@@ -397,7 +460,7 @@ def test_shell_backend_lifecycle_tracks_windows_and_releases_reservation(monkeyp
     model = MagicMock()
     model.tracked_items.return_value = []
     backend = CinnamonShellSessionBackend(
-        client=client, model=model, **identity_services()
+        config=Config(), client=client, model=model, **identity_services()
     )
 
     backend.start()
@@ -427,7 +490,10 @@ def test_selection_retains_fallback_when_cinnamon_api_is_unavailable(monkeypatch
     monkeypatch.setattr(shell.CinnamonShellClient, "connect", lambda: None)
     assert (
         selection._create_cinnamon_wayland_backend(
-            model=MagicMock(), reason="native Wayland", **identity_services()
+            config=Config(),
+            model=MagicMock(),
+            reason="native Wayland",
+            **identity_services(),
         )
         is None
     )
@@ -456,7 +522,10 @@ def test_selection_uses_shell_windows_with_layer_shell_on_newer_muffin(monkeypat
 
     monkeypatch.setattr(MuffinDebugClient, "connect", lambda: None)
     backend = selection._create_cinnamon_wayland_backend(
-        model=MagicMock(), reason="native Wayland", **identity_services()
+        config=Config(),
+        model=MagicMock(),
+        reason="native Wayland",
+        **identity_services(),
     )
     assert backend is not None
     assert backend.name == "cinnamon-wayland"
@@ -486,7 +555,10 @@ def test_selection_retains_read_only_muffin_when_shell_is_unavailable(monkeypatc
     monkeypatch.setattr(shell.CinnamonShellClient, "connect", lambda: None)
     monkeypatch.setattr(MuffinDebugClient, "connect", lambda: MagicMock())
     backend = selection._create_cinnamon_wayland_backend(
-        model=MagicMock(), reason="native Wayland", **identity_services()
+        config=Config(),
+        model=MagicMock(),
+        reason="native Wayland",
+        **identity_services(),
     )
     assert backend is not None
     assert type(backend.windows) is MuffinWindowService

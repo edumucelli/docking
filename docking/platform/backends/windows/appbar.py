@@ -219,6 +219,48 @@ class WindowsAppBar:
     def mapping(self, monitor: MonitorSnapshot, display: Gdk.Display) -> ScreenMapping:
         return self._coordinates.mapping(monitor, display)
 
+    def set_dock_accept_focus(self, window: Gdk.Window, accept: bool) -> None:
+        """Keep the dock out of automatic shell focus handoffs outside menus."""
+        if self._closed or not (hwnd := window_handle(window)):
+            return
+        index = -20  # GWL_EXSTYLE.
+        no_activate = 0x08000000  # WS_EX_NOACTIVATE.
+        read_style = _bind(
+            self._user,
+            "GetWindowLongPtrW",
+            ctypes.c_ssize_t,
+            wintypes.HWND,
+            ctypes.c_int,
+        )
+        windows_ctypes.set_last_error(0)
+        style = read_style(hwnd, index)
+        if not style and (error := windows_ctypes.get_last_error()):
+            log.warning(
+                "Could not read the dock activation style (Win32 error %d)", error
+            )
+            return
+        desired = style & ~no_activate if accept else style | no_activate
+        if desired == style:
+            return
+        write_style = _bind(
+            self._user,
+            "SetWindowLongPtrW",
+            ctypes.c_ssize_t,
+            wintypes.HWND,
+            ctypes.c_int,
+            ctypes.c_ssize_t,
+        )
+        windows_ctypes.set_last_error(0)
+        if not write_style(hwnd, index, desired) and (
+            error := windows_ctypes.get_last_error()
+        ):
+            log.warning(
+                "Could not update the dock activation style (Win32 error %d)", error
+            )
+            return
+        # NOSIZE | NOMOVE | NOZORDER | NOACTIVATE | FRAMECHANGED.
+        self._set_position(hwnd, None, 0, 0, 0, 0, 0x37)
+
     def ensure_keep_above(self, window: Gdk.Window) -> bool:
         """Confirm native stacking, repairing stale GTK hints without activation.
 
@@ -243,6 +285,61 @@ class WindowsAppBar:
         if not self._closed:
             self._set_position(hwnd, -1, 0, 0, 0, 0, 0x13)
         return False
+
+    def ensure_keep_below(self, window: Gdk.Window) -> bool:
+        """Keep the dock behind applications, immediately above Explorer's desktop."""
+        if self._closed or not (hwnd := window_handle(window)):
+            return False
+        handles: list[int] = []
+        callback_type = windows_ctypes.WINFUNCTYPE(
+            wintypes.BOOL, wintypes.HWND, wintypes.LPARAM
+        )
+        callback = callback_type(lambda handle, _data: handles.append(handle) or True)
+        if not _bind(
+            self._user, "EnumWindows", wintypes.BOOL, callback_type, wintypes.LPARAM
+        )(callback, 0):
+            return False
+        visible = _bind(self._user, "IsWindowVisible", wintypes.BOOL, wintypes.HWND)
+        iconic = _bind(self._user, "IsIconic", wintypes.BOOL, wintypes.HWND)
+        style = _bind(
+            self._user,
+            "GetWindowLongPtrW",
+            ctypes.c_ssize_t,
+            wintypes.HWND,
+            ctypes.c_int,
+        )
+        class_name = _bind(
+            self._user,
+            "GetClassNameW",
+            ctypes.c_int,
+            wintypes.HWND,
+            wintypes.LPWSTR,
+            ctypes.c_int,
+        )
+        seen_dock, move = False, False
+        sibling = 0
+        for handle in handles:
+            if handle == hwnd:
+                seen_dock = True
+                continue
+            if not visible(handle) or iconic(handle):
+                continue
+            name = ctypes.create_unicode_buffer(256)
+            if not class_name(handle, name, len(name)):
+                return False
+            if name.value in {"Progman", "WorkerW"}:
+                break
+            if not style(handle, -20) & 8:  # WS_EX_TOPMOST.
+                sibling = handle
+                move |= seen_dock
+        if style(hwnd, -20) & 8:
+            self._set_position(hwnd, -2, 0, 0, 0, 0, 0x13)  # HWND_NOTOPMOST.
+            move = True
+        if move or not seen_dock:
+            # A normal sibling (or HWND_TOP when none exists) stays above the
+            # desktop. HWND_BOTTOM would put the dock behind desktop icons.
+            return bool(self._set_position(hwnd, sibling, 0, 0, 0, 0, 0x13))
+        return True
 
     def fullscreen_active(self, mapping: ScreenMapping) -> bool | None:
         """Read the active monitor cover without changing stacking on unknown data."""

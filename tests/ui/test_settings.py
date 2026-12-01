@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
@@ -25,6 +26,7 @@ def _settings_controller(**kwargs):
     kwargs["actions"].dock_shortcut_mode_pending.return_value = False
     kwargs["actions"].dock_shortcut_status.return_value = ""
     kwargs["actions"].dock_shortcut_label.return_value = None
+    kwargs.setdefault("application_registry", MagicMock())
     return settings_mod.SettingsWindowController(**kwargs)
 
 
@@ -94,14 +96,20 @@ class FakeLabel:
 
 
 class FakeBox:
-    def __init__(self, **_kwargs) -> None:
+    def __init__(self, **kwargs) -> None:
+        self.orientation = kwargs.get("orientation")
         self.children: list[object] = []
+        self.sensitive = True
         self.border_width = 0
         self.hexpand = False
         self.size_request = None
         self.margin_start = 0
         self.margin_end = 0
         self.tooltip_text = None
+        self.show_count = 0
+
+    def set_sensitive(self, value: bool) -> None:
+        self.sensitive = value
 
     def set_visible(self, value: bool) -> None:
         self.visible = value
@@ -136,6 +144,9 @@ class FakeBox:
     def remove(self, child) -> None:
         if child in self.children:
             self.children.remove(child)
+
+    def show_all(self) -> None:
+        self.show_count += 1
 
 
 class FakeGrid:
@@ -822,18 +833,31 @@ def _fake_info_icon(monkeypatch):
 
 
 class TestSettingsWindowController:
-    def test_show_reuses_single_window_and_builds_four_tabs(self, monkeypatch):
+    @pytest.mark.parametrize("import_supported", [False, True])
+    def test_show_reuses_single_window_and_builds_tabs(
+        self, monkeypatch, import_supported
+    ):
         monkeypatch.setattr(settings_mod, "Gtk", FakeGtk)
         monkeypatch.setattr(settings_mod, "Gdk", FakeGdk)
         monkeypatch.setattr(
             settings_mod, "load_catalog_icon", lambda applet_id, size: None
         )
         monkeypatch.setattr(settings_mod, "get_applet_catalog", dict)
+        monkeypatch.setattr(
+            settings_mod, "dock_import_supported", lambda: import_supported
+        )
+        review = MagicMock(return_value=None)
+        monkeypatch.setattr(settings_mod, "review_dock_import", review)
+        file_path = Path("shared-dock.json")
+        pick_file = MagicMock(side_effect=[None, file_path])
+        monkeypatch.setattr(settings_mod, "choose_docking_config_file", pick_file)
+        registry = MagicMock()
         controller = _settings_controller(
             parent=_parent_window(),
             actions=MagicMock(),
             model=SimpleNamespace(pinned_items=[], get_applet=lambda _desktop_id: None),
             config=_config(),
+            application_registry=registry,
         )
 
         controller.show()
@@ -849,18 +873,62 @@ class TestSettingsWindowController:
         assert isinstance(switcher, FakeStackSwitcher)
         assert switcher.halign == FakeAlign.CENTER
         assert switcher.stack is stack
-        assert [title for _, _, title in stack.pages] == [
-            "Appearance",
-            "Behavior",
-            "Applets",
-            "Updates",
-        ]
+        expected_tabs = ["Appearance", "Behavior", "Applets", "Updates", "Import"]
+        assert [title for _, _, title in stack.pages] == expected_tabs
+        tab = _stack_page_child(stack, 4)
+        (section,) = tab.children
+        header, content = section.children
+        assert header.markup == "<b>Import from</b>"
+        if import_supported:
+            dock_row, file_row = content.children
+            label, controls = dock_row.children
+            assert label.get_label() == "Another dock"
+            actions, help_icon = controls.children
+            assert actions.orientation == FakeOrientation.HORIZONTAL
+            plank_button, cairo_button = actions.children
+            assert plank_button.label == "Plank"
+            assert cairo_button.label == "Cairo-Dock"
+            assert help_icon.child.source == controller._hide_mode_info.child.source
+            assert "Plank Reloaded" in help_icon._docking_info_text
+            assert "skipped items" in help_icon._docking_info_text
+            for button, kind in ((plank_button, "plank"), (cairo_button, "cairo-dock")):
+                button.click()
+                review.assert_called_once_with(
+                    window,
+                    controller._config,
+                    registry,
+                    first_run=False,
+                    kind=kind,
+                    file_path=None,
+                )
+                review.reset_mock()
+                assert tab.sensitive
+        else:
+            (file_row,) = content.children
+        label, controls = file_row.children
+        browse, help_icon = controls.children
+        assert label.get_label() == "Docking file"
+        assert browse.label == "Browse…"
+        assert help_icon.child.source == controller._hide_mode_info.child.source
+        browse.click()
+        pick_file.assert_called_once_with(window)
+        review.assert_not_called()
+        assert tab.sensitive
+        browse.click()
+        review.assert_called_once_with(
+            window,
+            controller._config,
+            registry,
+            first_run=False,
+            kind=None,
+            file_path=file_path,
+        )
+        assert tab.sensitive
         assert window.default_size == (
             settings_mod.PREFERENCES_WINDOW_WIDTH_PX,
             settings_mod.PREFERENCES_WINDOW_HEIGHT_PX,
         )
-        for index in range(4):
-            page = stack.pages[index][0]
+        for page, _, _ in stack.pages:
             assert isinstance(page, FakeScrolledWindow)
             assert page.policy == (FakePolicyType.NEVER, FakePolicyType.AUTOMATIC)
             assert page.vexpand is True
@@ -884,6 +952,18 @@ class TestSettingsWindowController:
         ]
         preview_section = appearance_box.get_children()[2]
         layout_section = appearance_box.get_children()[4]
+        edit_row = layout_section.get_children()[1].get_children()[-1]
+        assert edit_row.get_children()[0].get_label() == "Pinned Items"
+        edit_button = edit_row.get_children()[1]
+        assert edit_button.label == "Edit Layout…"
+        editor = MagicMock()
+        editor.return_value.run.return_value = False
+        monkeypatch.setattr(settings_mod, "DockLayoutEditor", editor)
+        edit_button.click()
+        editor.assert_called_once_with(
+            window, controller._config, controller._model, registry
+        )
+        editor.return_value.run.assert_called_once_with()
         pinned_row = layout_section.get_children()[1].get_children()[0]
         assert pinned_row.get_children()[0].get_label() == "Pinned Only"
         assert (
@@ -1856,14 +1936,15 @@ class TestSettingsWindowController:
         assert config.hide_mode == "none"
         runtime.on_hide_mode_changed.assert_called_once()
 
-    def test_binding_sync_updates_dependent_sensitivity(self, monkeypatch):
+    @pytest.mark.parametrize("mode", ["none", "always-behind"])
+    def test_binding_sync_updates_dependent_sensitivity(self, monkeypatch, mode):
         monkeypatch.setattr(settings_mod, "Gtk", FakeGtk)
         monkeypatch.setattr(
             settings_mod, "load_catalog_icon", lambda applet_id, size: None
         )
         monkeypatch.setattr(settings_mod, "get_applet_catalog", dict)
         config = _config()
-        config.hide_mode = "none"
+        config.hide_mode = mode
         config.zoom_enabled = False
         controller = _settings_controller(
             parent=_parent_window(),
@@ -1877,6 +1958,14 @@ class TestSettingsWindowController:
         assert controller._hide_delay_spin.sensitive is False
         assert controller._unhide_delay_spin.sensitive is False
         assert controller._zoom_percent_spin.sensitive is False
+        if mode == "always-behind":
+            assert controller._hide_mode_combo.get_active_id() == "always-behind"
+            assert (
+                "always-behind",
+                settings_mod._("Always behind"),
+            ) in controller._hide_mode_combo.items
+            assert not controller._pressure_reveal_switch.sensitive
+            assert not controller._pressure_threshold_scale.sensitive
 
     @pytest.mark.parametrize(
         ("window_preview_thumbnails_enabled", "expected_sensitive"),
@@ -2296,6 +2385,9 @@ class TestSettingsWindowController:
         assert any(
             isinstance(child, FakeGrid) for child in controller._applets_box.children
         )
+        previous_show_count = controller._applets_box.show_count
+        controller._rebuild_applet_tab()
+        assert controller._applets_box.show_count == previous_show_count + 1
         applets_mod.get_applet_catalog.cache_clear()
 
 
@@ -2650,6 +2742,63 @@ class TestSettingsRuntimeCallbacks:
         controller._update_status_label = None
         # Should not raise
         controller._update_updates_status()
+
+
+@pytest.mark.skipif(not settings_mod.Gtk.init_check()[0], reason="GTK display required")
+def test_start_at_login_updates_desktop_entry_from_preferences(
+    tmp_path, monkeypatch, _fake_info_icon, _fake_shortcut_capture
+):
+    from gi.repository import GLib
+
+    from docking.platform.desktop.implementations.unix.startup import LinuxLoginStartup
+
+    monkeypatch.setattr(GLib, "get_system_config_dirs", list)
+    monkeypatch.setattr(settings_mod, "_InfoIcon", _fake_info_icon)
+    monkeypatch.setattr(settings_mod, "ShortcutCaptureButton", _fake_shortcut_capture)
+    monkeypatch.setattr(settings_mod, "get_applet_catalog", dict)
+    parent = settings_mod.Gtk.Window()
+    startup = LinuxLoginStartup(
+        tmp_path / "autostart", command="docking", try_exec="docking"
+    )
+    config = _config()
+    actions = MagicMock()
+    actions.search_shortcut_status.return_value = ""
+    controller = _settings_controller(
+        parent=parent,
+        actions=actions,
+        model=SimpleNamespace(pinned_items=[], get_applet=lambda _id: None),
+        config=config,
+        login_startup=startup,
+    )
+    try:
+        controller.show()
+        switch = controller._login_startup_switch
+        assert switch.get_visible()
+        assert not switch.get_active()
+        assert not startup.enabled()
+
+        switch.set_active(True)
+        assert startup.enabled()
+        assert switch.get_state()
+        controller.show()
+        assert switch.get_active()
+
+        switch.set_active(False)
+        assert not startup.enabled()
+        assert controller._window.get_visible()
+        config.save.assert_not_called()
+
+        report = MagicMock()
+        monkeypatch.setattr(controller, "_show_message", report)
+        monkeypatch.setattr(startup, "set_enabled", MagicMock(side_effect=OSError))
+        switch.set_active(True)
+        assert not switch.get_active()
+        assert not switch.get_state()
+        assert not startup.enabled()
+        report.assert_called_once()
+    finally:
+        controller.close()
+        parent.destroy()
 
 
 @pytest.mark.skipif(not settings_mod.Gtk.init_check()[0], reason="GTK display required")

@@ -5,13 +5,14 @@
 Run commands from the repository root. Install the
 [source requirements](INSTALLATION.md#source-requirements) before setting up
 the development environment. For native Wayland protocol clients, also install
-the `[wayland]` extra described there.
+the `[wayland]` extra described there. On Windows, follow the
+[UCRT64 setup instructions](WINDOWS.md#source-development).
 
-Shared development scripts live directly in `tools/`; platform-specific scripts
-live in `tools/linux/` and `tools/bsd/`, each with its visual harness under
-`visual/`. See the [tools guide](../tools/README.md) for entry points and coverage.
+Find shared scripts in `tools/` and platform scripts in `tools/linux/` and
+`tools/bsd/`. The [tools guide](../tools/README.md) covers setup and VM utilities.
+The [visual test suites](../tests/visual/README.md) are grouped by backend and desktop.
 
-## Source Setup
+## Source setup
 
 ```bash
 # Clone
@@ -26,7 +27,7 @@ source .venv/bin/activate
 # the distribution-provided PyGObject runtime
 pip install -e ".[dev]"
 PYGOBJECT_STUB_CONFIG=Gtk3,Gdk3 \
-  pip install --no-deps -r requirements-typing.txt
+  pip install --no-deps -r tools/requirements-typing.txt
 ```
 
 Or with [uv](https://docs.astral.sh/uv/):
@@ -36,7 +37,7 @@ uv venv --python /usr/bin/python3 --system-site-packages .venv
 source .venv/bin/activate
 uv pip install -e ".[dev]"
 PYGOBJECT_STUB_CONFIG=Gtk3,Gdk3 \
-  uv pip install --no-deps -r requirements-typing.txt
+  uv pip install --no-deps -r tools/requirements-typing.txt
 ```
 
 ## Running
@@ -68,34 +69,21 @@ pytest tests/applets/test_clock.py -v
 pytest tests/ -v --cov=docking --cov-report=term-missing
 ```
 
-Run the smoke command separately: imports cached during full-suite collection
-can hide incomplete smoke fixtures.
+Run the smoke command in its own process. Imports cached during full-suite
+collection can hide missing no-GI fixtures.
 
 CI also checks pull requests targeting prerequisite branches, so stacked changes
 receive the same checks before their base reaches master. Release jobs remain
 restricted to master.
 
-For the GUI/integration-oriented slice under a headless X11 session:
+To run GUI integration tests in a headless X11 session, use:
 
 ```bash
 bash tools/test_gui_headless.sh
 ```
 
-Requirements for that mode:
-
-- `xvfb-run`
-- `dbus-run-session`
-
-By default it runs the dock interaction/UI slice:
-
-- pointer scenarios
-- edges
-- menu integration
-- preview popup integration
-- dock window integration
-- interaction
-- DnD integration
-- renderer integration
+The script needs `xvfb-run` and `dbus-run-session`. It tests pointer and edge
+behavior, menus, preview popups, the dock window, drag and drop, and rendering.
 
 You can also pass explicit pytest targets:
 
@@ -168,9 +156,7 @@ xvfb-run -a dbus-run-session -- .venv/bin/python -m pytest tests/ -q
 xvfb-run -a dbus-run-session -- .venv/bin/behave -q
 ```
 
-Run the smoke file in its own process. Full-suite import caches can hide
-incomplete no-GI fixtures. The type-checker configuration explicitly prioritizes
-this checkout over system-installed Docking releases.
+The type checker looks in this checkout before system-installed Docking releases.
 
 Missing-import checks remain enabled, with an explicit allowlist for system
 Cairo, BSD-only psutil, native GI namespaces, and optional PyWayland modules
@@ -193,16 +179,174 @@ as well as pytest fixtures. The shared test factories deliberately construct
 Linux adapters for deterministic filesystem/command fixtures; tests reading the
 real host must explicitly use the native backend from composition.
 
-## D-Bus Remote Control
+## Writing custom applets
 
-Docking exposes the `org.docking.Docking.Items1` session-bus interface for item
-inspection and control. See [D-Bus Remote Control](DBUS.md) for the method
-reference, examples, and expected responses.
+See the [built-in applets](APPLETS.md) for examples.
 
-## Building Packages
+Docking discovers applets through `AppletMeta` and loads each one when you enable
+it. Applets inherit `create_icon()` and click, scroll, and menu hooks from
+`docking/applets/base.py`. They can also implement `start()` and `stop()`.
+Keep package imports lightweight. Use separate modules for GTK code, state,
+and icon drawing so tests can run without a desktop session.
+
+```text
+docking/applets/myapplet/
+  __init__.py   # metadata only: AppletMeta declaration
+  applet.py     # GTK wiring and lifecycle
+  state.py      # pure state/logic helpers
+  render.py     # icon rendering helpers
+```
+
+`__init__.py`:
+
+```python
+from docking.applets.identity import AppletCategory, AppletMeta
+
+meta = AppletMeta(
+    id="myapplet",
+    name="My Applet",
+    category=AppletCategory.PRODUCTIVITY,
+)
+
+__all__ = ["meta"]
+```
+
+`applet.py`:
+
+```python
+from docking.applets.base import Applet, load_theme_icon
+from docking.core.config import Config
+from docking.i18n import _
+
+from . import meta
+
+
+class MyApplet(Applet):
+    id = meta.id
+    name = _("My Applet")
+    icon_name = "utilities-terminal"
+
+    def __init__(self, icon_size: int, config: Config) -> None:
+        super().__init__(icon_size, config)
+        self.present()
+
+    def create_icon(self, size: int):
+        return load_theme_icon(name=self.icon_name, size=size)
+
+    def refresh_tooltip(self) -> None:
+        self.item.name = _("Useful status")
+```
+
+Use `self.present()` after state changes to refresh icon, tooltip, and dock UI.
+Keep parsing/state logic in plain Python modules so tests do not need a display.
+
+Native applets follow the [platform boundaries](#platform-boundaries). Keep
+`state.py` focused on values, parsing, preferences, and presentation policy.
+Desktop settings groups use `operations.py` for contracts shared across
+reader/control backends. In Music, the hybrid controller implements
+`MusicBackend` and delegates to the MPRIS and playerctl helpers.
+
+Inherit `PlatformServicesApplet` when an applet needs native backends. Its
+constructor requires `platform_services: AppletPlatformServices`; obtain a backend
+from the corresponding typed `platform_services.backends` factory before the
+first read, and pass the services to `super().__init__`. Add a typed factory to
+`applets/platform.py` and implement it in `platform/composition/` when introducing
+a new native domain. Constructors and package metadata must not start workers or
+register subscriptions unnecessarily. Use fresh factories for new owned client
+lifetimes and release subscriptions, timers, and workers in `stop()`.
+
+Applications, Run Command, and Music use `ApplicationServicesApplet` for the
+application registry, launcher, and `platform_services`. Pass late session/UI
+dependencies through `set_services()`. System Tray borrows the shared service
+at construction. Browser applets provide a `BrowserProfile` and obtain a
+`BrowserFactory`.
+
+Supply these dependencies explicitly in tests. Cover stop/restart and late
+replies for backends that own state or asynchronous work.
+
+## Translations
+
+Docking uses gettext catalogs in `docking/locale/` and falls back to English.
+Package compilation is documented in [Translation Ownership](../packaging/README.md#translation-ownership).
+
+The dock automatically uses your system locale. To test a specific language:
+
+```bash
+LANGUAGE=pt_BR python run.py
+```
+
+### Adding a new translation
+
+Create a catalog from the template, edit it with a PO editor such as Poedit or
+Lokalize, run the validation workflow below, and submit the `.po` file in a pull
+request.
+
+```bash
+mkdir -p docking/locale/XX/LC_MESSAGES
+msginit --input=docking/locale/docking.pot \
+  --locale=XX \
+  --output=docking/locale/XX/LC_MESSAGES/docking.po
+```
+
+### Changing translatable strings
+
+After adding or modifying a user-visible `_("...")` string, regenerate the
+template and run the same checks as CI:
+
+```bash
+./tools/i18n.sh --extract
+./tools/i18n.sh --check-pot-sync
+./tools/i18n.sh --check-catalogs --allow-incomplete
+./tools/i18n.sh --compile
+```
+
+Regular feature commits only update `docking/locale/docking.pot`; they do not
+need to refresh every catalog or fill every new `msgstr`.
+
+### Translation maintenance
+
+Translation-only updates merge the current template into every catalog and can
+apply the stricter completeness check:
+
+```bash
+./tools/i18n.sh --update-translations
+./tools/i18n.sh --check-catalogs --require-complete
+```
+
+## Building packages
 
 Build dependencies, commands, output paths, and local installation steps for
 every package format live in the [packaging guide](../packaging/README.md).
+
+## D-Bus remote control
+
+Scripts can inspect and control dock items through the `org.docking.Docking.Items1`
+interface on the session bus. The bus name is `org.docking.Docking` and the
+object path is `/org/docking/Docking`.
+
+```bash
+gdbus introspect --session --dest org.docking.Docking --object-path /org/docking/Docking
+
+gdbus call --session --dest org.docking.Docking --object-path /org/docking/Docking \
+  --method org.docking.Docking.Items1.ListTransientIds
+gdbus call --session --dest org.docking.Docking --object-path /org/docking/Docking \
+  --method org.docking.Docking.Items1.Pin firefox.desktop
+```
+
+Use exact IDs from the list methods, such as `firefox.desktop` or `applet://clock`.
+Commands that change items return `false` if Docking cannot apply the change.
+
+| Method | Result |
+| --- | --- |
+| `GetCount()` | Visible item count. |
+| `ListPinnedIds()` | Persistent item IDs. |
+| `ListTransientIds()` | Visible transient item IDs. |
+| `Pin(id)` | `true` when the transient item is pinned. |
+| `Unpin(id)`, `Remove(id)` | `true` when the pinned item is removed from the persistent dock. A running app can remain as a transient item. |
+| `GetHoverAnchor(id)` | `(true, x, y, edge)` with screen coordinates and `top`, `bottom`, `left` or `right`. Returns `(false, -1, -1, '')` when no anchor is available. |
+
+The service emits `Changed()` when the dock item set changes. See the
+[interface definition](../docking/ipc/introspection.py) for the method signatures.
 
 ## Website
 
@@ -214,29 +358,29 @@ npm --prefix website ci
 npm --prefix website run dev
 ```
 
-Open `http://127.0.0.1:8000`. The development command builds all language pages
-and serves them using Python 3. Restart it after editing website sources to
-rebuild. From the `website` directory, use `npm run dev` directly. Run
-`npm --prefix website test` to check the generated pages. Both `npm test` and
-`npm run test:browser` rebuild the site automatically before running checks.
+Open `http://127.0.0.1:8000`. The development command builds every language page
+and serves the site with Python 3. Restart the command after editing to rebuild.
+In `website/`, use `npm run dev`. Run `npm --prefix website test` to check the
+generated pages. The static and browser tests both rebuild the site.
 
 Hetzner hosts `website/dist` through a dedicated native Komodo Stack. The website
 workflow promotes tested website inputs to `deploy/docking-cc`; unrelated desktop
 commits do not trigger or block website deployment. Runtime/dependency/workflow
-changes require operational review. The root `netlify.toml` retains the old deploy
-for DNS propagation and skips new automatic Netlify builds.
+changes require operational review.
 Publish the built directory, not the source `website` directory. Build output
 and `node_modules` are ignored by Git. Tailwind runs at build time; visitors
 do not download a CSS compiler. Applet icons come from the repository, and the
 original `website/hero.gif` is copied without recompression.
 
-Edit the English template in `website/index.html` and the corresponding strings
-in `website/translations.json`. Translation keys are the exact English text;
-builds fail on missing translations. Keep shell commands and technical names
-unchanged. The build generates `/`, `/pt/`, `/fr/` and `/es/`, with reciprocal
-`hreflang` links and a self-canonical URL for each language. All content remains
-readable without JavaScript. Browser-language detection suggests a version;
-explicit language links and remembered choices take precedence over detection.
+Edit the English template in `website/index.html`, applet cards in
+`website/applets.mjs`, and corresponding strings in `website/translations.json`.
+Use the exact English text as the key in the translation catalog. The build
+requires Portuguese, French, and Spanish translations for each key it uses.
+Keep shell commands and technical names the same in every language. The build
+generates `/`, `/pt/`, `/fr/` and `/es/`. Each page links to the other languages
+with `hreflang` and uses its own URL as the canonical URL. All content is
+readable without JavaScript. The site can suggest a language based on the browser
+settings. A language link or a saved choice takes precedence.
 
 Keep `website/sitemap.xml` synchronized with published pages. Update each
 `lastmod` only when that page's content changes, not on every build. The public
@@ -265,10 +409,6 @@ checks and browser checks on relevant changes.
 5. Ensure `ruff check && ty check && pytest tests/` passes
 6. Submit a pull request
 
-See also [custom applet development](APPLET_DEVELOPMENT.md),
-[translations](TRANSLATIONS.md), and [visual compositor testing](VISUAL_COMPOSITOR_TESTING.md).
-
-
 ## BSD package and desktop checks
 
 CI builds and installs packages in actual FreeBSD, OpenBSD, and NetBSD VMs, then
@@ -282,7 +422,7 @@ same checks. Hardware readings, audio devices and power actions need physical
 hardware validation; the reference desktop is compositing Xfce.
 
 The NetBSD target is 11.0/amd64 with pkgsrc Python 3.12. When changing this target,
-update the X11 SHA512 pins in `tools/bsd/visual/checksums/` from the signed NetBSD
+update the X11 SHA512 pins in `tools/bsd/checksums/` from the signed NetBSD
 release hash list. The installer verifies each archive before extraction.
 The CI workflow sets the following environment. Export it before running the
 NetBSD VM scripts manually:
@@ -299,7 +439,7 @@ readings without requiring a laptop or temperature sensor in the VM.
 
 For a local Linux/BSD X11 control, install GTK3/Cairo/Wnck GI bindings, Xvfb,
 Xfwm, D-Bus and XTest, then run
-`"${DOCKING_BSD_PYTHON:-python3}" -m tools.bsd.visual.run --pytest`.
+`"${DOCKING_BSD_PYTHON:-python3}" -m tests.visual.backends.x11.run --pytest`.
 `--case placement-bottom` selects one scenario, and `--dock-command` can point
 at an installed executable. The default output is a timestamped directory under
 `artifacts/bsd-visual/`; an explicit `--output` must be empty.

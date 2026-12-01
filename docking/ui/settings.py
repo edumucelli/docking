@@ -38,7 +38,7 @@ settings a persistent, easier-to-scan home.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import gi
@@ -84,15 +84,21 @@ from docking.core.theme import Theme, list_theme_names
 from docking.core.updates import load_state
 from docking.i18n import _
 from docking.log import get_logger
+from docking.platform.dock_import import dock_import_supported
 from docking.search.config import (
     DEFAULT_GLOBAL_SEARCH_WEB_ENGINE,
     GLOBAL_SEARCH_WEB_ENGINES,
 )
 from docking.search.ui.shortcut_capture import ShortcutCaptureButton
+from docking.ui.dock_import import choose_docking_config_file, review_dock_import
+from docking.ui.dock_layout import DockLayoutEditor
 from docking.ui.dock_shortcut import DockShortcutController
 
 if TYPE_CHECKING:
     from docking.core.config import Config
+    from docking.platform.applications.registry import ApplicationRegistry
+    from docking.platform.desktop.base import LoginStartup
+    from docking.platform.dock_import import DockImportKind
     from docking.platform.model import DockModel
     from docking.search.controller import GlobalSearchController
     from docking.ui.dnd import DnDHandler
@@ -291,12 +297,17 @@ class SettingsWindowController:
         model: DockModel,
         config: Config,
         window_outline_supported: bool = False,
+        application_registry: ApplicationRegistry,
+        login_startup: LoginStartup | None = None,
     ) -> None:
         self._parent = parent
         self._actions = actions
         self._model = model
         self._config = config
+        self._application_registry = application_registry
         self._window_outline_supported = window_outline_supported
+        self._login_startup = login_startup
+        self._login_startup_switch: Gtk.Switch | None = None
         self._window: Gtk.Window | None = None
         self._syncing_widgets = False
         self._unsubscribe_search_shortcut_status: Callable[[], None] | None = (
@@ -422,6 +433,7 @@ class SettingsWindowController:
         stack.add_titled(self._build_behavior_tab(), "behavior", _("Behavior"))
         stack.add_titled(self._build_applets_tab(), "applets", _("Applets"))
         stack.add_titled(self._build_updates_tab(), "updates", _("Updates"))
+        stack.add_titled(self._build_import_tab(), "import", _("Import"))
 
         outer.pack_start(switcher, False, False, 0)
         outer.pack_start(stack, True, True, 0)
@@ -446,6 +458,7 @@ class SettingsWindowController:
         for mode_value, mode_label in [
             ("none", _("Don't Hide")),
             ("always-on-top", _("Always on Top")),
+            ("always-behind", _("Always behind")),
             ("autohide", _("Auto-hide")),
             ("shortcut-only", _("Show Only with Shortcut")),
             ("intelligent", _("Intelligent")),
@@ -858,6 +871,8 @@ class SettingsWindowController:
                 (_("Monitor"), monitor_box, None),
             ],
         )
+        edit_layout = Gtk.Button(label=_("Edit Layout…"))
+        edit_layout.connect("clicked", self._edit_layout)
         self._append_section(
             outer=outer,
             title=_("Layout"),
@@ -885,10 +900,20 @@ class SettingsWindowController:
                     self._anchor_files_switch,
                     _("Keep pinned files and folders grouped at the end of the dock."),
                 ),
+                (_("Pinned Items"), edit_layout, None),
             ],
         )
 
         return self._new_tab_scroller(outer, propagate_natural_width=True)
+
+    def _edit_layout(self, _button: Gtk.Button) -> None:
+        parent = self._window
+        if parent is not None:
+            editor = DockLayoutEditor(
+                parent, self._config, self._model, self._application_registry
+            )
+            if editor.run() and self._window is parent:
+                self._rebuild_applet_tab()
 
     def _build_behavior_tab(self) -> Gtk.Widget:
         outer = Gtk.Box(
@@ -954,6 +979,19 @@ class SettingsWindowController:
                 ),
             ],
         )
+        startup_rows: list[SettingsRow] = []
+        if self._login_startup is not None:
+            self._login_startup_switch = self._new_switch()
+            self._login_startup_switch.connect(
+                "state-set", self._on_login_startup_changed
+            )
+            startup_rows.append(
+                (
+                    _("Start at Login"),
+                    self._login_startup_switch,
+                    _("Open Docking automatically when you sign in."),
+                )
+            )
         self._append_section(
             outer=outer,
             title=_("Behavior"),
@@ -993,6 +1031,7 @@ class SettingsWindowController:
                     ),
                 ),
                 (_("Pressure Threshold"), pressure_threshold_box, None),
+                *startup_rows,
                 (
                     _("Show Startup Tips"),
                     self._startup_tips_switch,
@@ -1083,6 +1122,173 @@ class SettingsWindowController:
         )
 
         return self._new_tab_scroller(outer, propagate_natural_width=True)
+
+    def _build_import_tab(self) -> Gtk.Widget:
+        outer = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=APPEARANCE_TAB_SPACING_PX,
+        )
+        outer.set_border_width(APPEARANCE_TAB_BORDER_PX)
+        rows: list[SettingsRow] = []
+        if dock_import_supported():
+            actions = Gtk.Box(
+                orientation=Gtk.Orientation.HORIZONTAL,
+                spacing=ROW_SPACING_PX,
+            )
+            buttons: tuple[tuple[DockImportKind, str], ...] = (
+                ("plank", _("Plank")),
+                ("cairo-dock", _("Cairo-Dock")),
+            )
+            for kind, label in buttons:
+                button = Gtk.Button(label=label)
+                button.connect(
+                    "clicked", lambda _button, kind=kind: self._import_dock(outer, kind)
+                )
+                actions.pack_start(button, False, False, 0)
+            rows.append(
+                (
+                    _("Another dock"),
+                    actions,
+                    _(
+                        "The Plank button also supports Plank Reloaded. Review the "
+                        "pins, preferences, and skipped items before importing."
+                    ),
+                )
+            )
+        browse = Gtk.Button(label=_("Browse…"))
+        browse.connect("clicked", lambda _button: self._import_dock(outer, None))
+        rows.append(
+            (
+                _("Docking file"),
+                browse,
+                _(
+                    "Choose a Docking JSON file to review its pins and "
+                    "layout preferences."
+                ),
+            ),
+        )
+        self._append_section(outer=outer, title=_("Import from"), rows=rows)
+        return self._new_tab_scroller(outer, propagate_natural_width=True)
+
+    def _import_dock(self, tab: Gtk.Box, kind: DockImportKind | None) -> None:
+        parent = self._window
+        if parent is None:
+            return
+        tab.set_sensitive(False)
+        try:
+            file_path = None
+            if kind is None:
+                file_path = choose_docking_config_file(parent)
+                if file_path is None or self._window is not parent:
+                    return
+            imported = review_dock_import(
+                parent,
+                self._config,
+                self._application_registry,
+                first_run=False,
+                kind=kind,
+                file_path=file_path,
+            )
+        finally:
+            if self._window is parent:
+                tab.set_sensitive(True)
+        if imported is None or self._window is not parent:
+            return
+        try:
+            self._config.save_replacement(imported.config)
+        except OSError:
+            self._show_message(
+                parent, Gtk.MessageType.ERROR, _("Could not save the imported dock.")
+            )
+            return
+
+        failed_ids = {
+            entry.id for entry in self._model.append_imported_pins(imported.added)
+        }
+        cleanup_failed = False
+        if failed_ids:
+            try:
+                self._config.save_replacement(
+                    replace(
+                        self._config,
+                        pinned=[
+                            entry
+                            for entry in self._config.pinned
+                            if entry.id not in failed_ids
+                        ],
+                    ),
+                    preserve_backup=True,
+                )
+            except OSError:
+                cleanup_failed = True
+
+        changed = imported.changes.keys()
+        for binding in self._bindings:
+            if binding.config_attr in changed and binding.on_change is not None:
+                binding.on_change()
+        if changed & {"monitor_index", "monitor_connector"}:
+            self._actions.reposition()
+        if "hide_mode" not in changed and changed & {
+            "hide_delay_ms",
+            "unhide_delay_ms",
+        }:
+            self._actions.on_hide_mode_changed()
+        self._sync_widgets()
+        self._rebuild_applet_tab()
+        if failed_ids:
+            labels = [
+                label
+                for entry, label in zip(imported.added, imported.labels, strict=True)
+                if entry.id in failed_ids
+            ]
+            if cleanup_failed:
+                labels.append(
+                    _("Could not remove these pins from the saved configuration.")
+                )
+            self._show_message(
+                parent,
+                Gtk.MessageType.WARNING,
+                _("Some imported pins could not be loaded."),
+                "\n".join(labels),
+            )
+
+    @staticmethod
+    def _show_message(
+        parent: Gtk.Window, message_type: Gtk.MessageType, text: str, details: str = ""
+    ) -> None:
+        dialog = Gtk.MessageDialog(
+            transient_for=parent,
+            modal=True,
+            destroy_with_parent=True,
+            message_type=message_type,
+            buttons=Gtk.ButtonsType.CLOSE,
+            text=text,
+        )
+        if details:
+            dialog.format_secondary_text(details)
+        try:
+            dialog.run()
+        finally:
+            dialog.destroy()
+
+    def _on_login_startup_changed(self, switch: Gtk.Switch, enabled: bool) -> bool:
+        if self._syncing_widgets or self._login_startup is None:
+            return False
+        if enabled == switch.get_state():
+            return False
+        try:
+            self._login_startup.set_enabled(enabled)
+        except OSError as exc:
+            log.warning("Could not change login startup: %s", exc)
+            switch.set_active(switch.get_state())
+            if self._window is not None:
+                self._show_message(
+                    self._window,
+                    Gtk.MessageType.ERROR,
+                    _("Could not change whether Docking starts at login."),
+                )
+            return True
+        return False
 
     def _new_info_icon(self, tooltip: str = "") -> _InfoIcon:
         icon = _InfoIcon()
@@ -1671,6 +1877,21 @@ class SettingsWindowController:
         try:
             for binding in self._bindings:
                 binding.write_widget(getattr(self._config, binding.config_attr))
+            if (
+                self._login_startup is not None
+                and self._login_startup_switch is not None
+            ):
+                switch = self._login_startup_switch
+                try:
+                    switch.set_active(self._login_startup.enabled())
+                    switch.set_sensitive(True)
+                    switch.set_tooltip_text(None)
+                except OSError as exc:
+                    log.warning("Could not read login startup: %s", exc)
+                    switch.set_sensitive(False)
+                    switch.set_tooltip_text(
+                        _("Docking could not manage this startup entry.")
+                    )
             active_ids = {
                 item.desktop_id
                 for item in self._model.pinned_items
@@ -1781,7 +2002,7 @@ class SettingsWindowController:
                 active_ids=active_ids,
             )
             box.pack_start(applet_grid, False, False, 0)
-        return
+        box.show_all()
 
     def _build_applet_grid(
         self,
@@ -1980,6 +2201,11 @@ class SettingsWindowController:
             "Always visible and floats above all windows"
             " without reserving screen space."
         ),
+        "always-behind": _(
+            "Stays above the desktop and below application windows, without "
+            "reserving screen space. Uncover the dock to use it; hovering "
+            "does not bring it forward."
+        ),
         "autohide": _("Hides when the mouse cursor leaves the dock."),
         "shortcut-only": _(
             "Shows only with its shortcut, then hides after the pointer enters "
@@ -2042,6 +2268,7 @@ class SettingsWindowController:
         hide_controls_sensitive = self._config.hide_mode not in (
             "none",
             "always-on-top",
+            "always-behind",
         )
         if self._hide_delay_spin is not None:
             self._hide_delay_spin.set_sensitive(hide_controls_sensitive)
@@ -2055,7 +2282,8 @@ class SettingsWindowController:
             )
         if self._pressure_reveal_switch is not None:
             self._pressure_reveal_switch.set_sensitive(
-                not (
+                self._config.hide_mode != "always-behind"
+                and not (
                     self._config.hide_mode == "shortcut-only"
                     and self._actions.dock_shortcut_active()
                 )
@@ -2063,6 +2291,7 @@ class SettingsWindowController:
         if self._pressure_threshold_scale is not None:
             self._pressure_threshold_scale.set_sensitive(
                 bool(self._config.pressure_reveal_enabled)
+                and self._config.hide_mode != "always-behind"
                 and not (
                     self._config.hide_mode == "shortcut-only"
                     and self._actions.dock_shortcut_active()
