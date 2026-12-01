@@ -351,7 +351,7 @@ The service emits `Changed()` when the dock item set changes. See the
 ## Website
 
 The website uses Node.js 22 or later to generate static English, Portuguese,
-French and Spanish pages. Run from the repository root:
+French, Spanish, and Simplified Chinese pages. Run from the repository root:
 
 ```bash
 npm --prefix website ci
@@ -375,12 +375,13 @@ original `website/hero.gif` is copied without recompression.
 Edit the English template in `website/index.html`, applet cards in
 `website/applets.mjs`, and corresponding strings in `website/translations.json`.
 Use the exact English text as the key in the translation catalog. The build
-requires Portuguese, French, and Spanish translations for each key it uses.
+requires Portuguese, French, Spanish, and Simplified Chinese translations for
+each key it uses.
 Keep shell commands and technical names the same in every language. The build
-generates `/`, `/pt/`, `/fr/` and `/es/`. Each page links to the other languages
-with `hreflang` and uses its own URL as the canonical URL. All content is
-readable without JavaScript. The site can suggest a language based on the browser
-settings. A language link or a saved choice takes precedence.
+generates `/`, `/pt/`, `/fr/`, `/es/`, and `/zh/`. Each page links to the other
+languages with `hreflang` and uses its own URL as the canonical URL. All content
+is readable without JavaScript. The site can suggest a language based on the
+browser settings. A language link or a saved choice takes precedence.
 
 Keep `website/sitemap.xml` synchronized with published pages. Update each
 `lastmod` only when that page's content changes, not on every build. The public
