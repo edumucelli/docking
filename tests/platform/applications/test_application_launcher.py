@@ -133,7 +133,7 @@ def test_direct_launch_strips_field_codes_sets_flags_and_records_provenance():
     )
 
 
-@pytest.mark.parametrize("exec_line", ["", "/bin/true"])
+@pytest.mark.parametrize("exec_line", ["", "true"])
 def test_dbus_activatable_desktop_file_uses_its_retained_gio_handle(
     tmp_path, exec_line
 ):
@@ -163,6 +163,19 @@ def test_dbus_activatable_desktop_file_uses_its_retained_gio_handle(
 
     popen.assert_not_called()
     store.record_launch.assert_not_called()
+
+
+def test_dbus_activatable_desktop_file_disappears_before_launch(tmp_path):
+    application = replace(
+        _application(),
+        dbus_activatable=True,
+        desktop_file=tmp_path / "org.example.App.desktop",
+    )
+    popen = MagicMock()
+    launcher, _registry, _store = _launcher(application, popen=popen)
+
+    assert launcher.launch(application.desktop_id) is False
+    popen.assert_not_called()
 
 
 def test_host_dbus_activation_uses_host_desktop_file(monkeypatch, tmp_path):

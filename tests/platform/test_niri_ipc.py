@@ -507,7 +507,11 @@ def test_niri_window_service_handles_focus_change():
     service.stop()
 
 
-def test_niri_most_recent_uses_timestamps_from_snapshots_and_events():
+def test_niri_most_recent_uses_timestamps_from_snapshots_and_events(monkeypatch):
+    monkeypatch.setattr(
+        "docking.platform.backends.wayland.niri_ipc.time.monotonic_ns",
+        lambda: 22_000_000_000,
+    )
     client = KeyedFakeIpcClient(
         {
             "Workspaces": [{"id": 1, "is_active": True}, {"id": 2, "is_active": False}],
@@ -542,6 +546,9 @@ def test_niri_most_recent_uses_timestamps_from_snapshots_and_events():
     assert service.activate_most_recent(app) is ActionResult.OK
     assert client.actions[-1] == {"FocusWindow": {"id": 1}}
     stream.emit("WindowFocusChanged", {"id": 2})
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.actions[-1] == {"FocusWindow": {"id": 2}}
+    stream.emit("WindowFocusChanged", {"id": None})
     assert service.activate_most_recent(app) is ActionResult.OK
     assert client.actions[-1] == {"FocusWindow": {"id": 2}}
     stream.emit("WindowClosed", {"id": 2})

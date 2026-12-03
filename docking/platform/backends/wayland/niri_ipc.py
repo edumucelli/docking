@@ -119,7 +119,7 @@ class NiriWindowRecord:
     workspace_id: int | None
     pid: int | None
     layout: JsonObject | None = None
-    focus_timestamp: tuple[int, int] | None = None
+    focus_timestamp_ns: int = 0
     last_observed_focus_ns: int = 0
 
     @property
@@ -434,12 +434,12 @@ class NiriWindowService(WindowService):
 
     def activate_most_recent(self, desktop_id: str) -> ActionResult:
         """Activate the focused or most recently focused window in scope."""
+        # Native timestamps use the same monotonic clock and arrive after a debounce.
         record = max(
             self._records_for_desktop(desktop_id),
             key=lambda row: (
                 row.active,
-                row.focus_timestamp or (-1, -1),
-                row.last_observed_focus_ns,
+                max(row.focus_timestamp_ns, row.last_observed_focus_ns),
             ),
             default=None,
         )
@@ -579,7 +579,7 @@ class NiriWindowService(WindowService):
                     record := self._records.get(window_id)
                 ):
                     self._records[window_id] = replace(
-                        record, focus_timestamp=_focus_timestamp(event.data)
+                        record, focus_timestamp_ns=_focus_timestamp_ns(event.data)
                     )
                 return
             elif event.name == "WindowUrgencyChanged":
@@ -1259,10 +1259,10 @@ def _parse_event_line(line: str) -> NiriEvent | None:
     return NiriEvent(name=name, data=data)
 
 
-def _focus_timestamp(item: Mapping[str, JsonValue]) -> tuple[int, int] | None:
+def _focus_timestamp_ns(item: Mapping[str, JsonValue]) -> int:
     value = as_json_object(item.get("focus_timestamp"))
     if value is None:
-        return None
+        return 0
     secs, nanos = value.get("secs"), value.get("nanos")
     if (
         isinstance(secs, int)
@@ -1272,8 +1272,8 @@ def _focus_timestamp(item: Mapping[str, JsonValue]) -> tuple[int, int] | None:
         and not isinstance(nanos, bool)
         and 0 <= nanos < 1_000_000_000
     ):
-        return secs, nanos
-    return None
+        return secs * 1_000_000_000 + nanos
+    return 0
 
 
 def _record_from_window(
@@ -1307,7 +1307,7 @@ def _record_from_window(
         workspace_id=workspace_id,
         pid=pid,
         layout=as_json_object(item.get("layout")),
-        focus_timestamp=_focus_timestamp(item),
+        focus_timestamp_ns=_focus_timestamp_ns(item),
     )
 
 

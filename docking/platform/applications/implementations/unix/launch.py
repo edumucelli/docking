@@ -56,7 +56,7 @@ class UnixApplicationLaunchBackend(DesktopExecLauncher, ApplicationLaunchBackend
                     source is not None
                     and cast(NativeApplicationHandle, source).launch([], None)
                 )
-            except GLib.Error as exc:
+            except (GLib.Error, TypeError) as exc:
                 log.bind(desktop_id=application.desktop_id, action="launch").warning(
                     "Failed to activate application through D-Bus: %s", exc
                 )
