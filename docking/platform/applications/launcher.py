@@ -8,7 +8,12 @@ from .backend import ApplicationLaunchBackend, LaunchResult
 from .identity import LaunchProvenanceStore
 from .projections import NEW_WINDOW_ACTION_ID, new_window_action, quicklist_actions
 from .registry import ApplicationRegistry
-from .types import ApplicationAction, ApplicationInfo, ApplicationLocation
+from .types import (
+    ApplicationAction,
+    ApplicationInfo,
+    ApplicationLocation,
+    ApplicationOrigin,
+)
 
 
 class ApplicationLauncher:
@@ -84,11 +89,19 @@ class ApplicationLauncher:
             return []
         return list(quicklist_actions(application))
 
-    def launch_new_window(self, desktop_id: str) -> bool:
+    def launch_new_window(
+        self, desktop_id: str, *, runtime_app: ApplicationInfo | None = None
+    ) -> bool:
         """Open a new window when Gio declares that action, else launch normally."""
         application = self._registry.get(desktop_id)
         if application is None:
-            return self.launch(desktop_id)
+            return (
+                self._record(runtime_app, self._backend.launch(runtime_app))
+                if runtime_app is not None
+                and runtime_app.desktop_id == desktop_id
+                and runtime_app.origin is ApplicationOrigin.RUNTIME
+                else False
+            )
 
         action = new_window_action(application)
         if action is not None:

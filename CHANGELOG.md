@@ -4,6 +4,20 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Cancelled drags leave dock pins and their saved order intact. External drops
+  respect the visible gaps between anchored items.
+- Hover-open stacks close after the pointer leaves the dock and the popup,
+  allowing Auto-hide to resume.
+- Apply **Current Workspace Only** and tasklist hint changes immediately on X11,
+  and keep skipped windows out of the closed-app history until they close.
+- Launch portable Windows executables with **New Window**, honor D-Bus
+  activation for Unix desktop entries, and use compositor focus history for
+  **Most Recent Window** on Hyprland and Niri.
+- Preferences shows the result of **Check Now** as soon as it finishes.
+  Pending automatic checks respect updated preferences.
+- Keep themes readable when the user theme directory is read-only, preserve
+  theme aliases during migration, and recover from cyclic configuration links.
+- Preserve offline legacy folder pins until their target can be classified.
 - Added Previous, Play/Pause, and Next controls when hovering over the Music applet.
 - Added developer benchmarks for desktop Docking and an on-demand workflow
   that publishes advisory comparisons.

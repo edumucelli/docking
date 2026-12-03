@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
 
 import docking.ui.update_popup as mod
+from docking.core.config import Config
 from docking.core.position import Position
 from docking.core.updates import ReleaseInfo, UpdateState
 from docking.ui.update_popup import (
@@ -401,11 +403,38 @@ class TestUpdateCheckManualActions:
 
 
 class TestUpdateCheckOnStartupDelayElapsed:
+    @pytest.mark.parametrize("change", ["disable", "weekly", "manual-completion"])
+    def test_queued_check_uses_latest_policy(self, monkeypatch, change):
+        config = Config(update_check_enabled=True, update_check_interval_hours=24)
+        controller = UpdateCheckController(window=MagicMock(), config=config)
+        now = datetime.now(timezone.utc)
+        state = UpdateState(last_checked_at=(now - timedelta(days=2)).isoformat())
+        monkeypatch.setattr(mod, "load_state", lambda: state)
+        monkeypatch.setattr(mod.GLib, "timeout_add_seconds", lambda *_args: 99)
+        run_check = MagicMock()
+        monkeypatch.setattr(controller, "_run_check_in_thread", run_check)
+
+        controller.start(MagicMock(), MagicMock())
+        assert controller._start_source_id == 99
+
+        if change == "disable":
+            config.update_check_enabled = False
+        elif change == "weekly":
+            config.update_check_interval_hours = 168
+        else:
+            state = UpdateState(last_checked_at=now.isoformat())
+
+        assert controller._on_startup_delay_elapsed() is False
+        run_check.assert_not_called()
+        controller.check_now()
+        run_check.assert_called_once_with(automatic=False)
+
     def test_clears_source_and_runs_check(self, monkeypatch):
         window = MagicMock()
-        config = MagicMock()
+        config = Config()
         controller = UpdateCheckController(window=window, config=config)
         controller._start_source_id = 99
+        monkeypatch.setattr(mod, "load_state", UpdateState)
 
         thread_calls: list[dict] = []
 

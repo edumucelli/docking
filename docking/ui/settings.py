@@ -1900,7 +1900,7 @@ class SettingsWindowController:
             for desktop_id, check in self._applet_checks.items():
                 check.set_active(desktop_id in active_ids)
             self._sync_monitor_combo()
-            self._update_updates_status()
+            self.refresh_update_status()
             self._update_search_shortcut_status()
             self._update_dock_shortcut_status()
         finally:
@@ -2093,11 +2093,13 @@ class SettingsWindowController:
             return None
         return int(active_id)
 
-    def _update_updates_status(self) -> None:
-        if self._update_status_label is None:
+    def refresh_update_status(self) -> None:
+        if self._window is None or self._update_status_label is None:
             return
         state = load_state()
-        if state.last_seen_version:
+        if state.last_result == "error":
+            text = _("Update check failed")
+        elif state.last_seen_version:
             text = _("Last seen version: {version}").format(
                 version=state.last_seen_version
             )

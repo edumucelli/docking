@@ -1044,8 +1044,9 @@ class DockHarness:
         self._drag_handler._geometry_builder = SimpleNamespace(
             build_frame=lambda **_kwargs: self._dnd_frame
         )
-        self._drag_handler._model.reorder_visible = MagicMock(
-            side_effect=self._mark_drag_reorder
+        self._drag_handler._model.preview_drag_reorder.return_value = True
+        self._drag_handler._model.finish_drag_reorder.side_effect = (
+            self._mark_drag_reorder
         )
         self._drag_handler._on_drag_begin(self._drag_handler._drawing_area, MagicMock())
 
@@ -1061,6 +1062,13 @@ class DockHarness:
             5,
             1,
         )
+
+    def drop_dock_item(self) -> None:
+        handler = self._drag_handler
+        widget, context = handler._drawing_area, MagicMock()
+        handler._on_drag_drop(widget, context, 200, 5, 2)
+        handler._on_drag_data_received(widget, context, 200, 5, MagicMock(), 0, 2)
+        handler._on_drag_end(widget, context)
 
     def drag_outside_and_release(self, desktop_id: str) -> None:
         self.begin_drag(desktop_id)
@@ -1093,6 +1101,7 @@ class DockHarness:
         self._drag_handler._drag_from = -1
         self._drag_handler._drop_committed = True
         self._drag_handler.drop_insert_index = target_index
+        self._drag_handler._model.pinned_index_before.return_value = target_index
         self._drag_handler._model.pinned_items = []
         self._drag_handler._model.find_by_desktop_id.return_value = None
         self._drag_handler._model.notify = MagicMock()
@@ -1296,6 +1305,7 @@ class DockHarness:
         window = SimpleNamespace(
             cursor_x=20.0,
             cursor_y=8.0,
+            invalidate_current_geometry_frame=MagicMock(),
             autohide=autohide,
             is_pointer_inside_dock=MagicMock(return_value=False),
             get_display=MagicMock(return_value=display),
@@ -1324,8 +1334,12 @@ class DockHarness:
             target_service=target_service,
         )
 
-    def _mark_drag_reorder(self, *_args, **_kwargs) -> None:
-        self._drag_reorder_called = True
+    def _mark_drag_reorder(self, *, commit: bool) -> bool:
+        if commit:
+            self._drag_reorder_called = (
+                self._drag_handler._model.preview_drag_reorder.called
+            )
+        return True
 
     def _mark_drag_removed(self, desktop_id: str) -> None:
         self._drag_removed_desktop_id = desktop_id

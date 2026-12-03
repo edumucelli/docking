@@ -84,8 +84,12 @@ The basic reorder sequence is:
     drag-motion
       |
       +--> compute current insertion point
-      +--> if item crossed a new boundary, reorder model
+      +--> if item crossed a new boundary, preview the order
       +--> update drag_index for drawing
+
+    drag-data-received
+      |
+      +--> commit the preview on an accepted internal drop
 
     drag-end
       |
@@ -154,6 +158,7 @@ instead of assuming the ordinary event path will do it.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
@@ -325,6 +330,7 @@ class DnDHandler:
         the dragged item, stores its index in drag_index/_drag_from, and sets
         a scaled pixbuf as the drag icon.
         """
+        self._model.finish_drag_reorder(commit=False)
         frame = self._geometry_builder.build_frame()
         self._drag_from = self.drag_index = -1
         self._dragged_item = None
@@ -466,7 +472,7 @@ class DnDHandler:
             return False
         new_index = frame.insertion_index_for_main(main_coord, pos=self._config.pos)
         if new_index > self.drag_index:
-            # The gap counts the dragged item and reorder_visible pops first,
+            # The gap counts the dragged item and the reorder pops first,
             # so shift down one; clamping first would stop the item one short.
             new_index -= 1
         if frame.item_geometries:
@@ -474,9 +480,10 @@ class DnDHandler:
         else:
             new_index = -1
 
-        if new_index != self.drag_index:
-            log.debug(f"drag-motion: reorder {self.drag_index} -> {new_index}")
-            self._model.reorder_visible(self.drag_index, new_index)
+        if new_index != self.drag_index and self._model.preview_drag_reorder(
+            self.drag_index, new_index
+        ):
+            self._window.invalidate_current_geometry_frame()
             self.drag_index = self._current_drag_index()
 
         # Track cursor during drag so the renderer can pin the dragged item's
@@ -529,21 +536,20 @@ class DnDHandler:
         _info: int,
         time: int,
     ) -> None:
-        """Process drop data -- noop for internal reorder, open or pin for external.
-
-        Internal reorder is already handled live in drag-motion; this just
-        acknowledges completion. External drops either open files with the
-        target app (if dropped onto an app icon) or insert pinned items.
-        """
-        # Internal reorder -- already handled during drag-motion
+        """Commit internal reorders or route external drops to open or pin."""
         if self._drag_from >= 0:
-            log.debug("drag-data-received: internal reorder complete")
+            accepted = self._drop_committed and _info == 0 and self._drag_result is None
+            committed = self._model.finish_drag_reorder(commit=accepted)
+            self._window.invalidate_current_geometry_frame()
             self._reconcile_autohide_after_drag(reason="drag-data-received")
-            Gtk.drag_finish(context, True, False, time)
+            Gtk.drag_finish(context, accepted and committed, False, time)
             return
 
-        # External drop -- process URIs
-        insert_at = max(0, self.drop_insert_index)
+        following = tuple(
+            item
+            for item in self._model.visible_items()[max(0, self.drop_insert_index) :]
+            if item.is_pinned
+        )
         application = None
         uris = []
         if _info == APPLICATION_DRAG_INFO:
@@ -572,7 +578,8 @@ class DnDHandler:
                 application is not None
                 and application.visible
                 and self._model.insert_pinned_application(
-                    desktop_id=application.desktop_id, index=insert_at
+                    desktop_id=application.desktop_id,
+                    index=self._model.pinned_index_before(APP_KIND, following),
                 )
             )
             if added:
@@ -584,8 +591,6 @@ class DnDHandler:
             self._reconcile_autohide_after_drag(reason="drag-data-received")
             Gtk.drag_finish(context, added, False, time)
             return
-        log.debug(f"drag-data-received: external drop, insert_at={insert_at}")
-
         # Check if dropped onto an applet that handles file/URI drops.
         applet_drop = self._try_drop_on_applet(x=x, y=y, uris=uris)
         if applet_drop is not None:
@@ -612,7 +617,7 @@ class DnDHandler:
 
         added = False
         for uri in uris:
-            if self._insert_pinned_uri(uri=uri, index=insert_at):
+            if self._insert_pinned_uri(uri=uri, following=following):
                 # External insertion should snap to the new final layout.
                 # Slide offsets are useful for internal reorder, but for a
                 # completed drop they make the dock look like it is slowly
@@ -620,7 +625,6 @@ class DnDHandler:
                 # committed the drop.
                 self._renderer.slide_offsets.clear()
                 self._renderer.prev_positions.clear()
-                insert_at += 1
                 added = True
 
         self.drop_insert_index = -1
@@ -781,8 +785,8 @@ class DnDHandler:
     def _on_drag_end(self, widget: Gtk.DrawingArea, _context: Gdk.DragContext) -> None:
         """Clean up drag state and optionally remove a dragged-off dock item.
 
-        Internal reorder is finalized live during drag-motion. Drag-end is
-        responsible for cleanup and for the separate drag-off removal gesture.
+        A successful internal drop has already committed the reorder here.
+        Drag-end discards any remaining preview before checking drag-off removal.
 
         Removal is intentionally gated by these conditions:
 
@@ -799,6 +803,8 @@ class DnDHandler:
         evidence only after the drag event sequence also says the drag left the
         dock.
         """
+        self._model.finish_drag_reorder(commit=False)
+        self._window.invalidate_current_geometry_frame()
         if self._drag_from >= 0 and self._drag_result == Gtk.DragResult.NO_TARGET:
             # Get absolute cursor position and dock window position
             display = self._window.get_display()
@@ -872,11 +878,10 @@ class DnDHandler:
         self._drop_committed = False
         self._internal_drag_left_dock = False
         self._drag_from = -1
-        self._config.save()
         self._reconcile_autohide_after_drag(reason="drag-end")
         widget.queue_draw()
 
-    def _insert_pinned_uri(self, *, uri: str, index: int) -> bool:
+    def _insert_pinned_uri(self, *, uri: str, following: Sequence[DockItem]) -> bool:
         """Resolve and insert one external URI through the owning model boundary."""
         icon_size = self._config.scaled_icon_size
         application = self._resolve_desktop_application(uri)
@@ -896,7 +901,7 @@ class DnDHandler:
             )
             return self._model.insert_pinned_application(
                 desktop_id=application.desktop_id,
-                index=index,
+                index=self._model.pinned_index_before(APP_KIND, following),
             )
         if is_desktop_target:
             desktop_id = self._application_registry.registrations.desktop_id(uri)
@@ -922,7 +927,7 @@ class DnDHandler:
             )
             return self._model.insert_pinned_application(
                 desktop_id=application.desktop_id,
-                index=index,
+                index=self._model.pinned_index_before(APP_KIND, following),
             )
 
         info = self._target_service.resolve_file(target=uri, size=icon_size)
@@ -938,7 +943,9 @@ class DnDHandler:
             icon=info.icon,
             prefs_key=info.target,
         )
-        return self._model.insert_pinned_item(item=item, index=index)
+        return self._model.insert_pinned_item(
+            item=item, index=self._model.pinned_index_before(item.kind, following)
+        )
 
     def _resolve_desktop_application(self, target: str) -> ApplicationInfo | None:
         """Resolve desktop drops without flattening nested desktop IDs."""

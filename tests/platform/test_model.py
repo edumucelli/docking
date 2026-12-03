@@ -154,6 +154,13 @@ def _make_config(pinned: list[str], *, show_recent_apps: bool = False):
     return config
 
 
+def _drag_config(pinned, *, show_recent_apps=False):
+    config = Config(pinned=pinned, show_recent_apps=show_recent_apps)
+    config.save_replacement = MagicMock(wraps=config.save_replacement)
+    config.save = MagicMock(wraps=config.save)
+    return config
+
+
 def _running(
     *, count: int = 1, active: bool = False, urgent: bool = False
 ) -> RunningAppInfo:
@@ -266,7 +273,7 @@ class TestApplicationCatalogUpdates:
         config.save.assert_not_called()
 
     def test_pending_pins_keep_order_and_running_state_when_catalog_arrives(self):
-        config = _make_config(["Native.One", "known.desktop", "Native.Two"])
+        config = _drag_config(["Native.One", "known.desktop", "Native.Two"])
         dependencies = _make_dependencies("known.desktop")
         registry = dependencies.application_registry
         known = registry.get("known.desktop")
@@ -284,7 +291,8 @@ class TestApplicationCatalogUpdates:
         assert original["Native.One"].application_info is None
         model.update_running({"Native.One": _running(count=2, active=True)})
         original["Native.One"].progress = 0.6
-        model.reorder_visible(2, 0)
+        model.preview_drag_reorder(2, 0)
+        assert model.finish_drag_reorder(commit=True)
         saved = list(config.pinned)
         config.save.reset_mock()
         changed = MagicMock()
@@ -1054,7 +1062,7 @@ class TestPinnedOnly:
         assert outgoing_app in model.tracked_items()
 
     def test_hidden_apps_can_be_pinned_and_unpinned_and_visible_indices_reorder(self):
-        config = _make_config(["a.desktop", "b.desktop"])
+        config = _drag_config(["a.desktop", "b.desktop"])
         config.pinned_only = True
         model = _make_model(
             config,
@@ -1066,7 +1074,8 @@ class TestPinnedOnly:
         )
         model.update_running({"hidden.desktop": _running()})
         hidden = model.find_by_desktop_id("hidden.desktop")
-        model.reorder_visible(1, 0)
+        model.preview_drag_reorder(1, 0)
+        assert model.finish_drag_reorder(commit=True)
         assert [item.desktop_id for item in model.visible_items()] == [
             "b.desktop",
             "a.desktop",
@@ -1087,7 +1096,8 @@ class TestReorderVisible:
         outgoing = DockItem("removed.desktop", insert_factor=0.5, removal_index=1)
         model._animating_out.append(outgoing)
 
-        model.reorder_visible(source, target)
+        model.preview_drag_reorder(source, target)
+        assert model.finish_drag_reorder(commit=True)
 
         assert [item.desktop_id for item in model.pinned_items] == [
             "a.desktop",
@@ -1125,36 +1135,39 @@ class TestReorderVisible:
 
     def test_reorder_pinned_items(self):
         # Given
-        config = _make_config(["a.desktop", "b.desktop", "c.desktop"])
+        config = _drag_config(["a.desktop", "b.desktop", "c.desktop"])
         dependencies = _make_dependencies("a.desktop", "b.desktop", "c.desktop")
         model = _make_model(config, dependencies, AppletServices())
         # When
-        model.reorder_visible(0, 2)
+        model.preview_drag_reorder(0, 2)
+        assert model.finish_drag_reorder(commit=True)
         # Then
         ids = [it.desktop_id for it in model.visible_items()]
         assert ids == ["b.desktop", "c.desktop", "a.desktop"]
-        config.save.assert_called_once()
+        config.save_replacement.assert_called_once()
 
     def test_reorder_auto_pins_transient(self):
         # Given
-        config = _make_config(["a.desktop"])
+        config = _drag_config(["a.desktop"])
         dependencies = _make_dependencies("a.desktop", "b.desktop")
         model = _make_model(config, dependencies, AppletServices())
         model.update_running({"b.desktop": _running()})
         assert len(model.visible_items()) == 2
         assert not model.visible_items()[1].is_pinned
         # When
-        model.reorder_visible(1, 0)
+        model.preview_drag_reorder(1, 0)
+        assert model.finish_drag_reorder(commit=True)
         # Then
         items = model.visible_items()
         assert items[0].desktop_id == "b.desktop"
         assert items[0].is_pinned
         assert "b.desktop" in config.pinned
-        config.save.assert_called_once()
+        config.save_replacement.assert_called_once()
 
-    def test_reorder_both_transients(self):
+    @pytest.mark.parametrize("source, target", [(0, 1), (1, 0)])
+    def test_reorder_both_transients(self, source, target):
         # Given
-        config = _make_config([])
+        config = _drag_config([])
         dependencies = _make_dependencies("a.desktop", "b.desktop")
         model = _make_model(config, dependencies, AppletServices())
         model.update_running(
@@ -1165,12 +1178,17 @@ class TestReorderVisible:
         )
         assert len(model.visible_items()) == 2
         # When
-        model.reorder_visible(1, 0)
+        assert model.preview_drag_reorder(source, target)
+        assert [item.desktop_id for item in model.visible_items()] == [
+            "b.desktop",
+            "a.desktop",
+        ]
+        assert model.finish_drag_reorder(commit=True)
         # Then
         items = model.visible_items()
         assert all(it.is_pinned for it in items)
-        assert len(config.pinned) == 2
-        config.save.assert_called_once()
+        assert config.pinned == ["b.desktop", "a.desktop"]
+        config.save_replacement.assert_called_once()
 
     def test_reorder_visible_out_of_bounds_noop(self):
         # Given
@@ -1178,7 +1196,8 @@ class TestReorderVisible:
         dependencies = _make_dependencies("a.desktop")
         model = _make_model(config, dependencies, AppletServices())
         # When
-        model.reorder_visible(0, 5)
+        model.preview_drag_reorder(0, 5)
+        assert model.finish_drag_reorder(commit=True)
         # Then
         assert len(model.visible_items()) == 1
         config.save.assert_not_called()
@@ -2915,14 +2934,15 @@ class TestRecentAppsIntegration:
         assert "new.desktop" in recent_ids
 
     def test_reorder_recent_auto_pins_without_duplicate_recent_placement(self):
-        config = _make_config(["a.desktop"], show_recent_apps=True)
+        config = _drag_config(["a.desktop"], show_recent_apps=True)
         config.recent_apps = [{"desktop_id": "b.desktop", "last_closed": 9_999_999_999}]
         dependencies = _make_dependencies("a.desktop", "b.desktop")
         model = _make_model(config, dependencies, AppletServices())
         recent_item = model.find_by_desktop_id("b.desktop")
         assert recent_item is not None
 
-        model.reorder_visible(1, 0)
+        model.preview_drag_reorder(1, 0)
+        assert model.finish_drag_reorder(commit=True)
 
         items = model.visible_items()
         assert [item.desktop_id for item in items] == ["b.desktop", "a.desktop"]
@@ -2934,4 +2954,4 @@ class TestRecentAppsIntegration:
             "a.desktop",
         ]
         assert config.recent_apps == []
-        config.save.assert_called_once()
+        config.save_replacement.assert_called_once()

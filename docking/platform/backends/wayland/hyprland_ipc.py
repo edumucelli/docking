@@ -115,6 +115,7 @@ class HyprlandWindowRecord:
     mapped: bool = True
     hidden: bool = False
     maximized: bool | None = None
+    focus_rank: int | None = None
 
     @property
     def window_id(self) -> WindowId:
@@ -352,8 +353,16 @@ class HyprlandWindowService(WindowService):
         return self._client.dispatch(f"focuswindow address:{address}")
 
     def activate_most_recent(self, desktop_id: str) -> ActionResult:
-        """Activate the active or first known window for an app."""
-        record = self._first_record_for_desktop(desktop_id)
+        """Activate the focused or most recently focused window in scope."""
+        record = min(
+            self._records_for_desktop(desktop_id),
+            key=lambda row: (
+                not row.active,
+                row.focus_rank is None,
+                row.focus_rank or 0,
+            ),
+            default=None,
+        )
         if record is None:
             return ActionResult.NOT_FOUND
         return self.activate(record.window_id)
@@ -643,6 +652,7 @@ def _record_from_client(
         raw_workspace = workspace.get("id", "")
         workspace_id = str(raw_workspace) if raw_workspace != "" else None
     geometry = _geometry_from_client(item)
+    rank = item.get("focusHistoryID")
     return HyprlandWindowRecord(
         address=address,
         title=str(item.get("title", "") or "Window"),
@@ -659,6 +669,9 @@ def _record_from_client(
         pid=pid,
         mapped=item.get("mapped") is not False,
         hidden=item.get("hidden") is True,
+        focus_rank=rank
+        if isinstance(rank, int) and not isinstance(rank, bool) and rank >= 0
+        else None,
     )
 
 

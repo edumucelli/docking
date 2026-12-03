@@ -253,6 +253,14 @@ class TestBuildDockWindow:
             dock_window=window,
             target_service=target_service,
         )
+        assert (
+            window.interaction.on_dock_hover_changed
+            is components.folder_stack.on_dock_hover_changed
+        )
+        assert (
+            components.update_checker.on_state_changed
+            is components.settings.refresh_update_status
+        )
         factory_mod.DnDHandler.assert_called_once_with(
             drawing_area=window.drawing_area,
             window=window,

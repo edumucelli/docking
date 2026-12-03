@@ -52,6 +52,7 @@ if TYPE_CHECKING:
 
 FOLDER_STACK_MAX_VISIBLE_ROWS = 9
 FOLDER_STACK_GAP_PX = 8
+HOVER_STACK_DISMISS_DELAY_MS = 200
 FOLDER_STACK_POPUP_SIDE_PADDING_PX = 14
 FOLDER_STACK_TOP_PADDING_PX = 6
 FOLDER_STACK_ACTION_GAP_PX = 18
@@ -350,6 +351,10 @@ class StackPopupController:
         self._stack_provider: StackContentProvider | None = None
         self._stack_content: StackContent | None = None
         self._stack_closed: Callable[[], None] | None = None
+        self._stack_opened_by_hover = False
+        self._dock_hovered = False
+        self._popup_hovered = False
+        self._hover_dismiss_source = 0
         self._folder_stack_anchor_x: int = 0
         self._folder_stack_anchor_y: int = 0
         self._folder_stack_icon_w: int = 0
@@ -373,6 +378,7 @@ class StackPopupController:
         provider: StackContentProvider,
         anchor: PopupAnchor,
         toggle_if_same_owner: bool = True,
+        opened_by_hover: bool = False,
         on_closed: Callable[[], None] | None = None,
     ) -> bool:
         """Show a provider-backed stack, or optionally toggle it closed."""
@@ -398,6 +404,9 @@ class StackPopupController:
         assert revealer is not None
 
         self._stack_owner_id = owner_id
+        self._stack_opened_by_hover = opened_by_hover
+        if opened_by_hover:
+            self._dock_hovered = True
         self._stack_provider = provider
         self._stack_content = content
         self._stack_closed = on_closed
@@ -484,6 +493,9 @@ class StackPopupController:
         self._runtime.menu_popup_closed()
 
     def _cleanup_stack(self) -> None:
+        self._cancel_hover_dismissal()
+        self._stack_opened_by_hover = False
+        self._popup_hovered = False
         self._cancel_stack_constraint()
         if self._folder_stack_anim_source:
             GLib.source_remove(self._folder_stack_anim_source)
@@ -509,6 +521,41 @@ class StackPopupController:
         if on_closed is not None:
             on_closed()
 
+    def on_dock_hover_changed(self, hovered: bool) -> None:
+        self._dock_hovered = hovered
+        self._update_hover_dismissal()
+
+    def _on_popup_crossing(self, _window: Gtk.Window, event: Gdk.EventCrossing) -> bool:
+        if event.detail != Gdk.NotifyType.INFERIOR:
+            self._popup_hovered = event.type == Gdk.EventType.ENTER_NOTIFY
+            self._update_hover_dismissal()
+        return False
+
+    def _update_hover_dismissal(self) -> None:
+        if self._dock_hovered or self._popup_hovered:
+            self._cancel_hover_dismissal()
+        elif self._stack_opened_by_hover and not self._hover_dismiss_source:
+            self._hover_dismiss_source = GLib.timeout_add(
+                HOVER_STACK_DISMISS_DELAY_MS, self._dismiss_hover_stack
+            )
+
+    def _cancel_hover_dismissal(self) -> None:
+        if self._hover_dismiss_source:
+            GLib.source_remove(self._hover_dismiss_source)
+            self._hover_dismiss_source = 0
+
+    def _dismiss_hover_stack(self) -> bool:
+        self._hover_dismiss_source = 0
+        self._close_stack()
+        return False
+
+    def _on_stack_destroy(self, _window: Gtk.Window) -> None:
+        self._folder_stack_window = None
+        self._folder_stack_revealer = None
+        if self._stack_owner_id is not None:
+            self._cleanup_stack()
+            self._runtime.menu_popup_closed()
+
     def _ensure_stack_window(self) -> Gtk.Window:
         if self._folder_stack_window is not None:
             return self._folder_stack_window
@@ -519,6 +566,12 @@ class StackPopupController:
         window.set_resizable(False)
         window.set_type_hint(Gdk.WindowTypeHint.TOOLTIP)
         window.set_app_paintable(True)
+        window.add_events(
+            Gdk.EventMask.ENTER_NOTIFY_MASK | Gdk.EventMask.LEAVE_NOTIFY_MASK
+        )
+        window.connect("enter-notify-event", self._on_popup_crossing)
+        window.connect("leave-notify-event", self._on_popup_crossing)
+        window.connect("destroy", self._on_stack_destroy)
         window.connect("configure-event", self._on_stack_configure)
         window.connect("scroll-event", self._on_stack_popup_scroll)
 

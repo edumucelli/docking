@@ -5,6 +5,7 @@ Feature: Drag and drop
     Given a drag can start from the "a.desktop" dock item
     When I begin dragging the "a.desktop" dock item
     And I drag to insertion index 2
+    And I drop the dock item
     Then the drag reorder is applied
 
   Scenario: Dropping an external launcher pins it at the requested slot

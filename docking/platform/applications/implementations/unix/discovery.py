@@ -79,6 +79,7 @@ class _FileFacts:
     not_show_in: tuple[str, ...] = ()
     terminal: bool = False
     working_directory: str = ""
+    dbus_activatable: bool = False
 
 
 def current_desktop_names() -> tuple[str, ...]:
@@ -357,6 +358,9 @@ def file_facts(path: Path | None) -> _FileFacts | None:
         ),
         exec_line=desktop_entries.desktop_entry_string(key_file, "Exec"),
         terminal=desktop_entries.desktop_entry_bool(key_file, "Terminal"),
+        dbus_activatable=desktop_entries.desktop_entry_bool(
+            key_file, "DBusActivatable"
+        ),
         working_directory=desktop_entries.desktop_entry_string(key_file, "Path"),
         generic_name=desktop_entries.desktop_entry_locale_string(
             key_file,
@@ -426,6 +430,7 @@ def _application_from_gio_with_diagnostic(
         keywords = facts.keywords
 
     terminal = safe_call(app_info, "get_boolean", "Terminal")
+    dbus_activatable = safe_call(app_info, "get_boolean", "DBusActivatable")
     working_directory = safe_call(app_info, "get_string", "Path")
 
     application = _make_application(
@@ -453,6 +458,9 @@ def _application_from_gio_with_diagnostic(
             and (facts is None or not facts.no_display)
         ),
         has_gio_source=True,
+        dbus_activatable=bool(facts and facts.dbus_activatable)
+        if dbus_activatable is None
+        else dbus_activatable is True,
         terminal=bool(facts and facts.terminal)
         if terminal is None
         else terminal is True,
@@ -695,6 +703,7 @@ def _application_from_file(
             not_show_in=facts.not_show_in,
         ),
         has_gio_source=False,
+        dbus_activatable=facts.dbus_activatable,
         terminal=facts.terminal,
         working_directory=facts.working_directory,
         generic_name=facts.generic_name,
@@ -726,6 +735,7 @@ def _make_application(
     actions: tuple[ApplicationAction, ...],
     terminal: bool,
     working_directory: str,
+    dbus_activatable: bool,
 ) -> ApplicationInfo:
     return ApplicationInfo(
         desktop_id=desktop_id,
@@ -749,6 +759,7 @@ def _make_application(
         actions=actions,
         terminal=terminal,
         working_directory=working_directory,
+        dbus_activatable=dbus_activatable,
     )
 
 

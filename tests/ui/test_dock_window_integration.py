@@ -377,6 +377,81 @@ class TestButtonReleaseFlow:
         assert item.last_clicked == 1010
         assert item.last_launched == 0
 
+    @pytest.mark.parametrize("target", ["portable", "missing", "replaced", "shortcut"])
+    def test_windows_middle_click_uses_exact_runtime_or_catalog_target(
+        self, monkeypatch, tmp_path, target
+    ):
+        from dataclasses import replace
+
+        from docking.platform.applications.backend import LaunchOutcome
+        from docking.platform.applications.implementations.windows import (
+            launch as windows_launch,
+        )
+        from docking.platform.applications.launcher import ApplicationLauncher
+        from docking.platform.applications.types import ApplicationOrigin
+        from docking.platform.native.windows import launching
+        from tests.platform.application_fakes import (
+            ApplicationRegistryStub,
+            application,
+        )
+
+        path = tmp_path / "Portable résumé tool.exe"
+        if target == "portable":
+            path.write_bytes(b"MZ" + bytes(58) + (64).to_bytes(4, "little") + b"PE\0\0")
+        elif target == "replaced":
+            path.write_text("ordinary file", encoding="utf-8")
+        process = SimpleNamespace(pid=42, poll=lambda: None)
+        popen = MagicMock(return_value=process)
+        launch_shortcut = MagicMock(return_value=LaunchOutcome(True))
+        monkeypatch.setattr(launching, "launch_shortcut", launch_shortcut)
+        import subprocess
+
+        monkeypatch.setattr(subprocess, "Popen", popen)
+
+        installed = replace(
+            application("installed"), launch_target=r"C:\Pins\Installed.lnk"
+        )
+        runtime = replace(
+            application("portable"),
+            origin=ApplicationOrigin.RUNTIME,
+            executable_path=path,
+        )
+        registry = ApplicationRegistryStub((installed,))
+        info = installed if target == "shortcut" else runtime
+        item = DockItem(
+            info.desktop_id,
+            is_running=True,
+            application_info=info,
+            runtime_executable="" if target == "shortcut" else str(path),
+        )
+        stub, _ = _make_stub(item)
+        provenance = MagicMock()
+        stub._application_launcher = ApplicationLauncher(
+            registry,
+            provenance,
+            backend=windows_launch.WindowsApplicationLaunchBackend(),
+        )
+        event = SimpleNamespace(
+            x=12.0, y=6.0, button=dock_window_mod.MOUSE_MIDDLE, state=0
+        )
+
+        assert input_controller_mod.DockInputController._on_button_release(
+            _controller(stub), MagicMock(), event
+        )
+        if target == "portable":
+            popen.assert_called_once_with(
+                [str(path)], executable=str(path), shell=False
+            )
+            provenance.record_launch.assert_called_once_with(
+                process=process, desktop_id=runtime.desktop_id, executable_path=path
+            )
+        else:
+            popen.assert_not_called()
+        if target == "shortcut":
+            launch_shortcut.assert_called_once_with(installed.launch_target)
+        else:
+            launch_shortcut.assert_not_called()
+
     @pytest.mark.parametrize("effect", ["bounce", "pulse", "wobble"])
     @pytest.mark.parametrize(
         ("launch_ms", "pump_ms"),
@@ -459,7 +534,7 @@ class TestButtonReleaseFlow:
 
         assert handled is True
         controller._application_launcher.launch_new_window.assert_called_once_with(
-            "firefox.desktop"
+            "firefox.desktop", runtime_app=None
         )
         assert item.last_launched == 2020
         stub.hover.start_anim_pump.assert_called_once_with(pump_ms)
@@ -490,7 +565,9 @@ class TestButtonReleaseFlow:
         if button == 1:
             launcher.launch.assert_called_once_with("firefox.desktop")
         else:
-            launcher.launch_new_window.assert_called_once_with("firefox.desktop")
+            launcher.launch_new_window.assert_called_once_with(
+                "firefox.desktop", runtime_app=None
+            )
         assert item.last_clicked == 2020
         assert item.last_launched == 0
         stub.hover.start_anim_pump.assert_called_once_with(350)
@@ -621,7 +698,7 @@ class TestButtonReleaseFlow:
 
         assert handled is True
         controller._application_launcher.launch_new_window.assert_called_once_with(
-            "firefox.desktop"
+            "firefox.desktop", runtime_app=None
         )
         stub.window_tracker.cycle.assert_not_called()
         assert item.last_launched == 2323
@@ -759,6 +836,7 @@ class TestButtonReleaseFlow:
             ),
             parent=stub,
             toggle_if_same_owner=False,
+            opened_by_hover=True,
         )
 
     def test_click_mode_does_not_open_devices_stack_on_hover(self, monkeypatch):

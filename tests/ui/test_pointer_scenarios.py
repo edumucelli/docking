@@ -723,7 +723,7 @@ class TestDragDropScenarios:
         )
 
         assert handled is True
-        harness.model.reorder_visible.assert_called_once()
+        harness.model.preview_drag_reorder.assert_called_once()
         assert any(
             c == call(True, reason="drag-begin")
             for c in harness.autohide.set_disabled.call_args_list

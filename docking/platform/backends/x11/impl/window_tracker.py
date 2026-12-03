@@ -344,6 +344,7 @@ class WindowTracker:
         self._screen: Wnck.Screen | None = None
         self._screen_signal_ids: list[int] = []
         self._window_state_signal_ids: dict[int, tuple[Wnck.Window, int]] = {}
+        self._matched_windows: dict[Wnck.Window, str] = {}
         self._matcher = WindowMatcher(
             application_registry=application_registry,
             process_identity_service=process_identity_service,
@@ -419,7 +420,7 @@ class WindowTracker:
     def _reconcile_window_state_signals(
         self, *, windows: Iterable[Wnck.Window]
     ) -> None:
-        """Track attention-state signals for the current tasklist windows."""
+        """Track state signals for live application windows, including skipped ones."""
         current_by_xid: dict[int, Wnck.Window] = {}
         for window in windows:
             xid = self._xid_for(window=window)
@@ -455,9 +456,12 @@ class WindowTracker:
         changed_mask: Wnck.WindowState,
         _new_state: Wnck.WindowState,
     ) -> None:
-        """Refresh only for state changes that can alter urgency."""
-        attention_mask = Wnck.WindowState.DEMANDS_ATTENTION | Wnck.WindowState.URGENT
-        if changed_mask & attention_mask:
+        tracked_mask = (
+            Wnck.WindowState.DEMANDS_ATTENTION
+            | Wnck.WindowState.URGENT
+            | Wnck.WindowState.SKIP_TASKLIST
+        )
+        if changed_mask & tracked_mask:
             self._update_running()
 
     def _update_running(self) -> None:
@@ -477,9 +481,12 @@ class WindowTracker:
             else None
         )
         records: list[WindowDiagnostic] = []
+        observed: list[Wnck.Window] = []
         discovery = self._application_registry.diagnostic_snapshot()
         try:
-            windows = list(self._iter_tasklist_windows(diagnostics=records))
+            windows = list(
+                self._iter_tasklist_windows(diagnostics=records, observed=observed)
+            )
         except Exception:
             self._tracking_diagnostic = WindowTrackingDiagnostic(
                 status="failed",
@@ -490,10 +497,16 @@ class WindowTracker:
                 detail="X11 window enumeration failed.",
             )
             raise
-        self._reconcile_window_state_signals(windows=windows)
+        self._reconcile_window_state_signals(windows=observed)
 
         snapshots_by_desktop: dict[str, list[RunningWindowInfo]] = {}
-        all_running_ids: set[str] = set()
+        eligible = set(windows)
+        # A previously matched window can leave the tasklist without closing.
+        matched_windows = {
+            window: self._matched_windows[window]
+            for window in observed
+            if window not in eligible and window in self._matched_windows
+        }
         for window in windows:
             on_workspace = active_workspace is None or self._window_on_workspace(
                 window=window, workspace=active_workspace
@@ -504,7 +517,7 @@ class WindowTracker:
                 hints = ()
             match = self._matcher.match_result(window=window, identity_hints=hints)
             if match is not None:
-                all_running_ids.add(match.desktop_id)
+                matched_windows[window] = match.desktop_id
             if not on_workspace:
                 records.append(
                     self._diagnostic_record(
@@ -559,7 +572,10 @@ class WindowTracker:
             windows=tuple(records),
             detail="Last completed window tracking scan.",
         )
-        self._model.update_running(running=running, all_running_ids=all_running_ids)
+        self._matched_windows = matched_windows
+        self._model.update_running(
+            running=running, all_running_ids=set(matched_windows.values())
+        )
 
     def diagnostic_snapshot(self) -> WindowTrackingDiagnostic:
         return self._tracking_diagnostic
@@ -601,7 +617,10 @@ class WindowTracker:
             return 0
 
     def _iter_tasklist_windows(
-        self, *, diagnostics: list[WindowDiagnostic] | None = None
+        self,
+        *,
+        diagnostics: list[WindowDiagnostic] | None = None,
+        observed: list[Wnck.Window] | None = None,
     ) -> Iterable[Wnck.Window]:
         """Yield windows that should count as application tasklist windows."""
         if self._screen is None:
@@ -629,6 +648,15 @@ class WindowTracker:
             if window_type in (Wnck.WindowType.DESKTOP, Wnck.WindowType.DOCK):
                 record(window, "excluded", WindowReason.DESKTOP_OR_DOCK)
                 continue
+            # Never track windows belonging to Docking itself (settings dialog, etc.).
+            try:
+                if window.get_pid() == own_pid:
+                    record(window, "excluded", WindowReason.OWN_PROCESS)
+                    continue
+            except _RECOVERABLE_ERRORS:
+                pass
+            if observed is not None:
+                observed.append(window)
             try:
                 if window.is_skip_tasklist():
                     record(window, "excluded", WindowReason.SKIP_TASKLIST)
@@ -639,13 +667,6 @@ class WindowTracker:
                     f"Skipping window: failed to read skip-tasklist state: {exc}"
                 )
                 continue
-            # Never track windows belonging to Docking itself (settings dialog, etc.).
-            try:
-                if window.get_pid() == own_pid:
-                    record(window, "excluded", WindowReason.OWN_PROCESS)
-                    continue
-            except _RECOVERABLE_ERRORS:
-                pass
             yield window
 
     def _window_snapshot(

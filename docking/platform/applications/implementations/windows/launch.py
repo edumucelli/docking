@@ -1,5 +1,6 @@
 """Windows shell activation preserving exact selected application identity."""
 
+import subprocess
 from collections.abc import Iterable
 from dataclasses import replace
 from typing import Protocol, cast
@@ -18,8 +19,9 @@ from docking.platform.applications.backend import (
     LaunchOutcome,
     LaunchResult,
 )
+from docking.platform.applications.executable import executable_format
 from docking.platform.applications.implementations.windows import documents
-from docking.platform.applications.types import ApplicationInfo
+from docking.platform.applications.types import ApplicationInfo, ApplicationOrigin
 from docking.platform.native.windows import shell
 
 log = with_context(get_logger("application_launcher"))
@@ -47,9 +49,28 @@ class WindowsApplicationLaunchBackend(ApplicationLaunchBackend):
     ) -> LaunchResult:
         return _result(self._activate(application, handle))
 
+    @staticmethod
+    def _launch_runtime(application: ApplicationInfo) -> LaunchOutcome:
+        path = application.executable_path
+        if path is None or not path.is_absolute() or path.suffix.lower() != ".exe":
+            return LaunchOutcome(False)
+        try:
+            if executable_format(path) != "pe":
+                return LaunchOutcome(False)
+            executable = str(path)
+            process = subprocess.Popen([executable], executable=executable, shell=False)
+        except (OSError, ValueError) as exc:
+            log.bind(desktop_id=application.desktop_id, action="launch").warning(
+                "Failed to launch running executable: %s", exc
+            )
+            return LaunchOutcome(False)
+        return LaunchOutcome(True, process, path)
+
     def _activate(
         self, application: ApplicationInfo, handle: ApplicationHandleSource | None
     ) -> LaunchOutcome:
+        if application.origin is ApplicationOrigin.RUNTIME:
+            return self._launch_runtime(application)
         if application.launch_target:
             return replace(
                 shell.launch_application_target(application.launch_target),

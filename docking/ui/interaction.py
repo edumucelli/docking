@@ -189,6 +189,8 @@ from docking.ui.geometry import current_input_rect, point_inside_input_rect
 from docking.ui.hover_actions import HoverActionsPopup
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from gi.repository import Gdk, Gtk
 
     from docking.ui.dock_window import DockWindow
@@ -210,6 +212,7 @@ class DockInteractionCoordinator:
     def __init__(self, window: DockWindow) -> None:
         self._window = window
         self._menu_popup_visible = False
+        self.on_dock_hover_changed: Callable[[bool], None] | None = None
         self.hover_actions = HoverActionsPopup(window)
 
     @property
@@ -218,7 +221,10 @@ class DockInteractionCoordinator:
 
     @dock_hovered.setter
     def dock_hovered(self, value: bool) -> None:
-        self._window.dock_hovered = value
+        if self._window.dock_hovered != value:
+            self._window.dock_hovered = value
+            if self.on_dock_hover_changed is not None:
+                self.on_dock_hover_changed(value)
 
     @property
     def menu_popup_visible(self) -> bool:
@@ -344,7 +350,7 @@ class DockInteractionCoordinator:
     def on_effective_enter(self) -> None:
         if self._window.dock_hovered:
             return
-        self._window.dock_hovered = True
+        self.dock_hovered = True
         self._window.surface_service.set_pointer_leave_handler(
             self._on_backend_pointer_leave
         )
@@ -374,7 +380,7 @@ class DockInteractionCoordinator:
             autohide_enabled=autohide_on,
             preview_visible=preview_visible,
         )
-        self._window.dock_hovered = False
+        self.dock_hovered = False
         if not keep_cursor:
             self._window.hover.hovered_item = None
             self._window.cursor_x = -1.0

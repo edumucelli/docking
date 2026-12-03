@@ -548,3 +548,77 @@ def test_ensure_stack_window_builds_the_popup_once():
         if window is not None:
             window.destroy()
         parent.destroy()
+
+
+@pytest.mark.skipif(not stack_mod.Gtk.init_check()[0], reason="GTK display required")
+@pytest.mark.parametrize(
+    "route", ["dock-exit", "popup-exit", "return-to-dock", "click"]
+)
+def test_hover_stack_releases_autohide_after_pointer_leaves_both_surfaces(
+    route, monkeypatch
+):
+    gdk, gtk = stack_mod.Gdk, stack_mod.Gtk
+    parent = gtk.Window()
+    runtime = MagicMock()
+    stack = StackPopupController(
+        config=SimpleNamespace(icon_size=48, pos=Position.BOTTOM),
+        runtime=runtime,
+        dock_window=parent,
+    )
+    pending = {}
+    next_source = iter(range(1, 100))
+
+    def schedule(delay, callback, *args):
+        source = next(next_source)
+        pending[source] = (delay, callback, args)
+        return source
+
+    monkeypatch.setattr(stack_mod.GLib, "timeout_add", schedule)
+    monkeypatch.setattr(
+        stack_mod.GLib, "source_remove", lambda source: pending.pop(source, None)
+    )
+
+    def crossing(popup, enter):
+        event = gdk.Event.new(
+            gdk.EventType.ENTER_NOTIFY if enter else gdk.EventType.LEAVE_NOTIFY
+        )
+        event.crossing.detail = gdk.NotifyType.NONLINEAR
+        popup.emit("enter-notify-event" if enter else "leave-notify-event", event)
+
+    def expire_dismissal():
+        for source, (delay, callback, args) in list(pending.items()):
+            if delay == stack_mod.HOVER_STACK_DISMISS_DELAY_MS:
+                del pending[source]
+                callback(*args)
+
+    try:
+        stack.show_stack(
+            owner_id="folder",
+            provider=lambda _size: StackContent(entries=(_entry("notes"),)),
+            anchor=PopupAnchor(x=640, y=700, position=Position.BOTTOM),
+            opened_by_hover=route != "click",
+        )
+        popup = stack._folder_stack_window
+        assert stack.open_owner_id() == "folder"
+        stack.on_dock_hover_changed(False)
+
+        if route == "popup-exit":
+            crossing(popup, True)
+            expire_dismissal()
+            assert stack.open_owner_id() == "folder"
+            crossing(popup, False)
+        elif route == "return-to-dock":
+            stack.on_dock_hover_changed(True)
+
+        expire_dismissal()
+        if route in {"dock-exit", "popup-exit"}:
+            assert stack.open_owner_id() is None
+            runtime.menu_popup_closed.assert_called_once_with()
+        else:
+            assert stack.open_owner_id() == "folder"
+            runtime.menu_popup_closed.assert_not_called()
+    finally:
+        stack.close()
+        if stack._folder_stack_window is not None:
+            stack._folder_stack_window.destroy()
+        parent.destroy()

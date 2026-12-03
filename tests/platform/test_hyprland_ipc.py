@@ -360,6 +360,50 @@ def test_hyprland_scope_and_cycle_use_workspace_and_stable_window_ids():
     assert client.dispatched[-1] == "focuswindow address:0x3"
 
 
+def test_hyprland_most_recent_uses_rank_after_focus_moves_to_another_app():
+    windows = [
+        {
+            "address": address,
+            "class": "Alacritty",
+            "workspace": {"id": workspace},
+            "focusHistoryID": rank,
+        }
+        for address, workspace, rank in (("0x1", 1, -1), ("0x2", 1, 2), ("0x3", 2, 0))
+    ]
+    firefox = {"address": "0x4", "class": "firefox", "workspace": {"id": 1}}
+    client = FakeIpcClient(
+        [
+            ([*windows, firefox], {"address": "0x1"}),
+            ([*windows, firefox], {"address": "0x4"}),
+            ([windows[0], firefox], {}),
+        ]
+    )
+    config = Config(current_workspace_only=True)
+    service = HyprlandWindowService(
+        model=_model(),
+        config=config,
+        client=client,
+        event_stream_factory=lambda _callback: None,
+        **identity_services(),
+    )
+    service.start()
+    app = "Alacritty.desktop"
+
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.dispatched[-1] == "focuswindow address:0x1"
+    service.refresh()
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.dispatched[-1] == "focuswindow address:0x2"
+    assert service.toggle_focus(app) is ActionResult.OK
+    assert client.dispatched[-1] == "focuswindow address:0x1"
+    config.current_workspace_only = False
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.dispatched[-1] == "focuswindow address:0x3"
+    service.refresh()
+    assert service.activate_most_recent(app) is ActionResult.OK
+    assert client.dispatched[-1] == "focuswindow address:0x1"
+
+
 def test_hyprland_window_service_resolves_preview_handle_from_companion_source():
     handle = object()
     source = SimpleNamespace(

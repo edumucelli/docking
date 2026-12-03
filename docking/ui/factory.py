@@ -180,6 +180,7 @@ def build_dock_window(
         dock_window=window,
         target_service=target_service,
     )
+    window.interaction.on_dock_hover_changed = folder_stack.on_dock_hover_changed
     dnd = DnDHandler(
         drawing_area=window.drawing_area,
         window=window,
@@ -211,6 +212,7 @@ def build_dock_window(
         login_startup=login_startup,
         window_outline_supported=(session_backend.capabilities.supports_window_outline),
     )
+    update_checker.on_state_changed = settings.refresh_update_status
     file_actions = FileActionsController(parent=window, target_service=target_service)
     menu = MenuHandler(
         about=about,

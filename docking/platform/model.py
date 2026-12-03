@@ -141,7 +141,7 @@ If these invariants hold, the rest of the dock can remain much simpler.
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -215,6 +215,13 @@ class _PinOrderPreview:
     original: tuple[PinnedEntry, ...]
     anchors: tuple[bool, bool]
     positions: dict[tuple[ItemKind, str], int]
+
+
+@dataclass(frozen=True)
+class _DragReorder:
+    original: tuple[PinnedEntry, ...]
+    anchors: tuple[bool, bool]
+    order: list[DockItem]
 
 
 @dataclass(frozen=True)
@@ -309,6 +316,7 @@ class DockModel:
         self._pending_application_ids: set[str] = set()
         self._applying_layout = False
         self._pin_order_preview: _PinOrderPreview | None = None
+        self._drag_reorder: _DragReorder | None = None
         self._initial_discovery_pending = application_registry.initial_discovery_pending
         raw_pinned = self._config.pinned
         if raw_pinned and not isinstance(raw_pinned[0], PinnedEntry):
@@ -1388,6 +1396,11 @@ class DockModel:
 
     def visible_items(self) -> list[DockItem]:
         """Apply the dock's display policy without discarding tracked apps."""
+        drag = self._drag_reorder
+        if drag is not None and self._drag_reorder_is_current(drag):
+            return self._ordered_items(
+                drag.order, pinned_only=self._config.pinned_only, previewing_drag=True
+            )
         return self._ordered_items(
             self._previewed_pins(), pinned_only=self._config.pinned_only
         )
@@ -1397,13 +1410,23 @@ class DockModel:
         return self._ordered_items(self.pinned_items, pinned_only=False)
 
     def _ordered_items(
-        self, pinned: list[DockItem], *, pinned_only: bool
+        self,
+        pinned: list[DockItem],
+        *,
+        pinned_only: bool,
+        previewing_drag: bool = False,
     ) -> list[DockItem]:
         if not self._config.show_recent_apps:
             recent: list[DockItem] = []
         else:
             recent = [item for item in self._recent_apps if not item.is_running]
-        items = pinned + recent + self._transient
+        if previewing_drag:
+            previewed = {id(item) for item in pinned}
+            items = pinned + [
+                item for item in recent + self._transient if id(item) not in previewed
+            ]
+        else:
+            items = pinned + recent + self._transient
         anchor_applets = self._config.anchor_applets
         anchor_files = self._config.anchor_files
         if not anchor_applets and not anchor_files:
@@ -1801,6 +1824,26 @@ class DockModel:
         self.notify()
         return True
 
+    def pinned_index_before(self, kind: ItemKind, following: Sequence[DockItem]) -> int:
+        """Map a visible gap to a saved insertion point in this item's section."""
+        section = self._section_for_kind(kind)
+        indices = {
+            id(item): index
+            for index, item in enumerate(self.pinned_items)
+            if self._section_for_kind(item.kind) == section
+        }
+        for item in following:
+            if id(item) in indices:
+                return indices[id(item)]
+        return max(indices.values(), default=len(self.pinned_items) - 1) + 1
+
+    def _section_for_kind(self, kind: ItemKind) -> int:
+        return pinned_section(
+            kind,
+            anchor_files=self._config.anchor_files,
+            anchor_applets=self._config.anchor_applets,
+        )
+
     def insert_pinned_application(self, *, desktop_id: str, index: int) -> bool:
         """Resolve and insert an application at an explicit pinned position."""
         existing = self.find_by_desktop_id(desktop_id=desktop_id)
@@ -1880,60 +1923,102 @@ class DockModel:
                 self._recent_item_overrides.pop(desktop_id, None)
             self.notify()
 
-    def reorder_visible(self, from_index: int, to_index: int) -> None:
-        """Move any visible item, auto-pinning transients as needed.
+    def _drag_reorder_is_current(self, drag: _DragReorder) -> bool:
+        if not self._matches_saved_layout(drag.original, drag.anchors):
+            return False
+        pinned = {id(item) for item in self.pinned_items}
+        live = set(pinned)
+        if not self._config.pinned_only:
+            live.update(id(item) for item in self._transient)
+            if self._config.show_recent_apps:
+                live.update(id(item) for item in self._recent_apps)
+        return pinned <= {id(item) for item in drag.order} <= live
 
-        Indices are based on visible_items() ordering.
-        """
+    def preview_drag_reorder(self, from_index: int, to_index: int) -> bool:
+        """Project an internal drag without changing ownership or persisting pins."""
+        drag = self._drag_reorder
+        if drag is not None and not self._drag_reorder_is_current(drag):
+            return False
         items = self.visible_items()
-        if not (0 <= from_index < len(items) and 0 <= to_index < len(items)):
-            return
+        if from_index == to_index or not (
+            0 <= from_index < len(items) and 0 <= to_index < len(items)
+        ):
+            return False
 
         item = items[from_index]
-        target_item = items[to_index]
+        target = items[to_index]
         if any(
-            outgoing is item or outgoing is target_item
-            for outgoing in self._animating_out
+            outgoing is item or outgoing is target for outgoing in self._animating_out
         ):
-            return
-        candidates = (item,) if target_item is item else (item, target_item)
-        for candidate in candidates:
-            if not candidate.is_pinned and not self._prepare_runtime_item_for_pinning(
-                candidate
-            ):
-                return
+            return False
+        section = self._section_for_kind(item.kind)
+        step = 1 if from_index < to_index else -1
+        target = next(
+            (
+                items[index]
+                for index in range(to_index, from_index, -step)
+                if self._section_for_kind(items[index].kind) == section
+                and all(
+                    items[index] is not outgoing for outgoing in self._animating_out
+                )
+            ),
+            None,
+        )
+        if target is None:
+            return False
 
-        # Auto-pin either endpoint through the same transition as explicit pinning.
-        if not item.is_pinned:
-            self._promote_to_pinned(item)
+        order = list(drag.order if drag is not None else self.pinned_items)
+        endpoints = (item, target) if step == 1 else (target, item)
+        for endpoint in endpoints:
+            if endpoint not in order:
+                order.append(endpoint)
+        source_index, dest_index = order.index(item), order.index(target)
+        order.pop(source_index)
+        order.insert(dest_index, item)
+        self._drag_reorder = _DragReorder(
+            tuple(self._config.pinned),
+            (self._config.anchor_files, self._config.anchor_applets),
+            order,
+        )
+        return True
 
-        # Map visible index -> pinned index for the source item
-        pinned_from = self.pinned_items.index(item)
-
-        if not target_item.is_pinned:
-            self._promote_to_pinned(target_item)
-
-        if target_item in self.pinned_items:
-            pinned_to = self.pinned_items.index(target_item)
-        else:
-            pinned_to = len(self.pinned_items) - 1
-
-        if pinned_from != pinned_to:
-            self.pinned_items.pop(pinned_from)
-            self.pinned_items.insert(pinned_to, item)
-
-        self._persist_pinned_changes()
-        self._materialize_recent_apps()
-        self.notify()
+    def finish_drag_reorder(self, *, commit: bool) -> bool:
+        drag, self._drag_reorder = self._drag_reorder, None
+        if not commit or drag is None:
+            return True
+        if not self._drag_reorder_is_current(drag):
+            return False
+        for item in drag.order:
+            if not item.is_pinned and not self._prepare_runtime_item_for_pinning(item):
+                return False
+        try:
+            self.apply_pinned_layout(
+                self._pinned_entries_for_items(drag.order),
+                expected_pins=drag.original,
+                expected_anchors=drag.anchors,
+            )
+        except (LayoutConflictError, OSError, ValueError) as exc:
+            log.warning("Could not save dragged dock layout: %s", exc)
+            return False
+        return True
 
     def sync_pinned_to_config(self, *, removed_id: str | None = None) -> None:
         """Project live pin order while retaining unavailable saved entries."""
-        entries = [self._entry_from_item(item=item) for item in self.pinned_items]
+        self._config.pinned = self._pinned_entries_for_items(
+            self.pinned_items, removed_id=removed_id
+        )
+
+    def _pinned_entries_for_items(
+        self, items: Iterable[DockItem], *, removed_id: str | None = None
+    ) -> list[PinnedEntry]:
+        saved = {(entry.kind, entry.target): entry for entry in self._config.pinned}
+        entries = [self._entry_from_item(item=item) for item in items]
+        entries = [saved.get((entry.kind, entry.target), entry) for entry in entries]
         live = {(entry.kind, entry.target) for entry in entries}
         for index, entry in enumerate(self._config.pinned):
             if entry.id != removed_id and (entry.kind, entry.target) not in live:
                 entries.insert(index, entry)
-        self._config.pinned = entries
+        return entries
 
     def _persist_pinned_changes(self, *, removed_id: str | None = None) -> None:
         """Sync current pinned order to config and flush it to disk."""

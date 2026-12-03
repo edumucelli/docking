@@ -84,6 +84,7 @@ class UpdateCheckController:
         self._pending_release: ReleaseInfo | None = None
         self._request_show: Callable[[str], None] | None = None
         self._visibility_changed: Callable[[str, bool], None] | None = None
+        self.on_state_changed: Callable[[], None] | None = None
 
     def start(
         self,
@@ -95,13 +96,7 @@ class UpdateCheckController:
             return
         self._request_show = request_show
         self._visibility_changed = visibility_changed
-        state = load_state()
-        if not should_check_for_updates(
-            enabled=self._config.update_check_enabled,
-            interval_hours=self._config.update_check_interval_hours,
-            state=state,
-            now=datetime.now(timezone.utc),
-        ):
+        if not self._automatic_check_due():
             return
         self._start_source_id = GLib.timeout_add_seconds(
             UPDATE_CHECK_DELAY_S,
@@ -126,9 +121,18 @@ class UpdateCheckController:
         """Open the project releases page."""
         self._open_url(PROJECT_RELEASES_URL)
 
+    def _automatic_check_due(self) -> bool:
+        return self._config.update_check_enabled and should_check_for_updates(
+            enabled=True,
+            interval_hours=self._config.update_check_interval_hours,
+            state=load_state(),
+            now=datetime.now(timezone.utc),
+        )
+
     def _on_startup_delay_elapsed(self) -> bool:
         self._start_source_id = 0
-        self._run_check_in_thread(automatic=True)
+        if self._automatic_check_due():
+            self._run_check_in_thread(automatic=True)
         return False
 
     def _run_check_in_thread(self, *, automatic: bool) -> None:
@@ -145,7 +149,7 @@ class UpdateCheckController:
         try:
             release = fetch_latest_release()
         except Exception as exc:
-            error = str(exc)
+            error = str(exc) or type(exc).__name__
             log.debug("Update check failed: %s", exc)
         GLib.idle_add(self._on_check_finished, release, error, automatic)
 
@@ -174,6 +178,8 @@ class UpdateCheckController:
             now=now,
         )
         save_state(state)
+        if self.on_state_changed is not None:
+            self.on_state_changed()
         if decision.should_show and decision.release is not None:
             if automatic:
                 assert self._request_show is not None

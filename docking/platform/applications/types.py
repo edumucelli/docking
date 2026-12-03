@@ -65,6 +65,7 @@ class ApplicationInfo:
     actions: tuple[ApplicationAction, ...] = ()
     terminal: bool = False
     working_directory: str = ""
+    dbus_activatable: bool = False
     steam_app_id: str = ""
     steam_manifest: Path | None = None
     # A source-owned native target; activation must preserve its shell semantics.

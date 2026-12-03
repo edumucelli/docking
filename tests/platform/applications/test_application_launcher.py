@@ -11,6 +11,7 @@ from unittest.mock import MagicMock
 import pytest
 
 import docking.platform.applications.implementations.unix.launch as launcher_mod
+from docking.platform.applications.implementations.unix import discovery
 from docking.platform.applications.launcher import ApplicationLauncher
 from docking.platform.applications.types import (
     ActionSource,
@@ -130,6 +131,82 @@ def test_direct_launch_strips_field_codes_sets_flags_and_records_provenance():
         desktop_id="example.desktop",
         executable_path=Path("/opt/example/bin/example"),
     )
+
+
+@pytest.mark.parametrize("exec_line", ["", "true"])
+def test_dbus_activatable_desktop_file_uses_its_retained_gio_handle(
+    tmp_path, exec_line
+):
+    desktop = tmp_path / "org.example.App.desktop"
+    desktop.write_text(
+        "[Desktop Entry]\nType=Application\nName=App\nDBusActivatable=true\n"
+        + (f"Exec={exec_line}\n" if exec_line else ""),
+        encoding="utf-8",
+    )
+    handle = discovery.Gio.DesktopAppInfo.new_from_filename(str(desktop))
+    assert handle is not None
+    application = discovery.application_from_gio(
+        desktop_id=desktop.name,
+        app_info=handle,
+        fallback_path=None,
+        fallback_facts=None,
+    )
+    popen = MagicMock()
+    launcher, registry, store = _launcher(application, popen=popen)
+    launch_handle = MagicMock()
+    registry.handles[desktop.name] = launch_handle
+
+    for outcome in (True, False):
+        launch_handle.launch.return_value = outcome
+        assert launcher.launch(desktop.name) is outcome
+        launch_handle.launch.assert_called_with([], None)
+
+    popen.assert_not_called()
+    store.record_launch.assert_not_called()
+
+
+def test_dbus_activatable_desktop_file_disappears_before_launch(tmp_path):
+    application = replace(
+        _application(),
+        dbus_activatable=True,
+        desktop_file=tmp_path / "org.example.App.desktop",
+    )
+    popen = MagicMock()
+    launcher, _registry, _store = _launcher(application, popen=popen)
+
+    assert launcher.launch(application.desktop_id) is False
+    popen.assert_not_called()
+
+
+def test_host_dbus_activation_uses_host_desktop_file(monkeypatch, tmp_path):
+    desktop = tmp_path / "org.example.App.desktop"
+    desktop.write_text(
+        "[Desktop Entry]\nType=Application\nName=App\nDBusActivatable=true\n",
+        encoding="utf-8",
+    )
+    facts = discovery.file_facts(desktop)
+    application = discovery._application_from_file(
+        desktop_id=desktop.name,
+        path=Path("/run/host/usr/share/applications") / desktop.name,
+        facts=facts,
+    )
+    popen = MagicMock()
+    launcher, _registry, store = _launcher(application, popen=popen)
+    monkeypatch.setattr(
+        launcher_mod.flatpak,
+        "host_command",
+        lambda argv: ["flatpak-spawn", "--host", *argv],
+    )
+
+    assert launcher.launch(application.desktop_id)
+    assert popen.call_args.args[0] == [
+        "flatpak-spawn",
+        "--host",
+        "gio",
+        "launch",
+        "/usr/share/applications/org.example.App.desktop",
+    ]
+    store.record_launch.assert_not_called()
 
 
 def test_direct_launch_preserves_intentionally_empty_arguments():

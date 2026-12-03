@@ -42,6 +42,9 @@ class X11WindowService(WindowTracker, WindowService):
         if self._screen is None:
             self._init_screen()
 
+    def refresh(self) -> None:
+        self._update_running()
+
     def stop(self) -> None:
         """Release service state owned by the facade.
 
@@ -51,6 +54,7 @@ class X11WindowService(WindowTracker, WindowService):
         self._disconnect_window_state_signals()
         self._disconnect_screen_signals()
         self._screen = None
+        self._matched_windows = {}
         self._tracking_diagnostic = WindowTrackingDiagnostic(
             status="stopped", detail="Window tracking has stopped."
         )
