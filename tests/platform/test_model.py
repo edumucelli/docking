@@ -1164,7 +1164,8 @@ class TestReorderVisible:
         assert "b.desktop" in config.pinned
         config.save_replacement.assert_called_once()
 
-    def test_reorder_both_transients(self):
+    @pytest.mark.parametrize("source, target", [(0, 1), (1, 0)])
+    def test_reorder_both_transients(self, source, target):
         # Given
         config = _drag_config([])
         dependencies = _make_dependencies("a.desktop", "b.desktop")
@@ -1177,12 +1178,16 @@ class TestReorderVisible:
         )
         assert len(model.visible_items()) == 2
         # When
-        model.preview_drag_reorder(1, 0)
+        assert model.preview_drag_reorder(source, target)
+        assert [item.desktop_id for item in model.visible_items()] == [
+            "b.desktop",
+            "a.desktop",
+        ]
         assert model.finish_drag_reorder(commit=True)
         # Then
         items = model.visible_items()
         assert all(it.is_pinned for it in items)
-        assert len(config.pinned) == 2
+        assert config.pinned == ["b.desktop", "a.desktop"]
         config.save_replacement.assert_called_once()
 
     def test_reorder_visible_out_of_bounds_noop(self):

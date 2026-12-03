@@ -1968,7 +1968,8 @@ class DockModel:
             return False
 
         order = list(drag.order if drag is not None else self.pinned_items)
-        for endpoint in (item, target):
+        endpoints = (item, target) if step == 1 else (target, item)
+        for endpoint in endpoints:
             if endpoint not in order:
                 order.append(endpoint)
         source_index, dest_index = order.index(item), order.index(target)
