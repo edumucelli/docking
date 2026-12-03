@@ -2051,11 +2051,11 @@ msgstr ""
 msgid "No active player"
 msgstr ""
 
-#: docking/applets/music/applet.py:230
+#: docking/applets/music/applet.py:205 docking/applets/music/applet.py:259
 msgid "Previous"
 msgstr ""
 
-#: docking/applets/music/applet.py:238
+#: docking/applets/music/applet.py:217 docking/applets/music/applet.py:267
 msgid "Next"
 msgstr ""
 

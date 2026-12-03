@@ -2,1871 +2,2245 @@
   "Docking - Free Desktop Dock for Linux, BSD & Windows": {
     "pt": "Docking - Dock gratuito para Linux, BSD e Windows",
     "fr": "Docking - Dock gratuit pour Linux, BSD et Windows",
-    "es": "Docking - Dock gratuito para Linux, BSD y Windows"
+    "es": "Docking - Dock gratuito para Linux, BSD y Windows",
+    "zh-Hans": "Docking - 适用于 Linux、BSD 和 Windows 的免费桌面程序坞"
   },
   "A free, open source desktop dock for Linux, BSD and Windows 11. Launch apps, add applets and customize themes.": {
     "pt": "Um dock gratuito e de código aberto para Linux, BSD e Windows 11. Abra aplicações, adicione applets e personalize temas.",
     "fr": "Un dock gratuit et open source pour Linux, BSD et Windows 11. Lancez des applications, ajoutez des applets et personnalisez les thèmes.",
-    "es": "Un dock gratuito y de código abierto para Linux, BSD y Windows 11. Abre aplicaciones, añade applets y personaliza temas."
+    "es": "Un dock gratuito y de código abierto para Linux, BSD y Windows 11. Abre aplicaciones, añade applets y personaliza temas.",
+    "zh-Hans": "适用于 Linux、BSD 和 Windows 11 的免费开源桌面程序坞。启动应用、添加小程序，并自定义主题。"
   },
   "Docking desktop dock preview with applets": {
     "pt": "Pré-visualização do dock Docking com applets",
     "fr": "Aperçu du dock Docking avec des applets",
-    "es": "Vista previa del dock Docking con applets"
+    "es": "Vista previa del dock Docking con applets",
+    "zh-Hans": "Docking 桌面程序坞与小程序预览"
   },
   "Skip to content": {
     "pt": "Saltar para o conteúdo",
     "fr": "Aller au contenu",
-    "es": "Saltar al contenido"
+    "es": "Saltar al contenido",
+    "zh-Hans": "跳到正文"
   },
   "Main navigation": {
     "pt": "Navegação principal",
     "fr": "Navigation principale",
-    "es": "Navegación principal"
+    "es": "Navegación principal",
+    "zh-Hans": "主导航"
   },
   "Docking home": {
     "pt": "Página inicial do Docking",
     "fr": "Accueil de Docking",
-    "es": "Inicio de Docking"
+    "es": "Inicio de Docking",
+    "zh-Hans": "Docking 首页"
   },
   "Docking logo": {
     "pt": "Logótipo do Docking",
     "fr": "Logo de Docking",
-    "es": "Logotipo de Docking"
+    "es": "Logotipo de Docking",
+    "zh-Hans": "Docking 标志"
   },
   "Features": {
     "pt": "Funcionalidades",
     "fr": "Fonctionnalités",
-    "es": "Funciones"
+    "es": "Funciones",
+    "zh-Hans": "功能"
   },
   "Compatibility": {
     "pt": "Compatibilidade",
     "fr": "Compatibilité",
-    "es": "Compatibilidad"
+    "es": "Compatibilidad",
+    "zh-Hans": "兼容性"
   },
   "Install": {
     "pt": "Instalar",
     "fr": "Installer",
-    "es": "Instalar"
+    "es": "Instalar",
+    "zh-Hans": "安装"
   },
   "From source": {
     "pt": "A partir do código-fonte",
     "fr": "Depuis les sources",
-    "es": "Desde el código fuente"
+    "es": "Desde el código fuente",
+    "zh-Hans": "从源码构建"
   },
   "Source": {
     "pt": "Código-fonte",
     "fr": "Code source",
-    "es": "Código fuente"
+    "es": "Código fuente",
+    "zh-Hans": "源码"
   },
   "Download": {
     "pt": "Transferir",
     "fr": "Télécharger",
-    "es": "Descargar"
+    "es": "Descargar",
+    "zh-Hans": "下载"
   },
   "Open navigation": {
     "pt": "Abrir navegação",
     "fr": "Ouvrir la navigation",
-    "es": "Abrir navegación"
+    "es": "Abrir navegación",
+    "zh-Hans": "打开导航菜单"
   },
   "Language suggestion": {
     "pt": "Sugestão de idioma",
     "fr": "Suggestion de langue",
-    "es": "Sugerencia de idioma"
+    "es": "Sugerencia de idioma",
+    "zh-Hans": "语言建议"
   },
   "Dismiss language suggestion": {
     "pt": "Fechar sugestão de idioma",
     "fr": "Fermer la suggestion de langue",
-    "es": "Cerrar sugerencia de idioma"
+    "es": "Cerrar sugerencia de idioma",
+    "zh-Hans": "关闭语言建议"
   },
   "A free desktop dock for Linux, BSD and Windows": {
     "pt": "Um dock gratuito para Linux, BSD e Windows",
     "fr": "Un dock gratuit pour Linux, BSD et Windows",
-    "es": "Un dock gratuito para Linux, BSD y Windows"
+    "es": "Un dock gratuito para Linux, BSD y Windows",
+    "zh-Hans": "适用于 Linux、BSD 和 Windows 的免费桌面程序坞"
   },
   "View on GitHub": {
     "pt": "Ver no GitHub",
     "fr": "Voir sur GitHub",
-    "es": "Ver en GitHub"
+    "es": "Ver en GitHub",
+    "zh-Hans": "在 GitHub 上查看"
   },
   "Docking demo with applets and menus": {
     "pt": "Demonstração do Docking com applets e menus",
     "fr": "Démonstration de Docking avec des applets et des menus",
-    "es": "Demostración de Docking con applets y menús"
+    "es": "Demostración de Docking con applets y menús",
+    "zh-Hans": "展示小程序和菜单的 Docking 演示"
   },
   "Themes": {
     "pt": "Temas",
     "fr": "Thèmes",
-    "es": "Temas"
+    "es": "Temas",
+    "zh-Hans": "主题"
   },
   "Auto-hide": {
     "pt": "Ocultação automática",
     "fr": "Masquage automatique",
-    "es": "Ocultación automática"
+    "es": "Ocultación automática",
+    "zh-Hans": "自动隐藏"
   },
   "Multi-monitor": {
     "pt": "Vários monitores",
     "fr": "Multi-écrans",
-    "es": "Varios monitores"
+    "es": "Varios monitores",
+    "zh-Hans": "多显示器"
   },
   "Custom applets": {
     "pt": "Applets personalizados",
     "fr": "Applets personnalisés",
-    "es": "Applets personalizados"
+    "es": "Applets personalizados",
+    "zh-Hans": "自定义小程序"
   },
   "Desktop support": {
     "pt": "Suporte a ambientes de trabalho",
     "fr": "Bureaux pris en charge",
-    "es": "Compatibilidad con escritorios"
+    "es": "Compatibilidad con escritorios",
+    "zh-Hans": "桌面支持"
   },
   "Open source": {
     "pt": "Código aberto",
     "fr": "Open source",
-    "es": "Código abierto"
+    "es": "Código abierto",
+    "zh-Hans": "开源"
   },
   "App launcher": {
     "pt": "Lançador de aplicações",
     "fr": "Lanceur d’applications",
-    "es": "Lanzador de aplicaciones"
+    "es": "Lanzador de aplicaciones",
+    "zh-Hans": "应用启动器"
   },
   "Launch pinned apps, preview open windows, and switch between them.": {
     "pt": "Abra aplicações fixadas, pré-visualize janelas abertas e alterne entre elas.",
     "fr": "Lancez les applications épinglées, prévisualisez les fenêtres ouvertes et passez de l’une à l’autre.",
-    "es": "Abre aplicaciones fijadas, previsualiza las ventanas abiertas y cambia entre ellas."
+    "es": "Abre aplicaciones fijadas, previsualiza las ventanas abiertas y cambia entre ellas.",
+    "zh-Hans": "启动固定的应用，预览打开的窗口，并在窗口之间切换。"
   },
   "Built-in applets": {
     "pt": "Applets integrados",
     "fr": "Applets intégrés",
-    "es": "Applets integrados"
+    "es": "Applets integrados",
+    "zh-Hans": "内置小程序"
   },
   "Check the weather, control media playback, set timers, and take notes.": {
     "pt": "Consulte a previsão do tempo, controle a reprodução de multimédia, defina temporizadores e tome notas.",
     "fr": "Consultez la météo, contrôlez la lecture, réglez des minuteurs et prenez des notes.",
-    "es": "Consulta el tiempo, controla la reproducción, configura temporizadores y toma notas."
+    "es": "Consulta el tiempo, controla la reproducción, configura temporizadores y toma notas.",
+    "zh-Hans": "查看天气、控制媒体播放、设置计时器和记笔记。"
   },
   "Choose a theme, change the icon size, or set your own icons for pinned items.": {
     "pt": "Escolha um tema, altere o tamanho dos ícones ou defina ícones para os itens fixados.",
     "fr": "Choisissez un thème, changez la taille des icônes ou personnalisez celles des éléments épinglés.",
-    "es": "Elige un tema, cambia el tamaño de los iconos o personaliza los de los elementos fijados."
+    "es": "Elige un tema, cambia el tamaño de los iconos o personaliza los de los elementos fijados.",
+    "zh-Hans": "选择主题、调整图标大小，或为固定项目设置自己的图标。"
   },
   "Multi-monitor and auto-hide": {
     "pt": "Vários monitores e ocultação automática",
     "fr": "Multi-écrans et masquage automatique",
-    "es": "Varios monitores y ocultación automática"
+    "es": "Varios monitores y ocultación automática",
+    "zh-Hans": "多显示器与自动隐藏"
   },
   "Choose a monitor and screen edge. Set the dock to hide when the pointer leaves or when a window overlaps it.": {
     "pt": "Escolha um monitor e uma margem do ecrã. Configure o dock para se ocultar quando o ponteiro sai ou quando uma janela o cobre.",
     "fr": "Choisissez un écran et un bord. Masquez le dock quand le pointeur le quitte ou quand une fenêtre le recouvre.",
-    "es": "Elige un monitor y un borde de la pantalla. Oculta el dock cuando el puntero salga de él o cuando una ventana lo cubra."
+    "es": "Elige un monitor y un borde de la pantalla. Oculta el dock cuando el puntero salga de él o cuando una ventana lo cubra.",
+    "zh-Hans": "选择显示器和屏幕边缘。可在指针移开或窗口重叠时隐藏程序坞。"
   },
   "Run Docking on Linux with X11 or Wayland, on BSD with X11, or on Windows 11.": {
     "pt": "Execute o Docking em Linux com X11 ou Wayland, em BSD com X11 ou em Windows 11.",
     "fr": "Utilisez Docking sous Linux avec X11 ou Wayland, sous BSD avec X11 ou sous Windows 11.",
-    "es": "Usa Docking en Linux con X11 o Wayland, en BSD con X11 o en Windows 11."
+    "es": "Usa Docking en Linux con X11 o Wayland, en BSD con X11 o en Windows 11.",
+    "zh-Hans": "在使用 X11 或 Wayland 的 Linux、使用 X11 的 BSD，或 Windows 11 上运行 Docking。"
   },
   "Write your own applets in Python and add them to the dock.": {
     "pt": "Escreva os seus applets em Python e adicione-os ao dock.",
     "fr": "Écrivez vos propres applets en Python et ajoutez-les au dock.",
-    "es": "Escribe tus propios applets en Python y añádelos al dock."
+    "es": "Escribe tus propios applets en Python y añádelos al dock.",
+    "zh-Hans": "用 Python 编写自己的小程序并添加到程序坞。"
   },
   "Desktop compatibility": {
     "pt": "Compatibilidade com ambientes de trabalho",
     "fr": "Compatibilité avec les environnements de bureau",
-    "es": "Compatibilidad con entornos de escritorio"
+    "es": "Compatibilidad con entornos de escritorio",
+    "zh-Hans": "桌面兼容性"
   },
   "Docking chooses a backend for your desktop session. If Docking has no integration for your session, you can still launch apps and use applets.": {
     "pt": "O Docking escolhe um backend para a sua sessão. Se não houver uma integração compatível, pode continuar a abrir aplicações e a usar applets.",
     "fr": "Docking choisit un backend adapté à votre session. En l’absence d’une intégration compatible, vous pouvez toujours lancer des applications et utiliser des applets.",
-    "es": "Docking elige un backend para tu sesión. Si no hay una integración compatible, aún puedes abrir aplicaciones y usar applets."
+    "es": "Docking elige un backend para tu sesión. Si no hay una integración compatible, aún puedes abrir aplicaciones y usar applets.",
+    "zh-Hans": "Docking 会为当前桌面会话选择后端。即使当前会话没有专用集成，仍可启动应用和使用小程序。"
   },
   "Linux X11 and Wayland · BSD X11 · Windows 11": {
     "pt": "Linux com X11 e Wayland · BSD com X11 · Windows 11",
     "fr": "Linux avec X11 et Wayland · BSD avec X11 · Windows 11",
-    "es": "Linux con X11 y Wayland · BSD con X11 · Windows 11"
+    "es": "Linux con X11 y Wayland · BSD con X11 · Windows 11",
+    "zh-Hans": "Linux X11 和 Wayland · BSD X11 · Windows 11"
   },
   "Environment": {
     "pt": "Ambiente",
     "fr": "Environnement",
-    "es": "Entorno"
+    "es": "Entorno",
+    "zh-Hans": "环境"
   },
   "Backend": {
     "pt": "Backend",
     "fr": "Backend",
-    "es": "Backend"
+    "es": "Backend",
+    "zh-Hans": "后端"
   },
   "Coverage": {
     "pt": "Funcionalidades disponíveis",
     "fr": "Fonctions disponibles",
-    "es": "Funciones disponibles"
+    "es": "Funciones disponibles",
+    "zh-Hans": "支持范围"
   },
   "Full": {
     "pt": "Completa",
     "fr": "Complète",
-    "es": "Completa"
+    "es": "Completa",
+    "zh-Hans": "完整支持"
   },
   "Linux X11 desktops": {
     "pt": "Ambientes Linux com X11",
     "fr": "Bureaux Linux sous X11",
-    "es": "Escritorios Linux con X11"
+    "es": "Escritorios Linux con X11",
+    "zh-Hans": "Linux X11 桌面"
   },
   "Native X11 backend": {
     "pt": "Integração X11 nativa",
     "fr": "Intégration X11 native",
-    "es": "Integración X11 nativa"
+    "es": "Integración X11 nativa",
+    "zh-Hans": "原生 X11 后端"
   },
   "Running indicators, window actions, previews, workspace behavior, dodge/auto-hide, and desktop integration.": {
     "pt": "Indicadores de execução, ações sobre janelas, pré-visualizações, áreas de trabalho, desvio e ocultação automática, e integração com o ambiente de trabalho.",
     "fr": "Indicateurs d’exécution, actions sur les fenêtres, aperçus, espaces de travail, esquive et masquage automatique, et intégration au bureau.",
-    "es": "Indicadores de ejecución, acciones sobre ventanas, vistas previas, espacios de trabajo, esquiva y ocultación automática, e integración con el escritorio."
+    "es": "Indicadores de ejecución, acciones sobre ventanas, vistas previas, espacios de trabajo, esquiva y ocultación automática, e integración con el escritorio.",
+    "zh-Hans": "应用运行指示、窗口操作和预览、工作区支持、避开窗口与自动隐藏，以及桌面集成。"
   },
   "Xfce reference desktop": {
     "pt": "Xfce como ambiente de referência",
     "fr": "Bureau de référence Xfce",
-    "es": "Xfce como escritorio de referencia"
+    "es": "Xfce como escritorio de referencia",
+    "zh-Hans": "参考桌面环境为 Xfce"
   },
   "X11 backend": {
     "pt": "Integração X11",
     "fr": "Intégration X11",
-    "es": "Integración X11"
+    "es": "Integración X11",
+    "zh-Hans": "X11 后端"
   },
   "Dock placement, window tracking and actions, workspace behavior, auto-hide, and system applets. Includes Classic Bluetooth and camera controls.": {
     "pt": "Posicionamento do dock, acompanhamento e ações sobre janelas, áreas de trabalho, ocultação automática e applets do sistema. Inclui Bluetooth clássico e controlos da câmara.",
     "fr": "Positionnement du dock, suivi et actions sur les fenêtres, espaces de travail, masquage automatique et applets système. Inclut le Bluetooth classique et les commandes de caméra.",
-    "es": "Posición del dock, seguimiento y acciones sobre ventanas, espacios de trabajo, ocultación automática y applets del sistema. Incluye Bluetooth clásico y controles de cámara."
+    "es": "Posición del dock, seguimiento y acciones sobre ventanas, espacios de trabajo, ocultación automática y applets del sistema. Incluye Bluetooth clásico y controles de cámara.",
+    "zh-Hans": "支持程序坞定位、窗口跟踪和操作、工作区、自动隐藏与系统小程序，包括经典蓝牙和摄像头控制。"
   },
   "Dock placement, window tracking and actions, workspace behavior, auto-hide, and system applets, including camera controls. Bluetooth is unavailable on OpenBSD.": {
     "pt": "Posicionamento do dock, acompanhamento e ações sobre janelas, áreas de trabalho, ocultação automática e applets do sistema, incluindo controlos da câmara. O Bluetooth não está disponível no OpenBSD.",
     "fr": "Positionnement du dock, suivi et actions sur les fenêtres, espaces de travail, masquage automatique et applets système, dont les commandes de caméra. Le Bluetooth n’est pas disponible sur OpenBSD.",
-    "es": "Posición del dock, seguimiento y acciones sobre ventanas, espacios de trabajo, ocultación automática y applets del sistema, incluidos los controles de cámara. Bluetooth no está disponible en OpenBSD."
+    "es": "Posición del dock, seguimiento y acciones sobre ventanas, espacios de trabajo, ocultación automática y applets del sistema, incluidos los controles de cámara. Bluetooth no está disponible en OpenBSD.",
+    "zh-Hans": "支持程序坞定位、窗口跟踪和操作、工作区、自动隐藏与系统小程序，包括摄像头控制。OpenBSD 不支持蓝牙。"
   },
   "GNOME Shell bridge": {
     "pt": "Ponte para o GNOME Shell",
     "fr": "Passerelle GNOME Shell",
-    "es": "Puente de GNOME Shell"
+    "es": "Puente de GNOME Shell",
+    "zh-Hans": "GNOME Shell 桥接"
   },
   "Dock placement, window tracking, activate/minimize/close actions, previews, workspace switching, Show Desktop, and Alt+Tab hiding.": {
     "pt": "Posicionamento do dock, acompanhamento de janelas, ações de ativar, minimizar e fechar, pré-visualizações, mudança de área de trabalho, mostrar o ambiente de trabalho e ocultação durante Alt+Tab.",
     "fr": "Positionnement du dock, suivi des fenêtres, activation, réduction et fermeture, aperçus, changement d’espace de travail, affichage du bureau et masquage pendant Alt+Tab.",
-    "es": "Posición del dock, seguimiento de ventanas, acciones de activar, minimizar y cerrar, vistas previas, cambio de espacio de trabajo, mostrar escritorio y ocultación durante Alt+Tab."
+    "es": "Posición del dock, seguimiento de ventanas, acciones de activar, minimizar y cerrar, vistas previas, cambio de espacio de trabajo, mostrar escritorio y ocultación durante Alt+Tab.",
+    "zh-Hans": "支持程序坞定位、窗口跟踪、激活、最小化与关闭窗口、窗口预览、切换工作区、显示桌面，以及在 Alt+Tab 切换时隐藏。"
   },
   "Native": {
     "pt": "Nativa",
     "fr": "Native",
-    "es": "Nativa"
+    "es": "Nativa",
+    "zh-Hans": "原生支持"
   },
   "KWin backend": {
     "pt": "Integração KWin",
     "fr": "Intégration KWin",
-    "es": "Integración KWin"
+    "es": "Integración KWin",
+    "zh-Hans": "KWin 后端"
   },
   "Layer-shell placement, AT-SPI window tracking with titles, and workspace switching through KWin D-Bus. Window actions depend on what KWin exposes.": {
     "pt": "Posicionamento via layer-shell, acompanhamento de janelas com títulos via AT-SPI e mudança de área de trabalho via D-Bus do KWin. As ações sobre janelas dependem do que o KWin disponibiliza.",
     "fr": "Positionnement via layer-shell, suivi des fenêtres avec leurs titres via AT-SPI et changement d’espace de travail via D-Bus de KWin. Les actions sur les fenêtres dépendent des fonctions exposées par KWin.",
-    "es": "Posición mediante layer-shell, seguimiento de ventanas con títulos mediante AT-SPI y cambio de espacio de trabajo mediante D-Bus de KWin. Las acciones sobre ventanas dependen de lo que KWin ofrece."
+    "es": "Posición mediante layer-shell, seguimiento de ventanas con títulos mediante AT-SPI y cambio de espacio de trabajo mediante D-Bus de KWin. Las acciones sobre ventanas dependen de lo que KWin ofrece.",
+    "zh-Hans": "通过 layer-shell 定位程序坞，通过 AT-SPI 跟踪窗口及标题，并通过 KWin D-Bus 切换工作区。窗口操作取决于 KWin 提供的接口。"
   },
   "Cinnamon 6.4 and newer": {
     "pt": "Cinnamon 6.4 ou posterior",
     "fr": "Cinnamon 6.4 et versions ultérieures",
-    "es": "Cinnamon 6.4 o posterior"
+    "es": "Cinnamon 6.4 o posterior",
+    "zh-Hans": "Cinnamon 6.4 及更高版本"
   },
   "Cinnamon shell or layer-shell": {
     "pt": "Shell do Cinnamon ou layer-shell",
     "fr": "Shell Cinnamon ou layer-shell",
-    "es": "Shell de Cinnamon o layer-shell"
+    "es": "Shell de Cinnamon o layer-shell",
+    "zh-Hans": "Cinnamon Shell 或 layer-shell"
   },
   "Dock placement, running-window tracking, focus and cycling, minimize and close through Cinnamon's built-in shell API, including activation across workspaces. Placement respects panels and the selected monitor, including sessions without layer-shell. Previews remain unavailable.": {
     "pt": "Posicionamento do dock, acompanhamento, foco e alternância de janelas, minimização e fecho pela API integrada do Cinnamon, incluindo ativação entre áreas de trabalho. O posicionamento respeita os painéis e o monitor selecionado, mesmo sem layer-shell. As pré-visualizações ainda não estão disponíveis.",
     "fr": "Positionnement du dock, suivi, focus et parcours des fenêtres, réduction et fermeture via l’API intégrée de Cinnamon, y compris l’activation entre espaces de travail. Le positionnement respecte les panneaux et l’écran choisi, même sans layer-shell. Les aperçus restent indisponibles.",
-    "es": "Posición del dock, seguimiento, enfoque y alternancia de ventanas, minimización y cierre mediante la API integrada de Cinnamon, incluida la activación entre espacios de trabajo. La posición respeta los paneles y el monitor seleccionado, incluso sin layer-shell. Las vistas previas aún no están disponibles."
+    "es": "Posición del dock, seguimiento, enfoque y alternancia de ventanas, minimización y cierre mediante la API integrada de Cinnamon, incluida la activación entre espacios de trabajo. La posición respeta los paneles y el monitor seleccionado, incluso sin layer-shell. Las vistas previas aún no están disponibles.",
+    "zh-Hans": "支持程序坞定位和窗口跟踪，并通过 Cinnamon 的内置 Shell API 聚焦、轮换、最小化与关闭窗口，支持跨工作区激活窗口。即使会话没有 layer-shell，也会遵循面板位置和所选显示器。暂不支持窗口预览。"
   },
   "COSMIC desktop sessions": {
     "pt": "Sessões do ambiente COSMIC",
     "fr": "Sessions de bureau COSMIC",
-    "es": "Sesiones del escritorio COSMIC"
+    "es": "Sesiones del escritorio COSMIC",
+    "zh-Hans": "COSMIC 桌面会话"
   },
   "COSMIC protocols": {
     "pt": "Protocolos COSMIC",
     "fr": "Protocoles COSMIC",
-    "es": "Protocolos COSMIC"
+    "es": "Protocolos COSMIC",
+    "zh-Hans": "COSMIC 协议"
   },
   "Native layer-shell placement with COSMIC toplevel, workspace, overlap, and preview protocol paths where available.": {
     "pt": "Posicionamento nativo via layer-shell com os protocolos COSMIC de janelas, áreas de trabalho, sobreposição e pré-visualização, quando disponíveis.",
     "fr": "Positionnement natif via layer-shell avec les protocoles COSMIC de fenêtres, d’espaces de travail, de chevauchement et d’aperçu, lorsqu’ils sont disponibles.",
-    "es": "Posición nativa mediante layer-shell con protocolos COSMIC de ventanas, espacios de trabajo, superposición y vistas previas, cuando están disponibles."
+    "es": "Posición nativa mediante layer-shell con protocolos COSMIC de ventanas, espacios de trabajo, superposición y vistas previas, cuando están disponibles.",
+    "zh-Hans": "通过原生 layer-shell 定位，并在可用时使用 COSMIC 的顶层窗口、工作区、重叠检测和窗口预览协议。"
   },
   "Niri compositor sessions": {
     "pt": "Sessões do compositor Niri",
     "fr": "Sessions du compositeur Niri",
-    "es": "Sesiones del compositor Niri"
+    "es": "Sesiones del compositor Niri",
+    "zh-Hans": "Niri 合成器会话"
   },
   "Niri IPC backend": {
     "pt": "Integração IPC do Niri",
     "fr": "Intégration IPC de Niri",
-    "es": "Integración IPC de Niri"
+    "es": "Integración IPC de Niri",
+    "zh-Hans": "Niri IPC 后端"
   },
   "Place the dock with layer-shell. Niri IPC provides window titles and previews, workspace switching, Show Desktop, idle time, and color picking.": {
     "pt": "O dock usa layer-shell para o posicionamento. O IPC do Niri fornece títulos e pré-visualizações de janelas, mudança de espaço de trabalho, Mostrar Área de Trabalho, tempo de inatividade e seleção de cores.",
     "fr": "Le dock se place via layer-shell. L’IPC de Niri fournit les titres et aperçus des fenêtres, le changement d’espace de travail, l’affichage du bureau, la détection de l’inactivité et la sélection de couleurs.",
-    "es": "El dock se coloca mediante layer-shell. El IPC de Niri proporciona títulos y vistas previas de ventanas, cambio de espacio de trabajo, Mostrar escritorio, tiempo de inactividad y selección de colores."
+    "es": "El dock se coloca mediante layer-shell. El IPC de Niri proporciona títulos y vistas previas de ventanas, cambio de espacio de trabajo, Mostrar escritorio, tiempo de inactividad y selección de colores.",
+    "zh-Hans": "通过 layer-shell 定位程序坞。Niri IPC 提供窗口标题和预览、工作区切换、显示桌面、空闲时间与取色。"
   },
   "Wayfire compositor sessions": {
     "pt": "Sessões do compositor Wayfire",
     "fr": "Sessions du compositeur Wayfire",
-    "es": "Sesiones del compositor Wayfire"
+    "es": "Sesiones del compositor Wayfire",
+    "zh-Hans": "Wayfire 合成器会话"
   },
   "Wayfire IPC backend": {
     "pt": "Integração IPC do Wayfire",
     "fr": "Intégration IPC de Wayfire",
-    "es": "Integración IPC de Wayfire"
+    "es": "Integración IPC de Wayfire",
+    "zh-Hans": "Wayfire IPC 后端"
   },
   "Place the dock with layer-shell. Wayfire IPC provides window titles, activation, minimization, and closing. It also supports workspace switching, Show Desktop, hiding on overlap with visible windows, and picking windows and colors.": {
     "pt": "O dock usa layer-shell para o posicionamento. O IPC do Wayfire fornece títulos de janelas e permite ativá-las, minimizá-las e fechá-las. Também permite mudar de espaço de trabalho, mostrar a área de trabalho, ocultar o dock quando janelas visíveis o cobrem e selecionar janelas e cores.",
     "fr": "Le dock se place via layer-shell. L’IPC de Wayfire fournit les titres des fenêtres et permet de les activer, de les réduire et de les fermer. Il permet aussi de changer d’espace de travail, d’afficher le bureau, de masquer le dock si une fenêtre visible le recouvre et de sélectionner des fenêtres et des couleurs.",
-    "es": "El dock se coloca mediante layer-shell. El IPC de Wayfire proporciona los títulos de las ventanas y permite activarlas, minimizarlas y cerrarlas. También permite cambiar de espacio de trabajo, mostrar el escritorio, ocultar el dock si una ventana visible lo cubre y seleccionar ventanas y colores."
+    "es": "El dock se coloca mediante layer-shell. El IPC de Wayfire proporciona los títulos de las ventanas y permite activarlas, minimizarlas y cerrarlas. También permite cambiar de espacio de trabajo, mostrar el escritorio, ocultar el dock si una ventana visible lo cubre y seleccionar ventanas y colores.",
+    "zh-Hans": "通过 layer-shell 定位程序坞。Wayfire IPC 提供窗口标题以及激活、最小化和关闭窗口的操作，也支持切换工作区、显示桌面、在可见窗口重叠时隐藏程序坞，以及选取窗口和颜色。"
   },
   "Varies": {
     "pt": "Variável",
     "fr": "Variable",
-    "es": "Variable"
+    "es": "Variable",
+    "zh-Hans": "视环境而定"
   },
   "Protocol-capable Wayland": {
     "pt": "Wayland com protocolos compatíveis",
     "fr": "Wayland avec protocoles compatibles",
-    "es": "Wayland con protocolos compatibles"
+    "es": "Wayland con protocolos compatibles",
+    "zh-Hans": "支持相关协议的 Wayland 环境"
   },
   "Layer-shell plus advertised protocols": {
     "pt": "Layer-shell e protocolos disponibilizados",
     "fr": "Layer-shell et protocoles exposés",
-    "es": "Layer-shell y protocolos disponibles"
+    "es": "Layer-shell y protocolos disponibles",
+    "zh-Hans": "layer-shell 与会话提供的协议"
   },
   "Dock placement, window tracking, actions, workspaces, previews, and idle time are enabled independently. Jay and Miriway require trusted-client configuration; phoc can provide native window thumbnails.": {
     "pt": "O posicionamento do dock, o acompanhamento de janelas, as ações, as áreas de trabalho, as pré-visualizações e o tempo de inatividade são ativados de forma independente. Jay e Miriway exigem configuração de cliente de confiança; phoc pode fornecer miniaturas nativas das janelas.",
     "fr": "Le positionnement du dock, le suivi des fenêtres, les actions, les espaces de travail, les aperçus et le temps d’inactivité sont activés indépendamment. Jay et Miriway nécessitent une configuration de client de confiance ; phoc peut fournir des miniatures natives des fenêtres.",
-    "es": "La posición del dock, el seguimiento de ventanas, las acciones, los espacios de trabajo, las vistas previas y el tiempo de inactividad se activan de forma independiente. Jay y Miriway requieren configurar un cliente de confianza; phoc puede ofrecer miniaturas nativas de las ventanas."
+    "es": "La posición del dock, el seguimiento de ventanas, las acciones, los espacios de trabajo, las vistas previas y el tiempo de inactividad se activan de forma independiente. Jay y Miriway requieren configurar un cliente de confianza; phoc puede ofrecer miniaturas nativas de las ventanas.",
+    "zh-Hans": "程序坞定位、窗口跟踪及操作、工作区、窗口预览和空闲时间检测可分别启用。Jay 和 Miriway 需要配置受信任的客户端，phoc 可提供原生窗口缩略图。"
   },
   "Treeland compositor sessions": {
     "pt": "Sessões do compositor Treeland",
     "fr": "Sessions du compositeur Treeland",
-    "es": "Sesiones del compositor Treeland"
+    "es": "Sesiones del compositor Treeland",
+    "zh-Hans": "Treeland 合成器会话"
   },
   "Standard protocols plus Treeland extensions": {
     "pt": "Protocolos padrão e extensões Treeland",
     "fr": "Protocoles standard et extensions Treeland",
-    "es": "Protocolos estándar y extensiones de Treeland"
+    "es": "Protocolos estándar y extensiones de Treeland",
+    "zh-Hans": "标准协议与 Treeland 扩展"
   },
   "Layer-shell placement, window tracking and previews, Show Desktop, and overlap-driven hiding. Left-edge overlap falls back while Treeland's current checker remains limited.": {
     "pt": "Posicionamento via layer-shell, acompanhamento e pré-visualização de janelas, mostrar o ambiente de trabalho e ocultação por sobreposição. A deteção de sobreposição à esquerda usa um modo alternativo devido às limitações atuais do Treeland.",
     "fr": "Positionnement via layer-shell, suivi et aperçu des fenêtres, affichage du bureau et masquage selon le chevauchement. La détection du chevauchement à gauche utilise un mode de repli en raison des limites actuelles de Treeland.",
-    "es": "Posición mediante layer-shell, seguimiento y vistas previas de ventanas, mostrar escritorio y ocultación por superposición. La detección de superposición a la izquierda usa un modo alternativo debido a las limitaciones actuales de Treeland."
+    "es": "Posición mediante layer-shell, seguimiento y vistas previas de ventanas, mostrar escritorio y ocultación por superposición. La detección de superposición a la izquierda usa un modo alternativo debido a las limitaciones actuales de Treeland.",
+    "zh-Hans": "支持 layer-shell 定位、窗口跟踪和预览、显示桌面及重叠时隐藏。Treeland 当前的重叠检测能力有限，左侧边缘使用后备方案。"
   },
   "Overlay": {
     "pt": "Sobreposição",
     "fr": "Superposition",
-    "es": "Superposición"
+    "es": "Superposición",
+    "zh-Hans": "叠加层"
   },
   "Nested and gaming sessions": {
     "pt": "Sessões aninhadas e de jogos",
     "fr": "Sessions imbriquées et de jeu",
-    "es": "Sesiones anidadas y de juegos"
+    "es": "Sesiones anidadas y de juegos",
+    "zh-Hans": "嵌套会话和游戏会话"
   },
   "Native GameScope Wayland socket": {
     "pt": "Socket Wayland nativo do GameScope",
     "fr": "Socket Wayland natif de GameScope",
-    "es": "Socket Wayland nativo de GameScope"
+    "es": "Socket Wayland nativo de GameScope",
+    "zh-Hans": "原生 GameScope Wayland 套接字"
   },
   "Dock placement as an external overlay, including sessions without": {
     "pt": "Posicionamento do dock como sobreposição externa, incluindo sessões sem",
     "fr": "Positionnement du dock en superposition externe, y compris les sessions sans",
-    "es": "Posición del dock como superposición externa, incluidas las sesiones sin"
+    "es": "Posición del dock como superposición externa, incluidas las sesiones sin",
+    "zh-Hans": "以外部叠加层定位程序坞，支持未启用"
   },
   ". GameScope does not expose general window management to regular clients.": {
     "pt": ". O GameScope não disponibiliza a gestão geral de janelas aos clientes comuns.",
     "fr": ". GameScope n’expose pas la gestion générale des fenêtres aux clients ordinaires.",
-    "es": ". GameScope no ofrece la gestión general de ventanas a los clientes normales."
+    "es": ". GameScope no ofrece la gestión general de ventanas a los clientes normales.",
+    "zh-Hans": "的会话。GameScope 不向普通客户端提供通用的窗口管理接口。"
   },
   "Fallback": {
     "pt": "Modo alternativo",
     "fr": "Mode de repli",
-    "es": "Modo alternativo"
+    "es": "Modo alternativo",
+    "zh-Hans": "后备模式"
   },
   "Cage, Weston, and unsupported sessions": {
     "pt": "Cage, Weston e sessões não compatíveis",
     "fr": "Cage, Weston et sessions non prises en charge",
-    "es": "Cage, Weston y sesiones no compatibles"
+    "es": "Cage, Weston y sesiones no compatibles",
+    "zh-Hans": "Cage、Weston 和未受支持的会话"
   },
   "Launcher and applet mode": {
     "pt": "Modo de aplicações e applets",
     "fr": "Mode lanceur et applets",
-    "es": "Modo de lanzador y applets"
+    "es": "Modo de lanzador y applets",
+    "zh-Hans": "启动器和小程序模式"
   },
   "Reduced backend": {
     "pt": "Integração reduzida",
     "fr": "Intégration réduite",
-    "es": "Integración reducida"
+    "es": "Integración reducida",
+    "zh-Hans": "精简后端"
   },
   "Launch apps and use applets. Running indicators, window previews, and workspace switching are unavailable.": {
     "pt": "Abra aplicações e use applets. Os indicadores de aplicações em execução, as pré-visualizações de janelas e a mudança de espaço de trabalho não estão disponíveis.",
     "fr": "Lancez des applications et utilisez des applets. Les indicateurs d’applications ouvertes, les aperçus de fenêtres et le changement d’espace de travail sont indisponibles.",
-    "es": "Abre aplicaciones y usa applets. Los indicadores de aplicaciones abiertas, las vistas previas de ventanas y el cambio de espacio de trabajo no están disponibles."
+    "es": "Abre aplicaciones y usa applets. Los indicadores de aplicaciones abiertas, las vistas previas de ventanas y el cambio de espacio de trabajo no están disponibles.",
+    "zh-Hans": "可启动应用和使用小程序。运行指示、窗口预览和工作区切换不可用。"
   },
   "Search the catalog or filter by category.": {
     "pt": "Pesquise no catálogo ou filtre por categoria.",
     "fr": "Recherchez dans le catalogue ou filtrez par catégorie.",
-    "es": "Busca en el catálogo o filtra por categoría."
+    "es": "Busca en el catálogo o filtra por categoría.",
+    "zh-Hans": "搜索小程序或按类别筛选。"
   },
   "built-in applets, plus folder stacks and separators": {
     "pt": "applets integrados, além de pilhas de pastas e separadores",
     "fr": "applets intégrés, avec en plus des piles de dossiers et des séparateurs",
-    "es": "applets integrados, además de pilas de carpetas y separadores"
+    "es": "applets integrados, además de pilas de carpetas y separadores",
+    "zh-Hans": "个内置小程序，另有文件夹堆栈和分隔符"
   },
   "Search applets": {
     "pt": "Pesquisar applets",
     "fr": "Rechercher des applets",
-    "es": "Buscar applets"
+    "es": "Buscar applets",
+    "zh-Hans": "搜索小程序"
   },
   "Search applets, categories, or features": {
     "pt": "Pesquisar applets, categorias ou funcionalidades",
     "fr": "Rechercher des applets, catégories ou fonctions",
-    "es": "Buscar applets, categorías o funciones"
+    "es": "Buscar applets, categorías o funciones",
+    "zh-Hans": "搜索小程序、类别或功能"
   },
   "Showing {visible} of {total} applets": {
     "pt": "A mostrar {visible} de {total} applets",
     "fr": "{visible} applets affichés sur {total}",
-    "es": "Mostrando {visible} de {total} applets"
+    "es": "Mostrando {visible} de {total} applets",
+    "zh-Hans": "显示 {visible} 个小程序，共 {total} 个"
   },
   "Browse the applet catalog": {
     "pt": "Explorar o catálogo de applets",
     "fr": "Parcourir le catalogue d’applets",
-    "es": "Explorar el catálogo de applets"
+    "es": "Explorar el catálogo de applets",
+    "zh-Hans": "浏览小程序目录"
   },
   "Applet category filters": {
     "pt": "Filtros por categoria de applet",
     "fr": "Filtres par catégorie d’applet",
-    "es": "Filtros por categoría de applet"
+    "es": "Filtros por categoría de applet",
+    "zh-Hans": "小程序类别筛选"
   },
   "All": {
     "pt": "Todos",
     "fr": "Tous",
-    "es": "Todos"
+    "es": "Todos",
+    "zh-Hans": "全部"
   },
   "Time & Productivity": {
     "pt": "Tempo e produtividade",
     "fr": "Temps et productivité",
-    "es": "Tiempo y productividad"
+    "es": "Tiempo y productividad",
+    "zh-Hans": "时间与效率"
   },
   "Wellness & Ambient": {
     "pt": "Bem-estar e ambiente",
     "fr": "Bien-être et ambiance",
-    "es": "Bienestar y ambiente"
+    "es": "Bienestar y ambiente",
+    "zh-Hans": "健康与环境音"
   },
   "Launcher & Navigation": {
     "pt": "Lançamento e navegação",
     "fr": "Lancement et navigation",
-    "es": "Lanzamiento y navegación"
+    "es": "Lanzamiento y navegación",
+    "zh-Hans": "启动与导航"
   },
   "Information and Environment": {
     "pt": "Informação e ambiente",
     "fr": "Information et environnement",
-    "es": "Información y entorno"
+    "es": "Información y entorno",
+    "zh-Hans": "信息与环境"
   },
   "System & Power": {
     "pt": "Sistema e energia",
     "fr": "Système et énergie",
-    "es": "Sistema y energía"
+    "es": "Sistema y energía",
+    "zh-Hans": "系统与电源"
   },
   "AI Usage": {
     "pt": "Utilização de IA",
     "fr": "Utilisation de l’IA",
-    "es": "Uso de IA"
+    "es": "Uso de IA",
+    "zh-Hans": "AI 用量"
   },
   "Track sessions, token usage, and estimated spend across Claude, Codex, and OpenCode.": {
     "pt": "Acompanhe sessões, utilização de tokens e custos estimados no Claude, Codex e OpenCode.",
     "fr": "Suivez les sessions, l’utilisation des jetons et les coûts estimés dans Claude, Codex et OpenCode.",
-    "es": "Supervisa sesiones, uso de tokens y gastos estimados en Claude, Codex y OpenCode."
+    "es": "Supervisa sesiones, uso de tokens y gastos estimados en Claude, Codex y OpenCode.",
+    "zh-Hans": "跟踪 Claude、Codex 和 OpenCode 的会话、令牌用量和预估费用。"
   },
   "Alarm": {
     "pt": "Alarme",
     "fr": "Alarme",
-    "es": "Alarma"
+    "es": "Alarma",
+    "zh-Hans": "闹钟"
   },
   "Multiple local-time alarm presets with weekday repeats, snooze, and dismiss controls.": {
     "pt": "Vários alarmes em hora local, com repetição por dia da semana e controlos para adiar ou dispensar.",
     "fr": "Plusieurs alarmes en heure locale, avec répétition selon les jours de la semaine et commandes de rappel ou d’arrêt.",
-    "es": "Varias alarmas en hora local, con repetición por día de la semana y controles para posponer o descartar."
+    "es": "Varias alarmas en hora local, con repetición por día de la semana y controles para posponer o descartar.",
+    "zh-Hans": "可预设多个本地时间闹钟，支持按星期重复、稍后提醒和关闭提醒。"
   },
   "Ambient": {
     "pt": "Ambiente",
     "fr": "Ambiance",
-    "es": "Ambiente"
+    "es": "Ambiente",
+    "zh-Hans": "环境音"
   },
   "Play nature sounds, white noise, or pink noise on a loop.": {
     "pt": "Reproduza sons da natureza, ruído branco ou ruído rosa em repetição.",
     "fr": "Écoutez en boucle des sons de la nature, du bruit blanc ou du bruit rose.",
-    "es": "Reproduce en bucle sonidos de la naturaleza, ruido blanco o ruido rosa."
+    "es": "Reproduce en bucle sonidos de la naturaleza, ruido blanco o ruido rosa.",
+    "zh-Hans": "循环播放自然音效、白噪声或粉红噪声。"
   },
   "Applications": {
     "pt": "Aplicações",
     "fr": "Applications",
-    "es": "Aplicaciones"
+    "es": "Aplicaciones",
+    "zh-Hans": "应用程序"
   },
   "Browse and launch installed desktop applications from a compact app menu.": {
     "pt": "Explore e abra as aplicações instaladas a partir de um menu compacto.",
     "fr": "Parcourez et lancez les applications installées depuis un menu compact.",
-    "es": "Explora y abre las aplicaciones instaladas desde un menú compacto."
+    "es": "Explora y abre las aplicaciones instaladas desde un menú compacto.",
+    "zh-Hans": "在紧凑的菜单中浏览和启动已安装的桌面应用。"
   },
   "Astronomy Picture of the Day": {
     "pt": "Imagem astronómica do dia",
     "fr": "Image astronomique du jour",
-    "es": "Imagen astronómica del día"
+    "es": "Imagen astronómica del día",
+    "zh-Hans": "每日天文图片"
   },
   "NASA APOD thumbnails with title, credit, and explanation in the tooltip.": {
     "pt": "Miniaturas da NASA APOD com título, créditos e explicação na descrição flutuante.",
     "fr": "Miniatures NASA APOD avec titre, crédits et explication dans l’infobulle.",
-    "es": "Miniaturas de NASA APOD con título, créditos y explicación en la descripción emergente."
+    "es": "Miniaturas de NASA APOD con título, créditos y explicación en la descripción emergente.",
+    "zh-Hans": "查看 NASA 每日天文图片（APOD）的缩略图，悬停提示中包含标题、图片来源和说明。"
   },
   "Battery": {
     "pt": "Bateria",
     "fr": "Batterie",
-    "es": "Batería"
+    "es": "Batería",
+    "zh-Hans": "电池"
   },
   "Check the battery level, charging status, and estimated time remaining.": {
     "pt": "Veja o nível da bateria, o estado de carregamento e o tempo restante estimado.",
     "fr": "Consultez le niveau de batterie, l’état de charge et l’autonomie estimée.",
-    "es": "Consulta el nivel de batería, el estado de carga y el tiempo restante estimado."
+    "es": "Consulta el nivel de batería, el estado de carga y el tiempo restante estimado.",
+    "zh-Hans": "查看电量、充电状态和预计剩余使用时间。"
   },
   "Turn Bluetooth on or off and manage paired devices.": {
     "pt": "Ligue ou desligue o Bluetooth e faça a gestão dos dispositivos emparelhados.",
     "fr": "Activez ou désactivez le Bluetooth et gérez les appareils associés.",
-    "es": "Activa o desactiva Bluetooth y gestiona los dispositivos emparejados."
+    "es": "Activa o desactiva Bluetooth y gestiona los dispositivos emparejados.",
+    "zh-Hans": "开启或关闭蓝牙并管理已配对的设备。"
   },
   "Bookmarks": {
     "pt": "Marcadores",
     "fr": "Favoris",
-    "es": "Marcadores"
+    "es": "Marcadores",
+    "zh-Hans": "书签"
   },
   "Pinned shortcuts for places, links, and resources you revisit often.": {
     "pt": "Atalhos fixados para locais, ligações e recursos que utiliza frequentemente.",
     "fr": "Raccourcis épinglés vers les emplacements, liens et ressources que vous consultez souvent.",
-    "es": "Accesos directos fijados a lugares, enlaces y recursos que visitas a menudo."
+    "es": "Accesos directos fijados a lugares, enlaces y recursos que visitas a menudo.",
+    "zh-Hans": "固定常访问的位置、链接和资源的快捷方式。"
   },
   "Brightness": {
     "pt": "Brilho",
     "fr": "Luminosité",
-    "es": "Brillo"
+    "es": "Brillo",
+    "zh-Hans": "亮度"
   },
   "Screen brightness control without leaving the dock.": {
     "pt": "Controle o brilho do ecrã sem sair do dock.",
     "fr": "Réglez la luminosité de l’écran sans quitter le dock.",
-    "es": "Controla el brillo de la pantalla sin salir del dock."
+    "es": "Controla el brillo de la pantalla sin salir del dock.",
+    "zh-Hans": "直接在程序坞中调节屏幕亮度。"
   },
   "Caffeine": {
     "pt": "Cafeína",
     "fr": "Caféine",
-    "es": "Cafeína"
+    "es": "Cafeína",
+    "zh-Hans": "咖啡因"
   },
   "Keep the session awake with optional timers for focus blocks or long tasks.": {
     "pt": "Mantenha a sessão ativa com temporizadores opcionais para períodos de concentração ou tarefas longas.",
     "fr": "Gardez la session active avec des minuteurs facultatifs pour les périodes de concentration ou les tâches longues.",
-    "es": "Mantén la sesión activa con temporizadores opcionales para periodos de concentración o tareas largas."
+    "es": "Mantén la sesión activa con temporizadores opcionales para periodos de concentración o tareas largas.",
+    "zh-Hans": "让当前会话保持唤醒。可为专注时段或耗时任务设置计时。"
   },
   "Calculator": {
     "pt": "Calculadora",
     "fr": "Calculatrice",
-    "es": "Calculadora"
+    "es": "Calculadora",
+    "zh-Hans": "计算器"
   },
   "Quick calculations without opening a larger application.": {
     "pt": "Faça cálculos rápidos sem abrir uma aplicação maior.",
     "fr": "Effectuez des calculs rapides sans ouvrir une application plus lourde.",
-    "es": "Haz cálculos rápidos sin abrir una aplicación más grande."
+    "es": "Haz cálculos rápidos sin abrir una aplicación más grande.",
+    "zh-Hans": "无需打开完整应用即可快速计算。"
   },
   "Calendar": {
     "pt": "Calendário",
     "fr": "Calendrier",
-    "es": "Calendario"
+    "es": "Calendario",
+    "zh-Hans": "日历"
   },
   "Open a pop-up calendar and browse dates.": {
     "pt": "Abra um calendário e consulte datas.",
     "fr": "Ouvrez un calendrier et parcourez les dates.",
-    "es": "Abre un calendario emergente y consulta fechas."
+    "es": "Abre un calendario emergente y consulta fechas.",
+    "zh-Hans": "打开弹出式日历并浏览日期。"
   },
   "Cam Shield": {
     "pt": "Proteção da câmara",
     "fr": "Protection caméra",
-    "es": "Protección de cámara"
+    "es": "Protección de cámara",
+    "zh-Hans": "摄像头防护"
   },
   "Camera privacy indicator that shows when a process holds a video device.": {
     "pt": "Indicador de privacidade da câmara que mostra quando um processo utiliza um dispositivo de vídeo.",
     "fr": "Indicateur de confidentialité de la caméra signalant qu’un processus utilise un périphérique vidéo.",
-    "es": "Indicador de privacidad de la cámara que muestra cuándo un proceso utiliza un dispositivo de vídeo."
+    "es": "Indicador de privacidad de la cámara que muestra cuándo un proceso utiliza un dispositivo de vídeo.",
+    "zh-Hans": "当进程占用视频设备时显示摄像头隐私指示。"
   },
   "Caps Lock": {
     "pt": "Bloqueio de maiúsculas",
     "fr": "Verrouillage majuscules",
-    "es": "Bloqueo de mayúsculas"
+    "es": "Bloqueo de mayúsculas",
+    "zh-Hans": "大写锁定"
   },
   "Caps and Num Lock LED states for keyboards without physical indicators.": {
     "pt": "Indicadores de Caps Lock e Num Lock para teclados sem luzes físicas.",
     "fr": "Indicateurs de verrouillage des majuscules et du pavé numérique pour les claviers sans voyants.",
-    "es": "Indicadores de bloqueo de mayúsculas y del teclado numérico para teclados sin luces físicas."
+    "es": "Indicadores de bloqueo de mayúsculas y del teclado numérico para teclados sin luces físicas.",
+    "zh-Hans": "为没有实体指示灯的键盘显示 Caps Lock 和 Num Lock 状态。"
   },
   "Cert Watch": {
     "pt": "Monitor de certificados",
     "fr": "Suivi des certificats",
-    "es": "Monitor de certificados"
+    "es": "Monitor de certificados",
+    "zh-Hans": "证书监控"
   },
   "TLS certificate expiry monitor with a color-coded shield and days-remaining badge.": {
     "pt": "Monitor de validade de certificados TLS com escudo colorido e indicação dos dias restantes.",
     "fr": "Suivi de l’expiration des certificats TLS avec bouclier coloré et badge indiquant les jours restants.",
-    "es": "Monitor de caducidad de certificados TLS con escudo de colores e indicador de días restantes."
+    "es": "Monitor de caducidad de certificados TLS con escudo de colores e indicador de días restantes.",
+    "zh-Hans": "监控 TLS 证书有效期，使用不同颜色的盾牌和角标显示剩余天数。"
   },
   "Clipboard history for recent snippets and repeated text.": {
     "pt": "Histórico da área de transferência para excertos recentes e texto reutilizado.",
     "fr": "Historique du presse-papiers pour les extraits récents et les textes réutilisés.",
-    "es": "Historial del portapapeles para fragmentos recientes y texto reutilizado."
+    "es": "Historial del portapapeles para fragmentos recientes y texto reutilizado.",
+    "zh-Hans": "保留剪贴板历史，便于查找近期复制的内容和反复使用的文本。"
   },
   "Clock": {
     "pt": "Relógio",
     "fr": "Horloge",
-    "es": "Reloj"
+    "es": "Reloj",
+    "zh-Hans": "时钟"
   },
   "Analog or digital clock display with optional seconds and alarm reminder support.": {
     "pt": "Relógio analógico ou digital com segundos opcionais e lembretes de alarme.",
     "fr": "Horloge analogique ou numérique avec secondes facultatives et rappels d’alarme.",
-    "es": "Reloj analógico o digital con segundos opcionales y recordatorios de alarma."
+    "es": "Reloj analógico o digital con segundos opcionales y recordatorios de alarma.",
+    "zh-Hans": "显示模拟或数字时钟，可显示秒数并设置闹钟提醒。"
   },
   "Color Picker": {
     "pt": "Seletor de cores",
     "fr": "Pipette de couleurs",
-    "es": "Selector de colores"
+    "es": "Selector de colores",
+    "zh-Hans": "取色器"
   },
   "Pick and inspect colors directly from the desktop.": {
     "pt": "Selecione e examine cores diretamente no ambiente de trabalho.",
     "fr": "Prélevez et examinez les couleurs directement sur le bureau.",
-    "es": "Selecciona y examina colores directamente en el escritorio."
+    "es": "Selecciona y examina colores directamente en el escritorio.",
+    "zh-Hans": "直接从桌面选取并查看颜色。"
   },
   "Crypto": {
     "pt": "Criptomoedas",
     "fr": "Cryptomonnaies",
-    "es": "Criptomonedas"
+    "es": "Criptomonedas",
+    "zh-Hans": "加密货币"
   },
   "Track selected coins and NFT collections with live prices and compact sparklines.": {
     "pt": "Acompanhe moedas e coleções NFT selecionadas com preços em tempo real e minigráficos.",
     "fr": "Suivez les monnaies et collections NFT choisies avec des cours en direct et des mini-graphiques.",
-    "es": "Sigue monedas y colecciones NFT seleccionadas con precios en directo y minigráficos."
+    "es": "Sigue monedas y colecciones NFT seleccionadas con precios en directo y minigráficos.",
+    "zh-Hans": "跟踪所选加密货币和 NFT 合集，查看实时价格和迷你走势图。"
   },
   "Currency FX": {
     "pt": "Câmbio de moedas",
     "fr": "Taux de change",
-    "es": "Cambio de divisas"
+    "es": "Cambio de divisas",
+    "zh-Hans": "货币汇率"
   },
   "Live exchange-rate pairs with a sparkline right on the dock icon.": {
     "pt": "Taxas de câmbio em tempo real com um minigráfico no ícone do dock.",
     "fr": "Paires de devises en direct avec un mini-graphique sur l’icône du dock.",
-    "es": "Pares de divisas en directo con un minigráfico en el icono del dock."
+    "es": "Pares de divisas en directo con un minigráfico en el icono del dock.",
+    "zh-Hans": "在程序坞图标上查看货币对的实时汇率和迷你走势图。"
   },
   "Desk Presence": {
     "pt": "Presença na secretária",
     "fr": "Présence au bureau",
-    "es": "Presencia en el escritorio"
+    "es": "Presencia en el escritorio",
+    "zh-Hans": "在席时间"
   },
   "Track time at desk versus away, with today's total in the badge.": {
     "pt": "Acompanhe o tempo na secretária e de ausência, com o total de hoje no indicador.",
     "fr": "Suivez le temps passé au bureau et les absences, avec le total du jour sur le badge.",
-    "es": "Supervisa el tiempo en el escritorio y las ausencias, con el total de hoy en el indicador."
+    "es": "Supervisa el tiempo en el escritorio y las ausencias, con el total de hoy en el indicador.",
+    "zh-Hans": "记录在席和离席时间，角标显示今日在席总时长。"
   },
   "Desktop": {
     "pt": "Ambiente de trabalho",
     "fr": "Bureau",
-    "es": "Escritorio"
+    "es": "Escritorio",
+    "zh-Hans": "桌面"
   },
   "Hide or restore all windows.": {
     "pt": "Oculte ou restaure todas as janelas.",
     "fr": "Masquez ou restaurez toutes les fenêtres.",
-    "es": "Oculta o restaura todas las ventanas."
+    "es": "Oculta o restaura todas las ventanas.",
+    "zh-Hans": "隐藏或恢复所有窗口。"
   },
   "Devices": {
     "pt": "Dispositivos",
     "fr": "Périphériques",
-    "es": "Dispositivos"
+    "es": "Dispositivos",
+    "zh-Hans": "设备"
   },
   "Browse every mounted device in a live stack that updates as mounts change.": {
     "pt": "Explore os dispositivos montados numa pilha que se atualiza quando as montagens mudam.",
     "fr": "Parcourez les périphériques montés dans une pile actualisée à chaque changement de montage.",
-    "es": "Explora los dispositivos montados en una pila que se actualiza cuando cambian los montajes."
+    "es": "Explora los dispositivos montados en una pila que se actualiza cuando cambian los montajes.",
+    "zh-Hans": "在随挂载状态更新的堆栈中浏览所有已挂载设备。"
   },
   "See running containers and stop or restart them from the dock menu.": {
     "pt": "Veja os contentores em execução e pare-os ou reinicie-os pelo menu do dock.",
     "fr": "Consultez les conteneurs en cours et arrêtez-les ou redémarrez-les depuis le menu du dock.",
-    "es": "Consulta los contenedores en ejecución y detenlos o reinícialos desde el menú del dock."
+    "es": "Consulta los contenedores en ejecución y detenlos o reinícialos desde el menú del dock.",
+    "zh-Hans": "查看正在运行的容器，并从程序坞菜单停止或重启它们。"
   },
   "Drag Share": {
     "pt": "Partilhar por arrasto",
     "fr": "Partager par glisser-déposer",
-    "es": "Compartir arrastrando"
+    "es": "Compartir arrastrando",
+    "zh-Hans": "拖放分享"
   },
   "Drop a file to upload it to tmpfiles.org and copy the temporary share URL.": {
     "pt": "Arraste um ficheiro para o enviar para tmpfiles.org e copiar a ligação temporária de partilha.",
     "fr": "Déposez un fichier pour l’envoyer sur tmpfiles.org et copier son lien de partage temporaire.",
-    "es": "Arrastra un archivo para subirlo a tmpfiles.org y copiar su enlace temporal para compartir."
+    "es": "Arrastra un archivo para subirlo a tmpfiles.org y copiar su enlace temporal para compartir.",
+    "zh-Hans": "拖入文件即可上传到 tmpfiles.org，并复制临时分享链接。"
   },
   "Browse up to 100 top Hacker News stories.": {
     "pt": "Percorra até 100 das principais notícias do Hacker News.",
     "fr": "Parcourez jusqu’à 100 articles populaires sur Hacker News.",
-    "es": "Explora hasta 100 historias destacadas de Hacker News."
+    "es": "Explora hasta 100 historias destacadas de Hacker News.",
+    "zh-Hans": "浏览多达 100 条 Hacker News 热门内容。"
   },
   "Hydration": {
     "pt": "Hidratação",
     "fr": "Hydratation",
-    "es": "Hidratación"
+    "es": "Hidratación",
+    "zh-Hans": "喝水提醒"
   },
   "Set a timer to remind you to drink water.": {
     "pt": "Defina um temporizador que o lembre de beber água.",
     "fr": "Programmez un rappel pour boire de l’eau.",
-    "es": "Programa un recordatorio para beber agua."
+    "es": "Programa un recordatorio para beber agua.",
+    "zh-Hans": "设置计时器，定时提醒自己喝水。"
   },
   "KDE Connect": {
     "pt": "KDE Connect",
     "fr": "KDE Connect",
-    "es": "KDE Connect"
+    "es": "KDE Connect",
+    "zh-Hans": "KDE Connect"
   },
   "See phone battery and charging status, ring your phone, and send files.": {
     "pt": "Veja a bateria e o estado de carregamento do telemóvel, faça-o tocar e envie ficheiros.",
     "fr": "Consultez la batterie et l’état de charge du téléphone, faites-le sonner et envoyez des fichiers.",
-    "es": "Consulta la batería y el estado de carga del teléfono, hazlo sonar y envía archivos."
+    "es": "Consulta la batería y el estado de carga del teléfono, hazlo sonar y envía archivos.",
+    "zh-Hans": "查看手机电量和充电状态、让手机响铃，以及发送文件。"
   },
   "Keyboard Layout": {
     "pt": "Disposição do teclado",
     "fr": "Disposition du clavier",
-    "es": "Distribución del teclado"
+    "es": "Distribución del teclado",
+    "zh-Hans": "键盘布局"
   },
   "See and switch your current keyboard layout.": {
     "pt": "Veja e altere a disposição atual do teclado.",
     "fr": "Consultez et changez la disposition actuelle du clavier.",
-    "es": "Consulta y cambia la distribución actual del teclado."
+    "es": "Consulta y cambia la distribución actual del teclado.",
+    "zh-Hans": "查看和切换当前键盘布局。"
   },
   "Recent Last.fm and Libre.fm scrobbles with album art and profile shortcuts.": {
     "pt": "Reproduções recentes do Last.fm e Libre.fm com capas de álbuns e atalhos para o perfil.",
     "fr": "Écoutes récentes Last.fm et Libre.fm avec pochettes d’album et raccourcis vers le profil.",
-    "es": "Reproducciones recientes de Last.fm y Libre.fm con portadas de álbum y accesos directos al perfil."
+    "es": "Reproducciones recientes de Last.fm y Libre.fm con portadas de álbum y accesos directos al perfil.",
+    "zh-Hans": "查看近期向 Last.fm 和 Libre.fm 提交的播放记录，包括专辑封面和个人资料快捷方式。"
   },
   "Mic Shield": {
     "pt": "Proteção do microfone",
     "fr": "Protection microphone",
-    "es": "Protección del micrófono"
+    "es": "Protección del micrófono",
+    "zh-Hans": "麦克风防护"
   },
   "Microphone mute toggle with a privacy dot while an app captures input.": {
     "pt": "Silencie o microfone com um indicador de privacidade quando uma aplicação capta áudio.",
     "fr": "Coupez le microphone avec un indicateur de confidentialité lorsqu’une application capte le son.",
-    "es": "Silencia el micrófono con un indicador de privacidad cuando una aplicación captura audio."
+    "es": "Silencia el micrófono con un indicador de privacidad cuando una aplicación captura audio.",
+    "zh-Hans": "切换麦克风静音。应用录制音频时显示隐私指示点。"
   },
   "Moon": {
     "pt": "Lua",
     "fr": "Lune",
-    "es": "Luna"
+    "es": "Luna",
+    "zh-Hans": "月相"
   },
   "Current lunar phase with a rendered moon disc and illumination shading.": {
     "pt": "Fase lunar atual com um disco da Lua e representação da sua iluminação.",
     "fr": "Phase lunaire actuelle avec représentation du disque et de son éclairage.",
-    "es": "Fase lunar actual con representación del disco de la Luna y su iluminación."
+    "es": "Fase lunar actual con representación del disco de la Luna y su iluminación.",
+    "zh-Hans": "以带明暗阴影的月面显示当前月相。"
   },
   "Music": {
     "pt": "Música",
     "fr": "Musique",
-    "es": "Música"
+    "es": "Música",
+    "zh-Hans": "音乐"
   },
   "See the current album cover and control playback.": {
     "pt": "Veja a capa do álbum atual e controle a reprodução.",
     "fr": "Affichez la pochette de l’album en cours et contrôlez la lecture.",
-    "es": "Ve la portada del álbum actual y controla la reproducción."
+    "es": "Ve la portada del álbum actual y controla la reproducción.",
+    "zh-Hans": "查看当前专辑封面并控制播放。"
   },
   "Network": {
     "pt": "Rede",
     "fr": "Réseau",
-    "es": "Red"
+    "es": "Red",
+    "zh-Hans": "网络"
   },
   "Check your connection status and upload and download speeds.": {
     "pt": "Veja o estado da ligação e as velocidades de envio e receção.",
     "fr": "Consultez l’état de la connexion et les débits d’envoi et de réception.",
-    "es": "Consulta el estado de la conexión y las velocidades de subida y bajada."
+    "es": "Consulta el estado de la conexión y las velocidades de subida y bajada.",
+    "zh-Hans": "查看连接状态以及上传和下载速度。"
   },
   "News": {
     "pt": "Notícias",
     "fr": "Actualités",
-    "es": "Noticias"
+    "es": "Noticias",
+    "zh-Hans": "新闻"
   },
   "Follow country-based RSS publications and browse their latest headlines from the dock.": {
     "pt": "Siga publicações RSS por país e consulte as notícias mais recentes no dock.",
     "fr": "Suivez des publications RSS par pays et consultez leurs derniers titres depuis le dock.",
-    "es": "Sigue publicaciones RSS por país y consulta sus últimos titulares desde el dock."
+    "es": "Sigue publicaciones RSS por país y consulta sus últimos titulares desde el dock.",
+    "zh-Hans": "按国家或地区订阅媒体的 RSS 源，在程序坞中浏览最新标题。"
   },
   "Notifications": {
     "pt": "Notificações",
     "fr": "Notifications",
-    "es": "Notificaciones"
+    "es": "Notificaciones",
+    "zh-Hans": "通知"
   },
   "Notification status, Do Not Disturb toggle, and pending badge when available.": {
     "pt": "Estado das notificações, controlo de Não incomodar e indicador de pendentes quando disponível.",
     "fr": "État des notifications, commande Ne pas déranger et badge des notifications en attente si disponible.",
-    "es": "Estado de las notificaciones, control de No molestar e indicador de pendientes cuando esté disponible."
+    "es": "Estado de las notificaciones, control de No molestar e indicador de pendientes cuando esté disponible.",
+    "zh-Hans": "显示通知状态，切换免打扰模式，并在支持时用角标提示待查看通知。"
   },
   "Pet": {
     "pt": "Mascote",
     "fr": "Compagnon",
-    "es": "Mascota"
+    "es": "Mascota",
+    "zh-Hans": "宠物"
   },
   "A playful dock companion that reacts to system activity.": {
     "pt": "Uma mascote divertida no dock que reage à atividade do sistema.",
     "fr": "Un compagnon ludique dans le dock qui réagit à l’activité du système.",
-    "es": "Una mascota divertida en el dock que reacciona a la actividad del sistema."
+    "es": "Una mascota divertida en el dock que reacciona a la actividad del sistema.",
+    "zh-Hans": "会根据系统活动作出反应的程序坞小伙伴。"
   },
   "Plant Care": {
     "pt": "Cuidados com plantas",
     "fr": "Entretien des plantes",
-    "es": "Cuidado de plantas"
+    "es": "Cuidado de plantas",
+    "zh-Hans": "植物养护"
   },
   "Offline recurring care reminders for multiple plants, with due and overdue status.": {
     "pt": "Lembretes recorrentes e offline para várias plantas, com indicação de tarefas previstas e atrasadas.",
     "fr": "Rappels récurrents hors ligne pour plusieurs plantes, avec les soins à effectuer et en retard.",
-    "es": "Recordatorios recurrentes sin conexión para varias plantas, con tareas previstas y atrasadas."
+    "es": "Recordatorios recurrentes sin conexión para varias plantas, con tareas previstas y atrasadas.",
+    "zh-Hans": "离线设置多株植物的定期养护提醒，查看到期和逾期状态。"
   },
   "Set a timer for work sessions and breaks.": {
     "pt": "Defina um temporizador para períodos de trabalho e pausas.",
     "fr": "Réglez un minuteur pour les périodes de travail et les pauses.",
-    "es": "Configura un temporizador para los periodos de trabajo y las pausas."
+    "es": "Configura un temporizador para los periodos de trabajo y las pausas.",
+    "zh-Hans": "为工作和休息时段设置计时器。"
   },
   "Power Profiles": {
     "pt": "Perfis de energia",
     "fr": "Profils d’alimentation",
-    "es": "Perfiles de energía"
+    "es": "Perfiles de energía",
+    "zh-Hans": "电源模式"
   },
   "Switch between available power and performance modes.": {
     "pt": "Alterne entre os modos de energia e desempenho disponíveis.",
     "fr": "Passez d’un mode d’alimentation et de performances à l’autre.",
-    "es": "Cambia entre los modos de energía y rendimiento disponibles."
+    "es": "Cambia entre los modos de energía y rendimiento disponibles.",
+    "zh-Hans": "切换可用的电源和性能模式。"
   },
   "Quick Note": {
     "pt": "Nota rápida",
     "fr": "Note rapide",
-    "es": "Nota rápida"
+    "es": "Nota rápida",
+    "zh-Hans": "快捷便笺"
   },
   "Capture short notes without opening a larger app.": {
     "pt": "Registe notas curtas sem abrir uma aplicação maior.",
     "fr": "Prenez de courtes notes sans ouvrir une application plus lourde.",
-    "es": "Guarda notas breves sin abrir una aplicación más grande."
+    "es": "Guarda notas breves sin abrir una aplicación más grande.",
+    "zh-Hans": "无需打开完整应用即可快速记笔记。"
   },
   "Quote": {
     "pt": "Citação",
     "fr": "Citation",
-    "es": "Cita"
+    "es": "Cita",
+    "zh-Hans": "语录"
   },
   "Rotating quote and joke applet with local fallback content and online refresh.": {
     "pt": "Applet de citações e piadas com conteúdo local de reserva e atualização online.",
     "fr": "Applet de citations et de blagues avec contenu local de secours et actualisation en ligne.",
-    "es": "Applet de citas y chistes con contenido local de respaldo y actualización en línea."
+    "es": "Applet de citas y chistes con contenido local de respaldo y actualización en línea.",
+    "zh-Hans": "轮换展示语录和笑话，可在线刷新，也可使用本地备用内容。"
   },
   "Random Trivia": {
     "pt": "Perguntas aleatórias",
     "fr": "Quiz aléatoire",
-    "es": "Preguntas aleatorias"
+    "es": "Preguntas aleatorias",
+    "zh-Hans": "随机问答"
   },
   "Quick trivia questions with answer choices and result feedback.": {
     "pt": "Perguntas rápidas com opções de resposta e apresentação do resultado.",
     "fr": "Questions rapides avec choix de réponses et retour sur le résultat.",
-    "es": "Preguntas rápidas con opciones de respuesta e información sobre el resultado."
+    "es": "Preguntas rápidas con opciones de respuesta e información sobre el resultado.",
+    "zh-Hans": "快速回答趣味选择题并查看结果。"
   },
   "Recent Files": {
     "pt": "Ficheiros recentes",
     "fr": "Fichiers récents",
-    "es": "Archivos recientes"
+    "es": "Archivos recientes",
+    "zh-Hans": "最近文件"
   },
   "Reopen recently used files.": {
     "pt": "Volte a abrir ficheiros recentes.",
     "fr": "Rouvrez des fichiers récents.",
-    "es": "Vuelve a abrir archivos recientes."
+    "es": "Vuelve a abrir archivos recientes.",
+    "zh-Hans": "重新打开最近使用的文件。"
   },
   "Browse posts from your favorite subreddits and open them in your browser.": {
     "pt": "Explore publicações dos seus subreddits favoritos e abra-as no navegador.",
     "fr": "Parcourez les publications de vos subreddits favoris et ouvrez-les dans votre navigateur.",
-    "es": "Explora publicaciones de tus subreddits favoritos y ábrelas en el navegador."
+    "es": "Explora publicaciones de tus subreddits favoritos y ábrelas en el navegador.",
+    "zh-Hans": "浏览收藏的 Reddit 子版块帖子，并在浏览器中打开。"
   },
   "Run Application": {
     "pt": "Executar aplicação",
     "fr": "Exécuter une application",
-    "es": "Ejecutar aplicación"
+    "es": "Ejecutar aplicación",
+    "zh-Hans": "运行应用"
   },
   "Alt+F2-style command launcher with terminal mode and searchable app matching.": {
     "pt": "Lançador de comandos ao estilo Alt+F2 com modo de terminal e pesquisa de aplicações.",
     "fr": "Lanceur de commandes de type Alt+F2 avec mode terminal et recherche d’applications.",
-    "es": "Lanzador de comandos al estilo Alt+F2 con modo de terminal y búsqueda de aplicaciones."
+    "es": "Lanzador de comandos al estilo Alt+F2 con modo de terminal y búsqueda de aplicaciones.",
+    "zh-Hans": "类似 Alt+F2 的命令启动器，支持终端模式和应用搜索匹配。"
   },
   "Screenshot": {
     "pt": "Captura de ecrã",
     "fr": "Capture d’écran",
-    "es": "Captura de pantalla"
+    "es": "Captura de pantalla",
+    "zh-Hans": "屏幕截图"
   },
   "Launch screenshot and portal capture actions directly from the dock.": {
     "pt": "Inicie capturas de ecrã e ações de captura via portal diretamente no dock.",
     "fr": "Lancez des captures d’écran et des actions de capture via portail directement depuis le dock.",
-    "es": "Inicia capturas de pantalla y acciones de captura mediante portal directamente desde el dock."
+    "es": "Inicia capturas de pantalla y acciones de captura mediante portal directamente desde el dock.",
+    "zh-Hans": "直接从程序坞调用截图和桌面门户的屏幕捕获功能。"
   },
   "Search": {
     "pt": "Pesquisa",
     "fr": "Recherche",
-    "es": "Búsqueda"
+    "es": "Búsqueda",
+    "zh-Hans": "搜索"
   },
   "Find applications, dock items, open windows, recent files, calculations, and paths.": {
     "pt": "Encontre aplicações, itens do dock, janelas abertas, ficheiros recentes, cálculos e caminhos.",
     "fr": "Trouvez des applications, éléments du dock, fenêtres ouvertes, fichiers récents, calculs et chemins.",
-    "es": "Encuentra aplicaciones, elementos del dock, ventanas abiertas, archivos recientes, cálculos y rutas."
+    "es": "Encuentra aplicaciones, elementos del dock, ventanas abiertas, archivos recientes, cálculos y rutas.",
+    "zh-Hans": "查找应用、程序坞项目、打开的窗口、最近文件和路径，也可进行计算。"
   },
   "Session": {
     "pt": "Sessão",
     "fr": "Session",
-    "es": "Sesión"
+    "es": "Sesión",
+    "zh-Hans": "会话"
   },
   "Lock the screen, log out, suspend, restart, or shut down.": {
     "pt": "Bloqueie o ecrã, termine sessão, suspenda, reinicie ou desligue.",
     "fr": "Verrouillez l’écran, déconnectez-vous, mettez en veille, redémarrez ou éteignez l’ordinateur.",
-    "es": "Bloquea la pantalla, cierra la sesión, suspende, reinicia o apaga el equipo."
+    "es": "Bloquea la pantalla, cierra la sesión, suspende, reinicia o apaga el equipo.",
+    "zh-Hans": "锁定屏幕、注销、挂起、重启或关机。"
   },
   "Speedtest": {
     "pt": "Teste de velocidade",
     "fr": "Test de débit",
-    "es": "Test de velocidad"
+    "es": "Test de velocidad",
+    "zh-Hans": "网速测试"
   },
   "One-click internet speed test with a speedometer dial and Mbps badge.": {
     "pt": "Teste a velocidade da Internet com um clique, um velocímetro e um indicador em Mbps.",
     "fr": "Testez le débit Internet en un clic avec un compteur et un badge en Mbps.",
-    "es": "Prueba la velocidad de Internet con un clic, un velocímetro y un indicador en Mbps."
+    "es": "Prueba la velocidad de Internet con un clic, un velocímetro y un indicador en Mbps.",
+    "zh-Hans": "一键测试网速，带有速度表和以 Mbps 为单位的角标。"
   },
   "Stretch Coach": {
     "pt": "Alongamentos",
     "fr": "Coach d’étirements",
-    "es": "Estiramientos"
+    "es": "Estiramientos",
+    "zh-Hans": "拉伸指导"
   },
   "Set stretch reminders and view stretch cards offline.": {
     "pt": "Defina lembretes para fazer alongamentos e veja os exercícios sem ligação à internet.",
     "fr": "Programmez des rappels pour vous étirer et consultez les fiches d’exercices hors ligne.",
-    "es": "Programa recordatorios para estirarte y consulta las fichas de ejercicios sin conexión."
+    "es": "Programa recordatorios para estirarte y consulta las fichas de ejercicios sin conexión.",
+    "zh-Hans": "设置拉伸提醒，离线查看拉伸动作卡片。"
   },
   "Sunrise": {
     "pt": "Nascer do sol",
     "fr": "Lever du soleil",
-    "es": "Amanecer"
+    "es": "Amanecer",
+    "zh-Hans": "日出"
   },
   "Sunrise, sunset, twilight phases, and a solar dial for selected cities.": {
     "pt": "Nascer e pôr do sol, fases do crepúsculo e um mostrador solar para cidades selecionadas.",
     "fr": "Lever et coucher du soleil, phases du crépuscule et cadran solaire pour les villes choisies.",
-    "es": "Amanecer, atardecer, fases del crepúsculo y un dial solar para ciudades seleccionadas."
+    "es": "Amanecer, atardecer, fases del crepúsculo y un dial solar para ciudades seleccionadas.",
+    "zh-Hans": "查看所选城市的日出、日落、曙暮光阶段和太阳位置表盘。"
   },
   "System Monitor": {
     "pt": "Monitor do sistema",
     "fr": "Moniteur système",
-    "es": "Monitor del sistema"
+    "es": "Monitor del sistema",
+    "zh-Hans": "系统监视器"
   },
   "Live CPU, memory, and system activity in one widget.": {
     "pt": "CPU, memória e atividade do sistema em tempo real num só widget.",
     "fr": "Processeur, mémoire et activité du système en direct dans un seul widget.",
-    "es": "CPU, memoria y actividad del sistema en directo en un solo widget."
+    "es": "CPU, memoria y actividad del sistema en directo en un solo widget.",
+    "zh-Hans": "在同一小程序中实时查看 CPU、内存和系统活动。"
   },
   "System Tray": {
     "pt": "Área de notificação",
     "fr": "Zone de notification",
-    "es": "Bandeja del sistema"
+    "es": "Bandeja del sistema",
+    "zh-Hans": "系统托盘"
   },
   "Legacy X11 tray area for status icons, with takeover and release controls.": {
     "pt": "Área de notificação X11 clássica para ícones de estado, com controlos de aquisição e libertação.",
     "fr": "Zone de notification X11 classique pour les icônes d’état, avec commandes de prise et de libération du contrôle.",
-    "es": "Bandeja X11 clásica para iconos de estado, con controles para asumir y liberar el control."
+    "es": "Bandeja X11 clásica para iconos de estado, con controles para asumir y liberar el control.",
+    "zh-Hans": "显示状态图标的传统 X11 托盘，支持接管和释放。"
   },
   "Keep Telegram signed in, see unread unmuted chat counts, and receive desktop notifications.": {
     "pt": "Mantenha a sessão do Telegram iniciada, veja as mensagens não lidas de conversas não silenciadas e receba notificações no ambiente de trabalho.",
     "fr": "Gardez Telegram connecté, consultez les messages non lus des discussions non silencieuses et recevez des notifications sur le bureau.",
-    "es": "Mantén Telegram conectado, consulta los mensajes no leídos de chats no silenciados y recibe notificaciones en el escritorio."
+    "es": "Mantén Telegram conectado, consulta los mensajes no leídos de chats no silenciados y recibe notificaciones en el escritorio.",
+    "zh-Hans": "保持 Telegram 登录，查看未静音聊天的未读消息数并接收桌面通知。"
   },
   "Thermals": {
     "pt": "Temperaturas",
     "fr": "Températures",
-    "es": "Temperaturas"
+    "es": "Temperaturas",
+    "zh-Hans": "温度监控"
   },
   "Hottest sensor temperature, fan RPM tooltip, and Celsius/Fahrenheit toggle.": {
     "pt": "Temperatura do sensor mais quente, rotações da ventoinha na descrição e alternância Celsius/Fahrenheit.",
     "fr": "Température du capteur le plus chaud, vitesse du ventilateur dans l’infobulle et bascule Celsius/Fahrenheit.",
-    "es": "Temperatura del sensor más caliente, revoluciones del ventilador en la descripción y cambio entre Celsius y Fahrenheit."
+    "es": "Temperatura del sensor más caliente, revoluciones del ventilador en la descripción y cambio entre Celsius y Fahrenheit.",
+    "zh-Hans": "显示温度最高的传感器读数，在悬停提示中显示风扇转速，并支持切换摄氏度和华氏度。"
   },
   "Today in History": {
     "pt": "Hoje na história",
     "fr": "Ce jour dans l’histoire",
-    "es": "Hoy en la historia"
+    "es": "Hoy en la historia",
+    "zh-Hans": "历史上的今天"
   },
   "One notable event at a time with online refresh and offline fallback data.": {
     "pt": "Um acontecimento marcante de cada vez, com atualização online e dados locais de reserva.",
     "fr": "Un événement marquant à la fois, avec actualisation en ligne et données locales de secours.",
-    "es": "Un acontecimiento destacado cada vez, con actualización en línea y datos locales de respaldo."
+    "es": "Un acontecimiento destacado cada vez, con actualización en línea y datos locales de respaldo.",
+    "zh-Hans": "每次展示一件重要事件，支持在线刷新和离线备用数据。"
   },
   "Trash": {
     "pt": "Lixo",
     "fr": "Corbeille",
-    "es": "Papelera"
+    "es": "Papelera",
+    "zh-Hans": "回收站"
   },
   "See whether the trash is full, open it, or empty it.": {
     "pt": "Veja se o lixo contém ficheiros, abra-o ou esvazie-o.",
     "fr": "Vérifiez si la corbeille contient des fichiers, ouvrez-la ou videz-la.",
-    "es": "Comprueba si hay archivos en la papelera, ábrela o vacíala."
+    "es": "Comprueba si hay archivos en la papelera, ábrela o vacíala.",
+    "zh-Hans": "查看回收站是否已满，打开或清空回收站。"
   },
   "Unit Converter": {
     "pt": "Conversor de unidades",
     "fr": "Convertisseur d’unités",
-    "es": "Conversor de unidades"
+    "es": "Conversor de unidades",
+    "zh-Hans": "单位换算"
   },
   "Convert between units directly from the dock.": {
     "pt": "Converta unidades diretamente no dock.",
     "fr": "Convertissez des unités directement depuis le dock.",
-    "es": "Convierte unidades directamente desde el dock."
+    "es": "Convierte unidades directamente desde el dock.",
+    "zh-Hans": "直接在程序坞中换算单位。"
   },
   "URL Shortener": {
     "pt": "Encurtador de ligações",
     "fr": "Raccourcisseur de liens",
-    "es": "Acortador de enlaces"
+    "es": "Acortador de enlaces",
+    "zh-Hans": "短链接"
   },
   "Shorten URLs via is.gd and copy the result to the clipboard.": {
     "pt": "Encurte ligações com o is.gd e copie o resultado para a área de transferência.",
     "fr": "Raccourcissez les liens via is.gd et copiez le résultat dans le presse-papiers.",
-    "es": "Acorta enlaces mediante is.gd y copia el resultado al portapapeles."
+    "es": "Acorta enlaces mediante is.gd y copia el resultado al portapapeles.",
+    "zh-Hans": "通过 is.gd 缩短链接，并将结果复制到剪贴板。"
   },
   "USB Watch": {
     "pt": "Monitor USB",
     "fr": "Suivi USB",
-    "es": "Monitor USB"
+    "es": "Monitor USB",
+    "zh-Hans": "USB 监视器"
   },
   "See mounted USB drives and safely eject them.": {
     "pt": "Veja as unidades USB montadas e ejete-as com segurança.",
     "fr": "Affichez les clés et disques USB montés et éjectez-les en toute sécurité.",
-    "es": "Ve las unidades USB montadas y expúlsalas de forma segura."
+    "es": "Ve las unidades USB montadas y expúlsalas de forma segura.",
+    "zh-Hans": "查看已挂载的 USB 驱动器并安全弹出。"
   },
   "Adjust system volume or mute audio.": {
     "pt": "Ajuste o volume do sistema ou silencie o áudio.",
     "fr": "Réglez le volume du système ou coupez le son.",
-    "es": "Ajusta el volumen del sistema o silencia el sonido."
+    "es": "Ajusta el volumen del sistema o silencia el sonido.",
+    "zh-Hans": "调整系统音量或静音。"
   },
   "Weather": {
     "pt": "Meteorologia",
     "fr": "Météo",
-    "es": "Tiempo"
+    "es": "Tiempo",
+    "zh-Hans": "天气"
   },
   "Forecast, conditions, air quality, and Celsius/Fahrenheit display at a glance.": {
     "pt": "Previsão, condições atuais, qualidade do ar e indicação em Celsius ou Fahrenheit num relance.",
     "fr": "Prévisions, conditions actuelles, qualité de l’air et affichage Celsius ou Fahrenheit en un coup d’œil.",
-    "es": "Previsión, condiciones actuales, calidad del aire e indicación en Celsius o Fahrenheit de un vistazo."
+    "es": "Previsión, condiciones actuales, calidad del aire e indicación en Celsius o Fahrenheit de un vistazo.",
+    "zh-Hans": "一目了然地查看天气预报、当前天气和空气质量，支持摄氏度和华氏度。"
   },
   "Persistent WhatsApp Web with desktop notifications and an unread-message badge.": {
     "pt": "WhatsApp Web persistente com notificações no ambiente de trabalho e indicador de mensagens não lidas.",
     "fr": "WhatsApp Web persistant avec notifications sur le bureau et badge de messages non lus.",
-    "es": "WhatsApp Web persistente con notificaciones en el escritorio e indicador de mensajes no leídos."
+    "es": "WhatsApp Web persistente con notificaciones en el escritorio e indicador de mensajes no leídos.",
+    "zh-Hans": "保持 WhatsApp Web 会话，支持桌面通知和未读消息角标。"
   },
   "Window Killer": {
     "pt": "Fechar janela à força",
     "fr": "Fermeture forcée",
-    "es": "Cerrar ventana a la fuerza"
+    "es": "Cerrar ventana a la fuerza",
+    "zh-Hans": "窗口关闭器"
   },
   "Click the applet, then click any window to force-close it.": {
     "pt": "Clique no applet e depois numa janela para forçar o seu fecho.",
     "fr": "Cliquez sur l’applet, puis sur une fenêtre pour forcer sa fermeture.",
-    "es": "Haz clic en el applet y después en una ventana para forzar su cierre."
+    "es": "Haz clic en el applet y después en una ventana para forzar su cierre.",
+    "zh-Hans": "点击小程序，再点击任意窗口即可强制关闭该窗口。"
   },
   "Workspaces": {
     "pt": "Áreas de trabalho",
     "fr": "Espaces de travail",
-    "es": "Espacios de trabajo"
+    "es": "Espacios de trabajo",
+    "zh-Hans": "工作区"
   },
   "Switch and track workspaces from the dock.": {
     "pt": "Alterne e acompanhe as áreas de trabalho a partir do dock.",
     "fr": "Changez et suivez les espaces de travail depuis le dock.",
-    "es": "Cambia y supervisa los espacios de trabajo desde el dock."
+    "es": "Cambia y supervisa los espacios de trabajo desde el dock.",
+    "zh-Hans": "从程序坞切换和跟踪工作区。"
   },
   "No applets match that search.": {
     "pt": "Nenhum applet corresponde à pesquisa.",
     "fr": "Aucun applet ne correspond à cette recherche.",
-    "es": "Ningún applet coincide con la búsqueda."
+    "es": "Ningún applet coincide con la búsqueda.",
+    "zh-Hans": "没有小程序符合搜索条件。"
   },
   "Install Docking on Linux or BSD": {
     "pt": "Instalar o Docking no Linux ou BSD",
     "fr": "Installer Docking sous Linux ou BSD",
-    "es": "Instalar Docking en Linux o BSD"
+    "es": "Instalar Docking en Linux o BSD",
+    "zh-Hans": "在 Linux 或 BSD 上安装 Docking"
   },
   "Choose a Linux package below, or follow the FreeBSD, OpenBSD and NetBSD installation guides.": {
     "pt": "Escolha um pacote Linux abaixo ou siga os guias de instalação para FreeBSD, OpenBSD e NetBSD.",
     "fr": "Choisissez un paquet Linux ci-dessous ou suivez les guides d’installation pour FreeBSD, OpenBSD et NetBSD.",
-    "es": "Elige un paquete Linux a continuación o sigue las guías de instalación para FreeBSD, OpenBSD y NetBSD."
+    "es": "Elige un paquete Linux a continuación o sigue las guías de instalación para FreeBSD, OpenBSD y NetBSD.",
+    "zh-Hans": "选择下方的 Linux 软件包，或参照 FreeBSD、OpenBSD 和 NetBSD 的安装指南。"
   },
   "Linux package architecture": {
     "pt": "Arquitetura do pacote Linux",
     "fr": "Architecture du paquet Linux",
-    "es": "Arquitectura del paquete Linux"
+    "es": "Arquitectura del paquete Linux",
+    "zh-Hans": "Linux 软件包架构"
   },
   "Debian & Ubuntu: install with APT": {
     "pt": "Debian e Ubuntu: instalar com APT",
     "fr": "Debian et Ubuntu : installer avec APT",
-    "es": "Debian y Ubuntu: instalar con APT"
+    "es": "Debian y Ubuntu: instalar con APT",
+    "zh-Hans": "Debian 和 Ubuntu（使用 APT 安装）"
   },
   "Fedora & openSUSE: install with DNF or Zypper": {
     "pt": "Fedora e openSUSE: instalar com DNF ou Zypper",
     "fr": "Fedora et openSUSE : installer avec DNF ou Zypper",
-    "es": "Fedora y openSUSE: instalar con DNF o Zypper"
+    "es": "Fedora y openSUSE: instalar con DNF o Zypper",
+    "zh-Hans": "Fedora 和 openSUSE（使用 DNF 或 Zypper 安装）"
   },
   "Fedora release RPMs": {
     "pt": "Pacotes RPM para Fedora",
     "fr": "Paquets RPM pour Fedora",
-    "es": "Paquetes RPM para Fedora"
+    "es": "Paquetes RPM para Fedora",
+    "zh-Hans": "Fedora RPM 软件包"
   },
   "When a release includes Fedora-specific RPMs, download the main Docking RPM for Fedora 44 or 45 and your architecture. Use the downloaded filename in the command below.": {
     "pt": "Quando uma versão incluir RPM específicos para Fedora, descarregue o pacote principal do Docking para Fedora 44 ou 45 e para a sua arquitetura. Use o nome do ficheiro descarregado no comando abaixo.",
     "fr": "Lorsqu’une version inclut des RPM spécifiques à Fedora, téléchargez le RPM principal de Docking pour Fedora 44 ou 45 et votre architecture. Utilisez le nom du fichier téléchargé dans la commande ci-dessous.",
-    "es": "Cuando una versión incluya RPM específicos para Fedora, descarga el RPM principal de Docking para Fedora 44 o 45 y tu arquitectura. Usa el nombre del archivo descargado en el comando siguiente."
+    "es": "Cuando una versión incluya RPM específicos para Fedora, descarga el RPM principal de Docking para Fedora 44 o 45 y tu arquitectura. Usa el nombre del archivo descargado en el comando siguiente.",
+    "zh-Hans": "如果发布版本提供 Fedora 专用的 RPM，请按 Fedora 版本（44 或 45）和硬件架构下载 Docking 主软件包，并在下方命令中使用下载的文件名。"
   },
   "Fedora RPM installation guide": {
     "pt": "Guia de instalação dos RPM para Fedora",
     "fr": "Guide d’installation des RPM pour Fedora",
-    "es": "Guía de instalación de RPM para Fedora"
+    "es": "Guía de instalación de RPM para Fedora",
+    "zh-Hans": "Fedora RPM 安装指南"
   },
   "Arch Linux": {
     "pt": "Arch Linux",
     "fr": "Arch Linux",
-    "es": "Arch Linux"
+    "es": "Arch Linux",
+    "zh-Hans": "Arch Linux"
   },
   "The Arch release package installs as docking. Download the file for your architecture and use its filename in the command below.": {
     "pt": "O pacote Arch da versão é instalado como docking. Descarregue o ficheiro para a sua arquitetura e use o nome do ficheiro no comando abaixo.",
     "fr": "Le paquet Arch de la version s’installe sous le nom docking. Téléchargez le fichier correspondant à votre architecture et utilisez son nom dans la commande ci-dessous.",
-    "es": "El paquete de Arch de la versión se instala como docking. Descarga el archivo para tu arquitectura y usa su nombre en el comando siguiente."
+    "es": "El paquete de Arch de la versión se instala como docking. Descarga el archivo para tu arquitectura y usa su nombre en el comando siguiente.",
+    "zh-Hans": "Arch 软件包的安装名称为 docking。请下载对应架构的文件，并在下方命令中使用该文件名。"
   },
   "Arch package downloads": {
     "pt": "Descarregar os pacotes Arch",
     "fr": "Télécharger les paquets Arch",
-    "es": "Descargar los paquetes de Arch"
+    "es": "Descargar los paquetes de Arch",
+    "zh-Hans": "下载 Arch 软件包"
   },
   "Build from source on Arch": {
     "pt": "Compilar a partir do código-fonte no Arch",
     "fr": "Compiler depuis les sources sur Arch",
-    "es": "Compilar desde el código fuente en Arch"
+    "es": "Compilar desde el código fuente en Arch",
+    "zh-Hans": "在 Arch 上从源码构建"
   },
   "Nix flake": {
     "pt": "Flake do Nix",
     "fr": "Flake Nix",
-    "es": "Flake de Nix"
+    "es": "Flake de Nix",
+    "zh-Hans": "Nix flake"
   },
   "Run Docking with Nix on x86_64 or aarch64 Linux.": {
     "pt": "Execute o Docking com o Nix em Linux x86_64 ou aarch64.",
     "fr": "Lancez Docking avec Nix sous Linux sur x86_64 ou aarch64.",
-    "es": "Ejecuta Docking con Nix en Linux x86_64 o aarch64."
+    "es": "Ejecuta Docking con Nix en Linux x86_64 o aarch64.",
+    "zh-Hans": "在 x86_64 或 aarch64 Linux 上使用 Nix 运行 Docking。"
   },
   "Install to your Nix profile": {
     "pt": "Instalar no seu perfil do Nix",
     "fr": "Installer dans votre profil Nix",
-    "es": "Instalar en tu perfil de Nix"
+    "es": "Instalar en tu perfil de Nix",
+    "zh-Hans": "安装到 Nix 用户环境"
   },
   "Build with a local FreeBSD Ports tree": {
     "pt": "Compilar com uma árvore local do FreeBSD Ports",
     "fr": "Compiler avec une arborescence locale de FreeBSD Ports",
-    "es": "Compilar con un árbol local de FreeBSD Ports"
+    "es": "Compilar con un árbol local de FreeBSD Ports",
+    "zh-Hans": "使用本地 FreeBSD Ports 树构建"
   },
   "or": {
     "pt": "ou",
     "fr": "ou",
-    "es": "o"
+    "es": "o",
+    "zh-Hans": "或"
   },
   "RPM packages hosted by": {
     "pt": "Pacotes RPM alojados por",
     "fr": "Paquets RPM hébergés par",
-    "es": "Paquetes RPM alojados por"
+    "es": "Paquetes RPM alojados por",
+    "zh-Hans": "RPM 软件包托管方"
   },
   "FreeBSD, OpenBSD & NetBSD: native packages": {
     "pt": "FreeBSD, OpenBSD e NetBSD: pacotes nativos",
     "fr": "FreeBSD, OpenBSD et NetBSD : paquets natifs",
-    "es": "FreeBSD, OpenBSD y NetBSD: paquetes nativos"
+    "es": "FreeBSD, OpenBSD y NetBSD: paquetes nativos",
+    "zh-Hans": "FreeBSD、OpenBSD 和 NetBSD 原生软件包"
   },
   "Use an X11 desktop. Choose the package that matches your BSD version and architecture.": {
     "pt": "Use um ambiente de trabalho X11. Escolha o pacote que corresponde à versão e à arquitetura do seu BSD.",
     "fr": "Utilisez un bureau X11. Choisissez le paquet qui correspond à votre version de BSD et à votre architecture.",
-    "es": "Usa un escritorio X11. Elige el paquete que corresponda a tu versión de BSD y a tu arquitectura."
+    "es": "Usa un escritorio X11. Elige el paquete que corresponda a tu versión de BSD y a tu arquitectura.",
+    "zh-Hans": "请使用 X11 桌面，并选择与 BSD 版本和架构匹配的软件包。"
   },
   "FreeBSD installation and checksum guide": {
     "pt": "Guia de instalação e verificação de integridade para FreeBSD",
     "fr": "Guide d’installation et de vérification d’intégrité pour FreeBSD",
-    "es": "Guía de instalación y verificación de integridad para FreeBSD"
+    "es": "Guía de instalación y verificación de integridad para FreeBSD",
+    "zh-Hans": "FreeBSD 安装与校验和验证指南"
   },
   "Installation & checksum guide": {
     "pt": "Guia de instalação e verificação de integridade",
     "fr": "Guide d’installation et de vérification d’intégrité",
-    "es": "Guía de instalación y verificación de integridad"
+    "es": "Guía de instalación y verificación de integridad",
+    "zh-Hans": "安装与校验和验证指南"
   },
   "Download FreeBSD package": {
     "pt": "Transferir pacote FreeBSD",
     "fr": "Télécharger le paquet FreeBSD",
-    "es": "Descargar paquete FreeBSD"
+    "es": "Descargar paquete FreeBSD",
+    "zh-Hans": "下载 FreeBSD 软件包"
   },
   "OpenBSD installation and checksum guide": {
     "pt": "Guia de instalação e verificação de integridade para OpenBSD",
     "fr": "Guide d’installation et de vérification d’intégrité pour OpenBSD",
-    "es": "Guía de instalación y verificación de integridad para OpenBSD"
+    "es": "Guía de instalación y verificación de integridad para OpenBSD",
+    "zh-Hans": "OpenBSD 安装与校验和验证指南"
   },
   "Download OpenBSD package": {
     "pt": "Transferir pacote OpenBSD",
     "fr": "Télécharger le paquet OpenBSD",
-    "es": "Descargar paquete OpenBSD"
+    "es": "Descargar paquete OpenBSD",
+    "zh-Hans": "下载 OpenBSD 软件包"
   },
   "Follow the guide to install dependencies, verify the package checksum, and install or update with": {
     "pt": "Siga o guia para instalar dependências, verificar a integridade do pacote e instalar ou atualizar com",
     "fr": "Suivez le guide pour installer les dépendances, vérifier l’intégrité du paquet et installer ou mettre à jour avec",
-    "es": "Sigue la guía para instalar las dependencias, verificar la integridad del paquete e instalar o actualizar con"
+    "es": "Sigue la guía para instalar las dependencias, verificar la integridad del paquete e instalar o actualizar con",
+    "zh-Hans": "按指南安装依赖项并验证软件包的校验和，然后使用"
   },
   ". See": {
     "pt": ". Consulte",
     "fr": ". Consultez",
-    "es": ". Consulta"
+    "es": ". Consulta",
+    "zh-Hans": "安装或更新。请查看"
   },
   "for current package availability.": {
     "pt": "para saber quais os pacotes disponíveis.",
     "fr": "pour connaître les paquets actuellement disponibles.",
-    "es": "para conocer los paquetes disponibles."
+    "es": "para conocer los paquetes disponibles.",
+    "zh-Hans": "以了解当前可用的软件包。"
   },
   "Build from source": {
     "pt": "Compilar a partir do código-fonte",
     "fr": "Compiler depuis les sources",
-    "es": "Compilar desde el código fuente"
+    "es": "Compilar desde el código fuente",
+    "zh-Hans": "从源码构建"
   },
   "Install the system dependencies": {
     "pt": "Instale as dependências do sistema",
     "fr": "Installez les dépendances système",
-    "es": "Instala las dependencias del sistema"
+    "es": "Instala las dependencias del sistema",
+    "zh-Hans": "安装系统依赖项"
   },
   "For BSD, install the native dependencies from the": {
     "pt": "No BSD, instale as dependências nativas indicadas no",
     "fr": "Sur BSD, installez les dépendances natives indiquées dans le",
-    "es": "En BSD, instala las dependencias nativas indicadas en la"
+    "es": "En BSD, instala las dependencias nativas indicadas en la",
+    "zh-Hans": "在 BSD 上，请按以下指南安装原生依赖项，参见"
   },
   "BSD installation guide": {
     "pt": "guia de instalação para BSD",
     "fr": "guide d’installation BSD",
-    "es": "guía de instalación de BSD"
+    "es": "guía de instalación de BSD",
+    "zh-Hans": "BSD 安装指南"
   },
   "before creating the Python environment.": {
     "pt": "antes de criar o ambiente Python.",
     "fr": "avant de créer l’environnement Python.",
-    "es": "antes de crear el entorno de Python."
+    "es": "antes de crear el entorno de Python.",
+    "zh-Hans": "。完成后再创建 Python 环境。"
   },
   "Frequently asked questions": {
     "pt": "Perguntas frequentes",
     "fr": "Questions fréquentes",
-    "es": "Preguntas frecuentes"
+    "es": "Preguntas frecuentes",
+    "zh-Hans": "常见问题"
   },
   "What operating systems and desktops does Docking support?": {
     "pt": "Que sistemas operativos e ambientes de trabalho são compatíveis com o Docking?",
     "fr": "Quels systèmes et environnements de bureau Docking prend-il en charge ?",
-    "es": "¿Qué sistemas operativos y escritorios son compatibles con Docking?"
+    "es": "¿Qué sistemas operativos y escritorios son compatibles con Docking?",
+    "zh-Hans": "Docking 支持哪些操作系统和桌面环境？"
   },
   "Docking runs on Linux with X11 or Wayland, and on FreeBSD, OpenBSD, and NetBSD with X11. Windows 11 x64 has an unsigned installer and portable ZIP.": {
     "pt": "O Docking funciona em Linux com X11 ou Wayland e em FreeBSD, OpenBSD e NetBSD com X11. Para Windows 11 x64, há um instalador e um ZIP portátil sem assinatura.",
     "fr": "Docking fonctionne sous Linux avec X11 ou Wayland, et sous FreeBSD, OpenBSD et NetBSD avec X11. Pour Windows 11 x64, un programme d’installation et un ZIP portable non signés sont disponibles.",
-    "es": "Docking funciona en Linux con X11 o Wayland y en FreeBSD, OpenBSD y NetBSD con X11. Para Windows 11 x64 hay un instalador y un ZIP portátil sin firmar."
+    "es": "Docking funciona en Linux con X11 o Wayland y en FreeBSD, OpenBSD y NetBSD con X11. Para Windows 11 x64 hay un instalador y un ZIP portátil sin firmar.",
+    "zh-Hans": "Docking 支持使用 X11 或 Wayland 的 Linux，以及使用 X11 的 FreeBSD、OpenBSD 和 NetBSD。Windows 11 x64 提供未签名的安装程序和便携版 ZIP。"
   },
   "Can I create my own applets?": {
     "pt": "Posso criar os meus próprios applets?",
     "fr": "Puis-je créer mes propres applets ?",
-    "es": "¿Puedo crear mis propios applets?"
+    "es": "¿Puedo crear mis propios applets?",
+    "zh-Hans": "我可以创建自己的小程序吗？"
   },
   "Yes. Create a Python package for your applet. Use separate modules for its state, icon drawing, and dock interactions.": {
     "pt": "Sim. Crie um pacote Python para o seu applet. Use módulos separados para o estado, o desenho do ícone e a interação com o dock.",
     "fr": "Oui. Créez un paquet Python pour votre applet. Utilisez des modules distincts pour son état, le dessin de l’icône et les interactions avec le dock.",
-    "es": "Sí. Crea un paquete de Python para tu applet. Usa módulos separados para el estado, el dibujo del icono y la interacción con el dock."
+    "es": "Sí. Crea un paquete de Python para tu applet. Usa módulos separados para el estado, el dibujo del icono y la interacción con el dock.",
+    "zh-Hans": "可以。为小程序创建一个 Python 软件包，将状态管理、图标绘制和程序坞交互分别放在独立的模块中。"
   },
   "Does Docking support Wayland?": {
     "pt": "O Docking é compatível com Wayland?",
     "fr": "Docking prend-il en charge Wayland ?",
-    "es": "¿Docking es compatible con Wayland?"
+    "es": "¿Docking es compatible con Wayland?",
+    "zh-Hans": "Docking 支持 Wayland 吗？"
   },
   "Yes, on Linux. Window controls and previews depend on the compositor. If Docking has no supported integration, you can still launch apps and use applets. FreeBSD, OpenBSD, and NetBSD use X11.": {
     "pt": "Sim, em Linux. Os controlos e as pré-visualizações de janelas dependem do compositor. Sem uma integração compatível, pode continuar a abrir aplicações e a usar applets. FreeBSD, OpenBSD e NetBSD usam X11.",
     "fr": "Oui, sous Linux. Les commandes et les aperçus de fenêtres dépendent du compositeur. Quand aucune intégration compatible n’est disponible, vous pouvez toujours lancer des applications et utiliser des applets. FreeBSD, OpenBSD et NetBSD utilisent X11.",
-    "es": "Sí, en Linux. Los controles y las vistas previas de ventanas dependen del compositor. Si no hay una integración compatible, aún puedes abrir aplicaciones y usar applets. FreeBSD, OpenBSD y NetBSD usan X11."
+    "es": "Sí, en Linux. Los controles y las vistas previas de ventanas dependen del compositor. Si no hay una integración compatible, aún puedes abrir aplicaciones y usar applets. FreeBSD, OpenBSD y NetBSD usan X11.",
+    "zh-Hans": "支持 Linux 上的 Wayland。窗口控制和预览取决于合成器。没有适用的集成时，仍可使用 Docking 启动应用和使用小程序。FreeBSD、OpenBSD 和 NetBSD 使用 X11。"
   },
   "Are all applets available on BSD?": {
     "pt": "Todos os applets estão disponíveis no BSD?",
     "fr": "Tous les applets sont-ils disponibles sur BSD ?",
-    "es": "¿Están todos los applets disponibles en BSD?"
+    "es": "¿Están todos los applets disponibles en BSD?",
+    "zh-Hans": "BSD 上能使用所有小程序吗？"
   },
   "Applet availability depends on the operating system and installed services. Cam Shield works on FreeBSD and OpenBSD. FreeBSD supports Classic Bluetooth. OpenBSD has no Bluetooth stack, and NetBSD has neither Cam Shield nor Bluetooth controls.": {
     "pt": "A disponibilidade dos applets depende do sistema operativo e dos serviços instalados. O Cam Shield funciona em FreeBSD e OpenBSD. O FreeBSD suporta Bluetooth clássico. O OpenBSD não tem suporte para Bluetooth e o NetBSD não tem Cam Shield nem controlos de Bluetooth.",
     "fr": "La disponibilité des applets dépend du système et des services installés. Cam Shield fonctionne sous FreeBSD et OpenBSD. FreeBSD prend en charge le Bluetooth classique. OpenBSD n’a pas de pile Bluetooth, et NetBSD ne propose ni Cam Shield ni commandes Bluetooth.",
-    "es": "La disponibilidad de los applets depende del sistema operativo y los servicios instalados. Cam Shield funciona en FreeBSD y OpenBSD. FreeBSD admite Bluetooth clásico. OpenBSD no tiene pila Bluetooth y NetBSD carece de Cam Shield y de controles de Bluetooth."
+    "es": "La disponibilidad de los applets depende del sistema operativo y los servicios instalados. Cam Shield funciona en FreeBSD y OpenBSD. FreeBSD admite Bluetooth clásico. OpenBSD no tiene pila Bluetooth y NetBSD carece de Cam Shield y de controles de Bluetooth.",
+    "zh-Hans": "可用的小程序取决于操作系统和已安装的服务。摄像头防护支持 FreeBSD 和 OpenBSD。FreeBSD 支持经典蓝牙。OpenBSD 没有蓝牙协议栈，NetBSD 暂不支持摄像头防护或蓝牙控制。"
   },
   "Is Docking free and open source?": {
     "pt": "O Docking é gratuito e de código aberto?",
     "fr": "Docking est-il gratuit et open source ?",
-    "es": "¿Docking es gratuito y de código abierto?"
+    "es": "¿Docking es gratuito y de código abierto?",
+    "zh-Hans": "Docking 是免费开源软件吗？"
   },
   "Yes. Docking uses the GPL-3.0-or-later license. You can read the source and contribute on GitHub.": {
     "pt": "Sim. O Docking usa a licença GPL-3.0-or-later. Pode consultar o código-fonte e contribuir no GitHub.",
     "fr": "Oui. Docking utilise la licence GPL-3.0-or-later. Vous pouvez consulter le code source et contribuer sur GitHub.",
-    "es": "Sí. Docking usa la licencia GPL-3.0-or-later. Puedes consultar el código fuente y contribuir en GitHub."
+    "es": "Sí. Docking usa la licencia GPL-3.0-or-later. Puedes consultar el código fuente y contribuir en GitHub.",
+    "zh-Hans": "是的。Docking 使用 GPL-3.0-or-later 许可证。你可以在 GitHub 上查阅源码并参与贡献。"
   },
   "Get Docking": {
     "pt": "Obter o Docking",
     "fr": "Obtenir Docking",
-    "es": "Obtener Docking"
+    "es": "Obtener Docking",
+    "zh-Hans": "获取 Docking"
   },
   "Star on GitHub": {
     "pt": "Dar uma estrela no GitHub",
     "fr": "Ajouter une étoile sur GitHub",
-    "es": "Dar una estrella en GitHub"
+    "es": "Dar una estrella en GitHub",
+    "zh-Hans": "在 GitHub 上加星"
   },
   "Docking is an open source dock for Linux, FreeBSD, OpenBSD, NetBSD, and Windows 11. Written in Python with GTK and Cairo.": {
     "pt": "O Docking é um dock de código aberto para Linux, FreeBSD, OpenBSD, NetBSD e Windows 11. Escrito em Python com GTK e Cairo.",
     "fr": "Docking est un dock open source pour Linux, FreeBSD, OpenBSD, NetBSD et Windows 11. Écrit en Python avec GTK et Cairo.",
-    "es": "Docking es un dock de código abierto para Linux, FreeBSD, OpenBSD, NetBSD y Windows 11. Escrito en Python con GTK y Cairo."
+    "es": "Docking es un dock de código abierto para Linux, FreeBSD, OpenBSD, NetBSD y Windows 11. Escrito en Python con GTK y Cairo.",
+    "zh-Hans": "Docking 是适用于 Linux、FreeBSD、OpenBSD、NetBSD 和 Windows 11 的开源程序坞，使用 Python、GTK 和 Cairo 编写。"
   },
   "FAQ": {
     "pt": "Perguntas frequentes",
     "fr": "FAQ",
-    "es": "Preguntas frecuentes"
+    "es": "Preguntas frecuentes",
+    "zh-Hans": "常见问题"
   },
   "Installation guide": {
     "pt": "Guia de instalação",
     "fr": "Guide d’installation",
-    "es": "Guía de instalación"
+    "es": "Guía de instalación",
+    "zh-Hans": "安装指南"
   },
   "Sitemap": {
     "pt": "Mapa do site",
     "fr": "Plan du site",
-    "es": "Mapa del sitio"
+    "es": "Mapa del sitio",
+    "zh-Hans": "网站地图"
   },
   "Releases": {
     "pt": "Versões",
     "fr": "Versions",
-    "es": "Versiones"
+    "es": "Versiones",
+    "zh-Hans": "发布版本"
   },
   "Docking": {
     "pt": "Docking",
     "fr": "Docking",
-    "es": "Docking"
+    "es": "Docking",
+    "zh-Hans": "Docking"
   },
   "Applets": {
     "pt": "Applets",
     "fr": "Applets",
-    "es": "Applets"
+    "es": "Applets",
+    "zh-Hans": "小程序"
   },
   "GTK + Cairo": {
     "pt": "GTK + Cairo",
     "fr": "GTK + Cairo",
-    "es": "GTK + Cairo"
+    "es": "GTK + Cairo",
+    "zh-Hans": "GTK + Cairo"
   },
   "MATE, Xfce, Cinnamon, KDE, GNOME Flashback": {
     "pt": "MATE, Xfce, Cinnamon, KDE, GNOME Flashback",
     "fr": "MATE, Xfce, Cinnamon, KDE, GNOME Flashback",
-    "es": "MATE, Xfce, Cinnamon, KDE, GNOME Flashback"
+    "es": "MATE, Xfce, Cinnamon, KDE, GNOME Flashback",
+    "zh-Hans": "MATE、Xfce、Cinnamon、KDE、GNOME Flashback"
   },
   "X11": {
     "pt": "X11",
     "fr": "X11",
-    "es": "X11"
+    "es": "X11",
+    "zh-Hans": "X11"
   },
   "FreeBSD": {
     "pt": "FreeBSD",
     "fr": "FreeBSD",
-    "es": "FreeBSD"
+    "es": "FreeBSD",
+    "zh-Hans": "FreeBSD"
   },
   "OpenBSD": {
     "pt": "OpenBSD",
     "fr": "OpenBSD",
-    "es": "OpenBSD"
+    "es": "OpenBSD",
+    "zh-Hans": "OpenBSD"
   },
   "GNOME Wayland": {
     "pt": "GNOME Wayland",
     "fr": "GNOME Wayland",
-    "es": "GNOME Wayland"
+    "es": "GNOME Wayland",
+    "zh-Hans": "GNOME Wayland"
   },
   "GNOME / Mutter 45+": {
     "pt": "GNOME / Mutter 45+",
     "fr": "GNOME / Mutter 45+",
-    "es": "GNOME / Mutter 45+"
+    "es": "GNOME / Mutter 45+",
+    "zh-Hans": "GNOME / Mutter 45+"
   },
   "KDE Plasma Wayland": {
     "pt": "KDE Plasma Wayland",
     "fr": "KDE Plasma Wayland",
-    "es": "KDE Plasma Wayland"
+    "es": "KDE Plasma Wayland",
+    "zh-Hans": "KDE Plasma Wayland"
   },
   "KWin / Plasma 6": {
     "pt": "KWin / Plasma 6",
     "fr": "KWin / Plasma 6",
-    "es": "KWin / Plasma 6"
+    "es": "KWin / Plasma 6",
+    "zh-Hans": "KWin / Plasma 6"
   },
   "Cinnamon Wayland": {
     "pt": "Cinnamon Wayland",
     "fr": "Cinnamon Wayland",
-    "es": "Cinnamon Wayland"
+    "es": "Cinnamon Wayland",
+    "zh-Hans": "Cinnamon Wayland"
   },
   "COSMIC Wayland": {
     "pt": "COSMIC Wayland",
     "fr": "COSMIC Wayland",
-    "es": "COSMIC Wayland"
+    "es": "COSMIC Wayland",
+    "zh-Hans": "COSMIC Wayland"
   },
   "Niri Wayland": {
     "pt": "Niri Wayland",
     "fr": "Niri Wayland",
-    "es": "Niri Wayland"
+    "es": "Niri Wayland",
+    "zh-Hans": "Niri Wayland"
   },
   "Wayfire Wayland": {
     "pt": "Wayfire Wayland",
     "fr": "Wayfire Wayland",
-    "es": "Wayfire Wayland"
+    "es": "Wayfire Wayland",
+    "zh-Hans": "Wayfire Wayland"
   },
   "Sway, labwc, river, Louvre-based, Jay, Miriway, Phosh / phoc": {
     "pt": "Sway, labwc, river, Louvre-based, Jay, Miriway, Phosh / phoc",
     "fr": "Sway, labwc, river, Louvre-based, Jay, Miriway, Phosh / phoc",
-    "es": "Sway, labwc, river, Louvre-based, Jay, Miriway, Phosh / phoc"
+    "es": "Sway, labwc, river, Louvre-based, Jay, Miriway, Phosh / phoc",
+    "zh-Hans": "Sway、labwc、river、基于 Louvre 的合成器、Jay、Miriway、Phosh / phoc"
   },
   "Deepin Wayland": {
     "pt": "Deepin Wayland",
     "fr": "Deepin Wayland",
-    "es": "Deepin Wayland"
+    "es": "Deepin Wayland",
+    "zh-Hans": "Deepin Wayland"
   },
   "GameScope": {
     "pt": "GameScope",
     "fr": "GameScope",
-    "es": "GameScope"
+    "es": "GameScope",
+    "zh-Hans": "GameScope"
   },
   "Bluetooth": {
     "pt": "Bluetooth",
     "fr": "Bluetooth",
-    "es": "Bluetooth"
+    "es": "Bluetooth",
+    "zh-Hans": "蓝牙"
   },
   "Clippy": {
     "pt": "Clippy",
     "fr": "Clippy",
-    "es": "Clippy"
+    "es": "Clippy",
+    "zh-Hans": "Clippy"
   },
   "Docker": {
     "pt": "Docker",
     "fr": "Docker",
-    "es": "Docker"
+    "es": "Docker",
+    "zh-Hans": "Docker"
   },
   "Hacker News": {
     "pt": "Hacker News",
     "fr": "Hacker News",
-    "es": "Hacker News"
+    "es": "Hacker News",
+    "zh-Hans": "Hacker News"
   },
   "Last.fm": {
     "pt": "Last.fm",
     "fr": "Last.fm",
-    "es": "Last.fm"
+    "es": "Last.fm",
+    "zh-Hans": "Last.fm"
   },
   "Pomodoro": {
     "pt": "Pomodoro",
     "fr": "Pomodoro",
-    "es": "Pomodoro"
+    "es": "Pomodoro",
+    "zh-Hans": "番茄钟"
   },
   "Reddit": {
     "pt": "Reddit",
     "fr": "Reddit",
-    "es": "Reddit"
+    "es": "Reddit",
+    "zh-Hans": "Reddit"
   },
   "Telegram": {
     "pt": "Telegram",
     "fr": "Telegram",
-    "es": "Telegram"
+    "es": "Telegram",
+    "zh-Hans": "Telegram"
   },
   "Volume": {
     "pt": "Volume",
     "fr": "Volume",
-    "es": "Volumen"
+    "es": "Volumen",
+    "zh-Hans": "音量"
   },
   "WhatsApp": {
     "pt": "WhatsApp",
     "fr": "WhatsApp",
-    "es": "WhatsApp"
+    "es": "WhatsApp",
+    "zh-Hans": "WhatsApp"
   },
   "x64": {
     "pt": "x64",
     "fr": "x64",
-    "es": "x64"
+    "es": "x64",
+    "zh-Hans": "x64"
   },
   "arm64": {
     "pt": "arm64",
     "fr": "arm64",
-    "es": "arm64"
+    "es": "arm64",
+    "zh-Hans": "arm64"
   },
   "AppImage": {
     "pt": "AppImage",
     "fr": "AppImage",
-    "es": "AppImage"
+    "es": "AppImage",
+    "zh-Hans": "AppImage"
   },
   "Flatpak": {
     "pt": "Flatpak",
     "fr": "Flatpak",
-    "es": "Flatpak"
+    "es": "Flatpak",
+    "zh-Hans": "Flatpak"
   },
   "Snap": {
     "pt": "Snap",
     "fr": "Snap",
-    "es": "Snap"
+    "es": "Snap",
+    "zh-Hans": "Snap"
   },
   "Arch": {
     "pt": "Arch",
     "fr": "Arch",
-    "es": "Arch"
+    "es": "Arch",
+    "zh-Hans": "Arch"
   },
   "Nix": {
     "pt": "Nix",
     "fr": "Nix",
-    "es": "Nix"
+    "es": "Nix",
+    "zh-Hans": "Nix"
   },
   "Cloudsmith": {
     "pt": "Cloudsmith",
     "fr": "Cloudsmith",
-    "es": "Cloudsmith"
+    "es": "Cloudsmith",
+    "zh-Hans": "Cloudsmith"
   },
   "FreeBSD 15.1": {
     "pt": "FreeBSD 15.1",
     "fr": "FreeBSD 15.1",
-    "es": "FreeBSD 15.1"
+    "es": "FreeBSD 15.1",
+    "zh-Hans": "FreeBSD 15.1"
   },
   "amd64 · .pkg": {
     "pt": "amd64 · .pkg",
     "fr": "amd64 · .pkg",
-    "es": "amd64 · .pkg"
+    "es": "amd64 · .pkg",
+    "zh-Hans": "amd64 · .pkg"
   },
   "OpenBSD 7.9": {
     "pt": "OpenBSD 7.9",
     "fr": "OpenBSD 7.9",
-    "es": "OpenBSD 7.9"
+    "es": "OpenBSD 7.9",
+    "zh-Hans": "OpenBSD 7.9"
   },
   "amd64 · .tgz": {
     "pt": "amd64 · .tgz",
     "fr": "amd64 · .tgz",
-    "es": "amd64 · .tgz"
+    "es": "amd64 · .tgz",
+    "zh-Hans": "amd64 · .tgz"
   },
   "GitHub Releases": {
     "pt": "GitHub Releases",
     "fr": "GitHub Releases",
-    "es": "GitHub Releases"
+    "es": "GitHub Releases",
+    "zh-Hans": "GitHub 发布页面"
   },
   "bash": {
     "pt": "bash",
     "fr": "bash",
-    "es": "bash"
+    "es": "bash",
+    "zh-Hans": "bash"
   },
   "GitHub": {
     "pt": "GitHub",
     "fr": "GitHub",
-    "es": "GitHub"
+    "es": "GitHub",
+    "zh-Hans": "GitHub"
   },
   "Customizable themes": {
     "pt": "Temas personalizáveis",
     "fr": "Thèmes personnalisables",
-    "es": "Temas personalizables"
+    "es": "Temas personalizables",
+    "zh-Hans": "可自定义的主题"
   },
   "X11 and Linux Wayland support": {
     "pt": "Suporte para X11 e Wayland no Linux",
     "fr": "Prise en charge de X11 et de Wayland sous Linux",
-    "es": "Compatibilidad con X11 y Wayland en Linux"
+    "es": "Compatibilidad con X11 y Wayland en Linux",
+    "zh-Hans": "支持 X11 和 Linux 上的 Wayland"
   },
   "Language": {
     "pt": "Idioma",
     "fr": "Langue",
-    "es": "Idioma"
+    "es": "Idioma",
+    "zh-Hans": "语言"
   },
   "Install Docking": {
     "pt": "Instalar o Docking",
     "fr": "Installer Docking",
-    "es": "Instalar Docking"
+    "es": "Instalar Docking",
+    "zh-Hans": "安装 Docking"
   },
   "Windows release downloads": {
     "pt": "Transferências para Windows",
     "fr": "Téléchargements pour Windows",
-    "es": "Descargas para Windows"
+    "es": "Descargas para Windows",
+    "zh-Hans": "Windows 版本下载"
   },
   "NetBSD": {
     "pt": "NetBSD",
     "fr": "NetBSD",
-    "es": "NetBSD"
+    "es": "NetBSD",
+    "zh-Hans": "NetBSD"
   },
   "NetBSD 11.0": {
     "pt": "NetBSD 11.0",
     "fr": "NetBSD 11.0",
-    "es": "NetBSD 11.0"
+    "es": "NetBSD 11.0",
+    "zh-Hans": "NetBSD 11.0"
   },
   "Dock placement, window tracking and actions, workspace behavior, auto-hide, and system monitoring. Bluetooth and camera controls are unavailable on NetBSD.": {
     "pt": "Posicionamento do dock, acompanhamento e ações sobre janelas, áreas de trabalho, ocultação automática e monitorização do sistema. Os controlos de Bluetooth e de câmara não estão disponíveis no NetBSD.",
     "fr": "Positionnement du dock, suivi et actions sur les fenêtres, espaces de travail, masquage automatique et surveillance du système. Les commandes de Bluetooth et de caméra ne sont pas disponibles sur NetBSD.",
-    "es": "Posición del dock, seguimiento y acciones sobre ventanas, espacios de trabajo, ocultación automática y monitorización del sistema. Los controles de Bluetooth y cámara no están disponibles en NetBSD."
+    "es": "Posición del dock, seguimiento y acciones sobre ventanas, espacios de trabajo, ocultación automática y monitorización del sistema. Los controles de Bluetooth y cámara no están disponibles en NetBSD.",
+    "zh-Hans": "支持程序坞定位、窗口跟踪和操作、工作区、自动隐藏与系统监视。NetBSD 不支持蓝牙和摄像头控制。"
   },
   "NetBSD installation and checksum guide": {
     "pt": "Guia de instalação e verificação de integridade para NetBSD",
     "fr": "Guide d’installation et de vérification d’intégrité pour NetBSD",
-    "es": "Guía de instalación y verificación de integridad para NetBSD"
+    "es": "Guía de instalación y verificación de integridad para NetBSD",
+    "zh-Hans": "NetBSD 安装与校验和验证指南"
   },
   "Download NetBSD package": {
     "pt": "Transferir pacote NetBSD",
     "fr": "Télécharger le paquet NetBSD",
-    "es": "Descargar paquete NetBSD"
+    "es": "Descargar paquete NetBSD",
+    "zh-Hans": "下载 NetBSD 软件包"
   },
   "amd64 · .tgz · composited X11": {
     "pt": "amd64 · .tgz · X11 com composição",
     "fr": "amd64 · .tgz · X11 avec composition",
-    "es": "amd64 · .tgz · X11 con composición"
+    "es": "amd64 · .tgz · X11 con composición",
+    "zh-Hans": "amd64 · .tgz · 使用合成器的 X11"
   },
   "Windows 11": {
     "pt": "Windows 11",
     "fr": "Windows 11",
-    "es": "Windows 11"
+    "es": "Windows 11",
+    "zh-Hans": "Windows 11"
   },
   "Unsigned installer and portable ZIP": {
     "pt": "Instalador e ZIP portátil não assinados",
     "fr": "Programme d’installation et ZIP portable non signés",
-    "es": "Instalador y ZIP portátil sin firmar"
+    "es": "Instalador y ZIP portátil sin firmar",
+    "zh-Hans": "未签名的安装程序和便携版 ZIP"
   },
   "Native Windows backend": {
     "pt": "Integração Windows nativa",
     "fr": "Intégration Windows native",
-    "es": "Integración nativa con Windows"
+    "es": "Integración nativa con Windows",
+    "zh-Hans": "原生 Windows 后端"
   },
   "App launching and pinning, window tracking and actions, previews, auto-hide, Search, and a native system tray. Some applets and hardware integrations remain limited.": {
     "pt": "Abertura e fixação de aplicações, acompanhamento e ações sobre janelas, pré-visualizações, ocultação automática, Pesquisa e uma área de notificação nativa. Alguns applets e integrações de hardware continuam limitados.",
     "fr": "Lancement et épinglage d’applications, suivi et actions sur les fenêtres, aperçus, masquage automatique, Recherche et zone de notification native. Certains applets et intégrations matérielles restent limités.",
-    "es": "Apertura y anclaje de aplicaciones, seguimiento y acciones sobre ventanas, vistas previas, ocultación automática, Búsqueda y una bandeja del sistema nativa. Algunos applets e integraciones de hardware siguen limitados."
+    "es": "Apertura y anclaje de aplicaciones, seguimiento y acciones sobre ventanas, vistas previas, ocultación automática, Búsqueda y una bandeja del sistema nativa. Algunos applets e integraciones de hardware siguen limitados.",
+    "zh-Hans": "支持启动和固定应用、窗口跟踪和操作、预览、自动隐藏、搜索与原生系统托盘。部分小程序和硬件集成功能仍受限制。"
   },
   "Windows feature coverage and limitations": {
     "pt": "Funcionalidades e limitações no Windows",
     "fr": "Fonctionnalités et limites sous Windows",
-    "es": "Funciones y limitaciones en Windows"
+    "es": "Funciones y limitaciones en Windows",
+    "zh-Hans": "Windows 功能支持与限制"
   },
   ".exe": {
     "pt": ".exe",
     "fr": ".exe",
-    "es": ".exe"
+    "es": ".exe",
+    "zh-Hans": ".exe"
   },
   "Download Windows installer": {
     "pt": "Transferir o instalador para Windows",
     "fr": "Télécharger le programme d’installation pour Windows",
-    "es": "Descargar el instalador para Windows"
+    "es": "Descargar el instalador para Windows",
+    "zh-Hans": "下载 Windows 安装程序"
   },
   "Windows 11: installer or portable ZIP": {
     "pt": "Windows 11: instalador ou ZIP portátil",
     "fr": "Windows 11 : programme d’installation ou ZIP portable",
-    "es": "Windows 11: instalador o ZIP portátil"
+    "es": "Windows 11: instalador o ZIP portátil",
+    "zh-Hans": "Windows 11 安装程序或便携版 ZIP"
   },
   "Both packages include Python and GTK. Docking's Windows packages are currently unsigned.": {
     "pt": "Ambos os pacotes incluem Python e GTK. Os pacotes do Docking para Windows ainda não têm assinatura.",
     "fr": "Les deux paquets incluent Python et GTK. Les paquets Windows de Docking sont actuellement non signés.",
-    "es": "Ambos paquetes incluyen Python y GTK. Los paquetes de Docking para Windows aún no están firmados."
+    "es": "Ambos paquetes incluyen Python y GTK. Los paquetes de Docking para Windows aún no están firmados.",
+    "zh-Hans": "两个软件包均包含 Python 和 GTK。目前 Docking 的 Windows 软件包均未签名。"
   },
   "1. Download and verify the package": {
     "pt": "1. Transfira e verifique o pacote",
     "fr": "1. Téléchargez et vérifiez le paquet",
-    "es": "1. Descarga y verifica el paquete"
+    "es": "1. Descarga y verifica el paquete",
+    "zh-Hans": "1. 下载并验证软件包"
   },
   "Download the installer or portable ZIP and SHA256SUMS-windows from the same release.": {
     "pt": "Transfira o instalador ou o ZIP portátil e SHA256SUMS-windows da mesma versão.",
     "fr": "Téléchargez le programme d’installation ou le ZIP portable et SHA256SUMS-windows depuis la même version.",
-    "es": "Descarga el instalador o el ZIP portátil y SHA256SUMS-windows de la misma versión."
+    "es": "Descarga el instalador o el ZIP portátil y SHA256SUMS-windows de la misma versión.",
+    "zh-Hans": "从同一个发布版本下载安装程序或便携版 ZIP，以及 SHA256SUMS-windows 校验和文件。"
   },
   "In PowerShell, run the command for your download and compare its hash with the matching entry in SHA256SUMS-windows.": {
     "pt": "No PowerShell, execute o comando correspondente à sua transferência e compare o hash com a entrada correspondente em SHA256SUMS-windows.",
     "fr": "Dans PowerShell, exécutez la commande correspondant à votre téléchargement et comparez son empreinte à l’entrée correspondante dans SHA256SUMS-windows.",
-    "es": "En PowerShell, ejecuta el comando correspondiente a tu descarga y compara su hash con la entrada correspondiente en SHA256SUMS-windows."
+    "es": "En PowerShell, ejecuta el comando correspondiente a tu descarga y compara su hash con la entrada correspondiente en SHA256SUMS-windows.",
+    "zh-Hans": "在 PowerShell 中运行与你下载的文件对应的命令，并将哈希值与 SHA256SUMS-windows 中的对应条目比较。"
   },
   "2. Install Docking": {
     "pt": "2. Instale o Docking",
     "fr": "2. Installez Docking",
-    "es": "2. Instala Docking"
+    "es": "2. Instala Docking",
+    "zh-Hans": "2. 安装 Docking"
   },
   "Run the installer as your normal user. It adds a Start menu shortcut and lets you choose whether Docking starts when you sign in.": {
     "pt": "Execute o instalador como utilizador normal. O instalador adiciona um atalho ao menu Iniciar e permite escolher se o Docking abre ao iniciar sessão.",
     "fr": "Lancez le programme d’installation avec votre compte habituel. Il ajoute un raccourci au menu Démarrer et vous laisse choisir si Docking se lance à l’ouverture de session.",
-    "es": "Ejecuta el instalador con tu cuenta habitual. Añade un acceso directo al menú Inicio y te permite elegir si Docking se abre al iniciar sesión."
+    "es": "Ejecuta el instalador con tu cuenta habitual. Añade un acceso directo al menú Inicio y te permite elegir si Docking se abre al iniciar sesión.",
+    "zh-Hans": "用平常登录的账户运行安装程序。它会在「开始」菜单中添加快捷方式，并让你选择是否在登录时启动 Docking。"
   },
   "For the portable ZIP, extract the entire archive to a folder you can write to. Open Docking.exe inside the Docking folder and keep the runtime folder beside it.": {
     "pt": "Para usar o ZIP portátil, extraia todo o arquivo para uma pasta onde possa escrever. Abra Docking.exe na pasta Docking e deixe a pasta runtime ao lado.",
     "fr": "Pour utiliser le ZIP portable, extrayez toute l’archive dans un dossier où vous pouvez écrire. Ouvrez Docking.exe dans le dossier Docking et laissez le dossier runtime à côté.",
-    "es": "Para usar el ZIP portátil, extrae todo el archivo en una carpeta donde puedas escribir. Abre Docking.exe en la carpeta Docking y deja la carpeta runtime junto al ejecutable."
+    "es": "Para usar el ZIP portátil, extrae todo el archivo en una carpeta donde puedas escribir. Abre Docking.exe en la carpeta Docking y deja la carpeta runtime junto al ejecutable.",
+    "zh-Hans": "如果使用便携版 ZIP，请将整个压缩包解压到有写入权限的文件夹。打开 Docking 文件夹中的 Docking.exe，并将 runtime 文件夹保留在 Docking.exe 旁边。"
   },
   "Web-based applets also need Microsoft's": {
     "pt": "Os applets Web também precisam do",
     "fr": "Les applets Web nécessitent également le",
-    "es": "Los applets web también necesitan"
+    "es": "Los applets web también necesitan",
+    "zh-Hans": "基于网页的小程序还需要微软的"
   },
   "Evergreen WebView2 Runtime": {
     "pt": "Evergreen WebView2 Runtime",
     "fr": "Evergreen WebView2 Runtime",
-    "es": "Evergreen WebView2 Runtime"
+    "es": "Evergreen WebView2 Runtime",
+    "zh-Hans": "Evergreen WebView2 Runtime"
   },
   "3. Update or uninstall": {
     "pt": "3. Atualize ou desinstale",
     "fr": "3. Mettez à jour ou désinstallez",
-    "es": "3. Actualiza o desinstala"
+    "es": "3. Actualiza o desinstala",
+    "zh-Hans": "3. 更新或卸载"
   },
   "To update, download and verify the new package, then close Docking and its AI usage-hook processes. Run the installer again, or extract the portable ZIP into a fresh folder.": {
     "pt": "Para atualizar, transfira e verifique o novo pacote e feche o Docking e os seus processos de monitorização de utilização de IA. Execute novamente o instalador ou extraia o ZIP portátil para uma nova pasta.",
     "fr": "Pour mettre à jour, téléchargez et vérifiez le nouveau paquet, puis fermez Docking et ses processus de suivi d’utilisation de l’IA. Relancez le programme d’installation ou extrayez le ZIP portable dans un nouveau dossier.",
-    "es": "Para actualizar, descarga y verifica el nuevo paquete y cierra Docking y sus procesos de seguimiento del uso de IA. Ejecuta de nuevo el instalador o extrae el ZIP portátil en una carpeta nueva."
+    "es": "Para actualizar, descarga y verifica el nuevo paquete y cierra Docking y sus procesos de seguimiento del uso de IA. Ejecuta de nuevo el instalador o extrae el ZIP portátil en una carpeta nueva.",
+    "zh-Hans": "更新时，下载并验证新软件包，再关闭 Docking 及其 AI 用量钩子进程。重新运行安装程序，或将便携版 ZIP 解压到新的文件夹。"
   },
   "Uninstall Docking from Windows Installed Apps. To remove a portable copy, close Docking and remove any AI Usage hooks that point to that copy before deleting its folder. Both methods keep your preferences.": {
     "pt": "Desinstale o Docking em Aplicações instaladas do Windows. Para remover uma cópia portátil, feche o Docking e remova os hooks do AI Usage que apontam para essa cópia antes de apagar a pasta. Ambos os métodos mantêm as suas preferências.",
     "fr": "Désinstallez Docking depuis Applications installées dans Windows. Pour supprimer une copie portable, fermez Docking et retirez les hooks d’AI Usage qui pointent vers cette copie avant de supprimer son dossier. Les deux méthodes conservent vos préférences.",
-    "es": "Desinstala Docking desde Aplicaciones instaladas de Windows. Para quitar una copia portátil, cierra Docking y elimina los hooks de AI Usage que apuntan a esa copia antes de borrar su carpeta. Ambos métodos conservan tus preferencias."
+    "es": "Desinstala Docking desde Aplicaciones instaladas de Windows. Para quitar una copia portátil, cierra Docking y elimina los hooks de AI Usage que apuntan a esa copia antes de borrar su carpeta. Ambos métodos conservan tus preferencias.",
+    "zh-Hans": "在 Windows 的「已安装的应用」中卸载 Docking。要移除便携版，请关闭 Docking，移除所有指向该副本的 AI 用量钩子，再删除其文件夹。两种方式都会保留你的偏好设置。"
   },
   "Add the repository and install or upgrade Docking": {
     "pt": "Adicionar o repositório e instalar ou atualizar o Docking",
     "fr": "Ajouter le dépôt et installer ou mettre à jour Docking",
-    "es": "Añadir el repositorio e instalar o actualizar Docking"
+    "es": "Añadir el repositorio e instalar o actualizar Docking",
+    "zh-Hans": "添加软件仓库并安装或升级 Docking"
   },
   "Copied.": {
     "pt": "Copiado.",
     "fr": "Commande copiée.",
-    "es": "Comando copiado."
+    "es": "Comando copiado.",
+    "zh-Hans": "已复制。"
   },
   "Select and copy the command from the box below.": {
     "pt": "Selecione e copie o comando da caixa abaixo.",
     "fr": "Sélectionnez et copiez la commande dans l’encadré ci-dessous.",
-    "es": "Selecciona y copia el comando del recuadro de abajo."
+    "es": "Selecciona y copia el comando del recuadro de abajo.",
+    "zh-Hans": "请选中下方框中的命令并复制。"
   },
   "Update Docking": {
     "pt": "Atualizar o Docking",
     "fr": "Mettre à jour Docking",
-    "es": "Actualizar Docking"
+    "es": "Actualizar Docking",
+    "zh-Hans": "更新 Docking"
   },
   "APT includes Docking in regular upgrades. Use this command to update Docking on its own.": {
     "pt": "O APT inclui o Docking nas atualizações regulares. Use este comando para atualizar apenas o Docking.",
     "fr": "APT inclut Docking dans les mises à jour habituelles. Utilisez cette commande pour mettre Docking à jour séparément.",
-    "es": "APT incluye Docking en las actualizaciones habituales. Usa este comando para actualizar Docking por separado."
+    "es": "APT incluye Docking en las actualizaciones habituales. Usa este comando para actualizar Docking por separado.",
+    "zh-Hans": "APT 会在常规升级时更新 Docking。若要单独更新 Docking，请使用此命令。"
   },
   "Run repository setup once, including if you already installed a standalone RPM.": {
     "pt": "Configure o repositório uma vez, mesmo que já tenha instalado um RPM autónomo.",
     "fr": "Configurez le dépôt une seule fois, même si vous avez déjà installé un RPM autonome.",
-    "es": "Configura el repositorio una vez, incluso si ya instalaste un RPM independiente."
+    "es": "Configura el repositorio una vez, incluso si ya instalaste un RPM independiente.",
+    "zh-Hans": "请运行一次软件仓库配置，即使此前已安装独立 RPM 软件包。"
   },
   "Supports Fedora 44/45 and openSUSE Tumbleweed/Leap 16.0, on both x64 and arm64.": {
     "pt": "Compatível com Fedora 44/45 e openSUSE Tumbleweed/Leap 16.0, em x64 e arm64.",
     "fr": "Compatible avec Fedora 44/45 et openSUSE Tumbleweed/Leap 16.0, en x64 et arm64.",
-    "es": "Compatible con Fedora 44/45 y openSUSE Tumbleweed/Leap 16.0, en x64 y arm64."
+    "es": "Compatible con Fedora 44/45 y openSUSE Tumbleweed/Leap 16.0, en x64 y arm64.",
+    "zh-Hans": "支持 Fedora 44/45 和 openSUSE Tumbleweed/Leap 16.0，适用于 x64 和 arm64。"
   },
   "Update Docking with DNF or Zypper": {
     "pt": "Atualizar o Docking com DNF ou Zypper",
     "fr": "Mettre à jour Docking avec DNF ou Zypper",
-    "es": "Actualizar Docking con DNF o Zypper"
+    "es": "Actualizar Docking con DNF o Zypper",
+    "zh-Hans": "用 DNF 或 Zypper 更新 Docking"
   },
   "Use the command for your system after completing repository setup.": {
     "pt": "Depois de configurar o repositório, use o comando correspondente ao seu sistema.",
     "fr": "Une fois le dépôt configuré, utilisez la commande correspondant à votre système.",
-    "es": "Después de configurar el repositorio, usa el comando correspondiente a tu sistema."
+    "es": "Después de configurar el repositorio, usa el comando correspondiente a tu sistema.",
+    "zh-Hans": "配置好软件仓库后，运行与你的系统对应的命令。"
   },
   "Read the installer source": {
     "pt": "Consultar o código do instalador",
     "fr": "Lire le code de l’installeur",
-    "es": "Leer el código del instalador"
+    "es": "Leer el código del instalador",
+    "zh-Hans": "查看安装脚本源码"
   },
   "Install with a package manager": {
     "pt": "Instale com um gestor de pacotes",
     "fr": "Installez avec un gestionnaire de paquets",
-    "es": "Instala con un gestor de paquetes"
+    "es": "Instala con un gestor de paquetes",
+    "zh-Hans": "使用软件包管理器安装"
   },
   "for future updates, or download a standalone package below.": {
     "pt": "para receber atualizações, ou transfira um pacote autónomo abaixo.",
     "fr": "pour recevoir les prochaines mises à jour, ou téléchargez un paquet autonome ci-dessous.",
-    "es": "para recibir futuras actualizaciones, o descarga un paquete independiente abajo."
+    "es": "para recibir futuras actualizaciones, o descarga un paquete independiente abajo.",
+    "zh-Hans": "，以便后续更新，也可在下方下载独立软件包。"
   },
   "Standalone packages": {
     "pt": "Pacotes autónomos",
     "fr": "Paquets autonomes",
-    "es": "Paquetes independientes"
+    "es": "Paquetes independientes",
+    "zh-Hans": "独立软件包"
   },
   "Package managers": {
     "pt": "Gestores de pacotes",
     "fr": "Gestionnaires de paquets",
-    "es": "Gestores de paquetes"
+    "es": "Gestores de paquetes",
+    "zh-Hans": "软件包管理器"
   },
   "Ubuntu PPA": {
     "pt": "PPA para Ubuntu",
     "fr": "PPA pour Ubuntu",
-    "es": "PPA para Ubuntu"
+    "es": "PPA para Ubuntu",
+    "zh-Hans": "Ubuntu PPA"
   },
   "The PPA supports amd64 and arm64 on Ubuntu 22.04, 24.04, and 26.04, with opt-in amd64v3 on 26.04.": {
     "pt": "O PPA oferece suporte a amd64 e arm64 no Ubuntu 22.04, 24.04 e 26.04, com amd64v3 opcional no 26.04.",
     "fr": "Le PPA prend en charge amd64 et arm64 sur Ubuntu 22.04, 24.04 et 26.04, avec amd64v3 en option sur la version 26.04.",
-    "es": "El PPA es compatible con amd64 y arm64 en Ubuntu 22.04, 24.04 y 26.04, con amd64v3 opcional en la versión 26.04."
+    "es": "El PPA es compatible con amd64 y arm64 en Ubuntu 22.04, 24.04 y 26.04, con amd64v3 opcional en la versión 26.04.",
+    "zh-Hans": "该 PPA 支持 Ubuntu 22.04、24.04 和 26.04 上的 amd64 和 arm64，26.04 还可选用 amd64v3。"
   },
   "Install once your build is published.": {
     "pt": "Instale assim que o pacote para o seu sistema for publicado.",
     "fr": "Installez Docking dès que le paquet pour votre système est publié.",
-    "es": "Instala Docking cuando se publique el paquete para tu sistema."
+    "es": "Instala Docking cuando se publique el paquete para tu sistema.",
+    "zh-Hans": "对应的软件包发布后即可安装。"
   },
   "View packages on Launchpad": {
     "pt": "Ver pacotes no Launchpad",
     "fr": "Voir les paquets sur Launchpad",
-    "es": "Ver paquetes en Launchpad"
+    "es": "Ver paquetes en Launchpad",
+    "zh-Hans": "在 Launchpad 上查看软件包"
   },
   "use the APT installer": {
     "pt": "utilize o instalador APT",
     "fr": "utilisez le programme d’installation APT",
-    "es": "usa el instalador de APT"
+    "es": "usa el instalador de APT",
+    "zh-Hans": "使用 APT 安装脚本"
   },
   "while you wait.": {
     "pt": "enquanto aguarda.",
     "fr": "en attendant.",
-    "es": "mientras esperas."
+    "es": "mientras esperas.",
+    "zh-Hans": "先行安装。"
   },
   "If you also use Cloudsmith, run": {
     "pt": "Se também utiliza o Cloudsmith, execute",
     "fr": "Si vous utilisez aussi Cloudsmith, exécutez",
-    "es": "Si también usas Cloudsmith, ejecuta"
+    "es": "Si también usas Cloudsmith, ejecuta",
+    "zh-Hans": "如果也使用 Cloudsmith，请运行"
   },
   "to check which repository APT will use.": {
     "pt": "para saber que repositório o APT vai utilizar.",
     "fr": "pour savoir quel dépôt APT utilisera.",
-    "es": "para saber qué repositorio usará APT."
+    "es": "para saber qué repositorio usará APT.",
+    "zh-Hans": "查看 APT 将使用哪个软件仓库。"
   },
   "Select the PPA version": {
     "pt": "Selecione a versão do PPA",
     "fr": "Sélectionnez la version du PPA",
-    "es": "Selecciona la versión del PPA"
+    "es": "Selecciona la versión del PPA",
+    "zh-Hans": "选择 PPA 中的版本"
   },
   ".deb": {
     "pt": ".deb",
     "fr": ".deb",
-    "es": ".deb"
+    "es": ".deb",
+    "zh-Hans": ".deb"
   },
   "RPM": {
     "pt": "RPM",
     "fr": "RPM",
-    "es": "RPM"
+    "es": "RPM",
+    "zh-Hans": "RPM"
   },
   "Run once to get Docking updates through APT, even if you installed from a .deb. Supports Ubuntu 22.04/24.04/26.04 and Debian 12/13 on x64 and arm64, plus Linux Mint 21.x/22.x.": {
     "pt": "Execute uma vez para receber atualizações do Docking através do APT, mesmo que o tenha instalado a partir de um .deb. Compatível com Ubuntu 22.04/24.04/26.04 e Debian 12/13 em x64 e arm64, bem como com Linux Mint 21.x/22.x.",
     "fr": "Exécutez cette commande une seule fois pour recevoir les mises à jour de Docking via APT, même après une installation depuis un .deb. Compatible avec Ubuntu 22.04/24.04/26.04 et Debian 12/13 en x64 et arm64, ainsi qu’avec Linux Mint 21.x/22.x.",
-    "es": "Ejecuta este comando una vez para recibir las actualizaciones de Docking mediante APT, incluso si lo instalaste desde un .deb. Compatible con Ubuntu 22.04/24.04/26.04 y Debian 12/13 en x64 y arm64, además de Linux Mint 21.x/22.x."
+    "es": "Ejecuta este comando una vez para recibir las actualizaciones de Docking mediante APT, incluso si lo instalaste desde un .deb. Compatible con Ubuntu 22.04/24.04/26.04 y Debian 12/13 en x64 y arm64, además de Linux Mint 21.x/22.x.",
+    "zh-Hans": "请运行一次安装脚本，以便通过 APT 获取 Docking 更新，即使此前已通过 .deb 安装。支持 x64 和 arm64 上的 Ubuntu 22.04/24.04/26.04 和 Debian 12/13，以及 Linux Mint 21.x/22.x。"
   },
   "Copy install command": {
     "pt": "Copiar o comando de instalação",
     "fr": "Copier la commande d’installation",
-    "es": "Copiar el comando de instalación"
+    "es": "Copiar el comando de instalación",
+    "zh-Hans": "复制安装命令"
   },
   "Without curl,": {
     "pt": "Sem curl,",
     "fr": "Sans curl,",
-    "es": "Si no tienes curl,"
+    "es": "Si no tienes curl,",
+    "zh-Hans": "如果没有 curl，请"
   },
   "download install.sh": {
     "pt": "transfira install.sh",
     "fr": "téléchargez install.sh",
-    "es": "descarga install.sh"
+    "es": "descarga install.sh",
+    "zh-Hans": "下载 install.sh"
   },
   "and run": {
     "pt": "e execute",
     "fr": "et exécutez",
-    "es": "y ejecuta"
+    "es": "y ejecuta",
+    "zh-Hans": "，然后运行"
   },
   "from the download folder.": {
     "pt": "na pasta de transferências.",
     "fr": "depuis le dossier de téléchargement.",
-    "es": "desde la carpeta de descargas."
+    "es": "desde la carpeta de descargas.",
+    "zh-Hans": "（请在下载目录中执行）。"
   }
 }

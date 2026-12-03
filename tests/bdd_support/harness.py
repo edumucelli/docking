@@ -1461,6 +1461,7 @@ class DockHarness:
         self._hover_window.hover = self._hover_manager
         self._hover_window.surface_service = MagicMock()
         self._hover_interaction = DockInteractionCoordinator(self._hover_window)
+        self._hover_window.interaction = self._hover_interaction
 
     def _hover_item_by_desktop_id(self, desktop_id: str) -> DockItem:
         try:

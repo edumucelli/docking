@@ -18,7 +18,7 @@ Docking versions are listed in descending version order. Dates are in UTC.
 - Keep themes readable when the user theme directory is read-only, preserve
   theme aliases during migration, and recover from cyclic configuration links.
 - Preserve offline legacy folder pins until their target can be classified.
-
+- Added Previous, Play/Pause, and Next controls when hovering over the Music applet.
 - Added developer benchmarks for desktop Docking and an on-demand workflow
   that publishes advisory comparisons.
 - Reduced redundant rich-tooltip work during rapid hover.
@@ -39,6 +39,7 @@ Docking versions are listed in descending version order. Dates are in UTC.
   and handled executable drops with filenames that cannot be written to a
   desktop entry.
 - Removed the extra sentence below the website homepage heading.
+- Added a Simplified Chinese version of the website.
 - Simplified website copy in all four languages, the README, and the user and
   developer guides.
 - Added an opt-in **Start at Login** switch in Preferences for native Linux

@@ -4,7 +4,7 @@ import path from "node:path";
 import { defaultTreeAdapter, parse, serialize } from "parse5";
 import { applets, renderAppletCards } from "./applets.mjs";
 
-export const languages = { en: "", pt: "pt/", fr: "fr/", es: "es/" };
+export const languages = { en: "", pt: "pt/", fr: "fr/", es: "es/", "zh-Hans": "zh/" };
 const origin = "https://docking.cc/";
 const source = path.dirname(fileURLToPath(import.meta.url));
 const translatedAttributes = new Set(["alt", "title", "aria-label", "placeholder", "data-count-template"]);
@@ -75,7 +75,7 @@ export async function build() {
       if (attribute(node, "rel")?.value === "canonical") attribute(node, "href").value = url;
       if (attribute(node, "property")?.value === "og:url") attribute(node, "content").value = url;
       if (attribute(node, "property")?.value === "og:locale") {
-        attribute(node, "content").value = { en: "en_US", pt: "pt_PT", fr: "fr_FR", es: "es_ES" }[language];
+        attribute(node, "content").value = { en: "en_US", pt: "pt_PT", fr: "fr_FR", es: "es_ES", "zh-Hans": "zh_CN" }[language];
       }
       if (node.tagName === "a" && attribute(node, "hreflang")?.value === language) {
         node.attrs.push({ name: "aria-current", value: "page" });

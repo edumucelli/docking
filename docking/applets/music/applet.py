@@ -29,7 +29,7 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
 
-from docking.applets.base import ApplicationServicesApplet
+from docking.applets.base import ApplicationServicesApplet, HoverAction
 from docking.applets.menu import disabled_menu_item, menu_sections, radio_menu_items
 from docking.applets.music import meta
 from docking.applets.worker import SerialWorker
@@ -189,8 +189,37 @@ class MusicApplet(ApplicationServicesApplet):
                 return
             self._launch_media_app()
             return
-        if self._state.can_play_pause:
-            self._request_action(self._backend.play_pause)
+        self._action_play_pause()
+
+    def hover_actions(self) -> tuple[HoverAction, ...]:
+        state = self._state
+        if self._stopped or self._loading or self._error or not has_active_media(state):
+            return ()
+        toggle_icon = (
+            "media-playback-pause-symbolic"
+            if state.playback_status == "Playing"
+            else "media-playback-start-symbolic"
+        )
+        return (
+            HoverAction(
+                _("Previous"),
+                "media-skip-backward-symbolic",
+                self._action_previous,
+                state.can_go_previous,
+            ),
+            HoverAction(
+                play_pause_menu_label(state),
+                toggle_icon,
+                self._action_play_pause,
+                state.can_play_pause,
+            ),
+            HoverAction(
+                _("Next"),
+                "media-skip-forward-symbolic",
+                self._action_next,
+                state.can_go_next,
+            ),
+        )
 
     def on_scroll(self, direction_up: bool) -> None:
         if self._stopped or not self._state.available or not self._state.can_set_volume:

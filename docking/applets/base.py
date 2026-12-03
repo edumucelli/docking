@@ -65,6 +65,7 @@ from __future__ import annotations
 
 from abc import ABC
 from collections.abc import Callable
+from dataclasses import dataclass
 from importlib import resources
 from typing import TYPE_CHECKING, Any
 
@@ -340,6 +341,14 @@ def _icon_label_outline_width(*, font_size: int) -> float:
     return max(1.0, font_size * _ICON_LABEL_OUTLINE_SCALE)
 
 
+@dataclass(frozen=True, slots=True)
+class HoverAction:
+    label: str
+    icon_name: str
+    activate: Callable[[], None]
+    enabled: bool
+
+
 class Applet(ABC):
     """Base class for dock plugins that render Docking icons.
 
@@ -470,6 +479,10 @@ class Applet(ABC):
         """Return reusable stack content, or None for normal click handling."""
         _ = icon_size
         return None
+
+    def hover_actions(self) -> tuple[HoverAction, ...]:
+        """Return the applet's ordered hover actions, if available."""
+        return ()
 
     @property
     def popup_anchor(self) -> PopupAnchor | None:

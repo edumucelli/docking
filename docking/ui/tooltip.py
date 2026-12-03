@@ -327,6 +327,7 @@ class TooltipManager:
         self._last_name: str = ""
         self._pending_show_source: int = 0
         self._popup_visible: Callable[[], bool] = lambda: False
+        self.extra_gap_for: Callable[[DockItem], int] = lambda _item: 0
 
     def set_popup_visibility_provider(self, provider: Callable[[], bool]) -> None:
         """Connect the dock's menu and stack visibility policy."""
@@ -530,6 +531,8 @@ class TooltipManager:
         # Gap = base gap + half bounce headroom (icon only briefly reaches peak)
         bounce_px = self._config.icon_size * self._theme.launch_bounce_height
         gap = TOOLTIP_BASE_GAP + bounce_px * TOOLTIP_BOUNCE_HEADROOM_FACTOR
+        if self._last_item is not None:
+            gap += self.extra_gap_for(self._last_item)
         tx, ty = compute_tooltip_position(
             pos=pos,
             anchor_x=anchor_x,

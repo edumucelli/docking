@@ -21,6 +21,8 @@ import cairo
 
 from docking.core.math import clamp
 
+ROUNDED_TILE_RADIUS_RATIO = 0.14
+
 
 def rounded_rect(
     *,

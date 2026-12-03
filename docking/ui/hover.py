@@ -261,6 +261,13 @@ class HoverManager:
         # state updating, but suppress tooltip display until the dock reaches
         # VISIBLE.
         autohide = self._window.autohide
+        interaction = self._window.interaction
+        interaction.hover_actions.update(
+            item
+            if not interaction.menu_popup_visible
+            and (not autohide.enabled or autohide.state == HideState.VISIBLE)
+            else None
+        )
         preview_visible = (
             self._preview is not None
             and self._preview.get_visible()
@@ -362,7 +369,8 @@ class HoverManager:
         self._anim_timer_id = GLib.timeout_add(ANIM_PUMP_FRAME_INTERVAL_MS, tick)
 
     def on_model_changed(self) -> None:
-        """Refresh the open preview and animate newly urgent items."""
+        """Refresh hover UI and animate newly urgent items."""
+        self._window.interaction.hover_actions.refresh()
         if self._preview is not None:
             self._preview.reconcile_windows()
         urgent_us = max(

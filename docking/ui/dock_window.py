@@ -350,6 +350,7 @@ class DockWindow(Gtk.Window):
 
         self.placement = DockPlacementController(self, surface_service=surface_service)
         self.interaction = DockInteractionCoordinator(self)
+        self.tooltip.extra_gap_for = self.interaction.hover_actions.tooltip_gap
         self._cache = _DockWindowCache()
         self._redraw_source_id: int | None = None
         self.dock_hovered: bool = False
@@ -426,7 +427,8 @@ class DockWindow(Gtk.Window):
         self.add(self.drawing_area)
 
     def _on_destroy(self, _window: Gtk.Window) -> None:
-        """Release model subscriptions owned by the dock shell."""
+        """Release hover surfaces and model subscriptions owned by the dock shell."""
+        self.interaction.hover_actions.close(reconcile=False)
         if self.dodge_monitor is not None:
             self.dodge_monitor.stop()
             self.dodge_monitor = None
@@ -449,7 +451,11 @@ class DockWindow(Gtk.Window):
             preview_service=self.preview_service,
         )
         self.preview.set_transient_for(self)
-        self.preview.set_pointer_inside_dock_probe(self.is_pointer_inside_dock)
+        self.preview.set_pointer_inside_dock_probe(
+            lambda: (
+                self.interaction.hover_actions.visible or self.is_pointer_inside_dock()
+            )
+        )
         self.preview.set_autohide(controller=self.autohide)
         self.preview.set_thumbnail_outline_enabled(
             lambda: self.config.window_preview_highlight_thumbnails_on_hover
