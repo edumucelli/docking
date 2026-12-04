@@ -316,6 +316,13 @@ Each entry has two fields:
 
 Docking converts plain strings in older files to this format when it loads them.
 
+Right-click a pinned app, applet, file, or folder and choose **Keyboard
+Shortcut…** to assign a system-wide shortcut to its left-click action. The
+dialog also shows the active shortcut and lets you change or clear it.
+Removing the item from the dock clears its assignment. On Wayland, a
+desktop with Global Shortcuts portal support may ask you to confirm or choose
+the binding.
+
 Right-click a folder to browse its contents. **Open Folder**, **Open in Terminal**,
 **Open With…**, sorting, and hidden-file controls appear before the contents,
 including in nested folder menus. Display settings belong to the pinned folder

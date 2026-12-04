@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import os
+import subprocess
+import sys
+from textwrap import dedent
 
 import pytest
 
@@ -151,6 +154,29 @@ def test_real_helper_process_can_grab_and_release_shortcut() -> None:
     assert service.start(), service.error
     service.stop()
     assert not service.active
+
+
+@pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="X11 display unavailable")
+def test_real_helper_can_stop_after_termination() -> None:
+    # Bound the regression even if stopping the worker blocks the caller.
+    code = dedent("""\
+        import time
+
+        from docking.search.services.implementations.unix.x11_shortcuts import (
+            _ProcessShortcutWorker,
+        )
+
+        worker = _ProcessShortcutWorker(
+            shortcut="CTRL+ALT+SHIFT+F11", display_name=None, library_path=None
+        )
+        assert worker.start(lambda _timestamp: None), worker.error
+        time.sleep(0.1)
+        worker._process.terminate()
+        worker._process.join(timeout=1)
+        assert not worker._process.is_alive()
+        worker.stop()
+        """)
+    subprocess.run([sys.executable, "-c", code], check=True, timeout=5)
 
 
 def test_lost_helper_no_longer_reports_active_or_dispatches_queued_input(monkeypatch):

@@ -483,6 +483,7 @@ class DockGeometryBuilder:
         cursor_x: float | None = None,
         cursor_y: float | None = None,
         drop_insert_index: int = -1,
+        unhidden: bool = False,
     ) -> DockGeometryFrame:
         inputs = capture_geometry_inputs(
             self._window,
@@ -498,9 +499,9 @@ class DockGeometryBuilder:
             window_w=inputs.window_w,
             window_h=inputs.window_h,
             cursor_main=inputs.cursor_main,
-            autohide_state=inputs.autohide_state,
-            zoom_progress=inputs.zoom_progress,
-            hide_offset=inputs.hide_offset,
+            autohide_state=None if unhidden else inputs.autohide_state,
+            zoom_progress=0.0 if unhidden else inputs.zoom_progress,
+            hide_offset=0.0 if unhidden else inputs.hide_offset,
             drop_insert_index=inputs.drop_insert_index,
             pointer_reveal_enabled=inputs.pointer_reveal_enabled,
             constrain_main_axis=inputs.constrain_main_axis,

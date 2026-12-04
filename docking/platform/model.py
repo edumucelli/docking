@@ -1342,9 +1342,10 @@ class DockModel:
                 self._reverse_item_animation(applet.item, target=1.0)
                 self.pinned_items.remove(applet.item)
                 self._animating_out.append(applet.item)
-            self.sync_pinned_to_config(removed_id=desktop_id)
-            self._config.save()
-            self.notify()
+            try:
+                self._persist_pinned_changes(removed_id=desktop_id)
+            finally:
+                self.notify()
 
     def start_applets(self) -> None:
         """Start all active applets (call after dock is ready)."""
@@ -1902,26 +1903,30 @@ class DockModel:
                 self.pinned_items.remove(item)
                 item.is_pinned = False
                 item.is_recent = False
-                if item.kind == APP_KIND and (
-                    item.is_running or self._is_launcher_only_transient(item)
-                ):
-                    item.removal_index = -1
-                    self._transient.append(item)
-                elif (
-                    item.kind == APP_KIND
-                    and self._config.show_recent_apps
-                    and self._recent_applications.record_unpinned(desktop_id)
-                ):
-                    pass
-                else:
-                    item.removal_index = visible_index
-                    self._reverse_item_animation(item, target=1.0)
-                    self._animating_out.append(item)
-                self._persist_pinned_changes(removed_id=desktop_id)
-                self._materialize_recent_apps()
+                try:
+                    if item.kind == APP_KIND and (
+                        item.is_running or self._is_launcher_only_transient(item)
+                    ):
+                        item.removal_index = -1
+                        self._transient.append(item)
+                    elif (
+                        item.kind == APP_KIND
+                        and self._config.show_recent_apps
+                        and self._recent_applications.record_unpinned(desktop_id)
+                    ):
+                        pass
+                    else:
+                        item.removal_index = visible_index
+                        self._reverse_item_animation(item, target=1.0)
+                        self._animating_out.append(item)
+                finally:
+                    # Recording a recent app can save before the final pin save.
+                    self.sync_pinned_to_config(removed_id=desktop_id)
+                    self._materialize_recent_apps()
+                self._config.save()
             finally:
                 self._recent_item_overrides.pop(desktop_id, None)
-            self.notify()
+                self.notify()
 
     def _drag_reorder_is_current(self, drag: _DragReorder) -> bool:
         if not self._matches_saved_layout(drag.original, drag.anchors):
@@ -2007,6 +2012,8 @@ class DockModel:
         self._config.pinned = self._pinned_entries_for_items(
             self.pinned_items, removed_id=removed_id
         )
+        if removed_id is not None:
+            self._config.launcher_shortcuts.pop(removed_id, None)
 
     def _pinned_entries_for_items(
         self, items: Iterable[DockItem], *, removed_id: str | None = None

@@ -192,6 +192,7 @@ from docking.ui.file_actions import FileActionsController
 from docking.ui.folder.browser import FOLDER_SMALL_ICON_PX, FolderRow
 from docking.ui.folder.stack import FolderStackController
 from docking.ui.geometry import DockGeometryFrame
+from docking.ui.launcher_shortcut import can_assign_launcher_shortcut
 from docking.ui.runtime import DockRuntime
 from docking.ui.settings import SettingsWindowController
 
@@ -334,6 +335,7 @@ class MenuHandler:
         application_launcher: ApplicationLauncher,
         target_service: TargetService,
         file_actions: FileActionsController,
+        edit_launcher_shortcut: Callable[[DockItem], None],
     ) -> None:
         self._about = about
         self._settings = settings
@@ -349,6 +351,7 @@ class MenuHandler:
         self._application_launcher = application_launcher
         self._target_service = target_service
         self._file_actions = file_actions
+        self._edit_launcher_shortcut = edit_launcher_shortcut
         self._folder_stack = folder_stack
         self._folder_menu_monitors: dict[int, Gio.FileMonitor] = {}
         self._folder_menu_context: dict[int, tuple[Gtk.Menu, DockItem, str, bool]] = {}
@@ -544,9 +547,12 @@ class MenuHandler:
                     menu.append(Gtk.SeparatorMenuItem())
                 if has_icon_source:
                     menu.append(self._build_applet_icon_source_menu(applet))
+            shortcut = can_assign_launcher_shortcut(item)
+            if (shortcut or not locked) and (applet_items or has_icon_source):
+                menu.append(Gtk.SeparatorMenuItem())
+            if shortcut:
+                self._append_launcher_shortcut(menu, item)
             if not locked:
-                if applet_items or has_icon_source:
-                    menu.append(Gtk.SeparatorMenuItem())
                 remove = Gtk.MenuItem(label=_("Remove from Dock"))
                 remove.connect(
                     "activate",
@@ -566,8 +572,11 @@ class MenuHandler:
             self._append_file_actions(menu, item.target, is_dir=False)
             if item.is_pinned:
                 menu.append(self._build_icon_menu(item))
-            if not locked:
+            if item.is_pinned or not locked:
                 menu.append(Gtk.SeparatorMenuItem())
+            if item.is_pinned:
+                self._append_launcher_shortcut(menu, item)
+            if not locked:
                 remove = Gtk.MenuItem(label=_("Remove from Dock"))
                 remove.connect(
                     "activate", lambda _: self._model.unpin_item(item.desktop_id)
@@ -587,6 +596,7 @@ class MenuHandler:
 
         if item.is_pinned:
             menu.append(self._build_icon_menu(item))
+            self._append_launcher_shortcut(menu, item)
 
         # Pin/Unpin (hidden when icons are locked)
         if not locked:
@@ -625,13 +635,21 @@ class MenuHandler:
             menu.append(Gtk.SeparatorMenuItem())
             menu.append(self._build_icon_menu(item))
 
-        if not self._config.lock_icons:
+        if item.is_pinned or not self._config.lock_icons:
             menu.append(Gtk.SeparatorMenuItem())
+        if item.is_pinned:
+            self._append_launcher_shortcut(menu, item)
+        if not self._config.lock_icons:
             remove = Gtk.MenuItem(label=_("Remove from Dock"))
             remove.connect(
                 "activate", lambda _: self._model.unpin_item(item.desktop_id)
             )
             menu.append(remove)
+
+    def _append_launcher_shortcut(self, menu: Gtk.Menu, item: DockItem) -> None:
+        row = Gtk.MenuItem(label=_("Keyboard Shortcut…"))
+        row.connect("activate", lambda _: self._edit_launcher_shortcut(item))
+        menu.append(row)
 
     def _append_file_actions(
         self, menu: Gtk.Menu, target: str, *, is_dir: bool

@@ -845,9 +845,7 @@ def main(monitor):
                     assert search_window() is not None
 
                     def build_capture():
-                        from docking.search.ui.shortcut_capture import (
-                            ShortcutCaptureButton,
-                        )
+                        from docking.ui.shortcut_capture import ShortcutCaptureButton
 
                         window = Gtk.Window(title="Docking owned shortcut capture")
                         window.set_transient_for(search.window.window)

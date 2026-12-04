@@ -62,6 +62,7 @@ from docking.ui.dock_window import DockWindow
 from docking.ui.file_actions import FileActionsController
 from docking.ui.folder.stack import FolderStackController
 from docking.ui.input_controller import DockInputController
+from docking.ui.launcher_shortcut import LauncherShortcuts
 from docking.ui.menu import MenuHandler
 from docking.ui.new_year import NewYearGreetingController
 from docking.ui.renderer import DockRenderer
@@ -95,6 +96,7 @@ class DockUi:
     search: GlobalSearchController
     settings: SettingsWindowController
     dock_shortcuts: DockShortcutController
+    launcher_shortcuts: LauncherShortcuts
     file_actions: FileActionsController
 
     def start(self) -> None:
@@ -105,6 +107,7 @@ class DockUi:
         self.window.on_hide_mode_changed()
         self.search.start()
         self.dock_shortcuts.start()
+        self.launcher_shortcuts.start()
         self.startup_popups.start()
 
     def stop(self) -> None:
@@ -113,6 +116,7 @@ class DockUi:
             cleanup.callback(self.input_controller.stop)
             cleanup.callback(self.search.stop)
             cleanup.callback(self.dock_shortcuts.stop)
+            cleanup.callback(self.launcher_shortcuts.stop)
             cleanup.callback(self.settings.close)
             cleanup.callback(self.startup_popups.stop)
             cleanup.callback(self.file_actions.stop)
@@ -196,12 +200,19 @@ def build_dock_window(
         target_service=target_service,
     )
     dock_shortcuts = DockShortcutController(window, search_integration)
+    launcher_shortcuts = LauncherShortcuts(
+        config,
+        model,
+        search_integration,
+        lambda item: input_controller.activate_item(item),
+    )
     settings_actions = SettingsActions(
         runtime=runtime,
         dnd=dnd,
         model=model,
         search=search,
         dock_shortcuts=dock_shortcuts,
+        launcher_shortcuts=launcher_shortcuts,
     )
     settings = SettingsWindowController(
         parent=window,
@@ -230,6 +241,12 @@ def build_dock_window(
         application_launcher=application_launcher,
         target_service=target_service,
         file_actions=file_actions,
+        edit_launcher_shortcut=lambda item: launcher_shortcuts.edit(
+            window,
+            item,
+            suspend=settings_actions.suspend_shortcuts,
+            resume=settings_actions.resume_shortcuts,
+        ),
     )
     interactions = DockInteractions(
         menu=menu,
@@ -288,5 +305,6 @@ def build_dock_window(
         search=search,
         settings=settings,
         dock_shortcuts=dock_shortcuts,
+        launcher_shortcuts=launcher_shortcuts,
         file_actions=file_actions,
     )

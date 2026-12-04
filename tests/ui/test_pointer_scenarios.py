@@ -489,6 +489,7 @@ class TestMenuLifecycleScenarios:
             application_launcher=harness.application_launcher,
             target_service=harness.target_service,
             file_actions=MagicMock(),
+            edit_launcher_shortcut=MagicMock(),
         )
         created: list[_FakePopupMenu] = []
 

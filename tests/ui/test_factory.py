@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from types import SimpleNamespace
 from typing import cast
-from unittest.mock import MagicMock
+from unittest.mock import ANY, MagicMock
 
 import pytest
 
@@ -38,11 +38,17 @@ def _patch_ui_components(monkeypatch):
         input_controller=MagicMock(),
         search=MagicMock(),
         dock_shortcuts=MagicMock(),
+        launcher_shortcuts=MagicMock(),
     )
     monkeypatch.setattr(
         factory_mod,
         "DockShortcutController",
         MagicMock(return_value=components.dock_shortcuts),
+    )
+    monkeypatch.setattr(
+        factory_mod,
+        "LauncherShortcuts",
+        MagicMock(return_value=components.launcher_shortcuts),
     )
     monkeypatch.setattr(
         factory_mod,
@@ -151,6 +157,7 @@ class TestBuildDockWindow:
             search=search,
             settings=settings,
             dock_shortcuts=MagicMock(),
+            launcher_shortcuts=MagicMock(),
             file_actions=MagicMock(),
         )
 
@@ -281,6 +288,7 @@ class TestBuildDockWindow:
             model=model,
             search=components.search,
             dock_shortcuts=components.dock_shortcuts,
+            launcher_shortcuts=components.launcher_shortcuts,
         )
         factory_mod.SettingsWindowController.assert_called_once_with(
             parent=window,
@@ -309,6 +317,7 @@ class TestBuildDockWindow:
             application_launcher=application_launcher,
             target_service=target_service,
             file_actions=components.file_actions,
+            edit_launcher_shortcut=ANY,
         )
         factory_mod.DockInteractions.assert_called_once_with(
             menu=components.menu,
@@ -569,6 +578,7 @@ def test_start_initializes_autohide_without_a_pointer_crossing_event(pointer_ins
         search=MagicMock(),
         settings=MagicMock(),
         dock_shortcuts=MagicMock(),
+        launcher_shortcuts=MagicMock(),
         file_actions=MagicMock(),
     )
     try:

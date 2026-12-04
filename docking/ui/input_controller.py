@@ -443,98 +443,129 @@ class DockInputController:
             if item is None:
                 return True
 
-            now = GLib.get_monotonic_time()
-            item.last_clicked = now
-
-            if is_applet(desktop_id=item.desktop_id):
-                applet = window.model.get_applet(item.desktop_id)
-                if applet:
-                    anchor = window.popup_anchor_for_item(item, frame)
-                    applet.set_popup_anchor(anchor)
-                    if event.button == MOUSE_LEFT:
-                        stack_anchor = self._stack_anchor_for_item(
-                            item=item,
-                            frame=frame,
-                            fallback_x=event.x,
-                            fallback_y=event.y,
-                        )
-                        if self._interactions.show_applet_stack(
-                            applet=applet,
-                            anchor=stack_anchor,
-                            parent=anchor.parent if anchor is not None else window,
-                        ):
-                            window.tooltip.hide()
-                            window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
-                            return True
-                    applet.on_clicked()
-                    window.tooltip.update(item, frame)
-                    window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
-                    return True
-
-            if item.kind == FOLDER_KIND:
-                self._show_folder_stack_for_item(
-                    item=item,
-                    frame=frame,
-                    fallback_x=event.x,
-                    fallback_y=event.y,
-                    toggle_if_same_item=(
-                        window.config.stack_unfold != StackUnfold.HOVER.value
-                    ),
-                )
-                window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
-                return True
-
-            if item.kind == FILE_KIND:
-                self._target_service.open_target(item.target)
-                window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
-                return True
-
-            action = (
-                window.config.middle_click_action
-                if event.button == MOUSE_MIDDLE
-                else window.config.left_click_action
+            self.activate_item(
+                item,
+                frame=frame,
+                button=event.button,
+                force_new_window=bool(event.state & Gdk.ModifierType.CONTROL_MASK),
+                fallback_x=event.x,
+                fallback_y=event.y,
             )
-            if event.state & Gdk.ModifierType.CONTROL_MASK:
-                action = MiddleClickAction.NEW_WINDOW.value
-
-            if not item.is_running and action != MiddleClickAction.NEW_WINDOW.value:
-                window.window_tracker.refresh()
-            if action == MiddleClickAction.NEW_WINDOW.value or not item.is_running:
-                play_effect = window.config.dock_item_click_effects_enabled
-                if play_effect:
-                    item.last_launched = now
-                if action == MiddleClickAction.NEW_WINDOW.value:
-                    self._application_launcher.launch_new_window(
-                        item.desktop_id, runtime_app=item.application_info
-                    )
-                else:
-                    self._application_launcher.launch(item.desktop_id)
-                window.hover.start_anim_pump(
-                    max(SHORT_ANIMATION_PUMP_MS, window.theme.launch_bounce_time_ms)
-                    if play_effect
-                    else SHORT_ANIMATION_PUMP_MS
-                )
-            elif action == LeftClickAction.CYCLE.value:
-                window.window_tracker.cycle(item.desktop_id)
-                window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
-            elif action == LeftClickAction.MOST_RECENT.value:
-                rows = window.window_tracker.list_windows(item.desktop_id)
-                if any(row.active and row.can_minimize for row in rows):
-                    window.window_tracker.minimize_all(item.desktop_id)
-                else:
-                    window.window_tracker.activate_most_recent(item.desktop_id)
-                window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
-            elif action == MiddleClickAction.MINIMIZE.value:
-                window.window_tracker.minimize_all(item.desktop_id)
-                window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
-            elif action == MiddleClickAction.CLOSE_FOCUSED.value:
-                window.window_tracker.close_focused(item.desktop_id)
-                window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
-            else:
-                window.window_tracker.toggle_focus(item.desktop_id)
-                window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
 
         return True
+
+    def activate_item(
+        self,
+        item: DockItem,
+        *,
+        frame: DockGeometryFrame | None = None,
+        button: int = MOUSE_LEFT,
+        force_new_window: bool = False,
+        fallback_x: float = 0.0,
+        fallback_y: float = 0.0,
+    ) -> None:
+        """Dispatch an item click, defaulting to an unmodified left-click."""
+        window = self._window
+        now = GLib.get_monotonic_time()
+        item.last_clicked = now
+
+        if is_applet(desktop_id=item.desktop_id):
+            applet = window.model.get_applet(item.desktop_id)
+            if applet:
+                pointer_frame = frame
+                frame = frame or self._shortcut_anchor_frame()
+                anchor = window.popup_anchor_for_item(item, frame)
+                applet.set_popup_anchor(anchor)
+                if button == MOUSE_LEFT:
+                    stack_anchor = self._stack_anchor_for_item(
+                        item=item,
+                        frame=frame,
+                        fallback_x=fallback_x,
+                        fallback_y=fallback_y,
+                    )
+                    if self._interactions.show_applet_stack(
+                        applet=applet,
+                        anchor=stack_anchor,
+                        parent=anchor.parent if anchor is not None else window,
+                    ):
+                        window.tooltip.hide()
+                        window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
+                        return
+                applet.on_clicked()
+                if pointer_frame is not None:
+                    window.tooltip.update(item, pointer_frame)
+                window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
+                return
+
+        if item.kind == FOLDER_KIND:
+            frame = frame or self._shortcut_anchor_frame()
+            self._show_folder_stack_for_item(
+                item=item,
+                frame=frame,
+                fallback_x=fallback_x,
+                fallback_y=fallback_y,
+                toggle_if_same_item=(
+                    window.config.stack_unfold != StackUnfold.HOVER.value
+                ),
+            )
+            window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
+            return
+
+        if item.kind == FILE_KIND:
+            self._target_service.open_target(item.target)
+            window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
+            return
+
+        action = (
+            window.config.middle_click_action
+            if button == MOUSE_MIDDLE
+            else window.config.left_click_action
+        )
+        if force_new_window:
+            action = MiddleClickAction.NEW_WINDOW.value
+
+        if not item.is_running and action != MiddleClickAction.NEW_WINDOW.value:
+            window.window_tracker.refresh()
+        if action == MiddleClickAction.NEW_WINDOW.value or not item.is_running:
+            play_effect = window.config.dock_item_click_effects_enabled
+            if play_effect:
+                item.last_launched = now
+            if action == MiddleClickAction.NEW_WINDOW.value:
+                self._application_launcher.launch_new_window(
+                    item.desktop_id, runtime_app=item.application_info
+                )
+            else:
+                self._application_launcher.launch(item.desktop_id)
+            window.hover.start_anim_pump(
+                max(SHORT_ANIMATION_PUMP_MS, window.theme.launch_bounce_time_ms)
+                if play_effect
+                else SHORT_ANIMATION_PUMP_MS
+            )
+        elif action == LeftClickAction.CYCLE.value:
+            window.window_tracker.cycle(item.desktop_id)
+            window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
+        elif action == LeftClickAction.MOST_RECENT.value:
+            rows = window.window_tracker.list_windows(item.desktop_id)
+            if any(row.active and row.can_minimize for row in rows):
+                window.window_tracker.minimize_all(item.desktop_id)
+            else:
+                window.window_tracker.activate_most_recent(item.desktop_id)
+            window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
+        elif action == MiddleClickAction.MINIMIZE.value:
+            window.window_tracker.minimize_all(item.desktop_id)
+            window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
+        elif action == MiddleClickAction.CLOSE_FOCUSED.value:
+            window.window_tracker.close_focused(item.desktop_id)
+            window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
+        else:
+            window.window_tracker.toggle_focus(item.desktop_id)
+            window.hover.start_anim_pump(SHORT_ANIMATION_PUMP_MS)
+
+    def _shortcut_anchor_frame(self) -> DockGeometryFrame:
+        window = self._window
+        if window.autohide.enabled and window.autohide.state != HideState.VISIBLE:
+            return window.geometry.build_frame(main_cursor=-1, unhidden=True)
+        return window.current_or_build_geometry_frame()
 
     def _on_scroll(self, _widget: Gtk.DrawingArea, event: Gdk.EventScroll) -> bool:
         window = self._window

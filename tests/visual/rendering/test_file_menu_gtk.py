@@ -76,6 +76,7 @@ def browser(tmp_path, owner_window):
         application_launcher=MagicMock(),
         target_service=targets,
         file_actions=MagicMock(),
+        edit_launcher_shortcut=MagicMock(),
     )
     root = handler._new_popup_menu()
     handler._build_folder_item_menu(

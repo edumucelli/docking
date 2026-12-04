@@ -24,6 +24,7 @@ from docking.applets.services import AppletServices
 from docking.core.config import Config, PinnedEntry
 from docking.core.icons import CUSTOM_ICON_PATH_KEY, ICON_SOURCE_PREF_KEY, IconSource
 from docking.core.items import APP_KIND, APPLET_KIND, FILE_KIND, FOLDER_KIND
+from docking.core.launcher_shortcuts import LauncherShortcut
 from docking.platform.applications.implementations.unix.entries import (
     GeneratedDesktopEntry,
 )
@@ -747,6 +748,7 @@ class TestPinUnpin:
     def test_unpin_running_becomes_transient(self):
         # Given
         config = _make_config(["a.desktop"])
+        config.launcher_shortcuts = {"a.desktop": LauncherShortcut.create("CTRL+ALT+a")}
         dependencies = _make_dependencies("a.desktop")
         model = _make_model(config, dependencies, AppletServices())
         model.update_running({"a.desktop": _running()})
@@ -757,7 +759,42 @@ class TestPinUnpin:
         assert len(items) == 1
         assert not items[0].is_pinned
         assert "a.desktop" not in config.pinned
+        assert not config.launcher_shortcuts
         config.save.assert_called_once()
+
+    @pytest.mark.parametrize(
+        ("desktop_id", "show_recent_apps", "failed_save"),
+        [
+            ("a.desktop", False, 1),
+            ("a.desktop", True, 1),
+            ("a.desktop", True, 2),
+            ("applet://session", False, 1),
+        ],
+    )
+    def test_unpin_notifies_listeners_when_saving_fails(
+        self, monkeypatch, desktop_id, show_recent_apps, failed_save
+    ):
+        config = _make_config([desktop_id], show_recent_apps=show_recent_apps)
+        config.launcher_shortcuts = {desktop_id: LauncherShortcut.create("CTRL+ALT+a")}
+        if desktop_id.startswith("applet://"):
+            applet = MagicMock(item=DockItem(desktop_id))
+            monkeypatch.setattr(
+                "docking.applets.load_applet_class", lambda _id: lambda **_: applet
+            )
+        model = _make_model(config, _make_dependencies("a.desktop"))
+        changes = MagicMock()
+        model.add_change_listener(lambda: changes(config.launcher_shortcuts.copy()))
+        config.save.side_effect = [None] * (failed_save - 1) + [OSError("disk full")]
+
+        with pytest.raises(OSError, match="disk full"):
+            model.unpin_item(desktop_id)
+
+        changes.assert_called_once_with({})
+        assert not model.pinned_items
+        assert not config.pinned
+        assert not config.launcher_shortcuts
+        if show_recent_apps:
+            assert model.find_by_desktop_id(desktop_id).is_recent
 
     def test_unpin_not_running_removes(self, monotonic_clock):
         # Given
