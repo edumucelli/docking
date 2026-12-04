@@ -3,8 +3,8 @@
 X11 global grabs require blocking native Xlib calls and process-global error
 handling. Those operations run in a short-lived helper process so they cannot
 block GTK, retain application objects after shutdown, or alter the main
-process's Xlib error handler. A monitor thread receives small ready, error, and
-activation messages through a one-way multiprocessing pipe.
+process's Xlib error handler. A multiprocessing pipe carries the stop request
+to the helper and ready, error, and activation messages back to a monitor thread.
 
 The public service converts XDG shortcut syntax to X11 masks, starts at most
 one helper per generation, and marshals activations back to the GTK idle loop.
@@ -161,7 +161,6 @@ class _ProcessShortcutWorker(ShortcutWorker):
         self._display_name = display_name
         self._library_path = library_path
         self._process: Any = None
-        self._stop_event: Any = None
         self._connection: Any = None
         self._monitor: threading.Thread | None = None
         self._startup = threading.Event()
@@ -182,27 +181,24 @@ class _ProcessShortcutWorker(ShortcutWorker):
             context = multiprocessing.get_context("forkserver")
         except ValueError:
             context = multiprocessing.get_context("spawn")
-        receiver, sender = context.Pipe(duplex=False)
-        stop_event = context.Event()
+        connection, worker_connection = context.Pipe()
         process = context.Process(
             target=_x11_worker,
             args=(
                 self._shortcut,
                 self._display_name,
                 self._library_path,
-                stop_event,
-                sender,
+                worker_connection,
             ),
             name="docking-x11-shortcut",
             daemon=True,
         )
         self._startup.clear()
         self._error = None
-        self._connection = receiver
-        self._stop_event = stop_event
+        self._connection = connection
         self._process = process
         process.start()
-        sender.close()
+        worker_connection.close()
         self._monitor = threading.Thread(
             target=self._monitor_worker,
             args=(on_activated,),
@@ -216,15 +212,17 @@ class _ProcessShortcutWorker(ShortcutWorker):
         return self._active
 
     def stop(self) -> None:
-        if self._stop_event is not None:
-            self._stop_event.set()
+        connection = self._connection
+        if connection is not None:
+            # A helper killed during group shutdown cannot wake a shared waiter.
+            with suppress(OSError):
+                connection.send(None)
         process = self._process
         if process is not None:
             process.join(timeout=1.0)
             if process.is_alive():
                 process.terminate()
                 process.join(timeout=1.0)
-        connection = self._connection
         if connection is not None:
             with suppress(OSError):
                 connection.close()
@@ -232,7 +230,6 @@ class _ProcessShortcutWorker(ShortcutWorker):
         if monitor is not None and monitor is not threading.current_thread():
             monitor.join(timeout=1.0)
         self._process = None
-        self._stop_event = None
         self._connection = None
         self._monitor = None
         self._active = False
@@ -338,7 +335,6 @@ def _x11_worker(
     shortcut: str,
     display_name: str | None,
     library_path: str | None,
-    stop_event: Any,
     connection: Any,
 ) -> None:
     """Own Xlib setup, grabs, the event loop, and cleanup in a child process."""
@@ -379,7 +375,7 @@ def _x11_worker(
         connection.send(("ready", None))
         event = _XEvent()
         last_activation = 0.0
-        while not stop_event.wait(0.03):
+        while not connection.poll(0.03):
             while library.XPending(display) > 0:
                 library.XNextEvent(display, ctypes.byref(event))
                 if event.type != KEY_PRESS:
