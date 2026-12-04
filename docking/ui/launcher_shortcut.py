@@ -371,16 +371,17 @@ class LauncherShortcuts:
             dialog.set_response_sensitive(
                 Gtk.ResponseType.REJECT, editing and assignment is not None
             )
-            status.set_text(
-                error
-                or (
-                    _("Registering shortcut…")
-                    if pending
-                    else binding.status_text()
-                    if binding is not None
-                    else ""
-                )
-            )
+            message = error
+            if not message:
+                if pending:
+                    message = _("Registering shortcut…")
+                elif binding is not None:
+                    message = binding.status_text()
+                elif assignment is not None and not is_capturable_shortcut(
+                    assignment.trigger
+                ):
+                    message = _("Choose a valid shortcut.")
+            status.set_text(message)
 
         def finished(message: str) -> None:
             nonlocal error

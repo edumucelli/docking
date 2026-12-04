@@ -19,7 +19,7 @@ def shortcut_signature(trigger: str) -> tuple[frozenset[str], str]:
 
 
 def is_safe_shortcut(trigger: str) -> bool:
-    """Apply the recorder's typing-key restrictions to settings loaded from disk."""
+    """Check trigger syntax and common typing keys without a GDK keymap."""
     modifiers, key = shortcut_signature(trigger)
     if not modifiers <= _MODIFIERS or not _KEY_NAME.fullmatch(key):
         return False

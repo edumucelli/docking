@@ -212,6 +212,35 @@ def test_conflicting_combinations_are_rejected_before_registration(rig):
 
 
 @pytest.mark.skipif(not Gtk.init_check()[0], reason="GTK display unavailable")
+def test_shortcut_editor_reports_invalid_saved_trigger(rig):
+    rig.controller.stop()
+    invalid = LauncherShortcut.create("SHIFT+comma")
+    rig.config.launcher_shortcuts[rig.item.desktop_id] = invalid
+    rig.config.save()
+    rig.config.launcher_shortcuts = Config.load(rig.path).launcher_shortcuts
+    assert rig.config.launcher_shortcuts[rig.item.desktop_id] == invalid
+    rig.controller.start()
+    assert rig.registrations == [rig.old]
+
+    parent = Gtk.Window()
+    try:
+        rig.controller.edit(
+            parent,
+            rig.item,
+            suspend=rig.controller.suspend_shortcuts,
+            resume=rig.controller.resume_shortcuts,
+        )
+        dialog = rig.controller._dialog
+        assert any(
+            child.get_text() == "Choose a valid shortcut."
+            for child in dialog.get_content_area().get_children()
+            if isinstance(child, Gtk.Label)
+        )
+    finally:
+        parent.destroy()
+
+
+@pytest.mark.skipif(not Gtk.init_check()[0], reason="GTK display unavailable")
 def test_shortcut_editor_captures_cancels_and_clears(rig):
     parent = Gtk.Window()
     try:
