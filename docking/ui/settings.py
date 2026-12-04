@@ -90,10 +90,10 @@ from docking.search.config import (
     DEFAULT_GLOBAL_SEARCH_WEB_ENGINE,
     GLOBAL_SEARCH_WEB_ENGINES,
 )
-from docking.search.ui.shortcut_capture import ShortcutCaptureButton
 from docking.ui.dock_import import choose_docking_config_file, review_dock_import
 from docking.ui.dock_layout import DockLayoutEditor
 from docking.ui.dock_shortcut import DockShortcutController
+from docking.ui.shortcut_capture import ShortcutCaptureButton
 
 if TYPE_CHECKING:
     from docking.core.config import Config
@@ -695,7 +695,9 @@ class SettingsWindowController:
             minimum=1, maximum=25, step=1
         )
         self._global_search_switch = self._new_switch()
-        self._global_search_shortcut_entry = ShortcutCaptureButton()
+        self._global_search_shortcut_entry = ShortcutCaptureButton(
+            accessible_name=_("Search shortcut")
+        )
         self._global_search_shortcut_entry.connect(
             "capture-started",
             lambda *_: self._actions.suspend_shortcuts(),

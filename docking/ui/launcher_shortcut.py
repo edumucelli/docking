@@ -25,7 +25,7 @@ from docking.search.services.global_shortcuts import (
     GlobalShortcutActivation,
     GlobalShortcutsState,
 )
-from docking.search.ui.shortcut_capture import (
+from docking.ui.shortcut_capture import (
     ShortcutCaptureButton,
     is_capturable_shortcut,
 )

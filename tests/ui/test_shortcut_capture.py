@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 import pytest
 from gi.repository import Gdk, Gtk
 
-from docking.search.ui.shortcut_capture import (
+from docking.ui.shortcut_capture import (
     ShortcutCaptureButton,
     shortcut_from_key_event,
     shortcut_label,
@@ -66,7 +66,7 @@ def test_altgr_input_is_not_captured_as_a_global_shortcut(key):
 
 def test_windows_altgr_is_rejected_even_when_gdk_reports_only_ctrl_alt(monkeypatch):
     from docking.platform.desktop.base import DesktopServices
-    from docking.search.ui import shortcut_capture as mod
+    from docking.ui import shortcut_capture as mod
 
     desktop = MagicMock(spec=DesktopServices)
     desktop.text_modifier_active.return_value = True

@@ -118,7 +118,7 @@ class ShortcutCaptureButton(Gtk.Button):
         self.connect("clicked", self._on_clicked)
         self.connect("key-press-event", self._on_key_press)
         self.connect("focus-out-event", self._on_focus_out)
-        self.get_accessible().set_name(accessible_name or _("Search shortcut"))
+        self.get_accessible().set_name(accessible_name or _("Keyboard Shortcut"))
         self._refresh_label()
 
     @property

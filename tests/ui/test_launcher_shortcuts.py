@@ -20,9 +20,9 @@ from docking.search.services.global_shortcuts import (
     GlobalShortcutsState,
     GlobalShortcutsStatus,
 )
-from docking.search.ui.shortcut_capture import ShortcutCaptureButton
 from docking.ui import launcher_shortcut
 from docking.ui.launcher_shortcut import LauncherShortcuts
+from docking.ui.shortcut_capture import ShortcutCaptureButton
 
 
 class _Registration:
