@@ -391,7 +391,7 @@ def main() -> None:
             "tests/visual/rendering/test_preview_gtk.py",
             "tests/visual/rendering/test_file_menu_gtk.py",
             "tests/search/ui/test_window.py",
-            "tests/search/ui/test_shortcut_capture.py",
+            "tests/ui/test_shortcut_capture.py",
             "-o",
             "addopts=",
         ]
