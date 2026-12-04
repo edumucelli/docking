@@ -14,6 +14,7 @@ def _actions(*, runtime, dnd, model=None) -> SettingsActions:
         model=model or MagicMock(),
         search=MagicMock(),
         dock_shortcuts=MagicMock(),
+        launcher_shortcuts=MagicMock(),
     )
 
 

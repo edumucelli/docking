@@ -24,6 +24,7 @@ from docking.applets.services import AppletServices
 from docking.core.config import Config, PinnedEntry
 from docking.core.icons import CUSTOM_ICON_PATH_KEY, ICON_SOURCE_PREF_KEY, IconSource
 from docking.core.items import APP_KIND, APPLET_KIND, FILE_KIND, FOLDER_KIND
+from docking.core.launcher_shortcuts import LauncherShortcut
 from docking.platform.applications.implementations.unix.entries import (
     GeneratedDesktopEntry,
 )
@@ -747,6 +748,7 @@ class TestPinUnpin:
     def test_unpin_running_becomes_transient(self):
         # Given
         config = _make_config(["a.desktop"])
+        config.launcher_shortcuts = {"a.desktop": LauncherShortcut.create("CTRL+ALT+a")}
         dependencies = _make_dependencies("a.desktop")
         model = _make_model(config, dependencies, AppletServices())
         model.update_running({"a.desktop": _running()})
@@ -757,6 +759,7 @@ class TestPinUnpin:
         assert len(items) == 1
         assert not items[0].is_pinned
         assert "a.desktop" not in config.pinned
+        assert not config.launcher_shortcuts
         config.save.assert_called_once()
 
     def test_unpin_not_running_removes(self, monotonic_clock):

@@ -79,6 +79,7 @@ from docking.core.config import (
     StackUnfold,
     WindowListSort,
 )
+from docking.core.launcher_shortcuts import shortcut_signature
 from docking.core.position import Position, is_horizontal
 from docking.core.theme import Theme, list_theme_names
 from docking.core.updates import load_state
@@ -102,6 +103,7 @@ if TYPE_CHECKING:
     from docking.platform.model import DockModel
     from docking.search.controller import GlobalSearchController
     from docking.ui.dnd import DnDHandler
+    from docking.ui.launcher_shortcut import LauncherShortcuts
     from docking.ui.placement import MonitorChoice
     from docking.ui.runtime import DockRuntime
 
@@ -183,12 +185,14 @@ class SettingsActions:
         model: DockModel,
         search: GlobalSearchController,
         dock_shortcuts: DockShortcutController,
+        launcher_shortcuts: LauncherShortcuts,
     ) -> None:
         self._runtime = runtime
         self._dnd = dnd
         self._model = model
         self._search = search
         self._dock_shortcuts = dock_shortcuts
+        self._launcher_shortcuts = launcher_shortcuts
 
     def on_hide_mode_changed(self) -> None:
         self._dock_shortcuts.mode_changed()
@@ -236,13 +240,15 @@ class SettingsActions:
     def refresh_search_settings(self) -> None:
         self._search.refresh_settings()
 
-    def suspend_search_shortcuts(self) -> None:
+    def suspend_shortcuts(self) -> None:
         self._search.suspend_shortcuts()
         self._dock_shortcuts.suspend_shortcuts()
+        self._launcher_shortcuts.suspend_shortcuts()
 
-    def resume_search_shortcuts(self) -> None:
+    def resume_shortcuts(self) -> None:
         self._search.resume_shortcuts()
         self._dock_shortcuts.resume_shortcuts()
+        self._launcher_shortcuts.resume_shortcuts()
 
     def search_shortcut_status(self) -> str:
         return self._search.shortcut_status_text()
@@ -647,10 +653,10 @@ class SettingsWindowController:
             accessible_name=_("Dock shortcut")
         )
         self._dock_shortcut_entry.connect(
-            "capture-started", lambda *_: self._actions.suspend_search_shortcuts()
+            "capture-started", lambda *_: self._actions.suspend_shortcuts()
         )
         self._dock_shortcut_entry.connect(
-            "capture-ended", lambda *_: self._actions.resume_search_shortcuts()
+            "capture-ended", lambda *_: self._actions.resume_shortcuts()
         )
         self._pressure_reveal_switch = self._new_switch()
         self._pressure_threshold_scale = Gtk.Scale.new_with_range(
@@ -692,11 +698,11 @@ class SettingsWindowController:
         self._global_search_shortcut_entry = ShortcutCaptureButton()
         self._global_search_shortcut_entry.connect(
             "capture-started",
-            lambda *_: self._actions.suspend_search_shortcuts(),
+            lambda *_: self._actions.suspend_shortcuts(),
         )
         self._global_search_shortcut_entry.connect(
             "capture-ended",
-            lambda *_: self._actions.resume_search_shortcuts(),
+            lambda *_: self._actions.resume_shortcuts(),
         )
         self._global_search_status_label = Gtk.Label()
         self._global_search_status_label.set_xalign(0.0)
@@ -2080,6 +2086,23 @@ class SettingsWindowController:
         if value == current_value:
             if binding.config_attr == "hide_mode":
                 self._actions.cancel_dock_shortcut_mode()
+            return
+        if (
+            binding.config_attr in {"global_search_shortcut", "dock_shortcut"}
+            and isinstance(value, str)
+            and any(
+                shortcut_signature(value) == shortcut_signature(assignment.trigger)
+                for assignment in self._config.launcher_shortcuts.values()
+            )
+        ):
+            binding.write_widget(current_value)
+            if self._window is not None:
+                GLib.idle_add(
+                    self._show_message,
+                    self._window,
+                    Gtk.MessageType.WARNING,
+                    _("Shortcut already in use"),
+                )
             return
         setattr(self._config, binding.config_attr, value)
         self._config.save()

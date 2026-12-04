@@ -2007,6 +2007,8 @@ class DockModel:
         self._config.pinned = self._pinned_entries_for_items(
             self.pinned_items, removed_id=removed_id
         )
+        if removed_id is not None:
+            self._config.launcher_shortcuts.pop(removed_id, None)
 
     def _pinned_entries_for_items(
         self, items: Iterable[DockItem], *, removed_id: str | None = None

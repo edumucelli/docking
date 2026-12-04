@@ -182,6 +182,9 @@ def _controller(stub) -> SimpleNamespace:
             SimpleNamespace(drag_index=-1, drop_insert_index=-1, drop_target_id=""),
         ),
     )
+    controller.activate_item = MethodType(
+        input_controller_mod.DockInputController.activate_item, controller
+    )
     controller._show_folder_stack_for_item = MethodType(
         input_controller_mod.DockInputController._show_folder_stack_for_item,
         controller,

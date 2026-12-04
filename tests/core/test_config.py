@@ -3,6 +3,7 @@
 import json
 import os
 from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -20,6 +21,7 @@ from docking.core.config import (
     HideMode,
     PinnedEntry,
 )
+from docking.core.launcher_shortcuts import LauncherShortcut
 from docking.core.position import Position
 
 
@@ -1624,6 +1626,28 @@ def test_dock_shortcut_round_trips_without_changing_default_hide_mode(tmp_path):
     restored = Config.load(path=path)
     assert restored.dock_shortcut == "CTRL+ALT+d"
     assert restored.hide_mode == "none"
+
+
+def test_launcher_shortcuts_follow_pins_without_rewriting_legacy_entries(tmp_path):
+    legacy_uri = (tmp_path / "offline-folder").as_uri()
+    assignment = LauncherShortcut.create("CTRL+F8")
+    config = Config(
+        pinned=["a.desktop", legacy_uri],
+        launcher_shortcuts={
+            legacy_uri: assignment,
+            "a.desktop": {"trigger": "a", "registration_id": "0" * 32},
+            "unpinned.desktop": LauncherShortcut.create("CTRL+F9"),
+        },
+    )
+    path = tmp_path / "dock.json"
+    config.save(path)
+
+    restored = Config.load(path)
+    assert restored.launcher_shortcuts == {legacy_uri: assignment}
+    assert restored.to_dict()["pinned"][1] == legacy_uri
+    reversed_pins = replace(restored, pinned=list(reversed(restored.pinned)))
+    assert reversed_pins.launcher_shortcuts == restored.launcher_shortcuts
+    assert not replace(restored, pinned=restored.pinned[:1]).launcher_shortcuts
 
 
 def test_always_behind_mode_round_trips_without_changing_other_preferences(tmp_path):

@@ -7,11 +7,77 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from docking.core.config import Config
+from docking.core.items import FILE_KIND, FOLDER_KIND
 from docking.core.position import Position
 from docking.platform.model import DockItem
+from docking.ui.autohide import HideState
 from docking.ui.geometry import Rect
 from docking.ui.hover import HoverManager
 from docking.ui.input_controller import DockInputController
+
+
+@pytest.mark.parametrize("running", [False, True])
+def test_keyboard_activation_uses_the_configured_application_left_click(running):
+    window = MagicMock(
+        config=Config(left_click_action="cycle", dock_item_click_effects_enabled=False)
+    )
+    launcher = MagicMock()
+    controller = DockInputController(
+        window=window,
+        interactions=MagicMock(),
+        dnd=MagicMock(),
+        application_launcher=launcher,
+        target_service=MagicMock(),
+    )
+    item = DockItem("example.desktop", is_running=running)
+    controller.activate_item(item)
+    assert item.last_clicked > 0
+    launcher.launch_new_window.assert_not_called()
+    if running:
+        window.window_tracker.cycle.assert_called_once_with(item.desktop_id)
+        launcher.launch.assert_not_called()
+    else:
+        launcher.launch.assert_called_once_with(item.desktop_id)
+
+
+def test_keyboard_activation_opens_a_pinned_file():
+    targets = MagicMock()
+    controller = DockInputController(
+        window=MagicMock(),
+        interactions=MagicMock(),
+        dnd=MagicMock(),
+        application_launcher=MagicMock(),
+        target_service=targets,
+    )
+    controller.activate_item(DockItem("file:///notes.txt", kind=FILE_KIND))
+    targets.open_target.assert_called_once_with("file:///notes.txt")
+
+
+@pytest.mark.parametrize(
+    "item",
+    [DockItem("file:///docs", kind=FOLDER_KIND), DockItem("applet://clock")],
+)
+def test_keyboard_activation_anchors_popups_when_dock_is_hidden(item):
+    window = MagicMock(config=Config())
+    window.autohide.state = HideState.HIDDEN
+    window.get_position.return_value = (0, 0)
+    geometry = window.geometry.build_frame.return_value.geometry_for_item.return_value
+    geometry.anchor_point.return_value = (200, 300)
+    interactions = MagicMock()
+    controller = DockInputController(
+        window=window,
+        interactions=interactions,
+        dnd=MagicMock(),
+        application_launcher=MagicMock(),
+        target_service=MagicMock(),
+    )
+    controller.activate_item(item)
+    window.geometry.build_frame.assert_called_once_with(main_cursor=-1, unhidden=True)
+    if item.kind == FOLDER_KIND:
+        interactions.show_folder_stack.assert_called_once()
+    else:
+        interactions.show_applet_stack.assert_called_once()
 
 
 @pytest.mark.parametrize("position", list(Position))

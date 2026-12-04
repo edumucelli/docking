@@ -19,6 +19,7 @@ except ModuleNotFoundError:  # pragma: no cover - fallback for non-GI environmen
     sys.modules.setdefault("gi.repository", gi_mock.repository)
 
 import docking.ui.settings as settings_mod
+from docking.core.launcher_shortcuts import LauncherShortcut
 
 
 def _settings_controller(**kwargs):
@@ -706,6 +707,7 @@ class FakeGtk:
     IconSize = FakeIconSize
     PositionType = FakePositionType
     WindowPosition = FakeWindowPosition
+    MessageType = SimpleNamespace(WARNING=1)
     Settings = FakeGtkSettings
 
 
@@ -818,6 +820,7 @@ def _config():
         recent_docs_max=10,
         global_search_enabled=True,
         global_search_shortcut="CTRL+ALT+space",
+        launcher_shortcuts={},
         dock_shortcut="",
         global_search_web_engine="duckduckgo",
         save=MagicMock(),
@@ -1021,14 +1024,28 @@ class TestSettingsWindowController:
 
         assert capture.get_shortcut() == "CTRL+ALT+space"
         capture.callbacks["capture-started"](capture)
-        actions.suspend_search_shortcuts.assert_called_once_with()
+        actions.suspend_shortcuts.assert_called_once_with()
         capture.emit_shortcut_changed("CTRL+LOGO+space")
         capture.callbacks["capture-ended"](capture)
 
         assert config.global_search_shortcut == "CTRL+LOGO+space"
         config.save.assert_called()
         actions.refresh_search_settings.assert_called()
-        actions.resume_search_shortcuts.assert_called_once_with()
+        actions.resume_shortcuts.assert_called_once_with()
+
+        config.launcher_shortcuts["example.desktop"] = LauncherShortcut.create(
+            "CTRL+ALT+j"
+        )
+        notice = MagicMock()
+        monkeypatch.setattr(controller, "_show_message", notice)
+        monkeypatch.setattr(settings_mod.GLib, "idle_add", lambda fn, *args: fn(*args))
+        config.save.reset_mock()
+        capture.emit_shortcut_changed("ALT+CTRL+j")
+        assert (
+            capture.get_shortcut() == config.global_search_shortcut == "CTRL+LOGO+space"
+        )
+        config.save.assert_not_called()
+        notice.assert_called_once()
 
     def test_dock_shortcut_capture_and_mode_wait_for_registration(self, monkeypatch):
         monkeypatch.setattr(settings_mod, "Gtk", FakeGtk)
@@ -1057,8 +1074,8 @@ class TestSettingsWindowController:
         capture.emit_shortcut_changed("CTRL+ALT+d")
         capture.callbacks["capture-ended"](capture)
         assert config.dock_shortcut == "CTRL+ALT+d"
-        actions.suspend_search_shortcuts.assert_called_once()
-        actions.resume_search_shortcuts.assert_called_once()
+        actions.suspend_shortcuts.assert_called_once()
+        actions.resume_shortcuts.assert_called_once()
         actions.refresh_dock_shortcut_settings.assert_called_once()
         actions.request_dock_shortcut_mode.assert_called_once()
         assert config.hide_mode == "autohide"

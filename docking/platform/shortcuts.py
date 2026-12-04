@@ -245,7 +245,11 @@ class ShortcutController(ABC):
             return
         if status.state is GlobalShortcutsState.UNAVAILABLE:
             self._start_shortcut_fallback()
-        elif self._shortcut_fallback is not None:
+        elif self._shortcut_fallback is not None and status.state not in {
+            GlobalShortcutsState.STARTING,
+            GlobalShortcutsState.CREATING,
+            GlobalShortcutsState.BINDING,
+        }:
             self._shortcut_fallback.stop()
         self._notify_shortcut_status()
 

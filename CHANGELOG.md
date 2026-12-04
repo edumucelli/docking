@@ -4,6 +4,8 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Assign a system-wide keyboard shortcut to perform the left-click action of a
+  pinned app, applet, file, or folder.
 - Cancelled drags leave dock pins and their saved order intact. External drops
   respect the visible gaps between anchored items.
 - Hover-open stacks close after the pointer leaves the dock and the popup,

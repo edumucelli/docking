@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: docking\n"
 "Report-Msgid-Bugs-To: edumucelli@gmail.com\n"
-"POT-Creation-Date: 2026-11-23 00:38+0100\n"
+"POT-Creation-Date: 2026-12-04 09:26+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -39,30 +39,30 @@ msgstr ""
 msgid "OpenCode"
 msgstr ""
 
-#: docking/applets/aiusage/applet.py:152
+#: docking/applets/aiusage/applet.py:151
 msgid "Show Cost"
 msgstr ""
 
-#: docking/applets/aiusage/applet.py:153
+#: docking/applets/aiusage/applet.py:152
 msgid "Show Tokens"
 msgstr ""
 
-#: docking/applets/aiusage/applet.py:160
-#: docking/applets/deskpresence/applet.py:119
+#: docking/applets/aiusage/applet.py:158
+#: docking/applets/deskpresence/applet.py:117
 msgid "Reset Today"
 msgstr ""
 
-#: docking/applets/aiusage/applet.py:263 docking/applets/aiusage/applet.py:278
+#: docking/applets/aiusage/applet.py:260 docking/applets/aiusage/applet.py:275
 #, python-brace-format
 msgid "{name}: no usage today"
 msgstr ""
 
-#: docking/applets/aiusage/applet.py:295
+#: docking/applets/aiusage/applet.py:292
 #, python-brace-format
 msgid "<b>{name}: {value}</b>"
 msgstr ""
 
-#: docking/applets/aiusage/applet.py:339
+#: docking/applets/aiusage/applet.py:336
 #, python-brace-format
 msgid "This week: {value}"
 msgstr ""
@@ -81,7 +81,7 @@ msgid "Alarm"
 msgstr ""
 
 #: docking/applets/alarm/applet.py:105 docking/applets/alarm/applet.py:235
-#: docking/applets/plantcare/applet.py:376
+#: docking/applets/plantcare/applet.py:373
 msgid "Snooze"
 msgstr ""
 
@@ -108,36 +108,36 @@ msgstr ""
 
 #: docking/applets/alarm/applet.py:165
 #: docking/applets/bluetooth/implementations/windows/pairing_ui.py:72
-#: docking/applets/certwatch/state.py:243 docking/applets/clock/applet.py:231
+#: docking/applets/certwatch/state.py:243 docking/applets/clock/applet.py:230
 #: docking/applets/quicknote/applet.py:88
 msgid "OK"
 msgstr ""
 
 #: docking/applets/alarm/applet.py:165
 #: docking/applets/bluetooth/implementations/windows/pairing_ui.py:73
-#: docking/applets/cities.py:163 docking/applets/clock/applet.py:231
+#: docking/applets/cities.py:163 docking/applets/clock/applet.py:230
 #: docking/applets/kdeconnect/applet.py:241
-#: docking/applets/lastfm/applet.py:380 docking/applets/news/applet.py:509
-#: docking/applets/plantcare/applet.py:474
-#: docking/applets/quicknote/applet.py:87 docking/applets/reddit/applet.py:419
+#: docking/applets/lastfm/applet.py:368 docking/applets/news/applet.py:495
+#: docking/applets/plantcare/applet.py:471
+#: docking/applets/quicknote/applet.py:87 docking/applets/reddit/applet.py:402
 #: docking/applets/runcommand/applet.py:150
-#: docking/applets/runcommand/applet.py:371 docking/applets/trash/applet.py:200
-#: docking/applets/webapp/applet.py:179
+#: docking/applets/runcommand/applet.py:371 docking/applets/trash/applet.py:199
+#: docking/applets/webapp/applet.py:178
 #: docking/applets/webapp/implementations/windows/companion/downloads.py:97
-#: docking/ui/diagnostics.py:391 docking/ui/dock_import.py:38
+#: docking/ui/diagnostics.py:387 docking/ui/dock_import.py:38
 #: docking/ui/dock_import.py:235 docking/ui/dock_layout.py:106
 #: docking/ui/dock_layout.py:359 docking/ui/dock_layout.py:385
-#: docking/ui/menu.py:476
+#: docking/ui/launcher_shortcut.py:332 docking/ui/menu.py:479
 msgid "Cancel"
 msgstr ""
 
-#: docking/applets/alarm/applet.py:167 docking/applets/certwatch/applet.py:168
-#: docking/applets/plantcare/applet.py:477 docking/ui/dock_layout.py:136
+#: docking/applets/alarm/applet.py:167 docking/applets/certwatch/applet.py:167
+#: docking/applets/plantcare/applet.py:474 docking/ui/dock_layout.py:136
 msgid "Remove"
 msgstr ""
 
 #: docking/applets/alarm/applet.py:209 docking/ui/dock_import.py:150
-#: docking/ui/settings.py:1086
+#: docking/ui/settings.py:1110
 msgid "Enabled"
 msgstr ""
 
@@ -145,11 +145,11 @@ msgstr ""
 msgid "Label"
 msgstr ""
 
-#: docking/applets/alarm/applet.py:231 docking/applets/clock/applet.py:268
+#: docking/applets/alarm/applet.py:231 docking/applets/clock/applet.py:267
 msgid "Hour"
 msgstr ""
 
-#: docking/applets/alarm/applet.py:233 docking/applets/clock/applet.py:270
+#: docking/applets/alarm/applet.py:233 docking/applets/clock/applet.py:269
 msgid "Minute"
 msgstr ""
 
@@ -307,61 +307,61 @@ msgstr ""
 msgid "Playing: {sound} ({pct}%)"
 msgstr ""
 
-#: docking/applets/apod/applet.py:70 docking/applets/apod/state.py:114
+#: docking/applets/apod/applet.py:71 docking/applets/apod/state.py:114
 #: docking/applets/apod/state.py:132
 msgid "Astronomy Picture of the Day"
 msgstr ""
 
-#: docking/applets/apod/applet.py:108
+#: docking/applets/apod/applet.py:109
 #, python-brace-format
 msgid "{date}: {title}"
 msgstr ""
 
-#: docking/applets/apod/applet.py:110
+#: docking/applets/apod/applet.py:111
 msgid "Untitled"
 msgstr ""
 
 #: docking/applets/apod/applet.py:119 docking/applets/apod/state.py:119
 #: docking/applets/apod/state.py:138 docking/applets/certwatch/applet.py:145
-#: docking/applets/certwatch/state.py:322 docking/ui/diagnostics.py:116
+#: docking/applets/certwatch/state.py:322 docking/ui/diagnostics.py:112
 msgid "Checks"
 msgstr ""
 
-#: docking/applets/apod/applet.py:131 docking/applets/certwatch/applet.py:139
-#: docking/applets/crypto/applet.py:153
-#: docking/applets/currencyfx/applet.py:203
-#: docking/applets/hackernews/applet.py:191
-#: docking/applets/lastfm/applet.py:173 docking/applets/news/applet.py:276
-#: docking/applets/reddit/applet.py:198 docking/applets/speedtest/applet.py:114
-#: docking/applets/thermals/applet.py:156 docking/applets/tooltip.py:46
-#: docking/applets/weather/applet.py:166 docking/applets/weather/applet.py:495
+#: docking/applets/apod/applet.py:129 docking/applets/certwatch/applet.py:140
+#: docking/applets/crypto/applet.py:151
+#: docking/applets/currencyfx/applet.py:202
+#: docking/applets/hackernews/applet.py:185
+#: docking/applets/lastfm/applet.py:168 docking/applets/news/applet.py:272
+#: docking/applets/reddit/applet.py:193 docking/applets/speedtest/applet.py:114
+#: docking/applets/thermals/applet.py:152 docking/applets/tooltip.py:46
+#: docking/applets/weather/applet.py:165 docking/applets/weather/applet.py:479
 #, python-brace-format
 msgid "Error: {msg}"
 msgstr ""
 
-#: docking/applets/apod/applet.py:134 docking/applets/webapp/applet.py:110
+#: docking/applets/apod/applet.py:131 docking/applets/webapp/applet.py:110
 msgid "Open in Browser"
 msgstr ""
 
-#: docking/applets/apod/applet.py:139
+#: docking/applets/apod/applet.py:136
 msgid "Copy Explanation"
 msgstr ""
 
-#: docking/applets/apod/applet.py:143 docking/applets/bluetooth/applet.py:250
-#: docking/applets/camshield/applet.py:155
-#: docking/applets/capslock/applet.py:108
-#: docking/applets/certwatch/applet.py:156 docking/applets/crypto/applet.py:156
-#: docking/applets/currencyfx/applet.py:211 docking/applets/docker/applet.py:96
-#: docking/applets/hackernews/applet.py:211
-#: docking/applets/kdeconnect/applet.py:274
-#: docking/applets/lastfm/applet.py:197 docking/applets/micshield/applet.py:164
-#: docking/applets/moon/applet.py:136 docking/applets/news/applet.py:304
-#: docking/applets/plantcare/applet.py:129 docking/applets/quote/applet.py:105
-#: docking/applets/reddit/applet.py:218
+#: docking/applets/apod/applet.py:140 docking/applets/bluetooth/applet.py:247
+#: docking/applets/camshield/applet.py:154
+#: docking/applets/capslock/applet.py:102
+#: docking/applets/certwatch/applet.py:155 docking/applets/crypto/applet.py:153
+#: docking/applets/currencyfx/applet.py:209 docking/applets/docker/applet.py:96
+#: docking/applets/hackernews/applet.py:205
+#: docking/applets/kdeconnect/applet.py:271
+#: docking/applets/lastfm/applet.py:191 docking/applets/micshield/applet.py:160
+#: docking/applets/moon/applet.py:136 docking/applets/news/applet.py:299
+#: docking/applets/plantcare/applet.py:128 docking/applets/quote/applet.py:103
+#: docking/applets/reddit/applet.py:212
 #: docking/applets/systemtray/applet.py:218
-#: docking/applets/thermals/applet.py:166
-#: docking/applets/todayinhistory/applet.py:107
-#: docking/applets/trivia/applet.py:128 docking/applets/weather/applet.py:173
+#: docking/applets/thermals/applet.py:160
+#: docking/applets/todayinhistory/applet.py:106
+#: docking/applets/trivia/applet.py:124 docking/applets/weather/applet.py:171
 msgid "Refresh Now"
 msgstr ""
 
@@ -395,12 +395,12 @@ msgstr ""
 msgid "Power (W)"
 msgstr ""
 
-#: docking/applets/battery/applet.py:137
+#: docking/applets/battery/applet.py:136
 msgid "Power Settings"
 msgstr ""
 
 #: docking/applets/battery/implementations/unix/upower.py:23
-#: docking/ui/settings.py:943
+#: docking/ui/settings.py:953
 msgid "Mouse"
 msgstr ""
 
@@ -496,16 +496,16 @@ msgstr ""
 msgid "Battery: {pct}%"
 msgstr ""
 
-#: docking/applets/battery/state.py:79 docking/applets/bluetooth/applet.py:213
+#: docking/applets/battery/state.py:79 docking/applets/bluetooth/applet.py:211
 #: docking/applets/bluetooth/state.py:98
 #: docking/applets/camshield/implementations/linux/backend.py:110
 #: docking/applets/camshield/implementations/windows/backend.py:97
-#: docking/applets/deskpresence/state.py:185
+#: docking/applets/deskpresence/state.py:184
 #: docking/applets/micshield/implementations/unix/backend.py:170
 #: docking/applets/micshield/implementations/windows/audio.py:172
 #: docking/applets/powerprofiles/state.py:69
 #: docking/platform/tray/implementations/windows/backend.py:323
-#: docking/ui/diagnostics.py:258 docking/ui/diagnostics.py:445
+#: docking/ui/diagnostics.py:254 docking/ui/diagnostics.py:441
 msgid "Unknown"
 msgstr ""
 
@@ -534,104 +534,104 @@ msgstr ""
 msgid "Bluetooth unavailable"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:207
+#: docking/applets/bluetooth/applet.py:206
 msgid "No Bluetooth adapter"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:215
+#: docking/applets/bluetooth/applet.py:213
 #: docking/applets/bluetooth/state.py:100 docking/applets/capslock/state.py:67
 msgid "On"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:217
+#: docking/applets/bluetooth/applet.py:215
 #: docking/applets/bluetooth/state.py:102 docking/applets/caffeine/state.py:145
 #: docking/applets/capslock/state.py:67
 msgid "Off"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:227
+#: docking/applets/bluetooth/applet.py:225
 #, python-brace-format
 msgid "{alias} ({powered}) - Connected {connected}"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:240
+#: docking/applets/bluetooth/applet.py:237
 msgid "Continuous Discovery"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:272
+#: docking/applets/bluetooth/applet.py:268
 msgid "Turn Bluetooth Off"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:272
+#: docking/applets/bluetooth/applet.py:268
 msgid "Turn Bluetooth On"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:294
+#: docking/applets/bluetooth/applet.py:290
 #, python-brace-format
 msgid "Disconnect {device}"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:315
+#: docking/applets/bluetooth/applet.py:311
 msgid "Send Files to Device..."
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:316
+#: docking/applets/bluetooth/applet.py:312
 msgid "Devices..."
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:317
+#: docking/applets/bluetooth/applet.py:313
 msgid "Adapters..."
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:318
+#: docking/applets/bluetooth/applet.py:314
 msgid "Local Services..."
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:330
+#: docking/applets/bluetooth/applet.py:326
 msgid "Recent Connections"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:335
+#: docking/applets/bluetooth/applet.py:331
 msgid "No recent connections"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:359
+#: docking/applets/bluetooth/applet.py:355
 msgid "Adapter"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:377
+#: docking/applets/bluetooth/applet.py:372
 msgid "Connected Devices"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:378
+#: docking/applets/bluetooth/applet.py:373
 msgid "Paired Devices"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:379
+#: docking/applets/bluetooth/applet.py:374
 msgid "Discovered Devices"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:408 docking/applets/webapp/applet.py:180
+#: docking/applets/bluetooth/applet.py:403 docking/applets/webapp/applet.py:179
 msgid "Disconnect"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:418
+#: docking/applets/bluetooth/applet.py:413
 msgid "Connect"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:428
+#: docking/applets/bluetooth/applet.py:423
 msgid "Pair"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:442
+#: docking/applets/bluetooth/applet.py:437
 msgid "Remove Pairing"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:455
+#: docking/applets/bluetooth/applet.py:450
 msgid "Trusted"
 msgstr ""
 
-#: docking/applets/bluetooth/applet.py:470
+#: docking/applets/bluetooth/applet.py:465
 #, python-brace-format
 msgid "Battery: {percent}%"
 msgstr ""
@@ -700,11 +700,11 @@ msgstr ""
 msgid "Discovering: {state}"
 msgstr ""
 
-#: docking/applets/bluetooth/state.py:115 docking/ui/diagnostics.py:440
+#: docking/applets/bluetooth/state.py:115 docking/ui/diagnostics.py:436
 msgid "Yes"
 msgstr ""
 
-#: docking/applets/bluetooth/state.py:115 docking/ui/diagnostics.py:440
+#: docking/applets/bluetooth/state.py:115 docking/ui/diagnostics.py:436
 msgid "No"
 msgstr ""
 
@@ -720,15 +720,15 @@ msgstr ""
 msgid "Remove All"
 msgstr ""
 
-#: docking/applets/bookmarks/applet.py:104
+#: docking/applets/bookmarks/applet.py:103
 msgid "Add Bookmark"
 msgstr ""
 
-#: docking/applets/bookmarks/applet.py:118
+#: docking/applets/bookmarks/applet.py:117
 msgid "Bookmark name"
 msgstr ""
 
-#: docking/applets/bookmarks/applet.py:123
+#: docking/applets/bookmarks/applet.py:122
 msgid "https://..."
 msgstr ""
 
@@ -738,11 +738,10 @@ msgid "Brightness"
 msgstr ""
 
 #: docking/applets/brightness/applet.py:84
-#: docking/applets/caffeine/applet.py:100
-#: docking/applets/caffeine/applet.py:127 docking/applets/crypto/state.py:559
-#: docking/applets/currencyfx/state.py:725 docking/applets/live_state.py:93
-#: docking/applets/music/applet.py:138 docking/applets/music/applet.py:224
-#: docking/applets/music/applet.py:320
+#: docking/applets/caffeine/applet.py:93 docking/applets/caffeine/applet.py:120
+#: docking/applets/crypto/state.py:559 docking/applets/currencyfx/state.py:725
+#: docking/applets/live_state.py:93 docking/applets/music/applet.py:138
+#: docking/applets/music/applet.py:253 docking/applets/music/applet.py:349
 #: docking/applets/network/implementations/windows/connections.py:85
 #: docking/applets/screenshot/applet.py:125
 #: docking/applets/screenshot/preview.py:163
@@ -761,20 +760,20 @@ msgstr ""
 msgid "Show Level"
 msgstr ""
 
-#: docking/applets/caffeine/applet.py:65
+#: docking/applets/caffeine/applet.py:61
 msgid "Caffeine"
 msgstr ""
 
-#: docking/applets/caffeine/applet.py:98 docking/applets/caffeine/applet.py:125
+#: docking/applets/caffeine/applet.py:91 docking/applets/caffeine/applet.py:118
 #: docking/applets/live_state.py:90 docking/applets/music/applet.py:136
-#: docking/applets/music/applet.py:316
+#: docking/applets/music/applet.py:345
 #: docking/applets/notifications/applet.py:108
-#: docking/applets/screenshot/applet.py:123 docking/platform/model.py:692
-#: docking/platform/model.py:745
+#: docking/applets/screenshot/applet.py:123 docking/platform/model.py:699
+#: docking/platform/model.py:752
 msgid "Loading..."
 msgstr ""
 
-#: docking/applets/caffeine/applet.py:128
+#: docking/applets/caffeine/applet.py:121
 msgid "Turn off after"
 msgstr ""
 
@@ -790,8 +789,8 @@ msgstr ""
 #: docking/applets/caffeine/state.py:128
 #: docking/applets/hydration/applet.py:133
 #: docking/applets/pomodoro/applet.py:179
-#: docking/applets/pomodoro/applet.py:192
-#: docking/applets/pomodoro/applet.py:205
+#: docking/applets/pomodoro/applet.py:191
+#: docking/applets/pomodoro/applet.py:203
 #: docking/applets/stretchcoach/applet.py:105
 #, python-brace-format
 msgid "{mins} min"
@@ -807,7 +806,7 @@ msgid "Caffeine: {time} remaining"
 msgstr ""
 
 #: docking/applets/caffeine/state.py:147 docking/platform/shortcuts.py:146
-#: docking/platform/shortcuts.py:169 docking/search/providers/windows.py:110
+#: docking/platform/shortcuts.py:169 docking/search/providers/windows.py:106
 msgid "Active"
 msgstr ""
 
@@ -841,39 +840,39 @@ msgstr ""
 msgid "No camera devices found"
 msgstr ""
 
-#: docking/applets/camshield/applet.py:134
+#: docking/applets/camshield/applet.py:133
 #: docking/applets/camshield/state.py:62
 msgid "Camera activity unknown"
 msgstr ""
 
-#: docking/applets/camshield/applet.py:136
+#: docking/applets/camshield/applet.py:135
 #: docking/applets/camshield/state.py:66
 msgid "Camera idle"
 msgstr ""
 
-#: docking/applets/camshield/applet.py:138
+#: docking/applets/camshield/applet.py:137
 #: docking/applets/camshield/state.py:69
 msgid "Camera active"
 msgstr ""
 
-#: docking/applets/camshield/applet.py:142
+#: docking/applets/camshield/applet.py:141
 #: docking/applets/camshield/state.py:51
 msgid "Camera locked"
 msgstr ""
 
-#: docking/applets/camshield/applet.py:144
+#: docking/applets/camshield/applet.py:143
 msgid "Lock Camera"
 msgstr ""
 
-#: docking/applets/camshield/applet.py:148
+#: docking/applets/camshield/applet.py:147
 msgid "Unlock Camera"
 msgstr ""
 
-#: docking/applets/camshield/applet.py:153
+#: docking/applets/camshield/applet.py:152
 msgid "Camera locking unavailable"
 msgstr ""
 
-#: docking/applets/camshield/applet.py:159
+#: docking/applets/camshield/applet.py:158
 msgid "Camera Settings"
 msgstr ""
 
@@ -893,16 +892,16 @@ msgstr ""
 msgid "{command} (PID {pid}) - {devices}"
 msgstr ""
 
-#: docking/applets/capslock/applet.py:52 docking/applets/capslock/applet.py:99
+#: docking/applets/capslock/applet.py:52 docking/applets/capslock/applet.py:96
 #: docking/applets/capslock/state.py:54
 msgid "Caps Lock"
 msgstr ""
 
-#: docking/applets/capslock/applet.py:94 docking/applets/capslock/state.py:50
+#: docking/applets/capslock/applet.py:93 docking/applets/capslock/state.py:50
 msgid "Keyboard lock state unavailable"
 msgstr ""
 
-#: docking/applets/capslock/applet.py:104
+#: docking/applets/capslock/applet.py:99
 msgid "Num Lock"
 msgstr ""
 
@@ -921,28 +920,28 @@ msgstr ""
 msgid "{name}: {state}"
 msgstr ""
 
-#: docking/applets/certwatch/applet.py:76
+#: docking/applets/certwatch/applet.py:77
 #: docking/applets/certwatch/state.py:288
 #: docking/applets/certwatch/state.py:316
 msgid "Cert Watch"
 msgstr ""
 
-#: docking/applets/certwatch/applet.py:128
+#: docking/applets/certwatch/applet.py:129
 #: docking/applets/certwatch/state.py:261
 #: docking/applets/certwatch/state.py:309
 #, python-brace-format
 msgid "{host}: loading..."
 msgstr ""
 
-#: docking/applets/certwatch/applet.py:150
+#: docking/applets/certwatch/applet.py:149
 msgid "Add Domain..."
 msgstr ""
 
-#: docking/applets/certwatch/applet.py:304
+#: docking/applets/certwatch/applet.py:290
 msgid "Add Domain"
 msgstr ""
 
-#: docking/applets/certwatch/applet.py:318
+#: docking/applets/certwatch/applet.py:304
 msgid "example.com or example.com:8443"
 msgstr ""
 
@@ -993,14 +992,6 @@ msgstr ""
 msgid "{host}: unavailable"
 msgstr ""
 
-#: docking/applets/cities.py:159
-msgid "Search for the city"
-msgstr ""
-
-#: docking/applets/cities.py:173
-msgid "Type city name..."
-msgstr ""
-
 #: docking/applets/checklist/applet.py:32
 msgid "Checklist"
 msgstr ""
@@ -1017,12 +1008,26 @@ msgstr[1] ""
 msgid "Add an item"
 msgstr ""
 
+#: docking/applets/checklist/applet.py:102 docking/applets/news/applet.py:496
+#: docking/applets/reddit/applet.py:401 docking/ui/dock_layout.py:121
+#: docking/ui/dock_layout.py:358 docking/ui/dock_layout.py:386
+msgid "Add"
+msgstr ""
+
 #: docking/applets/checklist/applet.py:108
 msgid "Clear Completed"
 msgstr ""
 
 #: docking/applets/checklist/applet.py:139
 msgid "Item text"
+msgstr ""
+
+#: docking/applets/cities.py:159
+msgid "Search for the city"
+msgstr ""
+
+#: docking/applets/cities.py:173
+msgid "Type city name..."
 msgstr ""
 
 #: docking/applets/clippy/applet.py:70
@@ -1061,7 +1066,7 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:206
+#: docking/applets/clippy/applet.py:205 docking/ui/launcher_shortcut.py:333
 msgid "Clear"
 msgstr ""
 
@@ -1106,7 +1111,7 @@ msgstr ""
 msgid "Acknowledge Alarm"
 msgstr ""
 
-#: docking/applets/clock/applet.py:227
+#: docking/applets/clock/applet.py:226
 msgid "Set Alarm"
 msgstr ""
 
@@ -1129,81 +1134,81 @@ msgstr ""
 msgid "Show Hex"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:79
+#: docking/applets/crypto/applet.py:80
 msgid "Crypto"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:161
-#: docking/applets/currencyfx/applet.py:217
+#: docking/applets/crypto/applet.py:158
+#: docking/applets/currencyfx/applet.py:215
 msgid "Chart Interval"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:163
-#: docking/applets/currencyfx/applet.py:219
+#: docking/applets/crypto/applet.py:160
+#: docking/applets/currencyfx/applet.py:217
 #: docking/applets/sunrise/state.py:366
 msgid "Day"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:164
-#: docking/applets/currencyfx/applet.py:220
+#: docking/applets/crypto/applet.py:161
+#: docking/applets/currencyfx/applet.py:218
 msgid "Week"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:165
-#: docking/applets/currencyfx/applet.py:221
+#: docking/applets/crypto/applet.py:162
+#: docking/applets/currencyfx/applet.py:219
 msgid "Month"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:178
+#: docking/applets/crypto/applet.py:174
 msgid "Selected Assets"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:191
+#: docking/applets/crypto/applet.py:186
 msgid "Add Asset..."
 msgstr ""
 
-#: docking/applets/crypto/applet.py:196
+#: docking/applets/crypto/applet.py:191
 msgid "Remove Current Asset"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:291
+#: docking/applets/crypto/applet.py:273
 msgid "No price data"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:383
+#: docking/applets/crypto/applet.py:365
 #, python-brace-format
 msgid "{asset}: {price} ({change})"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:403
+#: docking/applets/crypto/applet.py:385
 msgid "Add Crypto Asset"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:421
+#: docking/applets/crypto/applet.py:403
 msgid "bitcoin or cryptopunks"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:423
+#: docking/applets/crypto/applet.py:405
 msgid "BTC"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:425
+#: docking/applets/crypto/applet.py:407
 msgid "Bitcoin"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:428
+#: docking/applets/crypto/applet.py:410
 msgid "Type"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:429
+#: docking/applets/crypto/applet.py:411
 msgid "CoinGecko ID"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:430
+#: docking/applets/crypto/applet.py:412
 msgid "Symbol"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:431 docking/applets/plantcare/applet.py:493
+#: docking/applets/crypto/applet.py:413 docking/applets/plantcare/applet.py:490
 #: docking/ui/folder/browser.py:38
 msgid "Name"
 msgstr ""
@@ -1228,51 +1233,51 @@ msgstr ""
 msgid "{name} NFT"
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:103
+#: docking/applets/currencyfx/applet.py:104
 msgid "Currency FX"
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:189
+#: docking/applets/currencyfx/applet.py:190
 #: docking/applets/currencyfx/state.py:724
 msgid "Day samples"
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:207
+#: docking/applets/currencyfx/applet.py:205
 msgid "Swap Pair"
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:236
+#: docking/applets/currencyfx/applet.py:233
 msgid "Added Pairs"
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:246
+#: docking/applets/currencyfx/applet.py:242
 msgid "Remove Current Pair"
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:253
+#: docking/applets/currencyfx/applet.py:249
 msgid "Add Pair..."
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:368
+#: docking/applets/currencyfx/applet.py:350
 msgid "No rate data"
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:450
+#: docking/applets/currencyfx/applet.py:432
 #, python-brace-format
 msgid "{pair}: {rate} ({change})"
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:493
+#: docking/applets/currencyfx/applet.py:475
 msgid "Add FX Pair"
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:508
+#: docking/applets/currencyfx/applet.py:490
 msgid "Base"
 msgstr ""
 
-#: docking/applets/currencyfx/applet.py:510 docking/applets/quote/applet.py:56
-#: docking/applets/quote/applet.py:96 docking/applets/quote/applet.py:221
-#: docking/applets/quote/applet.py:227
+#: docking/applets/currencyfx/applet.py:492 docking/applets/quote/applet.py:56
+#: docking/applets/quote/applet.py:95 docking/applets/quote/applet.py:217
+#: docking/applets/quote/applet.py:223
 msgid "Quote"
 msgstr ""
 
@@ -1282,7 +1287,7 @@ msgid "1 {base} = {rate} {quote}"
 msgstr ""
 
 #: docking/applets/deskpresence/applet.py:67
-#: docking/applets/deskpresence/state.py:206
+#: docking/applets/deskpresence/state.py:205
 msgid "Desk Presence"
 msgstr ""
 
@@ -1291,87 +1296,87 @@ msgstr ""
 msgid "{status}"
 msgstr ""
 
-#: docking/applets/deskpresence/applet.py:108
+#: docking/applets/deskpresence/applet.py:107
 msgid "Idle Threshold"
 msgstr ""
 
-#: docking/applets/deskpresence/applet.py:211
-#: docking/applets/deskpresence/state.py:183
+#: docking/applets/deskpresence/applet.py:208
+#: docking/applets/deskpresence/state.py:182
 msgid "At desk"
 msgstr ""
 
-#: docking/applets/deskpresence/applet.py:212
-#: docking/applets/deskpresence/state.py:184
+#: docking/applets/deskpresence/applet.py:209
+#: docking/applets/deskpresence/state.py:183
 msgid "Away"
 msgstr ""
 
-#: docking/applets/deskpresence/applet.py:213
+#: docking/applets/deskpresence/applet.py:210
 msgid "Status unknown"
 msgstr ""
 
-#: docking/applets/deskpresence/applet.py:220
+#: docking/applets/deskpresence/applet.py:217
 #, python-brace-format
 msgid "{m} min"
 msgstr ""
 
-#: docking/applets/deskpresence/applet.py:221
+#: docking/applets/deskpresence/applet.py:218
 #, python-brace-format
 msgid "{s} sec"
 msgstr ""
 
-#: docking/applets/deskpresence/state.py:165
+#: docking/applets/deskpresence/state.py:164
 #, python-brace-format
 msgid "{h}h {m}m"
 msgstr ""
 
-#: docking/applets/deskpresence/state.py:166
-#: docking/applets/deskpresence/state.py:178
+#: docking/applets/deskpresence/state.py:165
+#: docking/applets/deskpresence/state.py:177
 #, python-brace-format
 msgid "{m}m"
 msgstr ""
 
-#: docking/applets/deskpresence/state.py:177
+#: docking/applets/deskpresence/state.py:176
 #, python-brace-format
 msgid "{h}h"
 msgstr ""
 
-#: docking/applets/deskpresence/state.py:207
+#: docking/applets/deskpresence/state.py:206
 #, python-brace-format
 msgid "Status: {s}"
 msgstr ""
 
-#: docking/applets/deskpresence/state.py:209
+#: docking/applets/deskpresence/state.py:208
 #, python-brace-format
 msgid "Session: {d}"
 msgstr ""
 
-#: docking/applets/deskpresence/state.py:211
+#: docking/applets/deskpresence/state.py:210
 #, python-brace-format
 msgid "Today at desk: {d}"
 msgstr ""
 
-#: docking/applets/deskpresence/state.py:213
+#: docking/applets/deskpresence/state.py:212
 #, python-brace-format
 msgid "Today away: {d}"
 msgstr ""
 
-#: docking/applets/deskpresence/state.py:217
+#: docking/applets/deskpresence/state.py:216
 msgid "Last 7 days"
 msgstr ""
 
-#: docking/applets/deskpresence/state.py:220
-#: docking/applets/deskpresence/state.py:227
+#: docking/applets/deskpresence/state.py:219
+#: docking/applets/deskpresence/state.py:226
 #, python-brace-format
 msgid "  {day}: {d}"
 msgstr ""
 
-#: docking/applets/deskpresence/state.py:234
+#: docking/applets/deskpresence/state.py:233
 #, python-brace-format
 msgid "Week total at desk: {d}"
 msgstr ""
 
 #: docking/applets/desktop/applet.py:41
-#: docking/applets/workspaces/applet.py:102 docking/ui/diagnostics.py:162
+#: docking/applets/workspaces/applet.py:102 docking/ui/diagnostics.py:158
 msgid "Desktop"
 msgstr ""
 
@@ -1401,41 +1406,41 @@ msgstr ""
 msgid "Docker"
 msgstr ""
 
-#: docking/applets/docker/applet.py:110
+#: docking/applets/docker/applet.py:109
 #, python-brace-format
 msgid "Docker unavailable: {error}"
 msgstr ""
 
-#: docking/applets/docker/applet.py:111
+#: docking/applets/docker/applet.py:110
 msgid "unknown error"
 msgstr ""
 
-#: docking/applets/docker/applet.py:117
+#: docking/applets/docker/applet.py:115
 msgid "No running containers"
 msgstr ""
 
-#: docking/applets/docker/applet.py:120
+#: docking/applets/docker/applet.py:118
 #, python-brace-format
 msgid "{count} running containers"
 msgstr ""
 
-#: docking/applets/docker/applet.py:131
+#: docking/applets/docker/applet.py:128
 msgid "unknown image"
 msgstr ""
 
-#: docking/applets/docker/applet.py:132 docking/applets/docker/state.py:125
+#: docking/applets/docker/applet.py:129 docking/applets/docker/state.py:125
 msgid "running"
 msgstr ""
 
-#: docking/applets/docker/applet.py:137
+#: docking/applets/docker/applet.py:134
 msgid "Stop"
 msgstr ""
 
-#: docking/applets/docker/applet.py:147 docking/applets/session/state.py:39
+#: docking/applets/docker/applet.py:144 docking/applets/session/state.py:39
 msgid "Restart"
 msgstr ""
 
-#: docking/applets/docker/applet.py:205
+#: docking/applets/docker/applet.py:202
 #, python-brace-format
 msgid "{name} ({image})"
 msgstr ""
@@ -1546,8 +1551,7 @@ msgstr ""
 msgid "{verb} every {interval}"
 msgstr ""
 
-#: docking/applets/freshness.py:43 docking/applets/freshness.py:50
-#: docking/ui/settings.py:431
+#: docking/applets/freshness.py:43 docking/ui/settings.py:441
 msgid "Updates"
 msgstr ""
 
@@ -1580,43 +1584,48 @@ msgstr ""
 msgid "{days}d ago"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:72
+#: docking/applets/hackernews/applet.py:73
 msgid "Hacker News"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:165
+#: docking/applets/hackernews/applet.py:159
 #: docking/applets/hackernews/state.py:182
-#: docking/applets/hackernews/state.py:215 docking/applets/news/applet.py:241
-#: docking/applets/news/state.py:316 docking/applets/news/state.py:336
-#: docking/applets/reddit/applet.py:171 docking/applets/reddit/state.py:337
-#: docking/applets/reddit/state.py:357
+#: docking/applets/hackernews/state.py:215 docking/applets/news/applet.py:238
+#: docking/applets/news/state.py:314 docking/applets/news/state.py:334
+#: docking/applets/reddit/applet.py:168 docking/applets/reddit/state.py:336
+#: docking/applets/reddit/state.py:356
 msgid "Refreshes"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:176
+#: docking/applets/hackernews/applet.py:170
 #: docking/applets/hackernews/state.py:197
 #, python-brace-format
 msgid "{score} points, {comments} comments"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:195
+#: docking/applets/hackernews/applet.py:189
 msgid "Open Story"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:199
+#: docking/applets/hackernews/applet.py:193
 msgid "Open Comments"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:207 docking/applets/news/applet.py:291
-#: docking/applets/reddit/applet.py:209
+#: docking/applets/hackernews/applet.py:197 docking/applets/news/applet.py:276
+#: docking/applets/reddit/applet.py:197
+msgid "Previous Headline"
+msgstr ""
+
+#: docking/applets/hackernews/applet.py:201 docking/applets/news/applet.py:286
+#: docking/applets/reddit/applet.py:203
 msgid "Next Headline"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:216
+#: docking/applets/hackernews/applet.py:210
 msgid "Page"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:359
+#: docking/applets/hackernews/applet.py:346
 msgid "No Hacker News stories"
 msgstr ""
 
@@ -1632,7 +1641,7 @@ msgstr ""
 msgid "Jobs"
 msgstr ""
 
-#: docking/applets/hackernews/state.py:164 docking/applets/news/applet.py:803
+#: docking/applets/hackernews/state.py:164 docking/applets/news/applet.py:789
 #, python-brace-format
 msgid "{source} - {feed}"
 msgstr ""
@@ -1715,15 +1724,15 @@ msgstr ""
 msgid "Send"
 msgstr ""
 
-#: docking/applets/kdeconnect/applet.py:264
+#: docking/applets/kdeconnect/applet.py:261
 msgid "Ring Phone"
 msgstr ""
 
-#: docking/applets/kdeconnect/applet.py:269
+#: docking/applets/kdeconnect/applet.py:266
 msgid "Send Files..."
 msgstr ""
 
-#: docking/applets/kdeconnect/applet.py:272
+#: docking/applets/kdeconnect/applet.py:269
 msgid "Open KDE Connect / Pair Device"
 msgstr ""
 
@@ -1816,74 +1825,74 @@ msgstr ""
 msgid "Show Current Layout"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:81
+#: docking/applets/lastfm/applet.py:82
 msgid "Last.fm"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:156
+#: docking/applets/lastfm/applet.py:153
 msgid "Set username..."
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:158
+#: docking/applets/lastfm/applet.py:155
 msgid "Set API key and username..."
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:164
+#: docking/applets/lastfm/applet.py:161
 #, python-brace-format
 msgid "Recent tracks for {user} ({count})"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:181
+#: docking/applets/lastfm/applet.py:175
 msgid "Configure..."
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:187
+#: docking/applets/lastfm/applet.py:181
 #, python-brace-format
 msgid "Open {service} Profile"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:376
+#: docking/applets/lastfm/applet.py:364
 msgid "Scrobbler Settings"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:381 docking/applets/plantcare/applet.py:473
+#: docking/applets/lastfm/applet.py:369 docking/applets/plantcare/applet.py:470
 #: docking/applets/webapp/implementations/windows/companion/downloads.py:140
-#: docking/ui/diagnostics.py:390
+#: docking/ui/diagnostics.py:386
 msgid "Save"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:391
+#: docking/applets/lastfm/applet.py:379
 msgid "Service:"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:397
+#: docking/applets/lastfm/applet.py:385
 msgid "API Key:"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:402
+#: docking/applets/lastfm/applet.py:390
 msgid "Username:"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:410
+#: docking/applets/lastfm/applet.py:398
 #, python-brace-format
 msgid "{service} API key (optional)"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:412
+#: docking/applets/lastfm/applet.py:400
 #, python-brace-format
 msgid "{service} API key"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:415
+#: docking/applets/lastfm/applet.py:403
 #, python-brace-format
 msgid "{service} username"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:423
+#: docking/applets/lastfm/applet.py:411
 msgid "Max entries:"
 msgstr ""
 
-#: docking/applets/lastfm/applet.py:432
+#: docking/applets/lastfm/applet.py:420
 msgid "Rounded album-art corners"
 msgstr ""
 
@@ -1918,30 +1927,30 @@ msgstr ""
 msgid "No microphone source found"
 msgstr ""
 
-#: docking/applets/micshield/applet.py:145
+#: docking/applets/micshield/applet.py:143
 #: docking/applets/micshield/state.py:66
 msgid "Microphone active"
 msgstr ""
 
-#: docking/applets/micshield/applet.py:150
+#: docking/applets/micshield/applet.py:147
 #: docking/applets/micshield/state.py:60
 msgid "Microphone activity unknown"
 msgstr ""
 
-#: docking/applets/micshield/applet.py:153
+#: docking/applets/micshield/applet.py:149
 #: docking/applets/micshield/state.py:63
 msgid "Microphone idle"
 msgstr ""
 
-#: docking/applets/micshield/applet.py:156
+#: docking/applets/micshield/applet.py:152
 msgid "Unmute Microphone"
 msgstr ""
 
-#: docking/applets/micshield/applet.py:156
+#: docking/applets/micshield/applet.py:152
 msgid "Mute Microphone"
 msgstr ""
 
-#: docking/applets/micshield/applet.py:168
+#: docking/applets/micshield/applet.py:164
 msgid "Microphone Settings"
 msgstr ""
 
@@ -2047,10 +2056,6 @@ msgstr ""
 msgid "Music"
 msgstr ""
 
-#: docking/applets/music/applet.py:224 docking/applets/music/state.py:83
-msgid "No active player"
-msgstr ""
-
 #: docking/applets/music/applet.py:205 docking/applets/music/applet.py:259
 msgid "Previous"
 msgstr ""
@@ -2059,40 +2064,44 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: docking/applets/music/applet.py:242
+#: docking/applets/music/applet.py:253 docking/applets/music/state.py:83
+msgid "No active player"
+msgstr ""
+
+#: docking/applets/music/applet.py:271
 msgid "Volume Up"
 msgstr ""
 
-#: docking/applets/music/applet.py:249
+#: docking/applets/music/applet.py:278
 msgid "Volume Down"
 msgstr ""
 
-#: docking/applets/music/applet.py:282
+#: docking/applets/music/applet.py:311
 msgid "System Default"
 msgstr ""
 
-#: docking/applets/music/applet.py:288
+#: docking/applets/music/applet.py:317
 #, python-format
 msgid "%(name)s (%(id)s)"
 msgstr ""
 
-#: docking/applets/music/applet.py:295
+#: docking/applets/music/applet.py:324
 msgid "Preferred app unavailable"
 msgstr ""
 
-#: docking/applets/music/applet.py:322
-msgid "No compatible apps found"
-msgstr ""
-
-#: docking/applets/music/applet.py:325
-msgid "Launch App"
-msgstr ""
-
-#: docking/applets/music/applet.py:309
+#: docking/applets/music/applet.py:338
 #, python-format
 msgid ""
 "Install or enable %(plugin)s and restart mpv for playback controls and track "
 "details."
+msgstr ""
+
+#: docking/applets/music/applet.py:351
+msgid "No compatible apps found"
+msgstr ""
+
+#: docking/applets/music/applet.py:354
+msgid "Launch App"
 msgstr ""
 
 #: docking/applets/music/implementations/unix/backend.py:961
@@ -2113,8 +2122,8 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: docking/applets/network/applet.py:55 docking/applets/network/applet.py:108
-#: docking/applets/network/applet.py:112 docking/applets/network/state.py:196
+#: docking/applets/network/applet.py:55 docking/applets/network/applet.py:107
+#: docking/applets/network/applet.py:111 docking/applets/network/state.py:196
 #: docking/applets/network/state.py:203 docking/applets/network/state.py:214
 msgid "Network"
 msgstr ""
@@ -2124,79 +2133,79 @@ msgstr ""
 msgid "WiFi: {ssid} ({pct}%)"
 msgstr ""
 
-#: docking/applets/network/applet.py:114
+#: docking/applets/network/applet.py:113
 #, python-brace-format
 msgid "Ethernet: {iface}"
 msgstr ""
 
-#: docking/applets/network/applet.py:119 docking/applets/network/state.py:197
+#: docking/applets/network/applet.py:117 docking/applets/network/state.py:197
 msgid "Not connected"
 msgstr ""
 
-#: docking/applets/network/applet.py:123
+#: docking/applets/network/applet.py:120
 #, python-brace-format
 msgid "IP: {ip}"
 msgstr ""
 
-#: docking/applets/network/applet.py:134
+#: docking/applets/network/applet.py:130
 msgid "Connection Information"
 msgstr ""
 
-#: docking/applets/network/applet.py:141
+#: docking/applets/network/applet.py:137
 msgid "Edit Connections..."
 msgstr ""
 
-#: docking/applets/network/applet.py:167
+#: docking/applets/network/applet.py:162
 msgid "Connect to Hidden Wi-Fi Network..."
 msgstr ""
 
-#: docking/applets/network/applet.py:174
+#: docking/applets/network/applet.py:169
 msgid "Create New Wi-Fi Network..."
 msgstr ""
 
-#: docking/applets/network/applet.py:182
+#: docking/applets/network/applet.py:177
 msgid "Enable Networking"
 msgstr ""
 
-#: docking/applets/network/applet.py:192
+#: docking/applets/network/applet.py:187
 msgid "Enable Wi-Fi"
 msgstr ""
 
-#: docking/applets/network/applet.py:208
+#: docking/applets/network/applet.py:203
 msgid "Show Download"
 msgstr ""
 
-#: docking/applets/network/applet.py:209
+#: docking/applets/network/applet.py:204
 msgid "Show Upload"
 msgstr ""
 
-#: docking/applets/network/applet.py:210
+#: docking/applets/network/applet.py:205
 msgid "Hide Speeds"
 msgstr ""
 
-#: docking/applets/network/applet.py:246
+#: docking/applets/network/applet.py:239
 msgid "Available Networks"
 msgstr ""
 
-#: docking/applets/network/applet.py:250
+#: docking/applets/network/applet.py:243
 #, python-brace-format
 msgid "{ssid} ({pct}%)"
 msgstr ""
 
-#: docking/applets/network/applet.py:252
+#: docking/applets/network/applet.py:245
 #, python-brace-format
 msgid "Connected: {label}"
 msgstr ""
 
-#: docking/applets/network/applet.py:263
+#: docking/applets/network/applet.py:256
 msgid "No networks found"
 msgstr ""
 
-#: docking/applets/network/applet.py:277
+#: docking/applets/network/applet.py:270
 msgid "VPN Connections"
 msgstr ""
 
-#: docking/applets/network/applet.py:280
+#: docking/applets/network/applet.py:273
 msgid "Unnamed VPN"
 msgstr ""
 
@@ -2205,97 +2214,85 @@ msgstr ""
 msgid "Permission denied"
 msgstr ""
 
-#: docking/applets/news/applet.py:111
+#: docking/applets/news/applet.py:112
 msgid "News"
 msgstr ""
 
-#: docking/applets/news/applet.py:232
+#: docking/applets/news/applet.py:229
 msgid "No news source selected"
 msgstr ""
 
-#: docking/applets/news/applet.py:253
+#: docking/applets/news/applet.py:249
 msgid "Open Headline"
 msgstr ""
 
-#: docking/applets/news/applet.py:261
+#: docking/applets/news/applet.py:257
 msgid "Open Publication"
 msgstr ""
 
-#: docking/applets/hackernews/applet.py:203 docking/applets/news/applet.py:281
-#: docking/applets/reddit/applet.py:203
-msgid "Previous Headline"
-msgstr ""
-
-#: docking/applets/news/applet.py:311 docking/applets/quote/applet.py:109
+#: docking/applets/news/applet.py:306 docking/applets/quote/applet.py:107
 msgid "Source"
 msgstr ""
 
-#: docking/applets/news/applet.py:322
+#: docking/applets/news/applet.py:316
 msgid "Remove Current News Source"
 msgstr ""
 
-#: docking/applets/news/applet.py:326
+#: docking/applets/news/applet.py:320
 msgid "Add News Source..."
 msgstr ""
 
-#: docking/applets/news/applet.py:429
+#: docking/applets/news/applet.py:415
 msgid "No news articles returned"
 msgstr ""
 
-#: docking/applets/news/applet.py:503
+#: docking/applets/news/applet.py:489
 msgid "Choose News Source"
 msgstr ""
 
-#: docking/applets/news/applet.py:508
+#: docking/applets/news/applet.py:494
 msgid "Update List"
 msgstr ""
 
-#: docking/applets/checklist/applet.py:102
-#: docking/applets/news/applet.py:510 docking/applets/reddit/applet.py:418
-#: docking/ui/dock_layout.py:121 docking/ui/dock_layout.py:358
-#: docking/ui/dock_layout.py:386
-msgid "Add"
-msgstr ""
-
-#: docking/applets/news/applet.py:523
+#: docking/applets/news/applet.py:509
 msgid "Choose a country, then select a publication or edition."
 msgstr ""
 
-#: docking/applets/news/applet.py:545
+#: docking/applets/news/applet.py:531
 msgid "Loading news sources..."
 msgstr ""
 
-#: docking/applets/news/applet.py:553
+#: docking/applets/news/applet.py:539
 msgid "Country"
 msgstr ""
 
-#: docking/applets/news/applet.py:557
+#: docking/applets/news/applet.py:543
 msgid "Search countries"
 msgstr ""
 
-#: docking/applets/news/applet.py:575
+#: docking/applets/news/applet.py:561
 msgid "Publication or Edition"
 msgstr ""
 
-#: docking/applets/news/applet.py:579
+#: docking/applets/news/applet.py:565
 msgid "Search publications"
 msgstr ""
 
-#: docking/applets/news/applet.py:619
+#: docking/applets/news/applet.py:605
 msgid "Updating news sources..."
 msgstr ""
 
-#: docking/applets/news/applet.py:634
+#: docking/applets/news/applet.py:620
 #, python-brace-format
 msgid "Could not load news sources: {error}"
 msgstr ""
 
-#: docking/applets/news/applet.py:637
+#: docking/applets/news/applet.py:623
 #, python-brace-format
 msgid "Could not update news sources; using cached list: {error}"
 msgstr ""
 
-#: docking/applets/news/applet.py:651
+#: docking/applets/news/applet.py:637
 #, python-brace-format
 msgid "{count} sources - updated {time}"
 msgstr ""
@@ -2873,11 +2870,11 @@ msgstr ""
 msgid "Invalid RSS response"
 msgstr ""
 
-#: docking/applets/news/state.py:295
+#: docking/applets/news/state.py:293
 msgid "Click to choose a country and news source"
 msgstr ""
 
-#: docking/applets/news/state.py:324
+#: docking/applets/news/state.py:322
 #, python-brace-format
 msgid "By {author}"
 msgstr ""
@@ -2909,11 +2906,11 @@ msgstr ""
 msgid "Pending: {n}"
 msgstr ""
 
-#: docking/applets/notifications/applet.py:185
+#: docking/applets/notifications/applet.py:184
 msgid "Clear History"
 msgstr ""
 
-#: docking/applets/notifications/applet.py:190
+#: docking/applets/notifications/applet.py:189
 msgid "Clear Notifications"
 msgstr ""
 
@@ -2967,103 +2964,103 @@ msgid "{mood} | CPU: {cpu}%"
 msgstr ""
 
 #: docking/applets/plantcare/applet.py:62
-#: docking/applets/plantcare/applet.py:241
-#: docking/applets/plantcare/state.py:435
+#: docking/applets/plantcare/applet.py:238
+#: docking/applets/plantcare/state.py:434
 msgid "Plant Care"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:124
-#: docking/applets/plantcare/applet.py:306
-#: docking/applets/plantcare/applet.py:389
+#: docking/applets/plantcare/applet.py:123
+#: docking/applets/plantcare/applet.py:303
+#: docking/applets/plantcare/applet.py:386
 msgid "Add Plant..."
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:126
+#: docking/applets/plantcare/applet.py:125
 msgid "Manage Plants..."
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:148
+#: docking/applets/plantcare/applet.py:146
 #, python-brace-format
 msgid "{action} {plant}"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:155
-#: docking/applets/plantcare/applet.py:374
+#: docking/applets/plantcare/applet.py:153
+#: docking/applets/plantcare/applet.py:371
 msgid "Done"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:160
+#: docking/applets/plantcare/applet.py:158
 msgid "Snooze 1 Day"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:175
+#: docking/applets/plantcare/applet.py:173
 #, python-brace-format
 msgid "{count} more due task"
 msgid_plural "{count} more due tasks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: docking/applets/plantcare/applet.py:244
+#: docking/applets/plantcare/applet.py:241
 #: docking/applets/webapp/implementations/windows/companion/downloads.py:97
-#: docking/search/providers/applications.py:193 docking/ui/diagnostics.py:137
-#: docking/ui/menu.py:610 docking/ui/startup_tips.py:209
+#: docking/search/providers/applications.py:193 docking/ui/diagnostics.py:133
+#: docking/ui/menu.py:620 docking/ui/startup_tips.py:205
 msgid "Close"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:284
+#: docking/applets/plantcare/applet.py:281
 msgid "Care"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:288
+#: docking/applets/plantcare/applet.py:285
 msgid "Plants"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:301
+#: docking/applets/plantcare/applet.py:298
 msgid "Add a plant to start tracking care."
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:312
+#: docking/applets/plantcare/applet.py:309
 msgid "No care schedules are enabled."
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:326
+#: docking/applets/plantcare/applet.py:323
 msgid "Due"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:335
+#: docking/applets/plantcare/applet.py:332
 msgid "Upcoming"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:360
+#: docking/applets/plantcare/applet.py:357
 #, python-brace-format
 msgid "{plant} - {care}"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:395
+#: docking/applets/plantcare/applet.py:392
 msgid "No plants configured."
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:421
+#: docking/applets/plantcare/applet.py:418
 msgid "Edit"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:466
+#: docking/applets/plantcare/applet.py:463
 msgid "Edit Plant"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:466
+#: docking/applets/plantcare/applet.py:463
 msgid "Add Plant"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:495
+#: docking/applets/plantcare/applet.py:492
 msgid "Species"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:497
+#: docking/applets/plantcare/applet.py:494
 msgid "Care Schedule"
 msgstr ""
 
-#: docking/applets/plantcare/applet.py:498
+#: docking/applets/plantcare/applet.py:495
 msgid "Days"
 msgstr ""
 
@@ -3124,69 +3121,69 @@ msgid "Check for pests"
 msgstr ""
 
 #: docking/applets/plantcare/state.py:186
-#: docking/applets/plantcare/state.py:548
+#: docking/applets/plantcare/state.py:547
 msgid "Plant"
 msgstr ""
 
-#: docking/applets/plantcare/state.py:413
+#: docking/applets/plantcare/state.py:412
 #, python-brace-format
 msgid "overdue by {count} day"
 msgid_plural "overdue by {count} days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: docking/applets/plantcare/state.py:418
+#: docking/applets/plantcare/state.py:417
 msgid "due today"
 msgstr ""
 
-#: docking/applets/plantcare/state.py:421
+#: docking/applets/plantcare/state.py:420
 #, python-brace-format
 msgid "in {count} day"
 msgid_plural "in {count} days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: docking/applets/plantcare/state.py:425
+#: docking/applets/plantcare/state.py:424
 #, python-brace-format
 msgid "{plant}: {care} {duration}"
 msgstr ""
 
-#: docking/applets/plantcare/state.py:437
-#: docking/applets/plantcare/state.py:472
+#: docking/applets/plantcare/state.py:436
+#: docking/applets/plantcare/state.py:471
 msgid "No plants configured"
 msgstr ""
 
-#: docking/applets/plantcare/state.py:440
-#: docking/applets/plantcare/state.py:474
+#: docking/applets/plantcare/state.py:439
+#: docking/applets/plantcare/state.py:473
 msgid "No care schedules enabled"
 msgstr ""
 
-#: docking/applets/plantcare/state.py:446
-#: docking/applets/plantcare/state.py:477
-#: docking/applets/plantcare/state.py:492
+#: docking/applets/plantcare/state.py:445
+#: docking/applets/plantcare/state.py:476
+#: docking/applets/plantcare/state.py:491
 #, python-brace-format
 msgid "{count} task due"
 msgid_plural "{count} tasks due"
 msgstr[0] ""
 msgstr[1] ""
 
-#: docking/applets/plantcare/state.py:452
+#: docking/applets/plantcare/state.py:451
 msgid "All plants are on schedule"
 msgstr ""
 
-#: docking/applets/plantcare/state.py:460
+#: docking/applets/plantcare/state.py:459
 #, python-brace-format
 msgid "{count} more task"
 msgid_plural "{count} more tasks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: docking/applets/plantcare/state.py:489
+#: docking/applets/plantcare/state.py:488
 #, python-brace-format
 msgid "{plant} - no schedules"
 msgstr ""
 
-#: docking/applets/plantcare/state.py:496
+#: docking/applets/plantcare/state.py:495
 #, python-brace-format
 msgid "{plant} - {due}"
 msgstr ""
@@ -3203,11 +3200,11 @@ msgstr ""
 msgid "Work"
 msgstr ""
 
-#: docking/applets/pomodoro/applet.py:188 docking/applets/pomodoro/state.py:82
+#: docking/applets/pomodoro/applet.py:187 docking/applets/pomodoro/state.py:82
 msgid "Break"
 msgstr ""
 
-#: docking/applets/pomodoro/applet.py:201 docking/applets/pomodoro/state.py:83
+#: docking/applets/pomodoro/applet.py:199 docking/applets/pomodoro/state.py:83
 msgid "Long Break"
 msgstr ""
 
@@ -3235,7 +3232,7 @@ msgstr ""
 msgid "Select Profile"
 msgstr ""
 
-#: docking/applets/powerprofiles/applet.py:176
+#: docking/applets/powerprofiles/applet.py:175
 #, python-brace-format
 msgid "Limited: {reason}"
 msgstr ""
@@ -3265,15 +3262,15 @@ msgstr ""
 msgid "Clear Note"
 msgstr ""
 
-#: docking/applets/quote/applet.py:99
+#: docking/applets/quote/applet.py:97
 msgid "Next Quote"
 msgstr ""
 
-#: docking/applets/quote/applet.py:102
+#: docking/applets/quote/applet.py:100
 msgid "Copy Quote"
 msgstr ""
 
-#: docking/applets/quote/applet.py:220
+#: docking/applets/quote/applet.py:216
 #, python-brace-format
 msgid "{source}: loading..."
 msgstr ""
@@ -3287,53 +3284,53 @@ msgstr ""
 msgid "Clear Recent Files"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:68
+#: docking/applets/reddit/applet.py:69
 msgid "Reddit"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:182 docking/applets/reddit/state.py:345
+#: docking/applets/reddit/applet.py:178 docking/applets/reddit/state.py:344
 #, python-brace-format
 msgid "Posted by u/{author}"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:186
+#: docking/applets/reddit/applet.py:181
 msgid "Open Post"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:223
+#: docking/applets/reddit/applet.py:217
 msgid "Subreddit"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:233
+#: docking/applets/reddit/applet.py:226
 msgid "Sort"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:243
+#: docking/applets/reddit/applet.py:235
 msgid "Top Period"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:255
+#: docking/applets/reddit/applet.py:246
 msgid "Add Subreddit..."
 msgstr ""
 
-#: docking/applets/reddit/applet.py:261
+#: docking/applets/reddit/applet.py:252
 #, python-brace-format
 msgid "Remove r/{subreddit}"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:377
+#: docking/applets/reddit/applet.py:360
 msgid "No Reddit posts returned"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:412
+#: docking/applets/reddit/applet.py:395
 msgid "Add Subreddit"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:428
+#: docking/applets/reddit/applet.py:411
 msgid "Subreddit name or URL"
 msgstr ""
 
-#: docking/applets/reddit/applet.py:446
+#: docking/applets/reddit/applet.py:429
 msgid "Enter a valid subreddit name."
 msgstr ""
 
@@ -3342,7 +3339,7 @@ msgid "Hot"
 msgstr ""
 
 #: docking/applets/reddit/state.py:165 docking/ui/dock_import.py:131
-#: docking/ui/settings.py:2121
+#: docking/ui/settings.py:2198
 msgid "Top"
 msgstr ""
 
@@ -3433,9 +3430,9 @@ msgstr ""
 #: docking/applets/systemtray/applet.py:638
 #: docking/search/providers/applications.py:159
 #: docking/search/providers/dock.py:80 docking/search/providers/recent.py:70
-#: docking/search/providers/web.py:93 docking/search/ui/window.py:816
-#: docking/ui/dock_import.py:37 docking/ui/menu.py:478 docking/ui/menu.py:563
-#: docking/ui/menu.py:687
+#: docking/search/providers/web.py:93 docking/search/ui/window.py:812
+#: docking/ui/dock_import.py:37 docking/ui/menu.py:481 docking/ui/menu.py:569
+#: docking/ui/menu.py:705
 msgid "Open"
 msgstr ""
 
@@ -3478,11 +3475,11 @@ msgstr ""
 msgid "Space"
 msgstr ""
 
-#: docking/applets/separator/applet.py:144
+#: docking/applets/separator/applet.py:143
 msgid "Invert Color"
 msgstr ""
 
-#: docking/applets/session/applet.py:44 docking/ui/diagnostics.py:163
+#: docking/applets/session/applet.py:44 docking/ui/diagnostics.py:159
 msgid "Session"
 msgstr ""
 
@@ -3582,11 +3579,11 @@ msgstr ""
 msgid "Random Stretch Cards"
 msgstr ""
 
-#: docking/applets/stretchcoach/state.py:165
+#: docking/applets/stretchcoach/state.py:161
 msgid "Time to stretch!"
 msgstr ""
 
-#: docking/applets/stretchcoach/state.py:169
+#: docking/applets/stretchcoach/state.py:165
 #, python-brace-format
 msgid "Next stretch in {time}"
 msgstr ""
@@ -3599,15 +3596,15 @@ msgstr ""
 msgid "Times shown in system timezone"
 msgstr ""
 
-#: docking/applets/sunrise/applet.py:111
+#: docking/applets/sunrise/applet.py:110
 msgid "Change City..."
 msgstr ""
 
-#: docking/applets/sunrise/applet.py:116
+#: docking/applets/sunrise/applet.py:115
 msgid "Label Mode"
 msgstr ""
 
-#: docking/applets/sunrise/applet.py:137 docking/applets/weather/applet.py:200
+#: docking/applets/sunrise/applet.py:135 docking/applets/weather/applet.py:197
 #, python-brace-format
 msgid "Remove {city}"
 msgstr ""
@@ -3659,7 +3656,7 @@ msgid "Civil"
 msgstr ""
 
 #: docking/applets/sunrise/state.py:373
-#: docking/applets/todayinhistory/applet.py:104
+#: docking/applets/todayinhistory/applet.py:103
 msgid "Next Event"
 msgstr ""
 
@@ -3727,7 +3724,7 @@ msgid "Show Disk Usage"
 msgstr ""
 
 #: docking/applets/systemmonitor/applet.py:114
-#: docking/applets/thermals/applet.py:171 docking/applets/weather/applet.py:184
+#: docking/applets/thermals/applet.py:165 docking/applets/weather/applet.py:182
 msgid "Temperature Unit"
 msgstr ""
 
@@ -3846,40 +3843,40 @@ msgstr ""
 msgid "Legacy X11 tray active: {n} item(s)"
 msgstr ""
 
-#: docking/applets/systemtray/implementations/unix/presentation.py:94
+#: docking/applets/systemtray/implementations/unix/presentation.py:93
 msgid "Take Over Legacy Tray"
 msgstr ""
 
-#: docking/applets/systemtray/implementations/unix/presentation.py:98
+#: docking/applets/systemtray/implementations/unix/presentation.py:97
 #, python-brace-format
 msgid "Legacy X11 tray owned by {owner}"
 msgstr ""
 
-#: docking/applets/systemtray/implementations/unix/presentation.py:106
+#: docking/applets/systemtray/implementations/unix/presentation.py:104
 msgid "Start Legacy Tray"
 msgstr ""
 
-#: docking/applets/systemtray/implementations/unix/presentation.py:122
+#: docking/applets/systemtray/implementations/unix/presentation.py:120
 msgid "Unknown X11 tray error"
 msgstr ""
 
-#: docking/applets/systemtray/implementations/unix/presentation.py:129
+#: docking/applets/systemtray/implementations/unix/presentation.py:127
 msgid "Could not start the legacy tray"
 msgstr ""
 
-#: docking/applets/systemtray/implementations/unix/presentation.py:136
+#: docking/applets/systemtray/implementations/unix/presentation.py:134
 msgid "another tray"
 msgstr ""
 
-#: docking/applets/systemtray/implementations/unix/presentation.py:143
+#: docking/applets/systemtray/implementations/unix/presentation.py:141
 msgid "Take over the legacy tray?"
 msgstr ""
 
-#: docking/applets/systemtray/implementations/unix/presentation.py:145
+#: docking/applets/systemtray/implementations/unix/presentation.py:143
 msgid "Take Over"
 msgstr ""
 
-#: docking/applets/systemtray/implementations/unix/presentation.py:148
+#: docking/applets/systemtray/implementations/unix/presentation.py:146
 #, python-brace-format
 msgid ""
 "Docking will replace {owner} as the X11 system tray host. Existing legacy "
@@ -3996,7 +3993,7 @@ msgstr ""
 msgid "Celsius"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:67 docking/applets/thermals/state.py:176
+#: docking/applets/thermals/applet.py:68 docking/applets/thermals/state.py:176
 #: docking/applets/thermals/state.py:189 docking/applets/thermals/state.py:201
 #: docking/applets/thermals/state.py:235
 msgid "Thermals"
@@ -4008,23 +4005,23 @@ msgstr ""
 msgid "lm-sensors not installed"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:127 docking/applets/thermals/state.py:215
+#: docking/applets/thermals/applet.py:126 docking/applets/thermals/state.py:215
 #, python-brace-format
 msgid "Hot: {label} {temp}"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:141 docking/applets/thermals/state.py:227
+#: docking/applets/thermals/applet.py:139 docking/applets/thermals/state.py:227
 #, python-brace-format
 msgid "Fan: {label} {rpm}"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:161 docking/applets/thermals/state.py:182
+#: docking/applets/thermals/applet.py:156 docking/applets/thermals/state.py:182
 #: docking/applets/thermals/state.py:194 docking/applets/thermals/state.py:206
 #: docking/applets/thermals/state.py:242
 msgid "Samples"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:275
+#: docking/applets/thermals/applet.py:256
 msgid "Thermal readings unavailable"
 msgstr ""
 
@@ -4044,17 +4041,17 @@ msgstr ""
 msgid "Fan: unavailable"
 msgstr ""
 
-#: docking/applets/todayinhistory/applet.py:55
-#: docking/applets/todayinhistory/applet.py:126
-#: docking/applets/todayinhistory/applet.py:138
+#: docking/applets/todayinhistory/applet.py:54
+#: docking/applets/todayinhistory/applet.py:124
+#: docking/applets/todayinhistory/applet.py:136
 msgid "Today in History"
 msgstr ""
 
-#: docking/applets/todayinhistory/applet.py:100
+#: docking/applets/todayinhistory/applet.py:99
 msgid "Open Article"
 msgstr ""
 
-#: docking/applets/todayinhistory/applet.py:121
+#: docking/applets/todayinhistory/applet.py:119
 msgid "Today in History: loading..."
 msgstr ""
 
@@ -4075,24 +4072,24 @@ msgstr ""
 msgid "Open Trash"
 msgstr ""
 
-#: docking/applets/trash/applet.py:118 docking/applets/trash/applet.py:201
+#: docking/applets/trash/applet.py:118 docking/applets/trash/applet.py:200
 msgid "Empty Trash"
 msgstr ""
 
-#: docking/applets/trash/applet.py:184
+#: docking/applets/trash/applet.py:183
 msgid ""
 "Could not empty Trash. Some items may require administrator permissions."
 msgstr ""
 
-#: docking/applets/trash/applet.py:187
+#: docking/applets/trash/applet.py:186
 msgid "Could not empty Trash."
 msgstr ""
 
-#: docking/applets/trash/applet.py:195
+#: docking/applets/trash/applet.py:194
 msgid "Empty all items from Trash?"
 msgstr ""
 
-#: docking/applets/trash/applet.py:198
+#: docking/applets/trash/applet.py:197
 msgid "All items in the Trash will be permanently deleted."
 msgstr ""
 
@@ -4107,46 +4104,46 @@ msgid_plural "{n} items in Trash"
 msgstr[0] ""
 msgstr[1] ""
 
-#: docking/applets/trivia/applet.py:55 docking/applets/trivia/applet.py:199
+#: docking/applets/trivia/applet.py:54 docking/applets/trivia/applet.py:194
 msgid "Random Trivia"
 msgstr ""
 
-#: docking/applets/trivia/applet.py:90 docking/applets/trivia/state.py:109
+#: docking/applets/trivia/applet.py:89 docking/applets/trivia/state.py:108
 #, python-brace-format
 msgid "{category} / {difficulty}"
 msgstr ""
 
-#: docking/applets/trivia/applet.py:109 docking/applets/trivia/state.py:120
+#: docking/applets/trivia/applet.py:107 docking/applets/trivia/state.py:119
 #, python-brace-format
 msgid "Correct answer: {answer}"
 msgstr ""
 
-#: docking/applets/trivia/applet.py:118 docking/applets/trivia/state.py:119
+#: docking/applets/trivia/applet.py:115 docking/applets/trivia/state.py:118
 #, python-brace-format
 msgid "Your answer: {answer}"
 msgstr ""
 
-#: docking/applets/trivia/applet.py:125
+#: docking/applets/trivia/applet.py:121
 msgid "Next Trivia"
 msgstr ""
 
-#: docking/applets/trivia/applet.py:194
+#: docking/applets/trivia/applet.py:189
 msgid "Trivia: loading..."
 msgstr ""
 
-#: docking/applets/trivia/state.py:95
+#: docking/applets/trivia/state.py:94
 msgid "Easy"
 msgstr ""
 
-#: docking/applets/trivia/state.py:96
+#: docking/applets/trivia/state.py:95
 msgid "Medium"
 msgstr ""
 
-#: docking/applets/trivia/state.py:97
+#: docking/applets/trivia/state.py:96
 msgid "Hard"
 msgstr ""
 
-#: docking/applets/trivia/state.py:117
+#: docking/applets/trivia/state.py:116
 #, python-brace-format
 msgid "Correct: {answer}"
 msgstr ""
@@ -4224,34 +4221,34 @@ msgstr ""
 msgid "Volume Settings"
 msgstr ""
 
-#: docking/applets/weather/applet.py:76 docking/applets/weather/state.py:168
+#: docking/applets/weather/applet.py:77 docking/applets/weather/state.py:168
 msgid "Weather"
 msgstr ""
 
-#: docking/applets/weather/applet.py:177
+#: docking/applets/weather/applet.py:175
 msgid "Show Temperature"
 msgstr ""
 
-#: docking/applets/weather/applet.py:367
+#: docking/applets/weather/applet.py:351
 msgid "No weather data"
 msgstr ""
 
-#: docking/applets/weather/applet.py:443 docking/applets/weather/state.py:207
+#: docking/applets/weather/applet.py:427 docking/applets/weather/state.py:207
 #, python-brace-format
 msgid "{temp}, {desc}"
 msgstr ""
 
-#: docking/applets/weather/applet.py:456 docking/applets/weather/state.py:193
+#: docking/applets/weather/applet.py:440 docking/applets/weather/state.py:193
 #, python-brace-format
 msgid "Air: {label}"
 msgstr ""
 
-#: docking/applets/weather/applet.py:462 docking/applets/weather/state.py:196
+#: docking/applets/weather/applet.py:446 docking/applets/weather/state.py:196
 #, python-brace-format
 msgid "UV Index: {value}"
 msgstr ""
 
-#: docking/applets/weather/applet.py:476
+#: docking/applets/weather/applet.py:460
 #, python-brace-format
 msgid "{date}: {temp_range}"
 msgstr ""
@@ -4265,7 +4262,7 @@ msgstr ""
 msgid "Reload"
 msgstr ""
 
-#: docking/applets/webapp/applet.py:200
+#: docking/applets/webapp/applet.py:199
 msgid "Unknown browser error"
 msgstr ""
 
@@ -4486,284 +4483,284 @@ msgstr ""
 msgid "Workspaces"
 msgstr ""
 
-#: docking/core/tips.py:60
+#: docking/core/tips.py:59
 msgid "Open the dock menu from anywhere"
 msgstr ""
 
-#: docking/core/tips.py:62
+#: docking/core/tips.py:61
 msgid ""
 "Hold Ctrl and right-click anywhere on the shelf to open the dock menu. This "
 "is the quickest path to Preferences, Applets, Diagnostics, and Quit when "
 "there is no empty space near the icons."
 msgstr ""
 
-#: docking/core/tips.py:70
+#: docking/core/tips.py:69
 msgid "Start with Preferences"
 msgstr ""
 
-#: docking/core/tips.py:72
+#: docking/core/tips.py:71
 msgid ""
 "Use Preferences to adjust position, monitor behavior, icon size, zoom, "
 "hiding, themes, previews, tooltips, and click actions. It is the best first "
 "stop when the dock does not feel quite right."
 msgstr ""
 
-#: docking/core/tips.py:79
+#: docking/core/tips.py:78
 msgid "Import an existing dock layout"
 msgstr ""
 
-#: docking/core/tips.py:81
+#: docking/core/tips.py:80
 msgid ""
 "Open Preferences -> Import to review pins and settings from Plank, Plank "
 "Reloaded, or Cairo-Dock before bringing them into Docking."
 msgstr ""
 
-#: docking/core/tips.py:88
+#: docking/core/tips.py:87
 msgid "Add applets from the dock menu"
 msgstr ""
 
-#: docking/core/tips.py:90
+#: docking/core/tips.py:89
 msgid ""
 "Right-click the shelf background and choose Add Applet to add launchers, "
 "system status, media controls, productivity helpers, and small utility tools "
 "directly to the dock."
 msgstr ""
 
-#: docking/core/tips.py:97
+#: docking/core/tips.py:96
 msgid "Use separators for organization"
 msgstr ""
 
-#: docking/core/tips.py:99
+#: docking/core/tips.py:98
 msgid ""
 "Right-click where a divider should go and choose Add Separator. Separators "
 "make it easier to keep pinned apps, folders, and applets in clear groups."
 msgstr ""
 
-#: docking/core/tips.py:106
+#: docking/core/tips.py:105
 msgid "Pin running apps"
 msgstr ""
 
-#: docking/core/tips.py:108
+#: docking/core/tips.py:107
 msgid ""
 "Right-click a running app and choose Keep in Dock. The launcher will stay "
 "available after the app closes, so you can start it again with one click."
 msgstr ""
 
-#: docking/core/tips.py:115
+#: docking/core/tips.py:114
 msgid "Remove pinned items quickly"
 msgstr ""
 
-#: docking/core/tips.py:117
+#: docking/core/tips.py:116
 msgid ""
 "Right-click a pinned item and choose Remove from Dock, or drag unlocked "
 "items off the dock. Removing a launcher does not uninstall the application "
 "or delete your files."
 msgstr ""
 
-#: docking/core/tips.py:124
+#: docking/core/tips.py:123
 msgid "Drop items onto the dock"
 msgstr ""
 
-#: docking/core/tips.py:126
+#: docking/core/tips.py:125
 msgid ""
 "Drag applications, .desktop files, files, folders, and AppImages onto "
 "Docking to pin them. Dropped folders become folder stacks, and dropped "
 "AppImages can get their own launcher."
 msgstr ""
 
-#: docking/core/tips.py:133
+#: docking/core/tips.py:132
 msgid "Open files with dock apps"
 msgstr ""
 
-#: docking/core/tips.py:135
+#: docking/core/tips.py:134
 msgid ""
 "Drag a file onto an application icon to open it with that app. This is "
 "useful when the file manager would otherwise choose the wrong default "
 "application."
 msgstr ""
 
-#: docking/core/tips.py:142
+#: docking/core/tips.py:141
 msgid "Use folder stacks"
 msgstr ""
 
-#: docking/core/tips.py:144
+#: docking/core/tips.py:143
 msgid ""
 "Pin a folder and click it from the dock to browse its contents without "
 "opening a file manager first. It works well for common places like "
 "Downloads, Projects, and screenshots."
 msgstr ""
 
-#: docking/core/tips.py:151
+#: docking/core/tips.py:150
 msgid "Tune folder stack behavior"
 msgstr ""
 
-#: docking/core/tips.py:153
+#: docking/core/tips.py:152
 msgid ""
 "Right-click a pinned folder to sort contents, show hidden files, or "
 "customize its icon. These options let each stack behave like the folder it "
 "represents."
 msgstr ""
 
-#: docking/core/tips.py:160
+#: docking/core/tips.py:159
 msgid "Keep mounted devices within reach"
 msgstr ""
 
-#: docking/core/tips.py:162
+#: docking/core/tips.py:161
 msgid ""
 "Add the Devices applet to browse every mounted device in a live stack. "
 "Mounts appear and disappear automatically, and Preferences -> Behavior "
 "controls whether stacks open on hover or click."
 msgstr ""
 
-#: docking/core/tips.py:170
+#: docking/core/tips.py:169
 msgid "Follow news sources by country"
 msgstr ""
 
-#: docking/core/tips.py:172
+#: docking/core/tips.py:171
 msgid ""
 "Add the News applet, choose a country, and select a publication or edition. "
 "Scroll through its latest headlines, or add more sources and switch between "
 "them from the applet menu."
 msgstr ""
 
-#: docking/core/tips.py:179
+#: docking/core/tips.py:178
 msgid "Customize pinned icons"
 msgstr ""
 
-#: docking/core/tips.py:181
+#: docking/core/tips.py:180
 msgid ""
 "Right-click a pinned app, file, or folder and use Icon -> Choose From File. "
 "Custom icons are stored in Docking's config, so the original desktop file or "
 "file on disk is left untouched."
 msgstr ""
 
-#: docking/core/tips.py:188
+#: docking/core/tips.py:187
 msgid "Use the Applications applet search"
 msgstr ""
 
-#: docking/core/tips.py:190
+#: docking/core/tips.py:189
 msgid ""
 "Add the Applications applet, open it, and type to filter installed apps. It "
 "gives you a compact launcher menu without leaving the dock."
 msgstr ""
 
-#: docking/core/tips.py:197
+#: docking/core/tips.py:196
 msgid "Drag apps straight to the dock"
 msgstr ""
 
-#: docking/core/tips.py:199
+#: docking/core/tips.py:198
 msgid ""
 "Open the Applications applet and drag any application from its menu onto the "
 "shelf. Drop it where you want its launcher to stay in the dock."
 msgstr ""
 
-#: docking/core/tips.py:206
+#: docking/core/tips.py:205
 msgid "Keep WhatsApp in the dock"
 msgstr ""
 
-#: docking/core/tips.py:208
+#: docking/core/tips.py:207
 msgid ""
 "Add the WhatsApp applet for a persistent WhatsApp Web window, desktop "
 "notifications, and an unread-message badge. Closing the window hides it "
 "without signing out."
 msgstr ""
 
-#: docking/core/tips.py:215
+#: docking/core/tips.py:214
 msgid "Use Run Application like Alt+F2"
 msgstr ""
 
-#: docking/core/tips.py:217
+#: docking/core/tips.py:216
 msgid ""
 "Add Run Application to launch commands, apps, and terminal commands from the "
 "dock. As you type, matching applications are shown so you can launch by name "
 "or run a standalone command."
 msgstr ""
 
-#: docking/core/tips.py:224
+#: docking/core/tips.py:223
 msgid "Use window previews"
 msgstr ""
 
-#: docking/core/tips.py:226
+#: docking/core/tips.py:225
 msgid ""
 "Hover running apps to inspect open windows before switching. Previews help "
 "when one application has several windows open."
 msgstr ""
 
-#: docking/core/tips.py:232
+#: docking/core/tips.py:231
 msgid "Choose your click behavior"
 msgstr ""
 
-#: docking/core/tips.py:234
+#: docking/core/tips.py:233
 msgid ""
 "Preferences -> Behavior lets left click toggle, cycle, or focus the most "
 "recent window. Pick the behavior that matches how you switch between running "
 "applications."
 msgstr ""
 
-#: docking/core/tips.py:241
+#: docking/core/tips.py:240
 msgid "Ctrl-click opens a new window"
 msgstr ""
 
-#: docking/core/tips.py:243
+#: docking/core/tips.py:242
 msgid ""
 "Hold Ctrl while clicking an app icon to launch another window. This works "
 "even when the app is already running and a normal click would focus it."
 msgstr ""
 
-#: docking/core/tips.py:250
+#: docking/core/tips.py:249
 msgid "Use Clock as a calendar"
 msgstr ""
 
-#: docking/core/tips.py:252
+#: docking/core/tips.py:251
 msgid ""
 "Left-click the Clock applet to open the same calendar popup as the Calendar "
 "applet. Use Clock when you want the time and calendar in one dock item."
 msgstr ""
 
-#: docking/core/tips.py:259
+#: docking/core/tips.py:258
 msgid "Use app right-click menus"
 msgstr ""
 
-#: docking/core/tips.py:261
+#: docking/core/tips.py:260
 msgid ""
 "Right-click apps for desktop actions, open windows, recent documents, "
 "pinning, and close actions. Many apps expose useful shortcuts there, such as "
 "opening a private window or composing a new message."
 msgstr ""
 
-#: docking/core/tips.py:269
+#: docking/core/tips.py:268
 msgid "Use Recent Files"
 msgstr ""
 
-#: docking/core/tips.py:271
+#: docking/core/tips.py:270
 msgid ""
 "Add the Recent Files applet to jump back into documents you used recently. "
 "It is a faster path when you remember the file, not the folder."
 msgstr ""
 
-#: docking/core/tips.py:278
+#: docking/core/tips.py:277
 msgid "Use System Tray when needed"
 msgstr ""
 
-#: docking/core/tips.py:280
+#: docking/core/tips.py:279
 msgid ""
 "Add System Tray for tray/status apps and use its menu to manage tray "
 "ownership when supported. This helps with legacy apps that still rely on a "
 "classic notification area."
 msgstr ""
 
-#: docking/core/tips.py:287
+#: docking/core/tips.py:286
 msgid "Use Diagnostics for support"
 msgstr ""
 
-#: docking/core/tips.py:289
+#: docking/core/tips.py:288
 msgid ""
 "Open Diagnostics before filing an issue to copy backend, session, and "
 "feature details. Including that report makes it much easier to understand "
 "compositor, monitor, and environment-specific problems."
 msgstr ""
 
-#: docking/platform/dock_import.py:222 docking/ui/settings.py:1144
+#: docking/platform/dock_import.py:222 docking/ui/settings.py:1168
 msgid "Docking file"
 msgstr ""
 
@@ -4802,7 +4799,7 @@ msgstr ""
 msgid "Plank settings were unavailable. Launcher files are listed by filename."
 msgstr ""
 
-#: docking/platform/dock_import.py:577 docking/ui/settings.py:1122
+#: docking/platform/dock_import.py:577 docking/ui/settings.py:1146
 msgid "Cairo-Dock"
 msgstr ""
 
@@ -4858,20 +4855,20 @@ msgstr ""
 msgid "Adjusted the screen edge gap from {requested} px to {applied} px."
 msgstr ""
 
-#: docking/platform/model.py:456 docking/platform/model.py:461
+#: docking/platform/model.py:463 docking/platform/model.py:468
 #: docking/ui/dock_layout.py:338
 msgid "This item is already pinned."
 msgstr ""
 
-#: docking/platform/model.py:466
+#: docking/platform/model.py:473
 msgid "The selected application is unavailable."
 msgstr ""
 
-#: docking/platform/model.py:471
+#: docking/platform/model.py:478
 msgid "The selected applet is unavailable."
 msgstr ""
 
-#: docking/platform/model.py:481
+#: docking/platform/model.py:488
 msgid "The selected file or folder is unavailable."
 msgstr ""
 
@@ -4925,6 +4922,7 @@ msgid "Active: {shortcut} (X11)"
 msgstr ""
 
 #: docking/platform/shortcuts.py:108 docking/platform/shortcuts.py:117
+#: docking/ui/launcher_shortcut.py:255 docking/ui/settings.py:2104
 msgid "Shortcut already in use"
 msgstr ""
 
@@ -4949,8 +4947,8 @@ msgstr ""
 msgid "Assigned by desktop"
 msgstr ""
 
-#: docking/platform/shortcuts.py:133 docking/ui/menu.py:788
-#: docking/ui/settings.py:1971
+#: docking/platform/shortcuts.py:133 docking/ui/menu.py:806
+#: docking/ui/settings.py:2029
 msgid "Unavailable on this desktop"
 msgstr ""
 
@@ -4974,11 +4972,11 @@ msgstr ""
 msgid "Denied"
 msgstr ""
 
-#: docking/platform/tray/implementations/unix/status_notifier.py:246
+#: docking/platform/tray/implementations/unix/status_notifier.py:247
 msgid "session bus unavailable"
 msgstr ""
 
-#: docking/search/controller.py:612
+#: docking/search/controller.py:609
 msgid "Live Window"
 msgstr ""
 
@@ -5020,16 +5018,16 @@ msgid "Open New Window"
 msgstr ""
 
 #: docking/search/providers/applications.py:184
-#: docking/search/providers/dock.py:96 docking/ui/menu.py:550
-#: docking/ui/menu.py:571 docking/ui/menu.py:594 docking/ui/menu.py:630
+#: docking/search/providers/dock.py:96 docking/ui/menu.py:556
+#: docking/ui/menu.py:580 docking/ui/menu.py:604 docking/ui/menu.py:643
 msgid "Remove from Dock"
 msgstr ""
 
-#: docking/search/providers/applications.py:184 docking/ui/menu.py:601
+#: docking/search/providers/applications.py:184 docking/ui/menu.py:611
 msgid "Keep in Dock"
 msgstr ""
 
-#: docking/search/providers/applications.py:193 docking/ui/menu.py:610
+#: docking/search/providers/applications.py:193 docking/ui/menu.py:620
 msgid "Close All"
 msgstr ""
 
@@ -5063,24 +5061,24 @@ msgid "Categories: {categories}"
 msgstr ""
 
 #: docking/search/providers/applications.py:261
-#: docking/search/providers/windows.py:109
+#: docking/search/providers/windows.py:105
 msgid "Windows"
 msgstr ""
 
 #: docking/search/providers/applications.py:262
 #: docking/search/providers/applications.py:295
-#: docking/search/providers/windows.py:105
-#: docking/search/providers/windows.py:117 docking/ui/menu.py:930
+#: docking/search/providers/windows.py:101
+#: docking/search/providers/windows.py:113 docking/ui/menu.py:948
 msgid "Window"
 msgstr ""
 
-#: docking/search/providers/applications.py:264 docking/search/ui/window.py:269
-#: docking/ui/settings.py:1340
+#: docking/search/providers/applications.py:264 docking/search/ui/window.py:259
+#: docking/ui/settings.py:1383
 msgid "Actions"
 msgstr ""
 
-#: docking/search/providers/applications.py:267 docking/ui/menu.py:912
-#: docking/ui/settings.py:1064
+#: docking/search/providers/applications.py:267 docking/ui/menu.py:930
+#: docking/ui/settings.py:1088
 msgid "Recent Documents"
 msgstr ""
 
@@ -5158,7 +5156,7 @@ msgid "Retry"
 msgstr ""
 
 #: docking/search/providers/dock.py:82 docking/search/providers/path.py:75
-#: docking/ui/folder/stack.py:396 docking/ui/menu.py:653 docking/ui/menu.py:687
+#: docking/ui/folder/stack.py:397 docking/ui/menu.py:671 docking/ui/menu.py:705
 msgid "Open Folder"
 msgstr ""
 
@@ -5271,66 +5269,66 @@ msgstr ""
 msgid "{time} {source} to {target}"
 msgstr ""
 
-#: docking/search/ui/shortcut_capture.py:117
+#: docking/search/ui/shortcut_capture.py:121
 msgid "Search shortcut"
 msgstr ""
 
-#: docking/search/ui/shortcut_capture.py:140
+#: docking/search/ui/shortcut_capture.py:144
 msgid "Press shortcut..."
 msgstr ""
 
-#: docking/search/ui/window.py:212 docking/search/ui/window.py:224
+#: docking/search/ui/window.py:202 docking/search/ui/window.py:214
 msgid "Docking Search"
 msgstr ""
 
-#: docking/search/ui/window.py:273
+#: docking/search/ui/window.py:263
 msgid "Filter actions..."
 msgstr ""
 
-#: docking/search/ui/window.py:344
+#: docking/search/ui/window.py:334
 msgid "Actions  Ctrl+J"
 msgstr ""
 
-#: docking/search/ui/window.py:347
+#: docking/search/ui/window.py:337
 msgid "Preview  Ctrl+P"
 msgstr ""
 
-#: docking/search/ui/window.py:495
+#: docking/search/ui/window.py:491
 msgid "No matching results"
 msgstr ""
 
-#: docking/search/ui/window.py:778
+#: docking/search/ui/window.py:774
 msgid "Unable to decode image preview"
 msgstr ""
 
-#: docking/search/ui/window.py:787
+#: docking/search/ui/window.py:783
 #, python-brace-format
 msgid "{width} × {height} · {format} · {size}"
 msgstr ""
 
-#: docking/search/ui/window.py:794
+#: docking/search/ui/window.py:790
 #, python-brace-format
 msgid "{width} × {height} · {format}"
 msgstr ""
 
-#: docking/search/ui/window.py:829
+#: docking/search/ui/window.py:825
 #, python-brace-format
 msgid "{count} results"
 msgstr ""
 
-#: docking/search/ui/window.py:831
+#: docking/search/ui/window.py:827
 msgid "Type to search"
 msgstr ""
 
-#: docking/search/ui/window.py:833
+#: docking/search/ui/window.py:829
 msgid "No results"
 msgstr ""
 
-#: docking/search/ui/window.py:835
+#: docking/search/ui/window.py:831
 msgid "Searching..."
 msgstr ""
 
-#: docking/search/ui/window.py:837
+#: docking/search/ui/window.py:833
 msgid "Some sources failed"
 msgstr ""
 
@@ -5338,149 +5336,149 @@ msgstr ""
 msgid "Website"
 msgstr ""
 
-#: docking/ui/diagnostics.py:86 docking/ui/menu.py:820
+#: docking/ui/diagnostics.py:82 docking/ui/menu.py:838
 msgid "Diagnostics"
 msgstr ""
 
-#: docking/ui/diagnostics.py:108
+#: docking/ui/diagnostics.py:104
 msgid "Overview"
 msgstr ""
 
-#: docking/ui/diagnostics.py:112
+#: docking/ui/diagnostics.py:108
 msgid "Features"
 msgstr ""
 
-#: docking/ui/diagnostics.py:120 docking/ui/diagnostics.py:266
+#: docking/ui/diagnostics.py:116 docking/ui/diagnostics.py:262
 msgid "Environment"
 msgstr ""
 
-#: docking/ui/diagnostics.py:124
+#: docking/ui/diagnostics.py:120
 msgid "Report"
 msgstr ""
 
-#: docking/ui/diagnostics.py:131
+#: docking/ui/diagnostics.py:127
 msgid "Refresh"
 msgstr ""
 
-#: docking/ui/diagnostics.py:133
+#: docking/ui/diagnostics.py:129
 msgid "Copy Report"
 msgstr ""
 
-#: docking/ui/diagnostics.py:135
+#: docking/ui/diagnostics.py:131
 msgid "Save Report..."
 msgstr ""
 
-#: docking/ui/diagnostics.py:160 docking/ui/dock_window.py:370
+#: docking/ui/diagnostics.py:156 docking/ui/dock_window.py:371
 msgid "Docking"
 msgstr ""
 
-#: docking/ui/diagnostics.py:161
+#: docking/ui/diagnostics.py:157
 msgid "OS"
 msgstr ""
 
-#: docking/ui/diagnostics.py:164
+#: docking/ui/diagnostics.py:160
 msgid "Selected Backend"
 msgstr ""
 
-#: docking/ui/diagnostics.py:165
+#: docking/ui/diagnostics.py:161
 msgid "Display Server"
 msgstr ""
 
-#: docking/ui/diagnostics.py:166
+#: docking/ui/diagnostics.py:162
 msgid "GTK Backend"
 msgstr ""
 
-#: docking/ui/diagnostics.py:167
+#: docking/ui/diagnostics.py:163
 msgid "Forced Backend"
 msgstr ""
 
-#: docking/ui/diagnostics.py:167
+#: docking/ui/diagnostics.py:163
 msgid "None"
 msgstr ""
 
-#: docking/ui/diagnostics.py:168
+#: docking/ui/diagnostics.py:164
 msgid "XWayland"
 msgstr ""
 
-#: docking/ui/diagnostics.py:169
+#: docking/ui/diagnostics.py:165
 msgid "X11 Compositor"
 msgstr ""
 
-#: docking/ui/diagnostics.py:176
+#: docking/ui/diagnostics.py:172
 msgid "Warnings"
 msgstr ""
 
-#: docking/ui/diagnostics.py:180
+#: docking/ui/diagnostics.py:176
 msgid "No compatibility warnings detected."
 msgstr ""
 
-#: docking/ui/diagnostics.py:190
+#: docking/ui/diagnostics.py:186
 msgid ""
 "Features describe backend-reported support; actual behavior has not been "
 "verified."
 msgstr ""
 
-#: docking/ui/diagnostics.py:216
+#: docking/ui/diagnostics.py:212
 msgid "Runtime"
 msgstr ""
 
-#: docking/ui/diagnostics.py:220
+#: docking/ui/diagnostics.py:216
 msgid "Python"
 msgstr ""
 
-#: docking/ui/diagnostics.py:221
+#: docking/ui/diagnostics.py:217
 msgid "GTK"
 msgstr ""
 
-#: docking/ui/diagnostics.py:222
+#: docking/ui/diagnostics.py:218
 msgid "Architecture"
 msgstr ""
 
-#: docking/ui/diagnostics.py:223
+#: docking/ui/diagnostics.py:219
 msgid "Kernel"
 msgstr ""
 
-#: docking/ui/diagnostics.py:224
+#: docking/ui/diagnostics.py:220
 msgid "Backend Class"
 msgstr ""
 
-#: docking/ui/diagnostics.py:225
+#: docking/ui/diagnostics.py:221
 msgid "Wayland Session"
 msgstr ""
 
-#: docking/ui/diagnostics.py:226
+#: docking/ui/diagnostics.py:222
 msgid "X11 GTK Backend"
 msgstr ""
 
-#: docking/ui/diagnostics.py:234
+#: docking/ui/diagnostics.py:230
 msgid "Dock Settings"
 msgstr ""
 
-#: docking/ui/diagnostics.py:241
+#: docking/ui/diagnostics.py:237
 msgid "Monitors"
 msgstr ""
 
-#: docking/ui/diagnostics.py:245
+#: docking/ui/diagnostics.py:241
 msgid "primary"
 msgstr ""
 
-#: docking/ui/diagnostics.py:245
+#: docking/ui/diagnostics.py:241
 msgid "secondary"
 msgstr ""
 
-#: docking/ui/diagnostics.py:257
+#: docking/ui/diagnostics.py:253
 msgid "GDK-reported workarea"
 msgstr ""
 
-#: docking/ui/diagnostics.py:262
+#: docking/ui/diagnostics.py:258
 msgid "Monitor details unavailable."
 msgstr ""
 
-#: docking/ui/diagnostics.py:387
+#: docking/ui/diagnostics.py:383
 msgid "Save Diagnostics Report"
 msgstr ""
 
-#: docking/ui/diagnostics.py:407
+#: docking/ui/diagnostics.py:403
 msgid "Failed to save diagnostics report."
 msgstr ""
 
@@ -5492,11 +5490,11 @@ msgstr ""
 msgid "Docking configuration files"
 msgstr ""
 
-#: docking/ui/dock_import.py:80 docking/ui/settings.py:798
+#: docking/ui/dock_import.py:80 docking/ui/settings.py:807
 msgid "Position"
 msgstr ""
 
-#: docking/ui/dock_import.py:81 docking/ui/settings.py:803
+#: docking/ui/dock_import.py:81 docking/ui/settings.py:812
 msgid "Alignment"
 msgstr ""
 
@@ -5508,15 +5506,15 @@ msgstr ""
 msgid "Follow Active Display"
 msgstr ""
 
-#: docking/ui/dock_import.py:84 docking/ui/settings.py:743
+#: docking/ui/dock_import.py:84 docking/ui/settings.py:752
 msgid "Icon Size"
 msgstr ""
 
-#: docking/ui/dock_import.py:85 docking/ui/settings.py:741
+#: docking/ui/dock_import.py:85 docking/ui/settings.py:750
 msgid "Theme"
 msgstr ""
 
-#: docking/ui/dock_import.py:86 docking/ui/settings.py:748
+#: docking/ui/dock_import.py:86 docking/ui/settings.py:757
 msgid "Transparency"
 msgstr ""
 
@@ -5528,23 +5526,23 @@ msgstr ""
 msgid "Zoom Level"
 msgstr ""
 
-#: docking/ui/dock_import.py:89 docking/ui/settings.py:982
+#: docking/ui/dock_import.py:89 docking/ui/settings.py:1005
 msgid "Hide Mode"
 msgstr ""
 
-#: docking/ui/dock_import.py:90 docking/ui/settings.py:993
+#: docking/ui/dock_import.py:90 docking/ui/settings.py:1016
 msgid "Hide Delay"
 msgstr ""
 
-#: docking/ui/dock_import.py:91 docking/ui/settings.py:1001
+#: docking/ui/dock_import.py:91 docking/ui/settings.py:1024
 msgid "Unhide Delay"
 msgstr ""
 
-#: docking/ui/dock_import.py:92 docking/ui/settings.py:1009
+#: docking/ui/dock_import.py:92 docking/ui/settings.py:1032
 msgid "Pressure Reveal"
 msgstr ""
 
-#: docking/ui/dock_import.py:93 docking/ui/settings.py:1016
+#: docking/ui/dock_import.py:93 docking/ui/settings.py:1039
 msgid "Pressure Threshold"
 msgstr ""
 
@@ -5552,15 +5550,15 @@ msgstr ""
 msgid "Lock Icons"
 msgstr ""
 
-#: docking/ui/dock_import.py:95 docking/ui/settings.py:879
+#: docking/ui/dock_import.py:95 docking/ui/settings.py:887
 msgid "Pinned Only"
 msgstr ""
 
-#: docking/ui/dock_import.py:96 docking/ui/settings.py:809
+#: docking/ui/dock_import.py:96 docking/ui/settings.py:818
 msgid "Current Workspace Only"
 msgstr ""
 
-#: docking/ui/dock_import.py:97 docking/ui/settings.py:763
+#: docking/ui/dock_import.py:97 docking/ui/settings.py:772
 msgid "Show Tooltips"
 msgstr ""
 
@@ -5572,11 +5570,11 @@ msgstr ""
 msgid "Preview Width"
 msgstr ""
 
-#: docking/ui/dock_import.py:100 docking/ui/settings.py:828
+#: docking/ui/dock_import.py:100 docking/ui/settings.py:837
 msgid "Outline Thumbnail on Hover"
 msgstr ""
 
-#: docking/ui/dock_import.py:101 docking/ui/settings.py:833
+#: docking/ui/dock_import.py:101 docking/ui/settings.py:842
 msgid "Outline Window on Preview Hover"
 msgstr ""
 
@@ -5592,19 +5590,19 @@ msgstr ""
 msgid "Anchor Files"
 msgstr ""
 
-#: docking/ui/dock_import.py:105 docking/ui/settings.py:946
+#: docking/ui/dock_import.py:105 docking/ui/settings.py:956
 msgid "Left Click"
 msgstr ""
 
-#: docking/ui/dock_import.py:106 docking/ui/settings.py:954
+#: docking/ui/dock_import.py:106 docking/ui/settings.py:964
 msgid "Middle Click"
 msgstr ""
 
-#: docking/ui/dock_import.py:107 docking/ui/settings.py:962
+#: docking/ui/dock_import.py:107 docking/ui/settings.py:972
 msgid "Enable Effects When Clicking Dock Items"
 msgstr ""
 
-#: docking/ui/dock_import.py:108 docking/ui/settings.py:967
+#: docking/ui/dock_import.py:108 docking/ui/settings.py:977
 msgid "Click Effect"
 msgstr ""
 
@@ -5612,63 +5610,63 @@ msgstr ""
 msgid "Open Stacks"
 msgstr ""
 
-#: docking/ui/dock_import.py:110 docking/ui/settings.py:972
+#: docking/ui/dock_import.py:110 docking/ui/settings.py:982
 msgid "Window List Sort"
 msgstr ""
 
-#: docking/ui/dock_import.py:111 docking/ui/settings.py:768
+#: docking/ui/dock_import.py:111 docking/ui/settings.py:777
 msgid "Show Window Counts"
 msgstr ""
 
-#: docking/ui/dock_import.py:112 docking/ui/settings.py:776
+#: docking/ui/dock_import.py:112 docking/ui/settings.py:785
 msgid "Application Badges"
 msgstr ""
 
-#: docking/ui/dock_import.py:113 docking/ui/settings.py:784
+#: docking/ui/dock_import.py:113 docking/ui/settings.py:793
 msgid "Application Progress"
 msgstr ""
 
-#: docking/ui/dock_import.py:120 docking/ui/settings.py:456
+#: docking/ui/dock_import.py:120 docking/ui/settings.py:465
 msgid "Don't Hide"
 msgstr ""
 
-#: docking/ui/dock_import.py:121 docking/ui/settings.py:457
+#: docking/ui/dock_import.py:121 docking/ui/settings.py:466
 msgid "Always on Top"
 msgstr ""
 
-#: docking/ui/dock_import.py:122 docking/ui/settings.py:458
+#: docking/ui/dock_import.py:122 docking/ui/settings.py:467
 msgid "Always behind"
 msgstr ""
 
-#: docking/ui/dock_import.py:123 docking/ui/settings.py:459
+#: docking/ui/dock_import.py:123 docking/ui/settings.py:468
 msgid "Auto-hide"
 msgstr ""
 
-#: docking/ui/dock_import.py:124 docking/ui/settings.py:461
+#: docking/ui/dock_import.py:124 docking/ui/settings.py:470
 msgid "Intelligent"
 msgstr ""
 
-#: docking/ui/dock_import.py:125 docking/ui/settings.py:462
+#: docking/ui/dock_import.py:125 docking/ui/settings.py:471
 msgid "Dodge Active"
 msgstr ""
 
-#: docking/ui/dock_import.py:126 docking/ui/settings.py:463
+#: docking/ui/dock_import.py:126 docking/ui/settings.py:472
 msgid "Dodge Windows"
 msgstr ""
 
-#: docking/ui/dock_import.py:127 docking/ui/settings.py:464
+#: docking/ui/dock_import.py:127 docking/ui/settings.py:473
 msgid "Dodge Maximized"
 msgstr ""
 
-#: docking/ui/dock_import.py:132 docking/ui/settings.py:2121
+#: docking/ui/dock_import.py:132 docking/ui/settings.py:2198
 msgid "Bottom"
 msgstr ""
 
-#: docking/ui/dock_import.py:133 docking/ui/settings.py:2119
+#: docking/ui/dock_import.py:133 docking/ui/settings.py:2196
 msgid "Left"
 msgstr ""
 
-#: docking/ui/dock_import.py:134 docking/ui/settings.py:2119
+#: docking/ui/dock_import.py:134 docking/ui/settings.py:2196
 msgid "Right"
 msgstr ""
 
@@ -5682,7 +5680,7 @@ msgstr ""
 msgid "{value} px"
 msgstr ""
 
-#: docking/ui/dock_import.py:151 docking/ui/settings.py:1866
+#: docking/ui/dock_import.py:151 docking/ui/settings.py:1924
 msgid "Primary Display"
 msgstr ""
 
@@ -5719,7 +5717,7 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
-#: docking/ui/dock_import.py:236 docking/ui/settings.py:433
+#: docking/ui/dock_import.py:236 docking/ui/settings.py:442
 msgid "Import"
 msgstr ""
 
@@ -5760,7 +5758,7 @@ msgstr ""
 msgid "Edit Dock Layout"
 msgstr ""
 
-#: docking/ui/dock_layout.py:107
+#: docking/ui/dock_layout.py:107 docking/ui/launcher_shortcut.py:334
 msgid "Apply"
 msgstr ""
 
@@ -5832,7 +5830,7 @@ msgstr ""
 msgid "Add Application"
 msgstr ""
 
-#: docking/ui/dock_layout.py:377 docking/ui/menu.py:762
+#: docking/ui/dock_layout.py:377 docking/ui/menu.py:780
 msgid "Add Applet"
 msgstr ""
 
@@ -5844,7 +5842,7 @@ msgstr ""
 msgid "Assign a shortcut before enabling this mode."
 msgstr ""
 
-#: docking/ui/dock_shortcut.py:140
+#: docking/ui/dock_shortcut.py:140 docking/ui/launcher_shortcut.py:97
 msgid "The desktop has not assigned a shortcut."
 msgstr ""
 
@@ -5882,660 +5880,706 @@ msgstr ""
 msgid "Modified"
 msgstr ""
 
-#: docking/ui/folder/stack.py:326
+#: docking/ui/folder/stack.py:329
 msgid "Folder not found"
 msgstr ""
 
-#: docking/ui/folder/stack.py:351 docking/ui/folder/stack.py:377
+#: docking/ui/folder/stack.py:354 docking/ui/folder/stack.py:380
 msgid "Folder is empty"
 msgstr ""
 
-#: docking/ui/folder/stack.py:391
+#: docking/ui/folder/stack.py:392
 #, python-format
 msgid "Open in %s"
 msgstr ""
 
-#: docking/ui/folder/stack.py:393
+#: docking/ui/folder/stack.py:394
 #, python-format
 msgid "%d More in %s"
 msgstr ""
 
-#: docking/ui/folder/stack.py:398
+#: docking/ui/folder/stack.py:399
 #, python-format
 msgid "%d More in Folder"
 msgstr ""
 
-#: docking/ui/menu.py:423
+#: docking/ui/launcher_shortcut.py:63
+#, python-brace-format
+msgid "Activate {item} from Docking"
+msgstr ""
+
+#: docking/ui/launcher_shortcut.py:165 docking/ui/launcher_shortcut.py:238
+#: docking/ui/launcher_shortcut.py:272
+msgid "This item is no longer pinned."
+msgstr ""
+
+#: docking/ui/launcher_shortcut.py:236 docking/ui/launcher_shortcut.py:377
+msgid "Registering shortcut…"
+msgstr ""
+
+#: docking/ui/launcher_shortcut.py:240
+msgid "Choose a valid shortcut."
+msgstr ""
+
+#: docking/ui/launcher_shortcut.py:308
+msgid "Could not save the shortcut."
+msgstr ""
+
+#: docking/ui/launcher_shortcut.py:326 docking/ui/launcher_shortcut.py:341
+msgid "Keyboard Shortcut"
+msgstr ""
+
+#: docking/ui/menu.py:426
 msgid "Docking Icon"
 msgstr ""
 
-#: docking/ui/menu.py:424
+#: docking/ui/menu.py:427
 msgid "System Icon"
 msgstr ""
 
-#: docking/ui/menu.py:432 docking/ui/menu.py:441
+#: docking/ui/menu.py:435 docking/ui/menu.py:444
 msgid "Icon"
 msgstr ""
 
-#: docking/ui/menu.py:444
+#: docking/ui/menu.py:447
 msgid "Default Icon"
 msgstr ""
 
-#: docking/ui/menu.py:448
+#: docking/ui/menu.py:451
 msgid "Choose From File..."
 msgstr ""
 
-#: docking/ui/menu.py:452
+#: docking/ui/menu.py:455
 msgid "Reset Custom Icon"
 msgstr ""
 
-#: docking/ui/menu.py:471
+#: docking/ui/menu.py:474
 msgid "Choose Icon"
 msgstr ""
 
-#: docking/ui/menu.py:494
+#: docking/ui/menu.py:497
 msgid "Images"
 msgstr ""
 
-#: docking/ui/menu.py:507
+#: docking/ui/menu.py:510
 msgid "Could not use selected icon"
 msgstr ""
 
-#: docking/ui/menu.py:640
+#: docking/ui/menu.py:650
+msgid "Keyboard Shortcut…"
+msgstr ""
+
+#: docking/ui/menu.py:658
 msgid "Open in Terminal"
 msgstr ""
 
-#: docking/ui/menu.py:646
+#: docking/ui/menu.py:664
 msgid "Open With…"
 msgstr ""
 
-#: docking/ui/menu.py:661
+#: docking/ui/menu.py:679
 msgid "Sort By"
 msgstr ""
 
-#: docking/ui/menu.py:669
+#: docking/ui/menu.py:687
 msgid "Show Hidden Files"
 msgstr ""
 
-#: docking/ui/menu.py:746
+#: docking/ui/menu.py:764
 msgid "Search..."
 msgstr ""
 
-#: docking/ui/menu.py:804
+#: docking/ui/menu.py:822
 msgid "No Applets Available"
 msgstr ""
 
-#: docking/ui/menu.py:811
+#: docking/ui/menu.py:829
 msgid "Add Separator"
 msgstr ""
 
-#: docking/ui/menu.py:825 docking/ui/settings.py:404
+#: docking/ui/menu.py:843 docking/ui/settings.py:414
 msgid "Preferences"
 msgstr ""
 
-#: docking/ui/menu.py:830
+#: docking/ui/menu.py:848
 msgid "About"
 msgstr ""
 
-#: docking/ui/menu.py:835
+#: docking/ui/menu.py:853
 msgid "Get Support"
 msgstr ""
 
-#: docking/ui/menu.py:840
+#: docking/ui/menu.py:858
 msgid "Quit"
 msgstr ""
 
-#: docking/ui/menu.py:902
+#: docking/ui/menu.py:920
 msgid "Clear Recent Documents"
 msgstr ""
 
-#: docking/ui/new_year.py:211
+#: docking/ui/new_year.py:209
 #, python-brace-format
 msgid "Happy new year {year} !!!"
 msgstr ""
 
-#: docking/ui/placement.py:281
+#: docking/ui/placement.py:308
 #, python-brace-format
 msgid "Display {display}: {width}x{height}"
 msgstr ""
 
-#: docking/ui/placement.py:291
+#: docking/ui/placement.py:318
 msgid "Primary"
 msgstr ""
 
-#: docking/ui/settings.py:428
+#: docking/ui/settings.py:438
 msgid "Appearance"
 msgstr ""
 
-#: docking/ui/settings.py:429 docking/ui/settings.py:980
+#: docking/ui/settings.py:439 docking/ui/settings.py:1003
 msgid "Behavior"
 msgstr ""
 
-#: docking/ui/settings.py:430
+#: docking/ui/settings.py:440
 msgid "Applets"
 msgstr ""
 
-#: docking/ui/settings.py:460
+#: docking/ui/settings.py:469
 msgid "Show Only with Shortcut"
 msgstr ""
 
-#: docking/ui/settings.py:475
+#: docking/ui/settings.py:484
 msgid "Toggle Focus"
 msgstr ""
 
-#: docking/ui/settings.py:476
+#: docking/ui/settings.py:485
 msgid "Cycle Windows"
 msgstr ""
 
-#: docking/ui/settings.py:477
+#: docking/ui/settings.py:486
 msgid "Most Recent Window"
 msgstr ""
 
-#: docking/ui/settings.py:484
+#: docking/ui/settings.py:493
 msgid "New Window"
 msgstr ""
 
-#: docking/ui/settings.py:485
+#: docking/ui/settings.py:494
 msgid "Minimize Windows"
 msgstr ""
 
-#: docking/ui/settings.py:486
+#: docking/ui/settings.py:495
 msgid "Close Focused Window"
 msgstr ""
 
-#: docking/ui/settings.py:496
+#: docking/ui/settings.py:505
 msgid "Bounce"
 msgstr ""
 
-#: docking/ui/settings.py:497
+#: docking/ui/settings.py:506
 msgid "Pulse"
 msgstr ""
 
-#: docking/ui/settings.py:498
+#: docking/ui/settings.py:507
 msgid "Wobble"
 msgstr ""
 
-#: docking/ui/settings.py:505
+#: docking/ui/settings.py:514
 msgid "Click"
 msgstr ""
 
-#: docking/ui/settings.py:506
+#: docking/ui/settings.py:515
 msgid "Hover"
 msgstr ""
 
-#: docking/ui/settings.py:513
+#: docking/ui/settings.py:522
 msgid "Default"
 msgstr ""
 
-#: docking/ui/settings.py:514
+#: docking/ui/settings.py:523
 msgid "Alphabetical"
 msgstr ""
 
-#: docking/ui/settings.py:542
+#: docking/ui/settings.py:551
 msgid "Daily"
 msgstr ""
 
-#: docking/ui/settings.py:543
+#: docking/ui/settings.py:552
 msgid "Weekly"
 msgstr ""
 
-#: docking/ui/settings.py:574
+#: docking/ui/settings.py:583
 msgid ""
 "When Follow Cursor is enabled, the dock follows the pointer across monitors. "
 "The selected monitor is kept as the fallback."
 msgstr ""
 
-#: docking/ui/settings.py:620
+#: docking/ui/settings.py:629
 msgid "Added on top of the theme's own distance from the edge."
 msgstr ""
 
-#: docking/ui/settings.py:644
+#: docking/ui/settings.py:653
 msgid "Dock shortcut"
 msgstr ""
 
-#: docking/ui/settings.py:669
+#: docking/ui/settings.py:678
 msgid ""
 "Pixels of cursor pressure against the edge required to reveal a hidden dock. "
 "Higher values mean the dock will not reveal as easily."
 msgstr ""
 
-#: docking/ui/settings.py:739
+#: docking/ui/settings.py:748
 msgid "Look"
 msgstr ""
 
-#: docking/ui/settings.py:741
+#: docking/ui/settings.py:750
 msgid "Choose the dock color palette."
 msgstr ""
 
-#: docking/ui/settings.py:745
+#: docking/ui/settings.py:754
 msgid "Set the base size of dock icons before zoom is applied."
 msgstr ""
 
-#: docking/ui/settings.py:750
+#: docking/ui/settings.py:759
 msgid "Adjust how transparent the dock background is."
 msgstr ""
 
-#: docking/ui/settings.py:753
+#: docking/ui/settings.py:762
 msgid "Zoom"
 msgstr ""
 
-#: docking/ui/settings.py:755
+#: docking/ui/settings.py:764
 msgid "Enlarge icons when the pointer hovers over the dock."
 msgstr ""
 
-#: docking/ui/settings.py:758
+#: docking/ui/settings.py:767
 msgid "Zoom Percent"
 msgstr ""
 
-#: docking/ui/settings.py:760
+#: docking/ui/settings.py:769
 msgid "Set how much hovered icons grow when zoom is enabled."
 msgstr ""
 
-#: docking/ui/settings.py:765
+#: docking/ui/settings.py:774
 msgid "Show item names and details when hovering over dock items."
 msgstr ""
 
-#: docking/ui/settings.py:771
+#: docking/ui/settings.py:780
 msgid "Show a number on running app indicators when multiple windows are open."
 msgstr ""
 
-#: docking/ui/settings.py:779
+#: docking/ui/settings.py:788
 msgid "Show numeric counts reported by applications on their dock icons."
 msgstr ""
 
-#: docking/ui/settings.py:787
+#: docking/ui/settings.py:796
 msgid "Show task progress reported by applications on their dock icons."
 msgstr ""
 
-#: docking/ui/settings.py:795
+#: docking/ui/settings.py:804
 msgid "Placement"
 msgstr ""
 
-#: docking/ui/settings.py:800
+#: docking/ui/settings.py:809
 msgid "Choose which screen edge the dock uses."
 msgstr ""
 
-#: docking/ui/settings.py:805
+#: docking/ui/settings.py:814
 msgid "Position the dock along the selected screen edge."
 msgstr ""
 
-#: docking/ui/settings.py:807
+#: docking/ui/settings.py:816
 msgid "Extra Distance from Edge"
 msgstr ""
 
-#: docking/ui/settings.py:812
+#: docking/ui/settings.py:821
 msgid "Show running windows only from the active workspace when supported."
 msgstr ""
 
-#: docking/ui/settings.py:820
+#: docking/ui/settings.py:829
 msgid "Preview"
 msgstr ""
 
-#: docking/ui/settings.py:823
+#: docking/ui/settings.py:832
 msgid "Display Window Preview Thumbnails"
 msgstr ""
 
-#: docking/ui/settings.py:825
+#: docking/ui/settings.py:834
 msgid "Show window thumbnails when hovering over running apps."
 msgstr ""
 
-#: docking/ui/settings.py:830
+#: docking/ui/settings.py:839
 msgid "Highlight the thumbnail under the pointer in the preview."
 msgstr ""
 
-#: docking/ui/settings.py:836
+#: docking/ui/settings.py:845
 msgid "Outline the real window on the desktop while hovering its thumbnail."
 msgstr ""
 
-#: docking/ui/settings.py:841
+#: docking/ui/settings.py:850
 msgid ""
 "Outline the real window on the desktop while hovering its thumbnail. Not "
 "available in this session; requires X11 or Sway."
 msgstr ""
 
-#: docking/ui/settings.py:847
+#: docking/ui/settings.py:856
 msgid "Thumbnail Width"
 msgstr ""
 
-#: docking/ui/settings.py:850
+#: docking/ui/settings.py:859
 msgid ""
 "Set the width in pixels of window thumbnails. Wider thumbnails also show "
 "more of the window title."
 msgstr ""
 
-#: docking/ui/settings.py:858 docking/ui/settings.py:868
+#: docking/ui/settings.py:867 docking/ui/settings.py:877
 msgid "Monitor"
 msgstr ""
 
-#: docking/ui/settings.py:861
+#: docking/ui/settings.py:870
 msgid "Follow Cursor"
 msgstr ""
 
-#: docking/ui/settings.py:864
+#: docking/ui/settings.py:873
 msgid "Move the dock to the monitor where the pointer is currently located."
 msgstr ""
 
-#: docking/ui/settings.py:871
+#: docking/ui/settings.py:880
 msgid "Edit Layout…"
 msgstr ""
 
-#: docking/ui/settings.py:876
+#: docking/ui/settings.py:884
 msgid "Layout"
 msgstr ""
 
-#: docking/ui/settings.py:881
+#: docking/ui/settings.py:889
 msgid "Show only pinned applications, applets, files, and folders."
 msgstr ""
 
-#: docking/ui/settings.py:884
+#: docking/ui/settings.py:892
 msgid "Lock Positions"
 msgstr ""
 
-#: docking/ui/settings.py:887
+#: docking/ui/settings.py:895
 msgid "Prevent dock items from being reordered or removed by drag and drop."
 msgstr ""
 
-#: docking/ui/settings.py:892
+#: docking/ui/settings.py:900
 msgid "Anchor Applets to End"
 msgstr ""
 
-#: docking/ui/settings.py:894
+#: docking/ui/settings.py:902
 msgid "Keep applets grouped at the end of the dock."
 msgstr ""
 
-#: docking/ui/settings.py:897
+#: docking/ui/settings.py:905
 msgid "Anchor Files to End"
 msgstr ""
 
-#: docking/ui/settings.py:899
+#: docking/ui/settings.py:907
 msgid "Keep pinned files and folders grouped at the end of the dock."
 msgstr ""
 
-#: docking/ui/settings.py:901
+#: docking/ui/settings.py:909
 msgid "Pinned Items"
 msgstr ""
 
-#: docking/ui/settings.py:949
+#: docking/ui/settings.py:959
 msgid ""
 "Choose what happens when clicking a running app with the left mouse button."
 msgstr ""
 
-#: docking/ui/settings.py:957
+#: docking/ui/settings.py:967
 msgid "Choose what happens when clicking an app with the middle mouse button."
 msgstr ""
 
-#: docking/ui/settings.py:964
+#: docking/ui/settings.py:974
 msgid "Play the selected effect when launching an app from the dock."
 msgstr ""
 
-#: docking/ui/settings.py:969
+#: docking/ui/settings.py:979
 msgid "Choose the effect played when launching an app."
 msgstr ""
 
-#: docking/ui/settings.py:974
+#: docking/ui/settings.py:984
 msgid "Choose how open windows are ordered in app context menus."
 msgstr ""
 
-#: docking/ui/settings.py:984
+#: docking/ui/settings.py:996
+msgid "Start at Login"
+msgstr ""
+
+#: docking/ui/settings.py:998
+msgid "Open Docking automatically when you sign in."
+msgstr ""
+
+#: docking/ui/settings.py:1007
 msgid "Dock Shortcut"
 msgstr ""
 
-#: docking/ui/settings.py:987
+#: docking/ui/settings.py:1010
 msgid ""
 "Assign a working shortcut to enable this mode. If registration fails, the "
 "dock temporarily uses Auto-hide."
 msgstr ""
 
-#: docking/ui/settings.py:996
+#: docking/ui/settings.py:1019
 msgid "Set how long the dock waits before hiding after the pointer leaves."
 msgstr ""
 
-#: docking/ui/settings.py:1004
+#: docking/ui/settings.py:1027
 msgid "Set how long the dock waits before showing after the pointer returns."
 msgstr ""
 
-#: docking/ui/settings.py:1012
+#: docking/ui/settings.py:1035
 msgid ""
 "Require the pointer to push against the screen edge before revealing a "
 "hidden dock."
 msgstr ""
 
-#: docking/ui/settings.py:1018
+#: docking/ui/settings.py:1042
 msgid "Show Startup Tips"
 msgstr ""
 
-#: docking/ui/settings.py:1021
+#: docking/ui/settings.py:1045
 msgid ""
 "Show one Docking usage tip after startup, unless a higher-priority startup "
 "notification is visible."
 msgstr ""
 
-#: docking/ui/settings.py:1029
+#: docking/ui/settings.py:1053
 msgid "Stacks"
 msgstr ""
 
-#: docking/ui/settings.py:1032
+#: docking/ui/settings.py:1056
 msgid "Open On"
 msgstr ""
 
-#: docking/ui/settings.py:1034
+#: docking/ui/settings.py:1058
 msgid "Choose whether stacks open on click or while hovering."
 msgstr ""
 
-#: docking/ui/settings.py:1040
+#: docking/ui/settings.py:1064
 msgid "Recent Apps"
 msgstr ""
 
-#: docking/ui/settings.py:1043
+#: docking/ui/settings.py:1067
 msgid "Show Recently Used Apps"
 msgstr ""
 
-#: docking/ui/settings.py:1046
+#: docking/ui/settings.py:1070
 msgid "Show recently closed apps between pinned launchers and running apps."
 msgstr ""
 
-#: docking/ui/settings.py:1051
+#: docking/ui/settings.py:1075
 msgid "Number of Recent Apps"
 msgstr ""
 
-#: docking/ui/settings.py:1053
+#: docking/ui/settings.py:1077
 msgid "Maximum recently used app icons to display."
 msgstr ""
 
-#: docking/ui/settings.py:1056
+#: docking/ui/settings.py:1080
 msgid "Keep Recent Apps For"
 msgstr ""
 
-#: docking/ui/settings.py:1058
+#: docking/ui/settings.py:1082
 msgid "Remove recent apps after this many days of inactivity."
 msgstr ""
 
-#: docking/ui/settings.py:1067
+#: docking/ui/settings.py:1091
 msgid "Show Recent Documents"
 msgstr ""
 
-#: docking/ui/settings.py:1070
+#: docking/ui/settings.py:1094
 msgid "Show a \"Recent Documents\" submenu when right-clicking an app icon."
 msgstr ""
 
-#: docking/ui/settings.py:1075
+#: docking/ui/settings.py:1099
 msgid "Max Documents Per App"
 msgstr ""
 
-#: docking/ui/settings.py:1077
+#: docking/ui/settings.py:1101
 msgid "Maximum recent document entries shown per app."
 msgstr ""
 
-#: docking/ui/settings.py:1083
+#: docking/ui/settings.py:1107
 msgid "Global Search"
 msgstr ""
 
-#: docking/ui/settings.py:1088
+#: docking/ui/settings.py:1112
 msgid "Enable Docking's process-wide search palette."
 msgstr ""
 
-#: docking/ui/settings.py:1091
+#: docking/ui/settings.py:1115
 msgid "Preferred Shortcut"
 msgstr ""
 
-#: docking/ui/settings.py:1094
+#: docking/ui/settings.py:1118
 msgid ""
 "Click the button, then press the desired key sequence. The desktop may "
 "reserve some shortcuts."
 msgstr ""
 
-#: docking/ui/settings.py:1099
+#: docking/ui/settings.py:1123
 msgid "Search Engine"
 msgstr ""
 
-#: docking/ui/settings.py:1101
+#: docking/ui/settings.py:1125
 msgid "Choose the engine used by web fallback."
 msgstr ""
 
-#: docking/ui/settings.py:1121
+#: docking/ui/settings.py:1145
 msgid "Plank"
 msgstr ""
 
-#: docking/ui/settings.py:1132
+#: docking/ui/settings.py:1156
 msgid "Another dock"
 msgstr ""
 
-#: docking/ui/settings.py:1135
+#: docking/ui/settings.py:1159
 msgid ""
 "The Plank button also supports Plank Reloaded. Review the pins, preferences, "
 "and skipped items before importing."
 msgstr ""
 
-#: docking/ui/settings.py:1140
+#: docking/ui/settings.py:1164
 msgid "Browse…"
 msgstr ""
 
-#: docking/ui/settings.py:1147
+#: docking/ui/settings.py:1171
 msgid "Choose a Docking JSON file to review its pins and layout preferences."
 msgstr ""
 
-#: docking/ui/settings.py:1152
+#: docking/ui/settings.py:1176
 msgid "Import from"
 msgstr ""
 
-#: docking/ui/settings.py:1183
+#: docking/ui/settings.py:1207
 msgid "Could not save the imported dock."
 msgstr ""
 
-#: docking/ui/settings.py:1228
+#: docking/ui/settings.py:1252
 msgid "Could not remove these pins from the saved configuration."
 msgstr ""
 
-#: docking/ui/settings.py:1233
+#: docking/ui/settings.py:1257
 msgid "Some imported pins could not be loaded."
 msgstr ""
 
-#: docking/ui/settings.py:1321
+#: docking/ui/settings.py:1294
+msgid "Could not change whether Docking starts at login."
+msgstr ""
+
+#: docking/ui/settings.py:1364
 msgid "Check Now"
 msgstr ""
 
-#: docking/ui/settings.py:1323
+#: docking/ui/settings.py:1366
 msgid "View Releases"
 msgstr ""
 
-#: docking/ui/settings.py:1335
+#: docking/ui/settings.py:1378
 msgid "Update Checks"
 msgstr ""
 
-#: docking/ui/settings.py:1337
+#: docking/ui/settings.py:1380
 msgid "Check Automatically"
 msgstr ""
 
-#: docking/ui/settings.py:1338
+#: docking/ui/settings.py:1381
 msgid "Frequency"
 msgstr ""
 
-#: docking/ui/settings.py:1339
+#: docking/ui/settings.py:1382
 msgid "Status"
 msgstr ""
 
-#: docking/ui/settings.py:1901
+#: docking/ui/settings.py:1899
+msgid "Docking could not manage this startup entry."
+msgstr ""
+
+#: docking/ui/settings.py:1959
 #, python-brace-format
 msgid "Shortcut Status: {status}"
 msgstr ""
 
-#: docking/ui/settings.py:2101
+#: docking/ui/settings.py:2124
 msgid "Update check failed"
 msgstr ""
 
-#: docking/ui/settings.py:2049
+#: docking/ui/settings.py:2126
 #, python-brace-format
 msgid "Last seen version: {version}"
 msgstr ""
 
-#: docking/ui/settings.py:2053
+#: docking/ui/settings.py:2130
 msgid "No update found yet"
 msgstr ""
 
-#: docking/ui/settings.py:2055
+#: docking/ui/settings.py:2132
 msgid "Not checked yet"
 msgstr ""
 
-#: docking/ui/settings.py:2119 docking/ui/settings.py:2121
+#: docking/ui/settings.py:2196 docking/ui/settings.py:2198
 msgid "Center"
 msgstr ""
 
-#: docking/ui/settings.py:2147
+#: docking/ui/settings.py:2224
 msgid "The dock is always visible and reserves screen space."
 msgstr ""
 
-#: docking/ui/settings.py:2149
+#: docking/ui/settings.py:2226
 msgid ""
 "Always visible and floats above all windows without reserving screen space."
 msgstr ""
 
-#: docking/ui/settings.py:2153
+#: docking/ui/settings.py:2230
 msgid ""
 "Stays above the desktop and below application windows, without reserving "
 "screen space. Uncover the dock to use it; hovering does not bring it forward."
 msgstr ""
 
-#: docking/ui/settings.py:2157
+#: docking/ui/settings.py:2234
 msgid "Hides when the mouse cursor leaves the dock."
 msgstr ""
 
-#: docking/ui/settings.py:2159
+#: docking/ui/settings.py:2236
 msgid ""
 "Shows only with its shortcut, then hides after the pointer enters and "
 "leaves. Press the shortcut again to hide it."
 msgstr ""
 
-#: docking/ui/settings.py:2163
+#: docking/ui/settings.py:2240
 msgid ""
 "Hides when a window from the focused application overlaps the dock area."
 msgstr ""
 
-#: docking/ui/settings.py:2165
+#: docking/ui/settings.py:2242
 msgid "Hides when the focused window overlaps the dock area."
 msgstr ""
 
-#: docking/ui/settings.py:2167
+#: docking/ui/settings.py:2244
 msgid "Hides when any window on the current workspace overlaps the dock area."
 msgstr ""
 
-#: docking/ui/settings.py:2170
+#: docking/ui/settings.py:2247
 msgid ""
 "Hides when the focused window is maximized or a dialog overlaps the dock."
 msgstr ""
 
-#: docking/ui/stack.py:130
+#: docking/ui/stack.py:131
 msgid "No items"
 msgstr ""
 
-#: docking/ui/startup_tips.py:180
+#: docking/ui/startup_tips.py:176
 msgid "Tip of the day"
 msgstr ""
 
-#: docking/ui/startup_tips.py:205
+#: docking/ui/startup_tips.py:201
 msgid "Show tips on startup"
 msgstr ""
 
-#: docking/ui/startup_tips.py:208
+#: docking/ui/startup_tips.py:204
 msgid "Next Tip"
 msgstr ""
 
@@ -6557,40 +6601,24 @@ msgstr ""
 msgid "{age} ago"
 msgstr ""
 
-#: docking/ui/update_popup.py:224
+#: docking/ui/update_popup.py:225
 #, python-brace-format
 msgid "Docking {version} is available"
 msgstr ""
 
-#: docking/ui/update_popup.py:230
+#: docking/ui/update_popup.py:231
 #, python-brace-format
 msgid "You are using {version}."
 msgstr ""
 
-#: docking/ui/update_popup.py:239
+#: docking/ui/update_popup.py:240
 msgid "View Release"
 msgstr ""
 
-#: docking/ui/update_popup.py:240
+#: docking/ui/update_popup.py:241
 msgid "Later"
 msgstr ""
 
-#: docking/ui/update_popup.py:241
+#: docking/ui/update_popup.py:242
 msgid "Ignore"
-msgstr ""
-
-#: docking/ui/settings.py:990
-msgid "Start at Login"
-msgstr ""
-
-#: docking/ui/settings.py:992
-msgid "Open Docking automatically when you sign in."
-msgstr ""
-
-#: docking/ui/settings.py:1288
-msgid "Could not change whether Docking starts at login."
-msgstr ""
-
-#: docking/ui/settings.py:1893
-msgid "Docking could not manage this startup entry."
 msgstr ""

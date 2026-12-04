@@ -844,10 +844,35 @@ def handler(monkeypatch):
         application_launcher=application_launcher,
         target_service=target_service,
         file_actions=MagicMock(),
+        edit_launcher_shortcut=MagicMock(),
     )
 
 
 class TestItemMenus:
+    @pytest.mark.parametrize(
+        "kind,item_id",
+        [
+            ("app", "firefox.desktop"),
+            ("applet", "applet://quote"),
+            ("file", "file:///tmp/notes.txt"),
+            ("folder", "file:///tmp/docs"),
+        ],
+    )
+    def test_shortcut_menu_row_precedes_remove_and_edits_that_item(
+        self, handler, monkeypatch, kind, item_id
+    ):
+        monkeypatch.setattr(handler, "_populate_directory_menu", MagicMock())
+        menu = FakeMenu()
+        item = DockItem(item_id, kind=kind, is_pinned=True)
+
+        handler._build_item_menu(menu, item)
+
+        labels = _labels(menu)
+        index = labels.index("Keyboard Shortcut…")
+        assert labels[index + 1] == "Remove from Dock"
+        menu.children[index].activate()
+        handler._edit_launcher_shortcut.assert_called_once_with(item)
+
     def test_regular_running_item_menu_actions(self, handler, monkeypatch):
         # Given
         menu = FakeMenu()
@@ -899,6 +924,12 @@ class TestItemMenus:
         handler._build_item_menu(menu=menu, item=item)
 
         assert "Icon" not in _labels(menu)
+        assert "Keyboard Shortcut…" not in _labels(menu)
+
+    def test_separator_has_no_keyboard_shortcut(self, handler):
+        menu = FakeMenu()
+        handler._build_item_menu(menu, DockItem("applet://separator#2", is_pinned=True))
+        assert "Keyboard Shortcut…" not in _labels(menu)
 
     def test_locked_icons_still_allow_pinned_icon_submenu(self, handler):
         handler._config.lock_icons = True
@@ -909,6 +940,7 @@ class TestItemMenus:
 
         labels = _labels(menu)
         assert "Icon" in labels
+        assert "Keyboard Shortcut…" in labels
         assert "Remove from Dock" not in labels
 
     def test_choose_custom_icon_calls_model_api(self, handler, monkeypatch, tmp_path):

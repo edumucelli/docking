@@ -13,7 +13,6 @@ or pressing Escape cancels capture without overwriting the previous shortcut.
 
 from __future__ import annotations
 
-import re
 from typing import ClassVar
 
 import gi
@@ -23,11 +22,11 @@ gi.require_version("GObject", "2.0")
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gdk, GObject, Gtk
 
+from docking.core.launcher_shortcuts import is_safe_shortcut, shortcut_signature
 from docking.i18n import _
 from docking.platform.desktop.selection import desktop_services
 from docking.platform.shortcuts import shortcut_label as shortcut_label
 
-_XDG_MODIFIERS = ("CTRL", "ALT", "SHIFT", "LOGO", "NUM")
 _MODIFIER_KEYVALS = {
     Gdk.KEY_Control_L,
     Gdk.KEY_Control_R,
@@ -44,7 +43,16 @@ _MODIFIER_KEYVALS = {
     Gdk.KEY_ISO_Level3_Shift,
     Gdk.KEY_Mode_switch,
 }
-_KEY_NAME_RE = re.compile(r"^[A-Za-z0-9_]+$")
+
+
+def is_capturable_shortcut(trigger: str) -> bool:
+    if not is_safe_shortcut(trigger):
+        return False
+    modifiers, _key = shortcut_signature(trigger)
+    if modifiers & {"CTRL", "ALT", "LOGO"}:
+        return True
+    keyval = Gdk.keyval_from_name(trigger.rsplit("+", 1)[-1].strip())
+    return not Gdk.keyval_to_unicode(keyval)
 
 
 def shortcut_from_key_event(keyval: int, state: Gdk.ModifierType) -> str | None:
@@ -59,7 +67,7 @@ def shortcut_from_key_event(keyval: int, state: Gdk.ModifierType) -> str | None:
         keyval = Gdk.KEY_Tab
     lowered = Gdk.keyval_to_lower(keyval)
     key_name = Gdk.keyval_name(lowered)
-    if not key_name or not _KEY_NAME_RE.fullmatch(key_name):
+    if not key_name:
         return None
 
     modifiers: list[str] = []
@@ -77,12 +85,8 @@ def shortcut_from_key_event(keyval: int, state: Gdk.ModifierType) -> str | None:
     )
     if state & logo_mask:
         modifiers.append("LOGO")
-    if not {"CTRL", "ALT", "LOGO"}.intersection(modifiers) and (
-        len(key_name) == 1
-        or key_name in {"space", "Return", "Tab", "BackSpace", "Delete"}
-    ):
-        return None
-    return "+".join((*modifiers, key_name))
+    trigger = "+".join((*modifiers, key_name))
+    return trigger if is_capturable_shortcut(trigger) else None
 
 
 class ShortcutCaptureButton(Gtk.Button):
@@ -186,6 +190,7 @@ class ShortcutCaptureButton(Gtk.Button):
 
 __all__ = [
     "ShortcutCaptureButton",
+    "is_capturable_shortcut",
     "shortcut_from_key_event",
     "shortcut_label",
 ]

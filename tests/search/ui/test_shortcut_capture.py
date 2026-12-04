@@ -25,6 +25,8 @@ def test_key_events_use_xdg_shortcut_syntax() -> None:
     assert shortcut_from_key_event(Gdk.KEY_space, state) == "CTRL+ALT+space"
     assert shortcut_from_key_event(Gdk.KEY_Control_L, state) is None
     assert shortcut_from_key_event(Gdk.KEY_a, Gdk.ModifierType(0)) is None
+    assert shortcut_from_key_event(Gdk.KEY_comma, Gdk.ModifierType.SHIFT_MASK) is None
+    assert shortcut_from_key_event(Gdk.KEY_F9, Gdk.ModifierType(0)) == "F9"
     assert shortcut_label("CTRL+LOGO+space") == "Ctrl+Super+Space"
 
 

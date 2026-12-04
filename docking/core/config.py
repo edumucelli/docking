@@ -161,6 +161,7 @@ from typing import TYPE_CHECKING, Any
 from docking.applets.identity import applet_desktop_id, is_applet_desktop_id
 from docking.core.items import APP_KIND, APPLET_KIND, FILE_KIND, FOLDER_KIND, ItemKind
 from docking.core.json_types import coerce_bool
+from docking.core.launcher_shortcuts import LauncherShortcut
 from docking.core.paths import ensure_parent_dir, local_path_from_uri_or_path
 from docking.core.position import Position
 from docking.log import get_logger
@@ -824,6 +825,7 @@ class Config:
     pressure_threshold: int = DEFAULT_PRESSURE_THRESHOLD
     # Typed pinned entries in display order.
     pinned: list[PinnedEntry] = field(default_factory=lambda: list(DEFAULT_PINNED))
+    launcher_shortcuts: dict[str, LauncherShortcut] = field(default_factory=dict)
     # Per-applet preferences keyed by applet id (e.g. "clock")
     applet_prefs: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Per-item preferences keyed by stable target URI/id.
@@ -1027,6 +1029,9 @@ class Config:
             maximum=MAX_PRESSURE_THRESHOLD,
         )
         self.pinned = normalize_pinned_entries(self.pinned)
+        self.launcher_shortcuts = _normalize_launcher_shortcuts(
+            self.launcher_shortcuts, self.pinned
+        )
         self.applet_prefs = _normalize_pref_map(self.applet_prefs)
         self.item_prefs = _normalize_pref_map(self.item_prefs)
         self.show_recent_apps = coerce_bool(
@@ -1333,6 +1338,24 @@ def normalize_pinned_entries(raw_entries: object) -> list[PinnedEntry]:
         seen.add(identity)
         entries.append(entry)
     return entries
+
+
+def _normalize_launcher_shortcuts(
+    raw: object, pinned: list[PinnedEntry]
+) -> dict[str, LauncherShortcut]:
+    if not isinstance(raw, dict):
+        return {}
+    shortcuts: dict[str, LauncherShortcut] = {}
+    registration_ids: set[str] = set()
+    for entry in pinned:
+        assignment = LauncherShortcut.from_raw(raw.get(entry.id))
+        if (
+            assignment is not None
+            and assignment.registration_id not in registration_ids
+        ):
+            shortcuts[entry.id] = assignment
+            registration_ids.add(assignment.registration_id)
+    return shortcuts
 
 
 def _resolve_config_path(path: Path) -> Path:

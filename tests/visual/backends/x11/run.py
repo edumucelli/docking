@@ -570,7 +570,19 @@ def run_checks(observer: Observer, env: dict[str, str], record):
 
     def interactions():
         observer.pointer.move(WIDTH // 2, HEIGHT // 2)
-        with dock_case(observer, env, "interaction", {}) as child:
+        with dock_case(
+            observer,
+            env,
+            "interaction",
+            {
+                "launcher_shortcuts": {
+                    "bsd-beta.desktop": {
+                        "trigger": "CTRL+ALT+j",
+                        "registration_id": "a" * 32,
+                    }
+                },
+            },
+        ) as child:
             ready(observer, child)
             idle = observer.settled("interaction-idle")
             bounds = placement(idle, "bottom")
@@ -629,7 +641,25 @@ def run_checks(observer: Observer, env: dict[str, str], record):
             # retaining a closed WnckWindow can crash older libwnck versions.
             observer.client().close(0)
             wait_for(lambda: observer.client() is None, "Fixture did not close")
-            return {"launch": True, "minimize": True, "restore": True}
+
+            observer.pointer.key_chord("Control_L", "Alt_L", "j")
+            wait_for(observer.client, "Shortcut did not launch the GTK fixture")
+            wait_for(
+                lambda: observer.client().is_active(), "Shortcut launch never focused"
+            )
+            for minimized in (True, False):
+                # Space out chord presses beyond the X11 repeat filter.
+                time.sleep(0.25)
+                observer.pointer.key_chord("Control_L", "Alt_L", "j")
+                wait_for(
+                    lambda minimized=minimized: (
+                        observer.client().is_minimized() == minimized
+                    ),
+                    "Shortcut did not perform the running application's left-click action",
+                )
+            observer.client().close(0)
+            wait_for(lambda: observer.client() is None, "Fixture did not close")
+            return {"launch": True, "minimize": True, "restore": True, "shortcut": True}
 
     record("interaction", interactions)
 
