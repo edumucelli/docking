@@ -1,6 +1,6 @@
 # Applets
 
-Docking includes 67 built-in applets. They sit next to your apps, files, and
+Docking includes 68 built-in applets. They sit next to your apps, files, and
 folders. Use them to check the weather, control playback, or change system
 settings from the dock.
 
@@ -49,7 +49,7 @@ hidden from the menu.
 - **Information and Environment:** [Astronomy Picture of the Day](#astronomy-picture-of-the-day),
   [Crypto](#crypto), [Currency FX](#currency-fx), [Hacker News](#hacker-news),
   [Last.fm](#lastfm), [Moon](#moon), [News](#news), [Quote](#quote),
-  [Random Trivia](#random-trivia), [Sunrise](#sunrise),
+  [Random Trivia](#random-trivia), [RSS](#rss), [Sunrise](#sunrise),
   [Today in History](#today-in-history), [Weather](#weather)
 - **Other:** [Separator](#separator)
 
@@ -900,6 +900,22 @@ badge clears when you move to the next question.
 - **Answer choices** -- pick an answer from the current question
 - **Next Trivia**
 - **Refresh from Web**
+
+### RSS
+
+Follow up to 20 public RSS or Atom feeds and see new headlines in the dock
+badge. Docking checks subscriptions every 10 minutes and keeps the 25 most
+recent headlines per feed available offline.
+
+**Click** to view **Unread** and **Recent** headlines. Activate a headline to
+open it in your browser and mark it read, or choose **Mark All Read**. Recent
+headlines from a newly added feed appear after the first refresh. Its unread
+count starts with posts found on later refreshes.
+
+Open **Subscriptions** to paste a feed or website URL, import an OPML file,
+see refresh status, or remove a feed. The applet looks for feed links
+advertised by the website. Use **Refresh Now** in the right-click menu to
+check all subscriptions immediately.
 
 ### Reddit
 

@@ -27,7 +27,7 @@ inspiration from [Plank](https://launchpad.net/plank) and
   depend on your desktop session.
 - Find apps, windows, recent files, and paths with Global Search. It also
   handles calculations.
-- Use 67 built-in applets or write your own in Python.
+- Use 68 built-in applets or write your own in Python.
 - Choose a monitor and screen edge, set when the dock hides, and customize it
   with 13 built-in themes, separators, or custom icons.
 - AppImage, Debian, RPM, Flatpak, Snap, Arch, and Nix release packages, native BSD
