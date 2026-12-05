@@ -5,12 +5,15 @@ from __future__ import annotations
 import http.client
 import re
 import socket
+import threading
 import time
 import xml.etree.ElementTree as ET
-from contextlib import closing
+from collections.abc import Callable
+from contextlib import ExitStack, closing, suppress
 from dataclasses import dataclass, replace
 from html.parser import HTMLParser
 from pathlib import Path
+from queue import Empty, Queue
 from urllib.parse import urljoin, urlsplit
 
 from docking.applets.http import DEFAULT_USER_AGENT
@@ -40,6 +43,7 @@ REQUEST_TIMEOUT_S = 10.0
 MAX_REDIRECTS = 5
 _FEED_TYPES = {"application/rss+xml", "application/atom+xml"}
 _HTML_START = re.compile(rb"\s*<(?:!doctype\s+html\b|html\b|head\b)", re.I)
+_DNS_SLOTS = threading.BoundedSemaphore(4)
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,6 +63,34 @@ class ImportPreview:
     over_limit: int
 
 
+def _resolve(host: str, port: int, timeout: float):
+    if not _DNS_SLOTS.acquire(blocking=False):
+        raise TimeoutError
+    results = Queue(maxsize=1)
+
+    def lookup() -> None:
+        try:
+            results.put(socket.getaddrinfo(host, port, type=socket.SOCK_STREAM))
+        except OSError as exc:
+            results.put(exc)
+        finally:
+            _DNS_SLOTS.release()
+
+    # The system resolver can block past the socket's timeout.
+    try:
+        threading.Thread(target=lookup, daemon=True).start()
+    except RuntimeError:
+        _DNS_SLOTS.release()
+        raise
+    try:
+        result = results.get(timeout=max(0, timeout))
+    except Empty as exc:
+        raise TimeoutError from exc
+    if isinstance(result, OSError):
+        raise result
+    return result
+
+
 def _connect_public(
     destination: tuple[str, int],
     timeout: float,
@@ -68,9 +100,7 @@ def _connect_public(
     host, port = destination
     deadline = time.monotonic() + timeout
     last_error: OSError | None = None
-    for family, kind, protocol, _name, address in socket.getaddrinfo(
-        host, port, type=socket.SOCK_STREAM
-    ):
+    for family, kind, protocol, _name, address in _resolve(host, port, timeout):
         if not is_public_address(str(address[0])):
             continue
         remaining = deadline - time.monotonic()
@@ -90,6 +120,35 @@ def _connect_public(
     if last_error is not None:
         raise last_error
     raise ValueError(_("RSS requires a public URL."))
+
+
+def _deadline_connector(
+    deadline: float, resources: ExitStack
+) -> Callable[..., socket.socket]:
+    def connect(
+        destination: tuple[str, int],
+        timeout: float,
+        source_address: tuple[str, int] | None = None,
+    ) -> socket.socket:
+        remaining = min(timeout, deadline - time.monotonic())
+        if remaining <= 0:
+            raise TimeoutError
+        sock = _connect_public(destination, remaining, source_address)
+        resources.callback(sock.close)
+        # Keep a handle to the same connection after TLS takes the socket.
+        connection = resources.enter_context(sock.dup())
+
+        def expire() -> None:
+            with suppress(OSError):
+                connection.shutdown(socket.SHUT_RDWR)
+
+        timer = threading.Timer(max(0, deadline - time.monotonic()), expire)
+        timer.daemon = True
+        resources.callback(timer.cancel)
+        timer.start()
+        return sock
+
+    return connect
 
 
 def _fetch(url: str, *, feed: Feed | None = None) -> _Response:
@@ -114,12 +173,19 @@ def _fetch(url: str, *, feed: Feed | None = None) -> _Response:
             if parts.scheme == "https"
             else http.client.HTTPConnection
         )
-        with closing(factory(parts.netloc, timeout=remaining)) as connection:
+        with (
+            closing(factory(parts.netloc, timeout=remaining)) as connection,
+            ExitStack() as resources,
+        ):
             # Keep http.client's TLS checks and SNI on the original hostname.
-            connection._create_connection = _connect_public  # ty: ignore[missing-attribute]
+            connection._create_connection = _deadline_connector(  # ty: ignore[missing-attribute]
+                deadline, resources
+            )
             target = parts.path + (f"?{parts.query}" if parts.query else "")
             connection.request("GET", target, headers=headers)
             with connection.getresponse() as response:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError
                 if response.status in {301, 302, 303, 307, 308}:
                     location = response.getheader("Location")
                     if not location:
@@ -134,6 +200,8 @@ def _fetch(url: str, *, feed: Feed | None = None) -> _Response:
                     raise ValueError(
                         _("HTTP error {code}").format(code=response.status)
                     )
+                if time.monotonic() >= deadline:
+                    raise TimeoutError
                 return _Response(
                     url=url,
                     content_type=response.headers.get_content_type(),

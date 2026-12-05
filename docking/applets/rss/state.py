@@ -84,7 +84,7 @@ def public_url(value: str, *, keep_fragment: bool = False) -> str:
     default_port = 443 if parsed.scheme == "https" else 80
     if parsed.port is not None and parsed.port != default_port:
         authority = f"{authority}:{parsed.port}"
-    return parsed._replace(
+    normalized = parsed._replace(
         netloc=authority,
         path=quote(parsed.path or "/", safe="/%!$&'()*+,;=:@"),
         query=quote(parsed.query, safe="/?%!$&'()*+,;=:@"),
@@ -92,6 +92,7 @@ def public_url(value: str, *, keep_fragment: bool = False) -> str:
         if keep_fragment
         else "",
     ).geturl()
+    return normalized if len(normalized) <= 2048 else ""
 
 
 def feed_title(url: str) -> str:
@@ -126,14 +127,22 @@ def apply_update(feed: Feed, update: FeedUpdate, *, now: int) -> Feed:
                 else bool(feed.checked_at and entry_id not in known),
             )
         )
-    items = sorted((*latest, *cached.values()), key=lambda item: -item.sort_time)
+    retained = sorted(
+        (*latest, *cached.values()),
+        key=lambda item: (
+            not item.unread,
+            -item.first_seen if item.unread else 0,
+            -item.sort_time,
+        ),
+    )[:MAX_ITEMS]
+    items = sorted(retained, key=lambda item: -item.sort_time)
     seen = {item.id: item.first_seen for item in latest}
     for entry_id, first_seen in feed.seen:
         seen.setdefault(entry_id, first_seen)
     return replace(
         feed,
         title=update.title or feed.title,
-        items=tuple(items[:MAX_ITEMS]),
+        items=tuple(items),
         seen=tuple(seen.items())[:MAX_SEEN],
         checked_at=now,
         response_url=update.url,

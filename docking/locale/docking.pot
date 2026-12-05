@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: docking\n"
 "Report-Msgid-Bugs-To: edumucelli@gmail.com\n"
-"POT-Creation-Date: 2026-12-06 00:12+0100\n"
+"POT-Creation-Date: 2026-12-06 00:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -120,7 +120,7 @@ msgstr ""
 #: docking/applets/lastfm/applet.py:368 docking/applets/news/applet.py:495
 #: docking/applets/plantcare/applet.py:471
 #: docking/applets/quicknote/applet.py:87 docking/applets/reddit/applet.py:402
-#: docking/applets/rss/subscriptions.py:134
+#: docking/applets/rss/subscriptions.py:137
 #: docking/applets/runcommand/applet.py:150
 #: docking/applets/runcommand/applet.py:371 docking/applets/trash/applet.py:199
 #: docking/applets/webapp/applet.py:178
@@ -133,7 +133,7 @@ msgid "Cancel"
 msgstr ""
 
 #: docking/applets/alarm/applet.py:167 docking/applets/certwatch/applet.py:167
-#: docking/applets/plantcare/applet.py:474 docking/applets/rss/inbox.py:53
+#: docking/applets/plantcare/applet.py:474 docking/applets/rss/inbox.py:54
 #: docking/ui/dock_layout.py:136
 msgid "Remove"
 msgstr ""
@@ -1011,7 +1011,7 @@ msgid "Add an item"
 msgstr ""
 
 #: docking/applets/checklist/applet.py:102 docking/applets/news/applet.py:496
-#: docking/applets/reddit/applet.py:401 docking/applets/rss/subscriptions.py:43
+#: docking/applets/reddit/applet.py:401 docking/applets/rss/subscriptions.py:44
 #: docking/ui/dock_layout.py:121 docking/ui/dock_layout.py:358
 #: docking/ui/dock_layout.py:386
 msgid "Add"
@@ -3381,48 +3381,48 @@ msgstr ""
 msgid "Invalid Reddit RSS response"
 msgstr ""
 
-#: docking/applets/rss/api.py:92
+#: docking/applets/rss/api.py:122
 msgid "RSS requires a public URL."
 msgstr ""
 
-#: docking/applets/rss/api.py:100
+#: docking/applets/rss/api.py:159
 msgid "Enter a public HTTP or HTTPS URL."
 msgstr ""
 
-#: docking/applets/rss/api.py:126
+#: docking/applets/rss/api.py:192
 msgid "Invalid RSS redirect."
 msgstr ""
 
-#: docking/applets/rss/api.py:135
+#: docking/applets/rss/api.py:201
 #, python-brace-format
 msgid "HTTP error {code}"
 msgstr ""
 
-#: docking/applets/rss/api.py:144
+#: docking/applets/rss/api.py:212
 msgid "Too many RSS redirects."
 msgstr ""
 
-#: docking/applets/rss/api.py:157
+#: docking/applets/rss/api.py:225
 msgid "RSS response is too large."
 msgstr ""
 
-#: docking/applets/rss/api.py:164
+#: docking/applets/rss/api.py:232
 msgid "This URL did not return an RSS or Atom feed."
 msgstr ""
 
-#: docking/applets/rss/api.py:169 docking/applets/syndication.py:34
+#: docking/applets/rss/api.py:237 docking/applets/syndication.py:34
 msgid "Invalid RSS response"
 msgstr ""
 
-#: docking/applets/rss/api.py:266
+#: docking/applets/rss/api.py:334
 msgid "The OPML file is too large."
 msgstr ""
 
-#: docking/applets/rss/api.py:270 docking/applets/rss/api.py:273
+#: docking/applets/rss/api.py:338 docking/applets/rss/api.py:341
 msgid "The file is not a valid OPML subscription list."
 msgstr ""
 
-#: docking/applets/rss/api.py:299
+#: docking/applets/rss/api.py:367
 msgid "Choose an OPML file."
 msgstr ""
 
@@ -3445,7 +3445,7 @@ msgstr ""
 msgid "Some feeds could not refresh."
 msgstr ""
 
-#: docking/applets/rss/applet.py:129 docking/applets/rss/inbox.py:46
+#: docking/applets/rss/applet.py:129 docking/applets/rss/inbox.py:47
 msgid "Subscriptions"
 msgstr ""
 
@@ -3478,7 +3478,7 @@ msgstr ""
 msgid "Recent"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:45 docking/applets/rss/inbox.py:76
+#: docking/applets/rss/inbox.py:45 docking/applets/rss/inbox.py:77
 msgid "Feed"
 msgstr ""
 
@@ -3490,84 +3490,84 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:49
+#: docking/applets/rss/inbox.py:50
 msgid "Add URL..."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:50
+#: docking/applets/rss/inbox.py:51
 msgid "Import OPML..."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:63
+#: docking/applets/rss/inbox.py:64
 msgid "Mark All Read"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:76
+#: docking/applets/rss/inbox.py:77
 msgid "Headline"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:76
+#: docking/applets/rss/inbox.py:77
 msgid "Published"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:126
+#: docking/applets/rss/inbox.py:128
 msgid "No unread headlines."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:127
+#: docking/applets/rss/inbox.py:129
 msgid "No headlines yet."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:151
+#: docking/applets/rss/inbox.py:153
 msgid "Refreshing..."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:155
+#: docking/applets/rss/inbox.py:157
 msgid "Waiting to refresh"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:157
+#: docking/applets/rss/inbox.py:159
 #, python-brace-format
 msgid "Checked {age}"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:158
+#: docking/applets/rss/inbox.py:160
 msgid "Waiting for first refresh"
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:43
+#: docking/applets/rss/subscriptions.py:44
 msgid "Add RSS Subscription"
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:44
+#: docking/applets/rss/subscriptions.py:45
 msgid "Feed or website URL"
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:50
+#: docking/applets/rss/subscriptions.py:53
 msgid "Discovered feeds"
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:84
+#: docking/applets/rss/subscriptions.py:87
 msgid "This website did not advertise an RSS or Atom feed."
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:93
+#: docking/applets/rss/subscriptions.py:96
 msgid "Choose a feed to add."
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:101
+#: docking/applets/rss/subscriptions.py:104
 msgid "Could not load this URL."
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:114
+#: docking/applets/rss/subscriptions.py:117
 msgid "Checking URL..."
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:130
+#: docking/applets/rss/subscriptions.py:133
 msgid "Choose OPML File"
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:133
+#: docking/applets/rss/subscriptions.py:136
 #: docking/applets/runcommand/applet.py:372
 #: docking/applets/systemtray/applet.py:638
 #: docking/search/providers/applications.py:159
@@ -3578,31 +3578,31 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:155
+#: docking/applets/rss/subscriptions.py:158
 msgid "Import OPML"
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:155 docking/ui/dock_import.py:236
+#: docking/applets/rss/subscriptions.py:158 docking/ui/dock_import.py:236
 #: docking/ui/settings.py:442
 msgid "Import"
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:156
+#: docking/applets/rss/subscriptions.py:159
 msgid "Reading subscriptions..."
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:160
+#: docking/applets/rss/subscriptions.py:163
 msgid "Subscriptions to import"
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:175
+#: docking/applets/rss/subscriptions.py:178
 #, python-brace-format
 msgid ""
 "Ready to import: {ready}. Skipped: {invalid} invalid, {duplicates} "
 "duplicate, {over_limit} over the feed limit."
 msgstr ""
 
-#: docking/applets/rss/subscriptions.py:196
+#: docking/applets/rss/subscriptions.py:199
 msgid "Could not read the OPML file."
 msgstr ""
 

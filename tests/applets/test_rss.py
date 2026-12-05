@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import socket
+import threading
 from dataclasses import replace
 from email.message import Message
 from unittest.mock import MagicMock
@@ -164,6 +165,14 @@ def test_unchanged_undated_feed_keeps_new_unread_headline(tmp_path):
     assert refreshed.items == feed.items
 
 
+def test_backdated_unread_headline_survives_the_cache_limit():
+    entries = tuple(_entry(n, published=n + 100) for n in range(MAX_ITEMS))
+    feed = apply_update(Feed(FEED_URL, "Project"), _update(*entries), now=200)
+    feed = apply_update(feed, _update(*entries, _entry(99, published=10)), now=201)
+    assert len(feed.items) == MAX_ITEMS
+    assert [item.title for item in feed.items if item.unread] == ["Release 99"]
+
+
 def _mock_connection(monkeypatch, status, *, headers=None, chunks=()):
     response = MagicMock(status=status)
     response.__enter__.return_value = response
@@ -230,6 +239,49 @@ def test_connections_skip_nonpublic_dns_answers(monkeypatch):
         public_url("https://Example.org:443/café#section")
         == "https://example.org/caf%C3%A9"
     )
+
+
+def test_url_length_is_checked_after_encoding():
+    assert public_url("https://example.org/" + "é" * 300)
+    assert not public_url("https://example.org/" + "é" * 400)
+
+
+def test_slow_dns_expires_before_connecting(monkeypatch):
+    release = threading.Event()
+    monkeypatch.setattr(socket, "getaddrinfo", lambda *_args, **_kwargs: release.wait())
+    try:
+        with pytest.raises(TimeoutError):
+            api._connect_public(("example.org", 443), 0.05)
+    finally:
+        release.set()
+
+
+def test_refresh_deadline_interrupts_a_stalled_header_read(monkeypatch):
+    monkeypatch.setattr(api, "REQUEST_TIMEOUT_S", 0.15)
+    shutdown = threading.Event()
+    duplicate = MagicMock()
+    duplicate.__enter__.return_value = duplicate
+    duplicate.shutdown.side_effect = lambda _: shutdown.set()
+    sock = MagicMock()
+    sock.dup.return_value = duplicate
+    monkeypatch.setattr(api, "_connect_public", lambda *_args: sock)
+
+    connection = MagicMock()
+    connection.request.side_effect = lambda *_args, **_kwargs: (
+        connection._create_connection(("example.org", 80), 3)
+    )
+
+    def read_headers():
+        assert shutdown.wait(2)
+        raise ConnectionResetError
+
+    connection.getresponse.side_effect = read_headers
+    monkeypatch.setattr(
+        api.http.client, "HTTPConnection", lambda *_a, **_kw: connection
+    )
+    with pytest.raises(ConnectionResetError):
+        api.inspect_url("http://example.org/feed")
+    duplicate.shutdown.assert_called_once_with(socket.SHUT_RDWR)
 
 
 def test_refresh_does_not_restore_removed_subscription_or_overwrite_read_state():

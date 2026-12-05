@@ -904,8 +904,8 @@ badge clears when you move to the next question.
 ### RSS
 
 Follow up to 20 public RSS or Atom feeds and see new headlines in the dock
-badge. Docking checks subscriptions every 10 minutes and keeps the 25 most
-recent headlines per feed available offline.
+badge. Docking checks subscriptions every 10 minutes and keeps up to 25
+headlines per feed available offline, prioritizing unread headlines.
 
 **Click** to view **Unread** and **Recent** headlines. Activate a headline to
 open it in your browser and mark it read, or choose **Mark All Read**. Recent
