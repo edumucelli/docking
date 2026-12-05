@@ -150,6 +150,20 @@ def test_valid_empty_feed_establishes_a_baseline():
     assert feed.items[0].unread
 
 
+def test_unchanged_undated_feed_keeps_new_unread_headline(tmp_path):
+    entries = tuple(map(_entry, range(1, 51)))
+    feed = apply_update(Feed(FEED_URL, "Project"), _update(*entries), now=10)
+    update = _update(_entry(51), *entries)
+    feed = apply_update(feed, update, now=20)
+    assert feed.items[0].title == "Release 51"
+    assert feed.items[0].unread
+
+    path = tmp_path / "rss.json"
+    save_feeds(path, {FEED_URL: feed})
+    refreshed = apply_update(load_feeds(path)[FEED_URL], update, now=30)
+    assert refreshed.items == feed.items
+
+
 def _mock_connection(monkeypatch, status, *, headers=None, chunks=()):
     response = MagicMock(status=status)
     response.__enter__.return_value = response

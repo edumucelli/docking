@@ -7,6 +7,7 @@ import ipaddress
 import json
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
+from typing import TypeGuard
 from urllib.parse import quote, urlsplit
 
 from docking.applets.http import is_valid_http_url
@@ -38,7 +39,7 @@ class Feed:
     url: str
     title: str
     items: tuple[Headline, ...] = ()
-    seen: tuple[str, ...] = ()
+    seen: tuple[tuple[str, int], ...] = ()
     checked_at: int = 0
     response_url: str = ""
     etag: str = ""
@@ -106,31 +107,34 @@ def apply_update(feed: Feed, update: FeedUpdate, *, now: int) -> Feed:
             last_modified=update.last_modified or feed.last_modified,
         )
 
-    known = set(feed.seen)
+    known = dict(feed.seen)
     cached = {item.id: item for item in feed.items}
     latest = []
     for entry in update.entries:
         entry_id = hashlib.sha256(entry.id.encode("utf-8")).hexdigest()
         previous = cached.pop(entry_id, None)
+        first_seen = previous.first_seen if previous else known.get(entry_id, now)
         latest.append(
             Headline(
                 id=entry_id,
                 title=entry.title,
                 url=entry.url,
                 published=entry.published,
-                first_seen=previous.first_seen if previous else now,
+                first_seen=first_seen,
                 unread=previous.unread
                 if previous
                 else bool(feed.checked_at and entry_id not in known),
             )
         )
     items = sorted((*latest, *cached.values()), key=lambda item: -item.sort_time)
-    seen = dict.fromkeys([*(item.id for item in latest), *feed.seen])
+    seen = {item.id: item.first_seen for item in latest}
+    for entry_id, first_seen in feed.seen:
+        seen.setdefault(entry_id, first_seen)
     return replace(
         feed,
         title=update.title or feed.title,
         items=tuple(items[:MAX_ITEMS]),
-        seen=tuple(seen)[:MAX_SEEN],
+        seen=tuple(seen.items())[:MAX_SEEN],
         checked_at=now,
         response_url=update.url,
         etag=update.etag,
@@ -142,7 +146,7 @@ def _integer(value: object) -> int:
     return value if type(value) is int and 0 <= value <= 253402300799 else 0
 
 
-def _id(value: object) -> bool:
+def _id(value: object) -> TypeGuard[str]:
     return (
         isinstance(value, str)
         and len(value) == 64
@@ -160,7 +164,7 @@ def _items(raw: object) -> tuple[Headline, ...]:
         entry_id = item.get("id")
         title = normalize_text(item.get("title"))[:500]
         url = public_url(str(item.get("url", "")), keep_fragment=True)
-        if isinstance(entry_id, str) and _id(entry_id) and title and url:
+        if _id(entry_id) and title and url:
             items[entry_id] = Headline(
                 id=entry_id,
                 title=title,
@@ -170,6 +174,21 @@ def _items(raw: object) -> tuple[Headline, ...]:
                 unread=item.get("unread") is True,
             )
     return tuple(items.values())
+
+
+def _seen(raw: object, items: tuple[Headline, ...]) -> tuple[tuple[str, int], ...]:
+    if not isinstance(raw, list):
+        return ()
+    cached = {item.id: item.first_seen for item in items}
+    oldest = min(cached.values(), default=0)
+    seen: dict[str, int] = {}
+    for value in raw[:MAX_SEEN]:
+        if isinstance(value, list) and len(value) == 2 and _id(value[0]):
+            seen[value[0]] = _integer(value[1])
+        elif _id(value):
+            # Early RSS snapshots stored IDs alone.
+            seen[value] = cached.get(value, oldest)
+    return tuple(seen.items())
 
 
 def validator(value: str) -> str:
@@ -196,17 +215,11 @@ def load_feeds(path: Path) -> dict[str, Feed]:
         if not url or url in feeds:
             continue
         items = _items(data.get("items"))
-        raw_seen = data.get("seen")
-        seen = (
-            tuple(value for value in raw_seen[:MAX_SEEN] if _id(value))
-            if isinstance(raw_seen, list)
-            else ()
-        )
         feeds[url] = Feed(
             url=url,
             title=normalize_text(data.get("title"))[:300] or feed_title(url),
             items=items,
-            seen=seen,
+            seen=_seen(data.get("seen"), items),
             checked_at=_integer(data.get("checked_at")),
             response_url=public_url(str(data.get("response_url", ""))),
             etag=validator(str(data.get("etag", ""))),
