@@ -52,6 +52,7 @@ export const applets = [
   ["Information and Environment", "quote", "Quote", "Rotating quote and joke applet with local fallback content and online refresh."],
   ["Information and Environment", "trivia", "Random Trivia", "Quick trivia questions with answer choices and result feedback."],
   ["Time & Productivity", "recentfiles", "Recent Files", "Reopen recently used files."],
+  ["Information and Environment", "rss", "RSS", "Follow RSS and Atom feeds with an unread badge, website feed discovery, and OPML import."],
   ["Launcher & Navigation", "runcommand", "Run Application", "Alt+F2-style command launcher with terminal mode and searchable app matching."],
   ["System & Power", "screenshot", "Screenshot", "Launch screenshot and portal capture actions directly from the dock."],
   ["Launcher & Navigation", "search", "Search", "Find applications, dock items, open windows, recent files, calculations, and paths."],
