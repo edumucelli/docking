@@ -1,5 +1,5 @@
 Name:           docking
-Version:        %{?pkg_version}%{!?pkg_version:2.36.0}
+Version:        %{?pkg_version}%{!?pkg_version:2.37.0}
 %if 0%{?docking_fedora}
 Release:        1%{?dist}
 %else
@@ -189,6 +189,9 @@ fi
 %endif
 
 %changelog
+* Sun Dec 06 2026 Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com> - 2.37.0-1
+- Release 2.37.0.
+
 * Sun Nov 29 2026 Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com> - 2.36.0-1
 - Release 2.36.0.
 
