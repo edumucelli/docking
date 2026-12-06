@@ -5,7 +5,7 @@ let
 in
 pyPkgs.buildPythonApplication rec {
   pname = "docking";
-  version = "2.36.0";
+  version = "2.37.0";
   format = "pyproject";
 
   src = ../..;
