@@ -3,10 +3,8 @@
 from __future__ import annotations
 
 import datetime as dt
-import email.utils
 import ipaddress
 import re
-import xml.etree.ElementTree as ET
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, cast
@@ -22,9 +20,9 @@ from docking.applets.live_state import (
     resolve_live_status,
 )
 from docking.applets.news.countries import country_name
+from docking.applets.syndication import parse_entries, parse_feed_xml
 from docking.applets.text import normalize_text
 from docking.applets.tooltip import structured_tooltip
-from docking.applets.xml_safety import UnsafeXmlError, parse_untrusted_xml
 from docking.core.math import clamp_index
 from docking.i18n import _
 
@@ -209,43 +207,21 @@ def parse_news_feed(
     """Parse bounded RSS 2.0, RSS/RDF, or Atom XML into news articles."""
     if limit <= 0:
         return ()
-    raw_bytes = payload.encode("utf-8") if isinstance(payload, str) else payload
-    try:
-        root = parse_untrusted_xml(raw_bytes)
-    except UnsafeXmlError as exc:
-        raise ValueError(_("Unsafe RSS response")) from exc
-    except (ET.ParseError, TypeError) as exc:
-        raise ValueError(_("Invalid RSS response")) from exc
-
-    articles: list[NewsArticle] = []
-    seen: set[str] = set()
-    for node in root.iter():
-        if _local_name(node.tag) not in {"item", "entry"}:
-            continue
-        title = _child_text(node, ("title",))
-        url = _entry_url(node)
-        article_id = _child_text(node, ("guid", "id")) or url
-        if not title or not url or not article_id or article_id in seen:
-            continue
-        author = _child_text(node, ("author", "creator"))
-        published_text = _child_text(
-            node,
-            ("published", "updated", "pubdate", "date"),
+    return tuple(
+        NewsArticle(
+            id=entry.id,
+            title=entry.title,
+            url=entry.url,
+            author=entry.author,
+            published=entry.published,
+            source_feed_url=source.feed_url,
         )
-        articles.append(
-            NewsArticle(
-                id=article_id[:2048],
-                title=title[:500],
-                url=url,
-                author=author[:200],
-                published=_parse_timestamp(published_text),
-                source_feed_url=source.feed_url,
-            )
+        for entry in parse_entries(
+            parse_feed_xml(payload),
+            limit=min(limit, MAX_CACHED_ARTICLES),
+            normalize_url=normalize_http_url,
         )
-        seen.add(article_id)
-        if len(articles) >= min(limit, MAX_CACHED_ARTICLES):
-            break
-    return tuple(articles)
+    )
 
 
 def fetch_news_articles(*, source: NewsSource) -> tuple[NewsArticle, ...]:
@@ -444,55 +420,6 @@ def prefs_payload(
         ),
         "articles": [article_to_pref(article) for article in kept],
     }
-
-
-def _local_name(tag: object) -> str:
-    text = str(tag)
-    return text.rsplit("}", 1)[-1].casefold()
-
-
-def _element_text(element: ET.Element) -> str:
-    return normalize_text(" ".join(element.itertext()))
-
-
-def _child_text(node: ET.Element, names: tuple[str, ...]) -> str:
-    wanted = {name.casefold() for name in names}
-    for child in node:
-        if _local_name(child.tag) in wanted:
-            text = _element_text(child)
-            if text:
-                return text
-    return ""
-
-
-def _entry_url(node: ET.Element) -> str:
-    for child in node:
-        if _local_name(child.tag) != "link":
-            continue
-        rel = normalize_text(child.attrib.get("rel", "alternate")).casefold()
-        if rel not in {"", "alternate"}:
-            continue
-        url = normalize_http_url(child.attrib.get("href") or _element_text(child))
-        if url:
-            return url
-    guid = _child_text(node, ("guid",))
-    return normalize_http_url(guid)
-
-
-def _parse_timestamp(value: str) -> int:
-    normalized = value.strip()
-    if not normalized:
-        return 0
-    try:
-        parsed = email.utils.parsedate_to_datetime(normalized)
-    except (TypeError, ValueError):
-        try:
-            parsed = dt.datetime.fromisoformat(normalized.replace("Z", "+00:00"))
-        except ValueError:
-            return 0
-    if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=dt.timezone.utc)
-    return max(0, int(parsed.timestamp()))
 
 
 def _int_from_value(value: object, fallback: int) -> int:

@@ -4,6 +4,8 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Follow RSS and Atom feeds from the dock, with unread headlines, website feed
+  discovery, and OPML import.
 - Assign a system-wide keyboard shortcut to perform the left-click action of a
   pinned app, applet, file, or folder. The shortcut editor flags invalid saved
   shortcuts so they can be replaced or cleared.

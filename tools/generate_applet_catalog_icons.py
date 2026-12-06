@@ -105,6 +105,7 @@ from docking.applets.powerprofiles.render import create_power_profiles_icon
 from docking.applets.quicknote.render import render_icon as render_quicknote
 from docking.applets.quote.render import draw_bulb_icon
 from docking.applets.recentfiles.render import render_icon as render_recentfiles
+from docking.applets.rss.render import render_icon as render_rss
 from docking.applets.runcommand.render import create_icon as render_runcommand
 from docking.applets.screenshot.applet import draw_screenshot_icon
 from docking.applets.search.render import render_icon as render_search
@@ -414,6 +415,7 @@ def _build_pixbufs(*, size: int) -> dict[AppletId, GdkPixbuf.Pixbuf | None]:
         ),
         AppletId.QUICKNOTE: render_quicknote(size=size, has_content=True),
         AppletId.QUOTE: _quote_pixbuf(size=size),
+        AppletId.RSS: render_rss(size=size),
         AppletId.RUNCOMMAND: render_runcommand(size=size),
         AppletId.RECENTFILES: render_recentfiles(size=size, has_files=True),
         AppletId.SEARCH: render_search(size=size),

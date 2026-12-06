@@ -1067,6 +1067,18 @@
     "es": "Explora publicaciones de tus subreddits favoritos y ábrelas en el navegador.",
     "zh-Hans": "浏览收藏的 Reddit 子版块帖子，并在浏览器中打开。"
   },
+  "RSS": {
+    "pt": "RSS",
+    "fr": "RSS",
+    "es": "RSS",
+    "zh-Hans": "RSS"
+  },
+  "Follow RSS and Atom feeds with an unread badge, website feed discovery, and OPML import.": {
+    "pt": "Acompanhe feeds RSS e Atom, com um contador de artigos não lidos, descoberta de feeds em sites e importação de OPML.",
+    "fr": "Suivez des flux RSS et Atom avec un compteur d’articles non lus, la détection des flux sur les sites et l’importation OPML.",
+    "es": "Sigue canales RSS y Atom con un contador de artículos sin leer, detección de canales en sitios web e importación de OPML.",
+    "zh-Hans": "订阅 RSS 和 Atom 源，在程序坞查看未读数量，发现网站订阅源，并导入 OPML。"
+  },
   "Run Application": {
     "pt": "Executar aplicação",
     "fr": "Exécuter une application",
