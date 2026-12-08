@@ -41,7 +41,9 @@ its dynamic behavior explicit.
 from __future__ import annotations
 
 import json
+import locale
 import math
+import re
 import urllib.request
 from enum import Enum
 from typing import Any, NamedTuple
@@ -271,6 +273,47 @@ def convert(
         celsius = _to_celsius(value, from_unit)
         return _from_celsius(celsius, to_unit)
     return scale_ratio(value, from_unit.factor, to_unit.factor)
+
+
+def parse_number(text: str) -> float:
+    """Parse a finite number with the current locale's decimal and grouping rules."""
+    conventions = locale.localeconv()
+    decimal = conventions["decimal_point"]
+    separator = conventions["thousands_sep"]
+    match = re.fullmatch(r"([+-]?)([^eE]*)([eE][+-]?\d+)?", text.strip())
+    if not match:
+        raise ValueError("Invalid number")
+    sign, mantissa, exponent = match.groups()
+    whole, point, fraction = mantissa.partition(decimal)
+    if separator and separator in whole:
+        groups = whole.split(separator)
+        if not all(group.isdecimal() for group in groups):
+            raise ValueError("Invalid digit grouping")
+        sizes = conventions["grouping"]
+        index = 0
+        size = sizes[0] if sizes else locale.CHAR_MAX
+        for group in reversed(groups[1:]):
+            if size == locale.CHAR_MAX or len(group) != size:
+                raise ValueError("Invalid digit grouping")
+            if index + 1 == len(sizes):
+                size = locale.CHAR_MAX
+            elif sizes[index + 1]:
+                index += 1
+                size = sizes[index]
+        if size != locale.CHAR_MAX and len(groups[0]) > size:
+            raise ValueError("Invalid leading digit group")
+        whole = "".join(groups)
+    if (
+        not (whole or fraction)
+        or not re.fullmatch(r"\d*", whole)
+        or not re.fullmatch(r"\d*", fraction)
+    ):
+        raise ValueError("Invalid number")
+    normalized = whole + ("." + fraction if point else "")
+    value = float(sign + normalized + (exponent or ""))
+    if not math.isfinite(value):
+        raise ValueError("Number out of range")
+    return value
 
 
 def format_result(value: float) -> str:

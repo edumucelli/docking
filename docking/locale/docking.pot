@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: docking\n"
 "Report-Msgid-Bugs-To: edumucelli@gmail.com\n"
-"POT-Creation-Date: 2026-12-06 00:51+0100\n"
+"POT-Creation-Date: 2026-12-08 20:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -109,31 +109,33 @@ msgstr ""
 #: docking/applets/alarm/applet.py:165
 #: docking/applets/bluetooth/implementations/windows/pairing_ui.py:72
 #: docking/applets/certwatch/state.py:243 docking/applets/clock/applet.py:230
-#: docking/applets/quicknote/applet.py:88
+#: docking/applets/quicknote/applet.py:97
 msgid "OK"
 msgstr ""
 
 #: docking/applets/alarm/applet.py:165
 #: docking/applets/bluetooth/implementations/windows/pairing_ui.py:73
 #: docking/applets/cities.py:163 docking/applets/clock/applet.py:230
+#: docking/applets/dragshare/applet.py:132
 #: docking/applets/kdeconnect/applet.py:241
 #: docking/applets/lastfm/applet.py:368 docking/applets/news/applet.py:495
 #: docking/applets/plantcare/applet.py:471
-#: docking/applets/quicknote/applet.py:87 docking/applets/reddit/applet.py:402
+#: docking/applets/quicknote/applet.py:96 docking/applets/reddit/applet.py:402
 #: docking/applets/rss/subscriptions.py:137
-#: docking/applets/runcommand/applet.py:150
-#: docking/applets/runcommand/applet.py:371 docking/applets/trash/applet.py:199
+#: docking/applets/runcommand/applet.py:162
+#: docking/applets/runcommand/applet.py:383 docking/applets/trash/applet.py:217
 #: docking/applets/webapp/applet.py:178
 #: docking/applets/webapp/implementations/windows/companion/downloads.py:97
-#: docking/ui/diagnostics.py:387 docking/ui/dock_import.py:38
-#: docking/ui/dock_import.py:235 docking/ui/dock_layout.py:106
-#: docking/ui/dock_layout.py:359 docking/ui/dock_layout.py:385
-#: docking/ui/launcher_shortcut.py:332 docking/ui/menu.py:479
+#: docking/applets/windowkiller/applet.py:154 docking/ui/diagnostics.py:387
+#: docking/ui/dock_import.py:38 docking/ui/dock_import.py:235
+#: docking/ui/dock_layout.py:106 docking/ui/dock_layout.py:359
+#: docking/ui/dock_layout.py:385 docking/ui/launcher_shortcut.py:332
+#: docking/ui/menu.py:479
 msgid "Cancel"
 msgstr ""
 
 #: docking/applets/alarm/applet.py:167 docking/applets/certwatch/applet.py:167
-#: docking/applets/plantcare/applet.py:474 docking/applets/rss/inbox.py:54
+#: docking/applets/plantcare/applet.py:474 docking/applets/rss/inbox.py:58
 #: docking/ui/dock_layout.py:136
 msgid "Remove"
 msgstr ""
@@ -718,19 +720,35 @@ msgstr ""
 msgid "Add Bookmark..."
 msgstr ""
 
-#: docking/applets/bookmarks/applet.py:88
+#: docking/applets/bookmarks/applet.py:92
+msgid "Edit Bookmark..."
+msgstr ""
+
+#: docking/applets/bookmarks/applet.py:95
+msgid "Remove Bookmark"
+msgstr ""
+
+#: docking/applets/bookmarks/applet.py:104
+msgid "Manage Bookmarks"
+msgstr ""
+
+#: docking/applets/bookmarks/applet.py:108
 msgid "Remove All"
 msgstr ""
 
-#: docking/applets/bookmarks/applet.py:103
+#: docking/applets/bookmarks/applet.py:123
+msgid "Edit Bookmark"
+msgstr ""
+
+#: docking/applets/bookmarks/applet.py:123
 msgid "Add Bookmark"
 msgstr ""
 
-#: docking/applets/bookmarks/applet.py:117
+#: docking/applets/bookmarks/applet.py:137
 msgid "Bookmark name"
 msgstr ""
 
-#: docking/applets/bookmarks/applet.py:122
+#: docking/applets/bookmarks/applet.py:142
 msgid "https://..."
 msgstr ""
 
@@ -745,7 +763,7 @@ msgstr ""
 #: docking/applets/live_state.py:93 docking/applets/music/applet.py:138
 #: docking/applets/music/applet.py:253 docking/applets/music/applet.py:349
 #: docking/applets/network/implementations/windows/connections.py:85
-#: docking/applets/screenshot/applet.py:125
+#: docking/applets/screenshot/applet.py:129
 #: docking/applets/screenshot/preview.py:163
 #: docking/applets/volume/applet.py:84 docking/applets/weather/state.py:171
 #: docking/platform/shortcuts.py:171 docking/ui/dock_layout.py:284
@@ -770,7 +788,7 @@ msgstr ""
 #: docking/applets/live_state.py:90 docking/applets/music/applet.py:136
 #: docking/applets/music/applet.py:345
 #: docking/applets/notifications/applet.py:108
-#: docking/applets/screenshot/applet.py:123 docking/platform/model.py:699
+#: docking/applets/screenshot/applet.py:127 docking/platform/model.py:699
 #: docking/platform/model.py:752
 msgid "Loading..."
 msgstr ""
@@ -1025,6 +1043,16 @@ msgstr ""
 msgid "Item text"
 msgstr ""
 
+#: docking/applets/checklist/applet.py:147
+msgid "Delete Item"
+msgstr ""
+
+#: docking/applets/checklist/applet.py:148
+#: docking/applets/checklist/applet.py:170
+#, python-brace-format
+msgid "Delete {item}"
+msgstr ""
+
 #: docking/applets/cities.py:159
 msgid "Search for the city"
 msgstr ""
@@ -1041,35 +1069,39 @@ msgstr ""
 msgid "Clipboard tracking paused"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:180
-msgid "Clipboard History"
-msgstr ""
-
-#: docking/applets/clippy/applet.py:184
-msgid "Enable Clipboard Tracking"
-msgstr ""
-
 #: docking/applets/clippy/applet.py:187
-msgid "Track Mouse Selections"
+msgid "Remove Entry"
 msgstr ""
 
 #: docking/applets/clippy/applet.py:191
-msgid "Mouse selection tracking requires X11"
+msgid "Clipboard History"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:193
-msgid "Track Images"
+#: docking/applets/clippy/applet.py:195
+msgid "Enable Clipboard Tracking"
 msgstr ""
 
 #: docking/applets/clippy/applet.py:198
+msgid "Track Mouse Selections"
+msgstr ""
+
+#: docking/applets/clippy/applet.py:202
+msgid "Mouse selection tracking requires X11"
+msgstr ""
+
+#: docking/applets/clippy/applet.py:204
+msgid "Track Images"
+msgstr ""
+
+#: docking/applets/clippy/applet.py:209
 msgid "Maximum Entries"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:199 docking/ui/dock_import.py:150
+#: docking/applets/clippy/applet.py:210 docking/ui/dock_import.py:150
 msgid "Disabled"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:205 docking/ui/launcher_shortcut.py:333
+#: docking/applets/clippy/applet.py:216 docking/ui/launcher_shortcut.py:333
 msgid "Clear"
 msgstr ""
 
@@ -1134,6 +1166,10 @@ msgid "Copy {hex}"
 msgstr ""
 
 #: docking/applets/colorpicker/applet.py:115
+msgid "Copy RGB"
+msgstr ""
+
+#: docking/applets/colorpicker/applet.py:121
 msgid "Show Hex"
 msgstr ""
 
@@ -1378,9 +1414,21 @@ msgstr ""
 msgid "Week total at desk: {d}"
 msgstr ""
 
-#: docking/applets/desktop/applet.py:41
+#: docking/applets/desktop/applet.py:43
 #: docking/applets/workspaces/applet.py:102 docking/ui/diagnostics.py:158
 msgid "Desktop"
+msgstr ""
+
+#: docking/applets/desktop/applet.py:68 docking/applets/desktop/applet.py:108
+msgid "Show Desktop is unavailable in this session."
+msgstr ""
+
+#: docking/applets/desktop/applet.py:85
+msgid "Waiting for Show Desktop…"
+msgstr ""
+
+#: docking/applets/desktop/applet.py:110
+msgid "Could not toggle Show Desktop."
 msgstr ""
 
 #: docking/applets/devices/applet.py:66 docking/applets/devices/state.py:127
@@ -1478,47 +1526,61 @@ msgstr ""
 msgid "Docker: {count} running containers"
 msgstr ""
 
-#: docking/applets/dragshare/applet.py:53
-#: docking/applets/dragshare/applet.py:73
-#: docking/applets/dragshare/applet.py:79
-#: docking/applets/dragshare/applet.py:85
-#: docking/applets/dragshare/applet.py:92
-#: docking/applets/dragshare/applet.py:97
+#: docking/applets/dragshare/applet.py:55
+#: docking/applets/dragshare/applet.py:76
+#: docking/applets/dragshare/applet.py:82
+#: docking/applets/dragshare/applet.py:88
+#: docking/applets/dragshare/applet.py:95
+#: docking/applets/dragshare/applet.py:100
 msgid "Drag Share"
 msgstr ""
 
-#: docking/applets/dragshare/applet.py:74
+#: docking/applets/dragshare/applet.py:77
 #, python-brace-format
 msgid "Uploading {file}..."
 msgstr ""
 
-#: docking/applets/dragshare/applet.py:80
+#: docking/applets/dragshare/applet.py:83
 #, python-brace-format
 msgid "Uploaded {file}; URL copied"
 msgstr ""
 
-#: docking/applets/dragshare/applet.py:86
-#: docking/applets/dragshare/applet.py:152
+#: docking/applets/dragshare/applet.py:89
+#: docking/applets/dragshare/applet.py:186
 msgid "Upload failed"
 msgstr ""
 
-#: docking/applets/dragshare/applet.py:93
+#: docking/applets/dragshare/applet.py:96
 msgid "Click to copy last URL"
 msgstr ""
 
-#: docking/applets/dragshare/applet.py:98
+#: docking/applets/dragshare/applet.py:101
 msgid "Drop a file to upload"
 msgstr ""
 
-#: docking/applets/dragshare/applet.py:106
+#: docking/applets/dragshare/applet.py:112
 msgid "Upload already in progress"
 msgstr ""
 
-#: docking/applets/dragshare/applet.py:111
+#: docking/applets/dragshare/applet.py:117
 msgid "Drop a local file to upload"
 msgstr ""
 
-#: docking/applets/dragshare/applet.py:122
+#: docking/applets/dragshare/applet.py:125
+#, python-brace-format
+msgid "Upload {file}?"
+msgstr ""
+
+#: docking/applets/dragshare/applet.py:128
+#, python-brace-format
+msgid "The file will be sent to {host}."
+msgstr ""
+
+#: docking/applets/dragshare/applet.py:133
+msgid "Upload"
+msgstr ""
+
+#: docking/applets/dragshare/applet.py:154
 msgid "Copy Last URL"
 msgstr ""
 
@@ -2125,90 +2187,94 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: docking/applets/network/applet.py:55 docking/applets/network/applet.py:107
-#: docking/applets/network/applet.py:111 docking/applets/network/state.py:196
+#: docking/applets/network/applet.py:56 docking/applets/network/applet.py:109
+#: docking/applets/network/applet.py:113 docking/applets/network/state.py:196
 #: docking/applets/network/state.py:203 docking/applets/network/state.py:214
 msgid "Network"
 msgstr ""
 
-#: docking/applets/network/applet.py:101
+#: docking/applets/network/applet.py:103
 #, python-brace-format
 msgid "WiFi: {ssid} ({pct}%)"
 msgstr ""
 
-#: docking/applets/network/applet.py:113
+#: docking/applets/network/applet.py:115
 #, python-brace-format
 msgid "Ethernet: {iface}"
 msgstr ""
 
-#: docking/applets/network/applet.py:117 docking/applets/network/state.py:197
+#: docking/applets/network/applet.py:119 docking/applets/network/state.py:197
 msgid "Not connected"
 msgstr ""
 
-#: docking/applets/network/applet.py:120
+#: docking/applets/network/applet.py:122
 #, python-brace-format
 msgid "IP: {ip}"
 msgstr ""
 
-#: docking/applets/network/applet.py:130
+#: docking/applets/network/applet.py:123
+msgid "Copy IP Address"
+msgstr ""
+
+#: docking/applets/network/applet.py:135
 msgid "Connection Information"
 msgstr ""
 
-#: docking/applets/network/applet.py:137
+#: docking/applets/network/applet.py:142
 msgid "Edit Connections..."
 msgstr ""
 
-#: docking/applets/network/applet.py:162
+#: docking/applets/network/applet.py:167
 msgid "Connect to Hidden Wi-Fi Network..."
 msgstr ""
 
-#: docking/applets/network/applet.py:169
+#: docking/applets/network/applet.py:174
 msgid "Create New Wi-Fi Network..."
 msgstr ""
 
-#: docking/applets/network/applet.py:177
+#: docking/applets/network/applet.py:182
 msgid "Enable Networking"
 msgstr ""
 
-#: docking/applets/network/applet.py:187
+#: docking/applets/network/applet.py:192
 msgid "Enable Wi-Fi"
 msgstr ""
 
-#: docking/applets/network/applet.py:203
+#: docking/applets/network/applet.py:208
 msgid "Show Download"
 msgstr ""
 
-#: docking/applets/network/applet.py:204
+#: docking/applets/network/applet.py:209
 msgid "Show Upload"
 msgstr ""
 
-#: docking/applets/network/applet.py:205
+#: docking/applets/network/applet.py:210
 msgid "Hide Speeds"
 msgstr ""
 
-#: docking/applets/network/applet.py:239
+#: docking/applets/network/applet.py:251
 msgid "Available Networks"
 msgstr ""
 
-#: docking/applets/network/applet.py:243
+#: docking/applets/network/applet.py:255
 #, python-brace-format
 msgid "{ssid} ({pct}%)"
 msgstr ""
 
-#: docking/applets/network/applet.py:245
+#: docking/applets/network/applet.py:257
 #, python-brace-format
 msgid "Connected: {label}"
 msgstr ""
 
-#: docking/applets/network/applet.py:256
+#: docking/applets/network/applet.py:268
 msgid "No networks found"
 msgstr ""
 
-#: docking/applets/network/applet.py:270
+#: docking/applets/network/applet.py:282
 msgid "VPN Connections"
 msgstr ""
 
-#: docking/applets/network/applet.py:273
+#: docking/applets/network/applet.py:285
 msgid "Unnamed VPN"
 msgstr ""
 
@@ -2995,8 +3061,9 @@ msgid_plural "{count} more due tasks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: docking/applets/plantcare/applet.py:241 docking/applets/rss/inbox.py:33
+#: docking/applets/plantcare/applet.py:241 docking/applets/rss/inbox.py:35
 #: docking/applets/webapp/implementations/windows/companion/downloads.py:97
+#: docking/applets/windowkiller/applet.py:177
 #: docking/search/providers/applications.py:193 docking/ui/diagnostics.py:133
 #: docking/ui/menu.py:620 docking/ui/startup_tips.py:205
 msgid "Close"
@@ -3244,17 +3311,21 @@ msgstr ""
 msgid "Performance"
 msgstr ""
 
-#: docking/applets/quicknote/applet.py:54
-#: docking/applets/quicknote/applet.py:83
+#: docking/applets/quicknote/applet.py:55
+#: docking/applets/quicknote/applet.py:92
 msgid "Quick Note"
 msgstr ""
 
-#: docking/applets/quicknote/applet.py:73
+#: docking/applets/quicknote/applet.py:74
 msgid "Edit Note"
 msgstr ""
 
-#: docking/applets/quicknote/applet.py:76
+#: docking/applets/quicknote/applet.py:77
 msgid "Clear Note"
+msgstr ""
+
+#: docking/applets/quicknote/applet.py:80
+msgid "Copy Note"
 msgstr ""
 
 #: docking/applets/quote/applet.py:97
@@ -3270,12 +3341,16 @@ msgstr ""
 msgid "{source}: loading..."
 msgstr ""
 
-#: docking/applets/recentfiles/applet.py:55
+#: docking/applets/recentfiles/applet.py:56
 #: docking/search/providers/recent.py:63
 msgid "Recent Files"
 msgstr ""
 
-#: docking/applets/recentfiles/applet.py:121
+#: docking/applets/recentfiles/applet.py:134
+msgid "Open Containing Folder"
+msgstr ""
+
+#: docking/applets/recentfiles/applet.py:138
 msgid "Clear Recent Files"
 msgstr ""
 
@@ -3426,7 +3501,7 @@ msgstr ""
 msgid "Choose an OPML file."
 msgstr ""
 
-#: docking/applets/rss/applet.py:47 docking/applets/rss/inbox.py:31
+#: docking/applets/rss/applet.py:47 docking/applets/rss/inbox.py:33
 msgid "RSS"
 msgstr ""
 
@@ -3445,93 +3520,97 @@ msgstr ""
 msgid "Some feeds could not refresh."
 msgstr ""
 
-#: docking/applets/rss/applet.py:129 docking/applets/rss/inbox.py:47
+#: docking/applets/rss/applet.py:129 docking/applets/rss/inbox.py:51
 msgid "Subscriptions"
 msgstr ""
 
-#: docking/applets/rss/applet.py:174
+#: docking/applets/rss/applet.py:175
 msgid "Could not save RSS subscriptions and headlines."
 msgstr ""
 
-#: docking/applets/rss/applet.py:198
+#: docking/applets/rss/applet.py:199
 msgid "The feed limit has been reached."
 msgstr ""
 
-#: docking/applets/rss/applet.py:199
+#: docking/applets/rss/applet.py:200
 msgid "That feed is already subscribed."
 msgstr ""
 
-#: docking/applets/rss/applet.py:228
+#: docking/applets/rss/applet.py:229
 msgid "Could not open the headline in your browser."
 msgstr ""
 
-#: docking/applets/rss/applet.py:310
+#: docking/applets/rss/applet.py:319
 msgid "Could not connect to this feed."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:38
+#: docking/applets/rss/inbox.py:40
 msgid "Unread"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:41 docking/search/providers/applications.py:203
+#: docking/applets/rss/inbox.py:45 docking/search/providers/applications.py:203
 #: docking/search/providers/recent.py:64
 msgid "Recent"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:45 docking/applets/rss/inbox.py:77
+#: docking/applets/rss/inbox.py:49 docking/applets/rss/inbox.py:81
 msgid "Feed"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:45 docking/search/providers/web.py:87
+#: docking/applets/rss/inbox.py:49 docking/search/providers/web.py:87
 msgid "URL"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:45 docking/ui/settings.py:1384
+#: docking/applets/rss/inbox.py:49 docking/ui/settings.py:1384
 msgid "Status"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:50
+#: docking/applets/rss/inbox.py:54
 msgid "Add URL..."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:51
+#: docking/applets/rss/inbox.py:55
 msgid "Import OPML..."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:64
+#: docking/applets/rss/inbox.py:68
 msgid "Mark All Read"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:77
+#: docking/applets/rss/inbox.py:81
 msgid "Headline"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:77
+#: docking/applets/rss/inbox.py:81
 msgid "Published"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:128
+#: docking/applets/rss/inbox.py:124
+msgid "Mark as Read"
+msgstr ""
+
+#: docking/applets/rss/inbox.py:173
 msgid "No unread headlines."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:129
+#: docking/applets/rss/inbox.py:174
 msgid "No headlines yet."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:153
+#: docking/applets/rss/inbox.py:198
 msgid "Refreshing..."
 msgstr ""
 
-#: docking/applets/rss/inbox.py:157
+#: docking/applets/rss/inbox.py:202
 msgid "Waiting to refresh"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:159
+#: docking/applets/rss/inbox.py:204
 #, python-brace-format
 msgid "Checked {age}"
 msgstr ""
 
-#: docking/applets/rss/inbox.py:160
+#: docking/applets/rss/inbox.py:205
 msgid "Waiting for first refresh"
 msgstr ""
 
@@ -3568,7 +3647,7 @@ msgid "Choose OPML File"
 msgstr ""
 
 #: docking/applets/rss/subscriptions.py:136
-#: docking/applets/runcommand/applet.py:372
+#: docking/applets/runcommand/applet.py:384
 #: docking/applets/systemtray/applet.py:638
 #: docking/search/providers/applications.py:159
 #: docking/search/providers/dock.py:80 docking/search/providers/recent.py:70
@@ -3606,44 +3685,64 @@ msgstr ""
 msgid "Could not read the OPML file."
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:76
-#: docking/applets/runcommand/applet.py:116
-#: docking/applets/runcommand/applet.py:146
-#: docking/applets/runcommand/applet.py:290
+#: docking/applets/runcommand/applet.py:77
+#: docking/applets/runcommand/applet.py:128
+#: docking/applets/runcommand/applet.py:158
+#: docking/applets/runcommand/applet.py:302
 msgid "Run Application"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:149
+#: docking/applets/runcommand/applet.py:117
+msgid "Clear Command History"
+msgstr ""
+
+#: docking/applets/runcommand/applet.py:161
 msgid "Help"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:151
+#: docking/applets/runcommand/applet.py:163
 msgid "Run"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:196
+#: docking/applets/runcommand/applet.py:208
 msgid "Run in terminal"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:198
+#: docking/applets/runcommand/applet.py:210
 msgid "Run with file..."
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:203
+#: docking/applets/runcommand/applet.py:215
 msgid "Show list of known applications"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:209
-#: docking/applets/runcommand/applet.py:314
+#: docking/applets/runcommand/applet.py:221
+#: docking/applets/runcommand/applet.py:326
 msgid "Select an application to view its description."
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:293
+#: docking/applets/runcommand/applet.py:305
 msgid "Type a command or select an application to launch it."
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:367
+#: docking/applets/runcommand/applet.py:379
 msgid "Run with file"
+msgstr ""
+
+#: docking/applets/screenshot/applet.py:53
+msgid "Full Screen"
+msgstr ""
+
+#: docking/applets/screenshot/applet.py:54
+#: docking/search/providers/applications.py:262
+#: docking/search/providers/applications.py:295
+#: docking/search/providers/windows.py:101
+#: docking/search/providers/windows.py:113 docking/ui/menu.py:948
+msgid "Window"
+msgstr ""
+
+#: docking/applets/screenshot/applet.py:55
+msgid "Region"
 msgstr ""
 
 #: docking/applets/screenshot/applet.py:63
@@ -3652,9 +3751,13 @@ msgstr ""
 msgid "Screenshot"
 msgstr ""
 
-#: docking/applets/screenshot/applet.py:165
+#: docking/applets/screenshot/applet.py:169
 #, python-brace-format
 msgid "Full Screen in {delay}s"
+msgstr ""
+
+#: docking/applets/screenshot/applet.py:176
+msgid "Primary Capture"
 msgstr ""
 
 #: docking/applets/search/applet.py:25 docking/applets/search/applet.py:38
@@ -4278,32 +4381,43 @@ msgstr ""
 msgid "{year} - {title}"
 msgstr ""
 
-#: docking/applets/trash/applet.py:52
+#: docking/applets/trash/applet.py:53
 msgid "Trash"
 msgstr ""
 
-#: docking/applets/trash/applet.py:115
+#: docking/applets/trash/applet.py:96
+#, python-brace-format
+msgid "Could not move {count} item to Trash."
+msgid_plural "Could not move {count} items to Trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#: docking/applets/trash/applet.py:129
+msgid "Items Not Moved to Trash"
+msgstr ""
+
+#: docking/applets/trash/applet.py:133
 msgid "Open Trash"
 msgstr ""
 
-#: docking/applets/trash/applet.py:118 docking/applets/trash/applet.py:200
+#: docking/applets/trash/applet.py:136 docking/applets/trash/applet.py:218
 msgid "Empty Trash"
 msgstr ""
 
-#: docking/applets/trash/applet.py:183
+#: docking/applets/trash/applet.py:201
 msgid ""
 "Could not empty Trash. Some items may require administrator permissions."
 msgstr ""
 
-#: docking/applets/trash/applet.py:186
+#: docking/applets/trash/applet.py:204
 msgid "Could not empty Trash."
 msgstr ""
 
-#: docking/applets/trash/applet.py:194
+#: docking/applets/trash/applet.py:212
 msgid "Empty all items from Trash?"
 msgstr ""
 
-#: docking/applets/trash/applet.py:197
+#: docking/applets/trash/applet.py:215
 msgid "All items in the Trash will be permanently deleted."
 msgstr ""
 
@@ -4362,41 +4476,53 @@ msgstr ""
 msgid "Correct: {answer}"
 msgstr ""
 
-#: docking/applets/unitconverter/applet.py:116
-#: docking/applets/unitconverter/applet.py:144
-#: docking/applets/unitconverter/applet.py:176
+#: docking/applets/unitconverter/applet.py:117
+#: docking/applets/unitconverter/applet.py:145
+#: docking/applets/unitconverter/applet.py:177
 msgid "Unit Converter"
 msgstr ""
 
-#: docking/applets/unitconverter/applet.py:225
+#: docking/applets/unitconverter/applet.py:226
 msgid "Swap units"
 msgstr ""
 
-#: docking/applets/unitconverter/applet.py:242
+#: docking/applets/unitconverter/applet.py:243
 msgid "Value"
+msgstr ""
+
+#: docking/applets/unitconverter/applet.py:354
+msgid "No units available"
+msgstr ""
+
+#: docking/applets/unitconverter/applet.py:365
+msgid "Enter a number"
 msgstr ""
 
 #: docking/applets/urlshortener/applet.py:72
 #: docking/applets/urlshortener/applet.py:94
-#: docking/applets/urlshortener/applet.py:113
+#: docking/applets/urlshortener/applet.py:119
 msgid "URL Shortener"
 msgstr ""
 
-#: docking/applets/urlshortener/applet.py:132
+#: docking/applets/urlshortener/applet.py:103
+msgid "Copy Last Short Link"
+msgstr ""
+
+#: docking/applets/urlshortener/applet.py:138
 msgid "Shorten"
 msgstr ""
 
-#: docking/applets/urlshortener/applet.py:161
+#: docking/applets/urlshortener/applet.py:167
 msgid "Shortening..."
 msgstr ""
 
-#: docking/applets/urlshortener/applet.py:197
-#: docking/applets/urlshortener/applet.py:216
+#: docking/applets/urlshortener/applet.py:203
+#: docking/applets/urlshortener/applet.py:227
 #: docking/search/providers/temporal.py:65
 msgid "Copy"
 msgstr ""
 
-#: docking/applets/urlshortener/applet.py:211
+#: docking/applets/urlshortener/applet.py:215
 msgid "Copied!"
 msgstr ""
 
@@ -4405,13 +4531,38 @@ msgstr ""
 msgid "USB Watch"
 msgstr ""
 
-#: docking/applets/usbwatch/applet.py:75 docking/applets/usbwatch/state.py:125
+#: docking/applets/usbwatch/applet.py:80 docking/applets/usbwatch/state.py:125
 msgid "No mounted USB devices"
 msgstr ""
 
-#: docking/applets/usbwatch/applet.py:84
+#: docking/applets/usbwatch/applet.py:92
 #, python-brace-format
 msgid "Safely Remove {name}"
+msgstr ""
+
+#: docking/applets/usbwatch/applet.py:144
+#, python-brace-format
+msgid "Removing {name}…"
+msgstr ""
+
+#: docking/applets/usbwatch/applet.py:159
+#, python-brace-format
+msgid "Eject is unavailable for {name}."
+msgstr ""
+
+#: docking/applets/usbwatch/applet.py:181
+#, python-brace-format
+msgid "Unmounted {name}"
+msgstr ""
+
+#: docking/applets/usbwatch/applet.py:216
+#, python-brace-format
+msgid "Ejected {name}"
+msgstr ""
+
+#: docking/applets/usbwatch/applet.py:231
+#, python-brace-format
+msgid "Could not safely remove {name}"
 msgstr ""
 
 #: docking/applets/usbwatch/state.py:139
@@ -4689,8 +4840,30 @@ msgstr ""
 msgid "Window Killer"
 msgstr ""
 
-#: docking/applets/windowkiller/applet.py:96
+#: docking/applets/windowkiller/applet.py:97
 msgid "Click, then select a window to kill"
+msgstr ""
+
+#: docking/applets/windowkiller/applet.py:149
+msgid "Untitled window"
+msgstr ""
+
+#: docking/applets/windowkiller/applet.py:151
+#, python-brace-format
+msgid "Force close “{title}”?"
+msgstr ""
+
+#: docking/applets/windowkiller/applet.py:153
+msgid "Unsaved changes in this app may be lost."
+msgstr ""
+
+#: docking/applets/windowkiller/applet.py:155
+msgid "Force Close"
+msgstr ""
+
+#: docking/applets/windowkiller/applet.py:175
+#, python-brace-format
+msgid "Could not force close “{title}”."
 msgstr ""
 
 #: docking/applets/workspaces/applet.py:54
@@ -5272,13 +5445,6 @@ msgstr ""
 #: docking/search/providers/applications.py:261
 #: docking/search/providers/windows.py:105
 msgid "Windows"
-msgstr ""
-
-#: docking/search/providers/applications.py:262
-#: docking/search/providers/applications.py:295
-#: docking/search/providers/windows.py:101
-#: docking/search/providers/windows.py:113 docking/ui/menu.py:948
-msgid "Window"
 msgstr ""
 
 #: docking/search/providers/applications.py:264 docking/search/ui/window.py:259

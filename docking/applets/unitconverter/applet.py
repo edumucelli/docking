@@ -66,6 +66,7 @@ from docking.applets.unitconverter.state import (
     format_result,
     get_categories,
     get_units,
+    parse_number,
     prefs_payload,
     set_currency_units,
 )
@@ -344,23 +345,25 @@ class UnitConverterApplet(Applet):
         if not self._result_label or not self._entry:
             return
 
-        text = self._entry.get_text().strip().replace(",", "")
+        text = self._entry.get_text()
         cats = get_categories()
         cat = cats[self._cat_idx]
         units = get_units(cat)
         if not units:
             self._result_label.set_markup(
-                '<span color="#ff6b6b">No units available</span>'
+                '<span color="#ff6b6b">' + _("No units available") + "</span>"
             )
             return
         fi = clamp_index(self._from_idx, len(units))
         ti = clamp_index(self._to_idx, len(units))
 
         try:
-            value = float(text)
+            value = parse_number(text)
         except ValueError as exc:
             log.debug("Invalid unit-converter input %r: %s", text, exc)
-            self._result_label.set_markup('<span color="#ff6b6b">Enter a number</span>')
+            self._result_label.set_markup(
+                '<span color="#ff6b6b">' + _("Enter a number") + "</span>"
+            )
             return
 
         result = convert(

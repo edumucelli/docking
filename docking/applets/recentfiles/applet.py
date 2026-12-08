@@ -28,6 +28,7 @@ from gi.repository import GdkPixbuf, GLib, Gtk
 from docking.applets.base import TargetServicesApplet
 from docking.applets.menu import menu_sections
 from docking.applets.recentfiles import meta
+from docking.core.paths import local_path_from_uri_or_path
 from docking.i18n import _
 from docking.log import get_logger, with_context
 from docking.platform.icons import IconLoader
@@ -111,18 +112,34 @@ class RecentFilesApplet(TargetServicesApplet):
 
     def get_menu_items(self) -> list[Gtk.MenuItem]:
         primary: list[Gtk.MenuItem] = []
+        folder_menu = Gtk.Menu()
 
         for entry in self._entries:
             mi = Gtk.MenuItem(label=truncate_name(text=entry.name))
             uri = entry.uri
             mi.connect("activate", lambda _, u=uri: self._open_uri(uri=u))
             primary.append(mi)
+            path = local_path_from_uri_or_path(uri)
+            if path is not None and path.is_absolute():
+                folder = Gtk.MenuItem(label=truncate_name(text=entry.name))
+                folder.set_tooltip_text(str(path.parent))
+                folder_uri = path.parent.as_uri()
+                folder.connect(
+                    "activate", lambda _, u=folder_uri: self._open_uri(uri=u)
+                )
+                folder_menu.append(folder)
+
+        manage = []
+        if folder_menu.get_children():
+            containing = Gtk.MenuItem(label=_("Open Containing Folder"))
+            containing.set_submenu(folder_menu)
+            manage.append(containing)
 
         clear_item = Gtk.MenuItem(label=_("Clear Recent Files"))
         clear_item.set_sensitive(bool(self._entries))
         clear_item.connect("activate", lambda _: self._clear_recent())
 
-        return menu_sections(primary=primary, destructive=[clear_item])
+        return menu_sections(primary=primary, manage=manage, destructive=[clear_item])
 
     def _refresh_entries(self) -> None:
         """Select the newest existing files without statting older history."""

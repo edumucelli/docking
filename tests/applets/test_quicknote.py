@@ -151,7 +151,13 @@ class TestApplet:
 
         applet = QuickNoteApplet(48, config=Config())
         items = applet.get_menu_items()
-        assert [item.get_label() for item in items] == ["Edit Note", "", "Clear Note"]
+        assert [item.get_label() for item in items] == [
+            "Edit Note",
+            "Copy Note",
+            "",
+            "Clear Note",
+        ]
+        assert not items[1].get_sensitive()
 
     def test_on_clicked_opens_edit_dialog(self, monkeypatch):
         from docking.applets.quicknote.applet import QuickNoteApplet
@@ -167,29 +173,24 @@ class TestApplet:
     def test_menu_items_trigger_edit_and_clear_actions(self, monkeypatch):
         from docking.applets.quicknote.applet import QuickNoteApplet
 
-        class _FakeMenuItem:
-            def __init__(self, label: str = "") -> None:
-                self._signals: dict[str, object] = {}
-
-            def connect(self, signal: str, callback) -> None:
-                self._signals[signal] = callback
-
-            def emit(self, signal: str) -> None:
-                self._signals[signal](self)
-
-        monkeypatch.setattr(quicknote_applet_mod.Gtk, "MenuItem", _FakeMenuItem)
-
         applet = QuickNoteApplet(48, config=Config())
+        applet._note = "line one\nline two"
         show = MagicMock()
         clear = MagicMock()
+        clipboard = MagicMock()
         monkeypatch.setattr(applet, "_show_edit_dialog", show)
         monkeypatch.setattr(applet, "_clear_note", clear)
+        monkeypatch.setattr(
+            quicknote_applet_mod.Gtk.Clipboard, "get", lambda _: clipboard
+        )
 
         items = applet.get_menu_items()
-        items[0].emit("activate")
-        items[2].emit("activate")
+        items[0].activate()
+        items[1].activate()
+        items[3].activate()
 
         show.assert_called_once_with()
+        clipboard.set_text.assert_called_once_with("line one\nline two", -1)
         clear.assert_called_once_with()
 
     def test_show_edit_dialog_saves_buffer_contents_on_response(self, monkeypatch):

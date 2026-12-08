@@ -111,6 +111,12 @@ class ColorPickerApplet(Applet):
             copy = Gtk.MenuItem(label=_("Copy {hex}").format(hex=self._hex))
             copy.connect("activate", lambda _: self._copy_to_clipboard())
             primary.append(copy)
+            r, g, b = (int(self._hex[i : i + 2], 16) for i in (1, 3, 5))
+            rgb = Gtk.MenuItem(label=_("Copy RGB"))
+            rgb.connect(
+                "activate", lambda _: self._copy_to_clipboard(f"rgb({r}, {g}, {b})")
+            )
+            primary.append(rgb)
 
         show = Gtk.CheckMenuItem(label=_("Show Hex"))
         show.set_active(self._show_hex)
@@ -178,11 +184,12 @@ class ColorPickerApplet(Applet):
             dismiss_capture_overlay(self._overlay)
             self._overlay = None
 
-    def _copy_to_clipboard(self) -> None:
-        if not self._hex:
+    def _copy_to_clipboard(self, text: str | None = None) -> None:
+        value = self._hex if text is None else text
+        if not value:
             return
         clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
-        clipboard.set_text(self._hex, -1)
+        clipboard.set_text(value, -1)
         clipboard.store()
 
     def _save(self) -> None:

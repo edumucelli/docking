@@ -429,6 +429,38 @@ class TestConvert:
         assert abs(result - expected) < 0.01
 
 
+@pytest.mark.parametrize(
+    ("decimal", "separator", "groups", "text", "expected"),
+    [
+        (",", "\u202f", [3, 0], "1,5", 1.5),
+        (",", "\u202f", [3, 0], "1\u202f234\u202f567,5", 1234567.5),
+        (".", ",", [3, 0], "-1,234.5e2", -123450.0),
+        (".", ",", [3, 2, 0], "12,34,567.5", 1234567.5),
+        (".", ",", [3, 0], "1,5", None),
+        (".", ",", [3, 0], "1,23,456", None),
+        (",", ".", [3, 0], "1,2.3", None),
+        (".", "", [], "1e999", None),
+    ],
+)
+def test_number_parsing_matches_locale(
+    monkeypatch, decimal, separator, groups, text, expected
+):
+    monkeypatch.setattr(
+        uc_state.locale,
+        "localeconv",
+        lambda: {
+            "decimal_point": decimal,
+            "thousands_sep": separator,
+            "grouping": groups,
+        },
+    )
+    if expected is None:
+        with pytest.raises(ValueError):
+            uc_state.parse_number(text)
+    else:
+        assert uc_state.parse_number(text) == expected
+
+
 class TestFormatResult:
     def test_large_number(self):
         assert format_result(1234.56) == "1,234.56"

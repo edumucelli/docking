@@ -142,6 +142,20 @@ class TestClipMenu:
         assert d._clips == []
         assert d._cur_position == 0
 
+    def test_remove_entry_keeps_other_clips_and_clipboard(self):
+        applet = ClippyApplet(48, config=Config())
+        applet.add_clip("keep")
+        applet.add_clip("remove")
+        applet._clipboard = MagicMock()
+        history = applet.get_menu_items()[0].get_submenu()
+        remove = history.get_children()[-1].get_submenu()
+
+        remove.get_children()[0].activate()
+
+        assert [clip.text for clip in applet._clips] == ["keep"]
+        assert applet._cur_position == 1
+        assert applet._clipboard.mock_calls == []
+
 
 class TestClipRendering:
     def test_creates_with_icon(self):

@@ -141,6 +141,13 @@ class ChecklistApplet(Applet):
         text.add_named(text_button, "text")
         text.add_named(entry, "editor")
         row.pack_start(text, True, True, 0)
+        delete = Gtk.Button.new_from_icon_name(
+            "edit-delete-symbolic", Gtk.IconSize.MENU
+        )
+        delete.set_tooltip_text(_("Delete Item"))
+        delete.get_accessible().set_name(_("Delete {item}").format(item=item.text))
+        delete.connect("clicked", lambda _: self._delete_row(rows, row, clear, item))
+        row.pack_start(delete, False, False, 0)
 
         def begin_edit(_button: Gtk.Button) -> None:
             entry.set_text(item.text)
@@ -159,6 +166,9 @@ class ChecklistApplet(Applet):
                 item.text = updated
                 label.set_text(updated)
                 check.get_accessible().set_name(updated)
+                delete.get_accessible().set_name(
+                    _("Delete {item}").format(item=updated)
+                )
                 self._save_and_present()
             finish_edit()
 
@@ -179,6 +189,17 @@ class ChecklistApplet(Applet):
         rows.pack_start(row, False, False, 0)
         row.show_all()
         return row
+
+    def _delete_row(
+        self, rows: Gtk.Box, row: Gtk.Box, clear: Gtk.Button, item: ChecklistItem
+    ) -> None:
+        index = rows.get_children().index(row)
+        if self._items[index] is not item:
+            return
+        self._items.pop(index)
+        row.destroy()
+        clear.set_sensitive(any(item.checked for item in self._items))
+        self._save_and_present()
 
     @staticmethod
     def _set_strikethrough(label: Gtk.Label, checked: bool) -> None:

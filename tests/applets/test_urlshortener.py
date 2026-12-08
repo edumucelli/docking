@@ -525,6 +525,25 @@ class TestAppletDialog:
         )
         applet.stop()
 
+    def test_menu_copies_last_success_after_failed_request_and_dialog_close(
+        self, monkeypatch
+    ):
+        applet = _make_applet()
+        _patch_dialog_widgets(monkeypatch)
+        applet._show_dialog()
+        applet._on_result("https://example.com", "https://is.gd/ok", applet._request_id)
+        applet._on_result("https://other.example", "Error: bad URL", applet._request_id)
+        applet.stop()
+        clipboard = MagicMock()
+        monkeypatch.setattr(
+            urlshortener_applet_mod.Gtk.Clipboard, "get", lambda _: clipboard
+        )
+
+        (copy,) = applet.get_menu_items()
+        copy.activate()
+
+        clipboard.set_text.assert_called_once_with("https://is.gd/ok", -1)
+
     def test_ensure_result_row_requires_dialog(self):
         applet = _make_applet()
         applet._dialog = None

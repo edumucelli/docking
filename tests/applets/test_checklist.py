@@ -43,7 +43,7 @@ def test_checklist_popup_saves_items_and_updates_count(tmp_path):
         entry.set_text(" Send invoice ")
         entry.activate()
         first_row = rows.get_children()[0]
-        first, text = first_row.get_children()
+        first, text, _delete = first_row.get_children()
         item_text = text.get_visible_child()
         label = item_text.get_child()
         assert label.get_text() == "Send invoice"
@@ -100,7 +100,7 @@ def test_checklist_popup_saves_items_and_updates_count(tmp_path):
         add.clicked()
         third_row = rows.get_children()[1]
         assert rows.get_children() == [second_row, third_row, first_row]
-        second, _text = second_row.get_children()
+        second, _text, _delete = second_row.get_children()
         second.set_active(True)
         assert rows.get_children() == [third_row, first_row, second_row]
         second.set_active(False)
@@ -108,6 +108,13 @@ def test_checklist_popup_saves_items_and_updates_count(tmp_path):
         second.set_active(True)
         clear.clicked()
         assert rows.get_children() == [third_row]
+        assert "1 unchecked item" in applet.item.name
+
+        entry.set_text("Call supplier")
+        add.clicked()
+        retained, duplicate = rows.get_children()
+        duplicate.get_children()[-1].clicked()
+        assert rows.get_children() == [retained]
         assert "1 unchecked item" in applet.item.name
 
         applet.on_clicked()
@@ -120,7 +127,7 @@ def test_checklist_popup_saves_items_and_updates_count(tmp_path):
         readded.on_clicked()
         scrolled = readded._popup.get_child().get_child().get_children()[0]
         (remaining_row,) = scrolled.get_child().get_child().get_children()
-        remaining, remaining_text = remaining_row.get_children()
+        remaining, remaining_text, _delete = remaining_row.get_children()
         assert (
             remaining_text.get_visible_child().get_child().get_text() == "Call supplier"
         )

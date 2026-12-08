@@ -99,6 +99,12 @@ class UrlShortenerApplet(Applet):
             return
         self._show_dialog()
 
+    def get_menu_items(self) -> list[Gtk.MenuItem]:
+        copy = Gtk.MenuItem(label=_("Copy Last Short Link"))
+        copy.set_sensitive(bool(self._last_result))
+        copy.connect("activate", lambda _: self._copy_last_result())
+        return [copy]
+
     def stop(self) -> None:
         if self._dialog:
             self._dialog.destroy()
@@ -172,13 +178,13 @@ class UrlShortenerApplet(Applet):
         if self._shorten_btn:
             self._shorten_btn.set_sensitive(True)
         is_error = result.startswith("Error")
-        self._last_result = "" if is_error else result
         self._ensure_result_row()
         if self._result_label:
             self._result_label.set_text(result)
         if self._copy_btn:
             self._copy_btn.set_visible(not is_error)
         if not is_error:
+            self._last_result = result
             self._last_url = url
             self._save_prefs()
         return False
@@ -204,12 +210,17 @@ class UrlShortenerApplet(Applet):
     def _do_copy(self) -> None:
         if not self._last_result:
             return
-        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
-        clipboard.set_text(self._last_result, -1)
-        clipboard.store()
+        self._copy_last_result()
         if self._copy_btn:
             self._copy_btn.set_label(_("Copied!"))
             GLib.timeout_add(COPY_FEEDBACK_RESET_MS, self._reset_copy_label)
+
+    def _copy_last_result(self) -> None:
+        if not self._last_result:
+            return
+        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        clipboard.set_text(self._last_result, -1)
+        clipboard.store()
 
     def _reset_copy_label(self) -> bool:
         if self._copy_btn:

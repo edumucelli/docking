@@ -132,41 +132,32 @@ class TestApplet:
     def test_menu_items_open_remove_and_add_callbacks(self, monkeypatch):
         from docking.applets.bookmarks.applet import BookmarksApplet
 
-        class _FakeMenuItem:
-            def __init__(self, label: str = "") -> None:
-                self._signals: dict[str, object] = {}
-
-            def connect(self, signal: str, callback) -> None:
-                self._signals[signal] = callback
-
-            def emit(self, signal: str) -> None:
-                self._signals[signal](self)
-
-            def set_sensitive(self, _value: bool) -> None:
-                return
-
-        monkeypatch.setattr(bookmarks_applet_mod.Gtk, "MenuItem", _FakeMenuItem)
-        monkeypatch.setattr(
-            bookmarks_applet_mod.Gtk, "SeparatorMenuItem", _FakeMenuItem
-        )
-
         applet = BookmarksApplet(icon_size=48, config=Config())
-        applet._bookmarks = [Bookmark(name="Ex", url="https://example.com")]
+        first = Bookmark(name="Ex", url="https://example.com")
+        second = Bookmark(name=first.name, url=first.url)
+        applet._bookmarks = [first, second]
         open_url = []
         add_calls = []
         remove_calls = []
         monkeypatch.setattr(applet, "_open_url", lambda url: open_url.append(url))
-        monkeypatch.setattr(applet, "_show_add_dialog", lambda: add_calls.append(True))
+        monkeypatch.setattr(
+            applet, "_show_add_dialog", lambda b=None: add_calls.append(b)
+        )
         monkeypatch.setattr(applet, "_remove_all", lambda: remove_calls.append(True))
 
-        items = applet.get_menu_items()
+        items = {item.get_label(): item for item in applet.get_menu_items()}
+        items["Ex"].activate()
+        items["Add Bookmark..."].activate()
+        entries = items["Manage Bookmarks"].get_submenu().get_children()
+        edit, remove = entries[1].get_submenu().get_children()
 
-        items[0].emit("activate")
-        items[2].emit("activate")
-        items[4].emit("activate")
+        edit.activate()
+        remove.activate()
+        items["Remove All"].activate()
 
         assert open_url == ["https://example.com"]
-        assert add_calls == [True]
+        assert add_calls[0] is None and add_calls[1] is second
+        assert len(applet._bookmarks) == 1 and applet._bookmarks[0] is first
         assert remove_calls == [True]
 
     def test_open_url_handles_target_failure(self, monkeypatch):

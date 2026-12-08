@@ -24,6 +24,7 @@ gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import GdkPixbuf, Gtk
 
 from docking.applets.base import ApplicationServicesApplet
+from docking.applets.menu import menu_sections
 from docking.applets.popup import prepare_dialog_content
 from docking.applets.runcommand import meta
 from docking.applets.runcommand.render import create_icon
@@ -111,6 +112,17 @@ class RunCommandApplet(ApplicationServicesApplet):
 
     def create_docking_icon(self, size: int) -> GdkPixbuf.Pixbuf | None:
         return create_icon(size=size)
+
+    def get_menu_items(self) -> list[Gtk.MenuItem]:
+        clear = Gtk.MenuItem(label=_("Clear Command History"))
+        clear.set_sensitive(bool(self._history))
+        clear.connect("activate", lambda _: self._clear_history())
+        return menu_sections(destructive=[clear])
+
+    def _clear_history(self) -> None:
+        self._history.clear()
+        self.save_prefs(prefs=prefs_payload(history=self._history))
+        self._sync_entry_history()
 
     def refresh_tooltip(self) -> None:
         self.item.name = _("Run Application")

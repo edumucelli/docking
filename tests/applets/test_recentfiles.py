@@ -284,12 +284,12 @@ class TestApplet:
         # When / Then (no exception raised)
         applet.on_clicked()
 
-    def test_get_menu_items_with_entries(self):
+    def test_get_menu_items_with_entries(self, tmp_path):
         # Given
         manager = MagicMock()
         manager.get_items.return_value = [
-            self._make_recent_info("a.txt", "file:///a.txt", 200),
-            self._make_recent_info("b.txt", "file:///b.txt", 100),
+            self._make_recent_info("a.txt", (tmp_path / "a.txt").as_uri(), 200),
+            self._make_recent_info("b.txt", (tmp_path / "b.txt").as_uri(), 100),
         ]
         with patch(
             "docking.applets.recentfiles.applet.Gtk.RecentManager.get_default",
@@ -302,8 +302,14 @@ class TestApplet:
         # When
         items = applet.get_menu_items()
 
-        # Then: 2 entries + separator + clear = 4
-        assert len(items) == 4
+        folders = next(
+            item for item in items if item.get_label() == "Open Containing Folder"
+        )
+        entries = folders.get_submenu().get_children()
+        assert [entry.get_label() for entry in entries] == ["a.txt", "b.txt"]
+        with patch.object(applet, "_open_uri") as open_uri:
+            entries[0].activate()
+        open_uri.assert_called_once_with(uri=tmp_path.as_uri())
 
     def test_get_menu_items_empty(self):
         # Given

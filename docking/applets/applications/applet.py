@@ -187,7 +187,7 @@ class ApplicationsApplet(ApplicationServicesApplet):
 
         def apply_filter(query: str) -> None:
             nonlocal search_results
-            lowered = query.strip().lower()
+            lowered = query.strip().casefold()
             for result in search_results:
                 if artwork is not None:
                     artwork.forget(result)
@@ -202,7 +202,13 @@ class ApplicationsApplet(ApplicationServicesApplet):
                 else:
                     cat_item.show()
 
-            for app_info in sorted(matches, key=lambda app: _app_name(app).lower()):
+            for app_info in sorted(
+                matches,
+                key=lambda app: (
+                    lowered not in _app_name(app).casefold(),
+                    _app_name(app).casefold(),
+                ),
+            ):
                 result = _application_menu_item(
                     app_info=app_info,
                     config=self._config,
@@ -396,7 +402,19 @@ def _filter_apps(
 ) -> Iterable[ApplicationListing]:
     if not query:
         return apps
-    return [app for app in apps if query in _app_name(app).lower()]
+    return [
+        app
+        for app in apps
+        if any(
+            query in field.casefold()
+            for field in (
+                _app_name(app),
+                app.generic_name,
+                app.description,
+                *(app.keywords if isinstance(app, ApplicationInfo) else ()),
+            )
+        )
+    ]
 
 
 def _launch_app(

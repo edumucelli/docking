@@ -30,7 +30,7 @@ gi.require_version("Gtk", "3.0")
 from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
 
 from docking.applets.base import PlatformServicesApplet
-from docking.applets.menu import menu_sections
+from docking.applets.menu import menu_sections, radio_submenu
 from docking.applets.popup import capture_source_window
 from docking.applets.screenshot import meta
 from docking.applets.worker import BackgroundWorker
@@ -50,9 +50,9 @@ if TYPE_CHECKING:
 log = with_context(get_logger(name="screenshot"), applet_id=meta.id)
 _TIMED_DELAYS_S: tuple[int, ...] = (3, 5, 7, 9)
 _MODE_OPTIONS: tuple[tuple[str, Mode], ...] = (
-    ("Full Screen", "full"),
-    ("Window", "window"),
-    ("Region", "region"),
+    (_("Full Screen"), "full"),
+    (_("Window"), "window"),
+    (_("Region"), "region"),
 )
 
 
@@ -88,6 +88,10 @@ class ScreenshotApplet(PlatformServicesApplet):
         self._delay_source = 0
         self._selection: RegionSelection | None = None
         self._preview: ScreenshotPreview | None = None
+        stored_mode = config.applet_prefs.get(meta.id, {}).get("primary_capture")
+        self._primary_capture = next(
+            (mode for _, mode in _MODE_OPTIONS if mode == stored_mode), "full"
+        )
         super().__init__(icon_size, config, platform_services=platform_services)
         self.present()
         self._discover()
@@ -146,10 +150,10 @@ class ScreenshotApplet(PlatformServicesApplet):
         return Gdk.pixbuf_get_from_surface(surface, 0, 0, size, size)
 
     def on_clicked(self) -> None:
-        """Full-screen capture on left-click."""
+        """Use the configured capture mode on left-click or pinned shortcut."""
         if not self._available or self._stopped:
             return
-        self._run_mode(mode="full")
+        self._run_mode(mode=self._primary_capture)
 
     def get_menu_items(self) -> list[Gtk.MenuItem]:
         if not self._available or self._stopped:
@@ -168,7 +172,17 @@ class ScreenshotApplet(PlatformServicesApplet):
                 lambda _w, d=delay_s: self._run_mode(mode="full", delay_seconds=d),
             )
             manage.append(mi)
-        return menu_sections(primary=primary, manage=manage)
+        primary_capture = radio_submenu(
+            label=_("Primary Capture"),
+            choices=_MODE_OPTIONS,
+            active_value=self._primary_capture,
+            on_selected=lambda _widget, mode: self._set_primary_capture(mode),
+        )
+        return menu_sections(primary=primary, manage=manage, settings=[primary_capture])
+
+    def _set_primary_capture(self, mode: Mode) -> None:
+        self._primary_capture = mode
+        self.save_prefs({"primary_capture": mode})
 
     def _run_mode(self, *, mode: Mode, delay_seconds: int = 0) -> None:
         if not self._available or self._stopped:

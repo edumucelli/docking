@@ -135,6 +135,7 @@ class RssApplet(Applet):
             inbox = Inbox(
                 parent=self.popup_anchor.parent if self.popup_anchor else None,
                 open_headline=self._open_headline,
+                mark_read=self._mark_read,
                 mark_all_read=self._mark_all_read,
                 remove_feed=self._remove_feed,
                 add_url=self._dialogs.show_add,
@@ -230,13 +231,21 @@ class RssApplet(Applet):
             return
         self._open_error = ""
         if item.unread:
-            items = tuple(
-                replace(other, unread=False) if other.id == item.id else other
-                for other in feed.items
-            )
-            self._commit(self._feeds | {url: replace(feed, items=items)})
+            self._mark_read(url, entry_id)
         else:
             self._sync_inbox()
+
+    def _mark_read(self, url: str, entry_id: str) -> None:
+        feed = self._feeds.get(url)
+        if feed is None:
+            return
+        items = tuple(
+            replace(item, unread=False) if item.id == entry_id and item.unread else item
+            for item in feed.items
+        )
+        if items != feed.items:
+            self._open_error = ""
+            self._commit(self._feeds | {url: replace(feed, items=items)})
 
     def _mark_all_read(self) -> None:
         self._commit(

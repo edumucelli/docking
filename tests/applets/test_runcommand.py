@@ -273,6 +273,20 @@ class TestRunCommandApplet:
         applet = _make_applet()
         assert applet.item.icon is not None
 
+    def test_clear_history_removes_saved_commands_and_entry_choices(self):
+        applet = _make_applet()
+        applet._history = ["command with private path"]
+        applet._entry_combo = MagicMock()
+        applet._entry = _FakeEntry("draft command")
+        (clear,) = applet.get_menu_items()
+
+        clear.activate()
+
+        assert applet.load_prefs()["history"] == []
+        assert applet._history == []
+        applet._entry_combo.remove_all.assert_called_once_with()
+        assert applet._entry.get_text() == "draft command"
+
     def test_renders_at_various_sizes(self):
         applet = _make_applet()
         for size in [32, 48, 64]:

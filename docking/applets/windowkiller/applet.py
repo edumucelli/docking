@@ -82,6 +82,7 @@ class WindowKillerApplet(Applet):
 
     def __init__(self, icon_size: int, config: Config) -> None:
         self._overlay: Gtk.Window | None = None
+        self._dialog: Gtk.MessageDialog | None = None
         self._window_picker: WindowPickService | None = None
         super().__init__(icon_size=icon_size, config=config)
         self.present()
@@ -100,16 +101,21 @@ class WindowKillerApplet(Applet):
 
     def stop(self) -> None:
         self._dismiss_overlay()
+        if self._dialog is not None:
+            self._dialog.destroy()
         super().stop()
 
     # -- Overlay (reuses colorpicker pattern) ---------------------------------
 
     def _start_pick(self) -> None:
+        if self._dialog is not None:
+            self._dialog.present()
+            return
         if self._overlay or self._window_picker is None:
             return
 
         if getattr(self._window_picker, "interactive", False) is True:
-            self._kill_target(self._window_picker.select_window())
+            self._confirm_target(self._window_picker.select_window())
             return
 
         self._overlay = create_capture_overlay(
@@ -132,17 +138,62 @@ class WindowKillerApplet(Applet):
             return True
         x, y = int(event.x_root), int(event.y_root)
         target = picker.pick_window_at(x=x, y=y)
-        self._kill_target(target)
+        self._confirm_target(target)
         return True
 
-    def _kill_target(self, target: WindowSnapshot | None) -> None:
+    def _confirm_target(self, target: WindowSnapshot | None) -> None:
         picker = self._window_picker
         if target is None or picker is None:
             return
-        result = picker.kill(target.id)
-        log.bind(action="kill").info(
-            "Kill %s: %s", target.title or "unknown", result is ActionResult.OK
+        pid = target.pid or picker.pid_for(target.id)
+        title = target.title or _("Untitled window")
+        dialog = self._message_dialog(
+            Gtk.MessageType.WARNING, _("Force close “{title}”?").format(title=title)
         )
+        dialog.format_secondary_text(_("Unsaved changes in this app may be lost."))
+        dialog.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
+        dialog.add_button(_("Force Close"), Gtk.ResponseType.ACCEPT)
+        dialog.set_default_response(Gtk.ResponseType.CANCEL)
+
+        def confirm(_dialog: Gtk.MessageDialog, response: int) -> None:
+            if self._dialog is not dialog:
+                return
+            dialog.destroy()
+            if response != Gtk.ResponseType.ACCEPT or picker is not self._window_picker:
+                return
+            result = (
+                ActionResult.NOT_FOUND
+                if pid is not None and picker.pid_for(target.id) != pid
+                else picker.kill(target.id)
+            )
+            log.bind(action="kill").info(
+                "Kill %s: %s", title, result is ActionResult.OK
+            )
+            if result is not ActionResult.OK:
+                error = self._message_dialog(
+                    Gtk.MessageType.ERROR,
+                    _("Could not force close “{title}”.").format(title=title),
+                )
+                error.add_button(_("Close"), Gtk.ResponseType.CLOSE)
+                error.connect("response", lambda widget, _: widget.destroy())
+                error.present()
+
+        dialog.connect("response", confirm)
+        dialog.present()
+
+    def _message_dialog(
+        self, message_type: Gtk.MessageType, text: str
+    ) -> Gtk.MessageDialog:
+        dialog = Gtk.MessageDialog(
+            transient_for=self.popup_anchor.parent if self.popup_anchor else None,
+            modal=True,
+            destroy_with_parent=True,
+            message_type=message_type,
+            text=text,
+        )
+        self._dialog = dialog
+        dialog.connect("destroy", lambda _: setattr(self, "_dialog", None))
+        return dialog
 
     def _on_overlay_key(self, _widget: Gtk.Window, event: Gdk.EventKey) -> bool:
         if event.keyval == Gdk.KEY_Escape:

@@ -50,8 +50,8 @@ class _FakeDrive:
         self.eject_calls += 1
         callback(self, object(), data)
 
-    def eject_with_operation_finish(self, _result) -> None:
-        return
+    def eject_with_operation_finish(self, _result) -> bool:
+        return True
 
 
 class _FakeVolume:
@@ -99,15 +99,15 @@ class _FakeMount:
         self.unmount_calls += 1
         callback(self, object(), data)
 
-    def unmount_with_operation_finish(self, _result) -> None:
-        return
+    def unmount_with_operation_finish(self, _result) -> bool:
+        return True
 
     def eject_with_operation(self, _flags, _operation, _cancellable, callback, data):
         self.eject_calls += 1
         callback(self, object(), data)
 
-    def eject_with_operation_finish(self, _result) -> None:
-        return
+    def eject_with_operation_finish(self, _result) -> bool:
+        return True
 
 
 class _FakeMonitor:
@@ -265,7 +265,16 @@ class TestUsbWatchApplet:
 
         assert mount.unmount_calls == 1
         assert drive.eject_calls == 1
+        assert "Ejected USB Stick" in applet._removal_status
         applet.present.assert_called()
+
+        drive._eject = False
+        applet._refresh_devices()
+        applet._safe_remove(device=applet._devices[0])
+
+        assert mount.unmount_calls == 2
+        assert drive.eject_calls == 1
+        assert "Unmounted USB Stick" in applet._removal_status
 
     def test_start_and_stop_volume_monitor_signals(self, monkeypatch):
         self._fake_gtk(monkeypatch)
@@ -283,7 +292,7 @@ class TestUsbWatchApplet:
         assert "mount-added" in monitor.connected
         assert monitor.disconnected == list(range(1, len(monitor.connected) + 1))
 
-    def test_safe_remove_logs_unmount_failure(self, monkeypatch):
+    def test_safe_remove_surfaces_unmount_failure(self, monkeypatch):
         self._fake_gtk(monkeypatch)
         mount, _drive = _usb_mount()
         monitor = _FakeMonitor([mount])
@@ -304,4 +313,5 @@ class TestUsbWatchApplet:
         applet._safe_remove(device=applet._devices[0])
 
         assert mount.unmount_calls == 1
+        assert "busy" in applet._removal_status
         applet.present.assert_called()

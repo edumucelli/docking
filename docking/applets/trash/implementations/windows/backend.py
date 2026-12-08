@@ -8,7 +8,11 @@ from pathlib import PureWindowsPath
 
 from gi.repository import Gio
 
-from docking.applets.trash.backend import TrashBackend, TrashEmptyResult
+from docking.applets.trash.backend import (
+    TrashBackend,
+    TrashDropResult,
+    TrashEmptyResult,
+)
 from docking.core.paths import local_path_from_uri_or_path
 from docking.log import get_logger
 from docking.platform.native.windows.ffi import windows_ctypes
@@ -176,17 +180,22 @@ class WindowsTrashBackend(TrashBackend):
             return None
         return observer.close
 
-    def trash_uris(self, uris: list[str]) -> bool:
-        moved = False
+    def trash_uris(self, uris: list[str]) -> TrashDropResult:
+        moved = 0
+        failed: list[str] = []
         for uri in uris:
             path = local_path_from_uri_or_path(uri.strip())
             if path is None or not path.is_absolute():
+                failed.append(uri)
                 continue
             try:
-                moved = self._native.recycle(str(path)) or moved
+                if self._native.recycle(str(path)):
+                    moved += 1
+                    continue
             except OSError as exc:
                 log.debug("Could not recycle a dropped item: %s", exc)
-        return moved
+            failed.append(uri)
+        return TrashDropResult(moved, tuple(failed))
 
     def trash_file(self, file: Gio.File) -> bool:
         filename = file.get_path()

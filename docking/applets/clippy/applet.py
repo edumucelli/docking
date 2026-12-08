@@ -158,6 +158,7 @@ class ClippyApplet(Applet):
     def get_menu_items(self) -> list[Gtk.MenuItem]:
         primary: list[Gtk.MenuItem] = []
         history = Gtk.Menu()
+        remove_menu = Gtk.Menu()
         for clip in reversed(self._clips):
             menu_item = Gtk.MenuItem(label=clip.label)
             preview = self._preview(clip, 24)
@@ -176,7 +177,17 @@ class ClippyApplet(Applet):
                 "activate", lambda _widget, key=clip.key: self._copy_retained_clip(key)
             )
             history.append(menu_item)
+            remove = Gtk.MenuItem(label=clip.label)
+            remove.connect(
+                "activate",
+                lambda _widget, key=clip.key: self._remove_retained_clip(key),
+            )
+            remove_menu.append(remove)
         if self._clips:
+            remove_item = Gtk.MenuItem(label=_("Remove Entry"))
+            remove_item.set_submenu(remove_menu)
+            history.append(Gtk.SeparatorMenuItem())
+            history.append(remove_item)
             history_item = Gtk.MenuItem(label=_("Clipboard History"))
             history_item.set_submenu(history)
             primary.append(history_item)
@@ -360,6 +371,16 @@ class ClippyApplet(Applet):
             if clip.key == key:
                 self._copy_to_clipboard(clip)
                 break
+
+    def _remove_retained_clip(self, key: ClipKey) -> None:
+        for index, clip in enumerate(self._clips):
+            if clip.key == key:
+                self._clips.pop(index)
+                position = self._cur_position - (index + 1 < self._cur_position)
+                self._cur_position = min(position, len(self._clips))
+                self._prune_previews()
+                self.present()
+                return
 
     def _prune_previews(self) -> None:
         retained = {clip.key for clip in self._clips}

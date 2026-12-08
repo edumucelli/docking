@@ -170,6 +170,10 @@ class TestAppletOverlay:
         picker.pid_for.return_value = 123
         picker.kill.return_value = ActionResult.OK
         applet.set_services(AppletServices(window_picker=picker))
+        dialog = MagicMock()
+        monkeypatch.setattr(
+            windowkiller_applet_mod.Gtk, "MessageDialog", lambda **_: dialog
+        )
         logger = SimpleNamespace(info=MagicMock(), warning=MagicMock())
         monkeypatch.setattr(
             windowkiller_applet_mod.log, "bind", lambda **_kwargs: logger
@@ -179,8 +183,10 @@ class TestAppletOverlay:
         assert applet._on_overlay_click(MagicMock(), event) is True
         assert dismiss == [True]
         picker.pick_window_at.assert_called_once_with(x=10, y=20)
+        picker.kill.assert_not_called()
+        respond = dialog.connect.call_args_list[-1].args[1]
+        respond(dialog, windowkiller_applet_mod.Gtk.ResponseType.ACCEPT)
         picker.kill.assert_called_once_with(window_id)
-        picker.pid_for.assert_not_called()
         logger.info.assert_called_once()
 
     def test_overlay_click_reports_backend_failure(self, monkeypatch):
@@ -192,6 +198,9 @@ class TestAppletOverlay:
         picker.pick_window_at.return_value = target
         picker.kill.return_value = ActionResult.NOT_FOUND
         applet.set_services(AppletServices(window_picker=picker))
+        confirm, error = MagicMock(), MagicMock()
+        dialogs = MagicMock(side_effect=(confirm, error))
+        monkeypatch.setattr(windowkiller_applet_mod.Gtk, "MessageDialog", dialogs)
         logger = SimpleNamespace(info=MagicMock(), warning=MagicMock())
         monkeypatch.setattr(
             windowkiller_applet_mod.log, "bind", lambda **_kwargs: logger
@@ -201,7 +210,12 @@ class TestAppletOverlay:
             applet._on_overlay_click(MagicMock(), SimpleNamespace(x_root=0, y_root=0))
             is True
         )
+        picker.kill.assert_not_called()
+        respond = confirm.connect.call_args_list[-1].args[1]
+        respond(confirm, windowkiller_applet_mod.Gtk.ResponseType.ACCEPT)
         picker.kill.assert_called_once_with(window_id)
+        assert "Nameless" in dialogs.call_args.kwargs["text"]
+        error.present.assert_called_once()
         logger.info.assert_called_once()
 
     def test_overlay_key_other_key_is_noop(self):

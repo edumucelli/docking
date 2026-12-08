@@ -4,6 +4,21 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Unit Converter reads decimals and digit grouping using the current locale.
+- Drag Share confirms the file and upload destination before sending it.
+  USB Watch shows unmount, eject, and removal failures, and Trash lists
+  files it could not move.
+- Mark an individual RSS headline read from the inbox without opening it.
+  Choose the capture mode used by Screenshot clicks and pinned shortcuts.
+- Find applications by description, generic name, or keywords. Desktop
+  shows toggle failures, and Window Killer confirms the selected window
+  before force-closing it.
+- Clear Run Application's command history, edit or remove individual
+  bookmarks, and delete one Checklist item or one Clippy history entry.
+- Copy RGB colors, notes, the last short link, and the selected interface's
+  IP address from their applet menus. Recent Files can open a local file's
+  containing folder.
+
 - Follow RSS and Atom feeds from the dock, with unread headlines, website feed
   discovery, and OPML import.
 - Assign a system-wide keyboard shortcut to perform the left-click action of a

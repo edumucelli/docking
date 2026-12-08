@@ -269,7 +269,7 @@ class TestTrashAppletDrops:
         assert _file_from_drop_uri("https://example.test/file.txt") is None
         assert _file_from_drop_uri("trash:///") is None
 
-    def test_on_drop_uris_trashes_local_files_and_refreshes_count(self):
+    def test_on_drop_uris_reports_partial_failure_and_refreshes_count(self):
         file = MagicMock()
         file.trash.return_value = True
         backend = MagicMock()
@@ -285,11 +285,15 @@ class TestTrashAppletDrops:
 
         with patch(
             "docking.applets.trash.implementations.unix.backend._file_from_drop_uri",
-            return_value=file,
+            side_effect=(file, None),
         ):
-            assert applet.on_drop_uris(["file:///tmp/notes.txt"]) is True
+            assert (
+                applet.on_drop_uris(["file:///tmp/notes.txt", "file:///tmp/failed.txt"])
+                is True
+            )
 
         file.trash.assert_called_once_with(None)
+        assert applet._failed_drop_uris == ("file:///tmp/failed.txt",)
         assert applet._item_count == 3
         applet.present.assert_called_once()
 
@@ -309,7 +313,8 @@ class TestTrashAppletDrops:
             assert applet.on_drop_uris(["file:///tmp/notes.txt"]) is False
 
         applet._backend.count_items.assert_not_called()
-        applet.present.assert_not_called()
+        assert applet._failed_drop_uris == ("file:///tmp/notes.txt",)
+        applet.present.assert_called_once()
 
     def test_on_drop_uris_returns_false_when_nothing_was_trashed(self):
         applet = TrashApplet.__new__(TrashApplet)
@@ -327,7 +332,8 @@ class TestTrashAppletDrops:
             assert applet.on_drop_uris(["https://example.test/file.txt"]) is False
 
         applet._backend.count_items.assert_not_called()
-        applet.present.assert_not_called()
+        assert applet._failed_drop_uris == ("https://example.test/file.txt",)
+        applet.present.assert_called_once()
 
 
 class TestGioTrashBackend:

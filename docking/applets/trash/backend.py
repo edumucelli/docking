@@ -8,6 +8,12 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True, slots=True)
+class TrashDropResult:
+    moved: int
+    failed_uris: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class TrashEmptyResult:
     """Outcome of an Empty Trash request as far as Docking can observe it."""
 
@@ -38,7 +44,7 @@ class TrashBackend(ABC):
     ) -> Callable[[], None] | None: ...
 
     @abstractmethod
-    def trash_uris(self, uris: list[str]) -> bool: ...
+    def trash_uris(self, uris: list[str]) -> TrashDropResult: ...
 
     @abstractmethod
     def open(self) -> None: ...
