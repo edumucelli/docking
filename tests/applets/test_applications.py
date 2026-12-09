@@ -1,6 +1,7 @@
 """Tests for the Applications applet."""
 
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -426,6 +427,12 @@ class TestApplicationsApplet:
             "Google Chrome",
             categories="Network;",
         )
+        chrome = replace(
+            chrome,
+            generic_name="Fire Browser",
+            description="Browse the web",
+            keywords=("chromium",),
+        )
         writer = _application(
             "org.libreoffice.Writer.desktop",
             "LibreOffice Writer",
@@ -467,14 +474,20 @@ class TestApplicationsApplet:
         assert internet_item.visible is False
         assert office_item.visible is False
         assert search_entry.focused is True
-        assert len(menu.get_children()) == 5
-        result = menu.get_children()[-1]
+        assert len(menu.get_children()) == 6
+        result, metadata_match = menu.get_children()[-2:]
         assert result.get_label() == "Firefox"
+        assert metadata_match.get_label() == "Google Chrome"
         assert result.get_submenu() is None
 
         callback, args = result._signals["activate"][0]
         callback(result, *args)
         launcher.launch.assert_called_once_with("org.mozilla.Firefox.desktop")
+
+        for query in ("browse the web", "chromium"):
+            search_entry.set_text(query)
+            search_entry.emit("changed")
+            assert menu.get_children()[-1].get_label() == "Google Chrome"
 
         search_entry.set_text("writer")
         search_entry.emit("changed")

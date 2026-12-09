@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import datetime as dt
 from collections.abc import Callable
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import gi
@@ -40,6 +41,7 @@ from docking.applets.thermals.render import render_icon
 from docking.applets.thermals.state import (
     REFRESH_INTERVAL_S,
     STARTUP_FETCH_DELAY_S,
+    SensorKey,
     TemperatureUnit,
     ThermalSnapshot,
     build_tooltip,
@@ -48,6 +50,7 @@ from docking.applets.thermals.state import (
     prefs_from_mapping,
     prefs_payload,
     reading_label,
+    sensor_label,
     temperature_unit_label,
 )
 from docking.applets.timer import OneShotTimer
@@ -62,7 +65,7 @@ log = with_context(get_logger(name="thermals"), applet_id=meta.id)
 
 
 class ThermalsApplet(PlatformServicesApplet):
-    """Show the hottest lm-sensors reading and fastest fan RPM."""
+    """Show a temperature sensor reading and the fastest fan speed."""
 
     id = meta.id
     name = _("Thermals")
@@ -87,6 +90,8 @@ class ThermalsApplet(PlatformServicesApplet):
         self._worker = BackgroundWorker(logger=log)
         prefs = prefs_from_mapping(config.applet_prefs.get(meta.id, {}))
         self._temperature_unit = prefs.temperature_unit
+        self._icon_sensor = prefs.icon_sensor
+        self._sensor_save_failed = False
         super().__init__(
             icon_size=icon_size, config=config, platform_services=platform_services
         )
@@ -99,6 +104,7 @@ class ThermalsApplet(PlatformServicesApplet):
             loading=self._loading,
             error=bool(self._last_error),
             temperature_unit=self._temperature_unit,
+            icon_sensor=self._icon_sensor,
         )
 
     def refresh_tooltip(self) -> None:
@@ -107,9 +113,14 @@ class ThermalsApplet(PlatformServicesApplet):
             loading=self._loading,
             error=self._last_error,
             temperature_unit=self._temperature_unit,
+            icon_sensor=self._icon_sensor,
             updated_at=self._last_updated,
             cadence_seconds=REFRESH_INTERVAL_S,
         )
+        if self._sensor_save_failed:
+            self.item.name += "\n" + _(
+                "Could not save the selected temperature sensor."
+            )
 
     def get_menu_items(self) -> list[Gtk.MenuItem]:
         status: list[Gtk.MenuItem] = []
@@ -173,6 +184,32 @@ class ThermalsApplet(PlatformServicesApplet):
                 ),
             )
         ]
+        sensors = self._snapshot.named_sensors() if self._snapshot is not None else {}
+        choices: list[tuple[str, SensorKey | None]] = [
+            (sensor_label(sensor), sensor)
+            for sensor in sorted(sensors, key=sensor_label)
+        ]
+        if self._icon_sensor is not None and self._icon_sensor not in sensors:
+            choices.append(
+                (
+                    _("{sensor} (unavailable)").format(
+                        sensor=sensor_label(self._icon_sensor),
+                    ),
+                    self._icon_sensor,
+                )
+            )
+        if choices:
+            display.insert(
+                0,
+                radio_submenu(
+                    label=_("Icon Temperature"),
+                    choices=[(_("Hottest Reading"), None), *choices],
+                    active_value=self._icon_sensor,
+                    on_selected=lambda _widget, sensor: self._on_icon_sensor_selected(
+                        sensor=sensor,
+                    ),
+                ),
+            )
 
         return menu_sections(
             status=status,
@@ -205,6 +242,27 @@ class ThermalsApplet(PlatformServicesApplet):
             return
         self._temperature_unit = temperature_unit
         self._save_prefs()
+        self.present()
+
+    def _on_icon_sensor_selected(self, *, sensor: SensorKey | None) -> None:
+        if sensor == self._icon_sensor:
+            return
+        prefs = self.load_prefs() | {
+            "icon_sensor": list(sensor) if sensor is not None else None,
+        }
+        try:
+            self._config.save_replacement(
+                replace(
+                    self._config,
+                    applet_prefs=self._config.applet_prefs | {self.id: prefs},
+                )
+            )
+        except (OSError, ValueError) as exc:
+            log.warning("Could not save Thermals sensor preference: %s", exc)
+            self._sensor_save_failed = True
+        else:
+            self._icon_sensor = sensor
+            self._sensor_save_failed = False
         self.present()
 
     def _save_prefs(self) -> None:

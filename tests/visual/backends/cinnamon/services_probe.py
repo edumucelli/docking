@@ -439,6 +439,14 @@ class Probe:
         self.observations["dodge"] = True
 
     def picking(self, alpha, beta):
+        applet = self.model.get_applet("applet://windowkiller")
+
+        def respond(name, response):
+            self.wait(lambda: applet._dialog is not None)
+            dialog = applet._dialog
+            assert f"Native services {name}" in dialog.get_property("text")
+            dialog.response(response)
+
         self.act("alpha", "imports.ui.main.activateWindow(w)")
         rect = self.row("alpha")["rect"]
         picker = self.backend.window_picker
@@ -450,6 +458,11 @@ class Probe:
         assert alpha.poll() is None and beta.poll() is None
         self.later(lambda: self.click(rect[0] + 200, rect[1] + 150))
         self.click_item("applet://windowkiller")
+        respond("alpha", Gtk.ResponseType.CANCEL)
+        assert alpha.poll() is None and beta.poll() is None
+        self.later(lambda: self.click(rect[0] + 200, rect[1] + 150))
+        self.click_item("applet://windowkiller")
+        respond("alpha", Gtk.ResponseType.ACCEPT)
         self.wait(lambda: alpha.poll() is not None)
         assert beta.poll() is None
         assert picker.pid_for(target.id) is None
@@ -464,6 +477,8 @@ class Probe:
         assert picker.pid_for(selected.id) == xwayland.pid
         self.later(lambda: self.click(row["rect"][0] + 100, row["rect"][1] + 100))
         self.click_item("applet://windowkiller")
+        assert xwayland.poll() is None
+        respond("xwayland", Gtk.ResponseType.ACCEPT)
         self.wait(lambda: xwayland.poll() is not None)
         assert beta.poll() is None
         self.observations["picking"] = True

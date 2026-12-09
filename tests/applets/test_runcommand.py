@@ -273,6 +273,43 @@ class TestRunCommandApplet:
         applet = _make_applet()
         assert applet.item.icon is not None
 
+    def test_clear_history_removes_saved_commands_and_entry_choices(self):
+        applet = _make_applet()
+        applet._history = ["command with private path"]
+        applet._entry_combo = MagicMock()
+        applet._entry = _FakeEntry("draft command")
+        (clear,) = applet.get_menu_items()
+
+        clear.activate()
+
+        assert applet.load_prefs()["history"] == []
+        assert applet._history == []
+        applet._entry_combo.remove_all.assert_called_once_with()
+        assert applet._entry.get_text() == "draft command"
+
+    def test_clear_history_can_be_retried_after_a_failed_save(self, monkeypatch):
+        applet = _make_applet()
+        applet._history = ["previous command"]
+        applet.save_prefs({"history": applet._history.copy(), "icon_source": "system"})
+        applet._entry_combo = MagicMock()
+
+        with monkeypatch.context() as blocked:
+            blocked.setattr(Config, "save", MagicMock(side_effect=PermissionError))
+            applet.get_menu_items()[0].activate()
+
+        assert applet._history == applet.load_prefs()["history"] == ["previous command"]
+        assert "Could not clear command history" in applet.item.name
+        applet._entry_combo.remove_all.assert_not_called()
+        (retry,) = applet.get_menu_items()
+        assert retry.get_sensitive()
+
+        retry.activate()
+
+        assert applet.load_prefs() == {"history": [], "icon_source": "system"}
+        assert applet._history == []
+        assert applet.item.name == applet.name
+        applet._entry_combo.remove_all.assert_called_once_with()
+
     def test_renders_at_various_sizes(self):
         applet = _make_applet()
         for size in [32, 48, 64]:

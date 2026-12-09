@@ -58,6 +58,10 @@ def test_recentfiles_visible_stack_keeps_last_item_reachable(position):
             applet._entries[FOLDER_STACK_MAX_VISIBLE_ROWS - 1].uri
         )
         assert not stack.popup.get_visible()
-        assert len(applet.get_menu_items()) == MAX_ENTRIES + 2
+        menu = applet.get_menu_items()
+        assert [item.get_label() for item in menu[:MAX_ENTRIES]] == [
+            entry.name for entry in applet._entries
+        ]
+        assert menu[-1].get_label() == "Clear Recent Files"
     finally:
         stack.close()

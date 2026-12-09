@@ -265,7 +265,8 @@ def test_native_drop_uri_keeps_drive_and_unc_authority(path):
     native = Mock(recycle=Mock(return_value=True))
     backend = windows.WindowsTrashBackend(native=native)
     for value in (path, Path(path).as_uri()):
-        assert backend.trash_uris([value])
+        result = backend.trash_uris([value])
+        assert result.moved == 1 and not result.failed_uris
         native.recycle.assert_called_once_with(str(Path(path)))
         native.recycle.reset_mock()
 

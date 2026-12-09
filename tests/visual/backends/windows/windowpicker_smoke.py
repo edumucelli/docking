@@ -37,7 +37,7 @@ def main():
     import psutil
 
     gi.require_version("Gtk", "3.0")
-    from gi.repository import Gdk
+    from gi.repository import Gdk, Gtk
     from PIL import ImageGrab
 
     import docking.app as app
@@ -391,6 +391,7 @@ def main():
             def select(point, *, expected_pid=None):
                 expected_process[0] = expected_pid
                 before = len(report["picks"])
+                before_kills = len(report["kills"])
                 open_picker()
                 native.click(*point)
                 native.wait_for(
@@ -401,6 +402,13 @@ def main():
                     lambda: call(lambda: applet._overlay is None),
                     "Capture did not dismiss after selection",
                 )
+                if expected_pid is not None:
+                    native.wait_for(
+                        lambda: call(lambda: applet._dialog is not None),
+                        "Selection did not show a confirmation",
+                    )
+                    assert len(report["kills"]) == before_kills
+                    call(lambda: applet._dialog.response(Gtk.ResponseType.ACCEPT))
                 publish()
 
             def rows(pid):
@@ -472,6 +480,11 @@ def main():
             assert (
                 protected.poll() is None and state(protected_dir)["child_clicks"] == 0
             )
+            native.wait_for(
+                lambda: call(lambda: applet._dialog is not None),
+                "Denied termination did not show an error",
+            )
+            call(lambda: applet._dialog.response(Gtk.ResponseType.CLOSE))
             native.click(*center(protected_state["button"]))
             native.wait_for(
                 lambda: state(protected_dir)["child_clicks"] == 1,

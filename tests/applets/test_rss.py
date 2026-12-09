@@ -352,6 +352,37 @@ def test_gtk_inbox_opens_headline_and_marks_it_read_after_browser_launch(monkeyp
         rss.stop()
 
 
+def test_keyboard_read_action_dismisses_one_headline(monkeypatch):
+    if not Gtk.init_check()[0]:
+        pytest.skip("GTK display unavailable")
+    rss = applet.RssApplet(icon_size=48, config=Config())
+    rss._add_feeds((Feed(FEED_URL, "Project"),), _update(_entry(1)))
+    feed = rss._feeds[FEED_URL]
+    latest = apply_update(feed, _update(_entry(2), _entry(3)), now=feed.checked_at + 1)
+    rss._commit({FEED_URL: latest})
+    launch = MagicMock()
+    monkeypatch.setattr(applet.targets, "open_target", launch)
+    shown = []
+    monkeypatch.setattr(Gtk.Menu, "connect", lambda *_: None, raising=False)
+    monkeypatch.setattr(Gtk.Menu, "show_all", lambda *_: None, raising=False)
+    monkeypatch.setattr(
+        Gtk.Menu, "popup_at_widget", lambda menu, *_: shown.append(menu), raising=False
+    )
+    try:
+        rss.on_clicked()
+        unread = rss._inbox._unread
+        unread.set_cursor(Gtk.TreePath.new_first())
+        assert unread.emit("popup-menu")
+        (action,) = shown[0].get_children()
+        action.activate()
+        assert rss.item.badge_count == 1
+        assert len(unread.get_model()) == 1
+        assert sum(entry.unread for entry in load_feeds(rss._path)[FEED_URL].items) == 1
+        launch.assert_not_called()
+    finally:
+        rss.stop()
+
+
 def test_gtk_discovery_choice_and_opml_confirmation(monkeypatch, tmp_path):
     if not Gtk.init_check()[0]:
         pytest.skip("GTK display unavailable")

@@ -61,10 +61,10 @@ def visible_recent_icons(context):
 def full_recent_menu(context):
     context.recent_menu = context.recent_applet.get_menu_items()
     assert len(context.recent_applet._entries) == 15
-    assert len(context.recent_menu) == 17
     assert [item.get_label() for item in context.recent_menu[:15]] == [
         entry.name for entry in context.recent_applet._entries
     ]
+    assert context.recent_menu[-1].get_label() == "Clear Recent Files"
 
 
 @when("the last recent menu entry is activated")

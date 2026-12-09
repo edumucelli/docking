@@ -621,6 +621,16 @@ class WorkspaceService(Service):
 class DesktopActionService(Service):
     """Desktop-wide window manager actions."""
 
+    @property
+    def pending(self) -> bool:
+        """Whether the service has queued or in-flight desktop actions."""
+        return False
+
+    @property
+    def last_result(self) -> ActionResult | None:
+        """Latest completion from an asynchronous desktop action."""
+        return None
+
     @abstractmethod
     def show_desktop(self, show: bool | None = None) -> ActionResult:
         """Show, hide, or toggle desktop visibility."""

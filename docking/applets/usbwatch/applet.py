@@ -56,6 +56,8 @@ class UsbWatchApplet(Applet):
         self._monitor = Gio.VolumeMonitor.get()
         self._devices: list[MountedUsbDevice] = mounted_usb_devices(self._monitor)
         self._handler_ids: list[int] = []
+        self._removal: Gio.Cancellable | None = None
+        self._removal_status = ""
         super().__init__(icon_size=icon_size, config=config)
         self.present()
 
@@ -69,12 +71,18 @@ class UsbWatchApplet(Applet):
 
     def refresh_tooltip(self) -> None:
         self.item.name = usbwatch_tooltip(self._devices)
+        if self._removal_status:
+            self.item.name += "\n" + self._removal_status
 
     def get_menu_items(self) -> list[Gtk.MenuItem]:
         if not self._devices:
-            return [disabled_menu_item(_("No mounted USB devices"))]
+            return [
+                disabled_menu_item(self._removal_status or _("No mounted USB devices"))
+            ]
 
-        status: list[Gtk.MenuItem] = []
+        status = (
+            [disabled_menu_item(self._removal_status)] if self._removal_status else []
+        )
         manage: list[Gtk.MenuItem] = []
         for device in self._devices:
             status.append(disabled_menu_item(device.name))
@@ -83,7 +91,9 @@ class UsbWatchApplet(Applet):
             remove_item = Gtk.MenuItem(
                 label=_("Safely Remove {name}").format(name=device.name)
             )
-            remove_item.set_sensitive(device.can_unmount or device.can_eject)
+            remove_item.set_sensitive(
+                self._removal is None and (device.can_unmount or device.can_eject)
+            )
             remove_item.connect(
                 "activate",
                 lambda _widget, d=device: self._safe_remove(device=d),
@@ -111,6 +121,10 @@ class UsbWatchApplet(Applet):
 
     def stop(self) -> None:
         """Disconnect volume monitor handlers."""
+        if self._removal is not None:
+            removal, self._removal = self._removal, None
+            removal.cancel()
+        self._removal_status = ""
         for handler_id in self._handler_ids:
             self._monitor.disconnect(handler_id)
         self._handler_ids = []
@@ -124,78 +138,102 @@ class UsbWatchApplet(Applet):
         self.present()
 
     def _safe_remove(self, *, device: MountedUsbDevice) -> None:
+        if self._removal is not None:
+            return
+        self._removal = removal = Gio.Cancellable()
+        self._removal_status = _("Removing {name}…").format(name=device.name)
+        self.present()
         operation = Gtk.MountOperation()
+        target = (device, removal)
         if device.can_unmount:
             device.mount.unmount_with_operation(
                 Gio.MountUnmountFlags.NONE,
                 operation,
-                None,
+                removal,
                 self._on_unmount_finished,
-                device,
+                target,
             )
             return
-        self._eject_device(device=device, operation=operation)
+        if not self._eject_device(target, operation):
+            self._finish_removal(
+                _("Eject is unavailable for {name}.").format(name=device.name)
+            )
 
-    def _on_unmount_finished(self, mount, result, device: MountedUsbDevice) -> None:
+    def _on_unmount_finished(
+        self,
+        mount: Gio.Mount,
+        result: Gio.AsyncResult,
+        target: tuple[MountedUsbDevice, Gio.Cancellable],
+    ) -> None:
+        device, removal = target
         try:
-            mount.unmount_with_operation_finish(result)
+            success = mount.unmount_with_operation_finish(result)
         except GLib.Error as exc:
-            log.bind(action="unmount", device=device.name).warning(
-                "Failed to unmount %s: %s",
-                device.name,
-                exc,
-            )
-            self._refresh_devices()
+            self._removal_failed(target, exc)
             return
-        if device.can_eject:
-            self._eject_device(device=device, operation=Gtk.MountOperation())
+        if removal is not self._removal:
             return
-        self._refresh_devices()
+        if not success:
+            self._removal_failed(target)
+        elif not device.can_eject or not self._eject_device(
+            target, Gtk.MountOperation()
+        ):
+            self._finish_removal(_("Unmounted {name}").format(name=device.name))
 
     def _eject_device(
         self,
-        *,
-        device: MountedUsbDevice,
+        target: tuple[MountedUsbDevice, Gio.Cancellable],
         operation: Gtk.MountOperation,
+    ) -> bool:
+        device, removal = target
+        ejector = device.mount if device.mount.can_eject() else device.drive
+        if not ejector.can_eject():
+            return False
+        ejector.eject_with_operation(
+            Gio.MountUnmountFlags.NONE,
+            operation,
+            removal,
+            self._on_eject_finished,
+            target,
+        )
+        return True
+
+    def _on_eject_finished(
+        self,
+        ejector: Gio.Mount | Gio.Drive,
+        result: Gio.AsyncResult,
+        target: tuple[MountedUsbDevice, Gio.Cancellable],
     ) -> None:
-        if device.mount.can_eject():
-            device.mount.eject_with_operation(
-                Gio.MountUnmountFlags.NONE,
-                operation,
-                None,
-                self._on_mount_eject_finished,
-                device,
-            )
-            return
-        if device.drive.can_eject():
-            device.drive.eject_with_operation(
-                Gio.MountUnmountFlags.NONE,
-                operation,
-                None,
-                self._on_drive_eject_finished,
-                device,
-            )
-            return
-        self._refresh_devices()
-
-    def _on_mount_eject_finished(self, mount, result, device: MountedUsbDevice) -> None:
+        device, removal = target
         try:
-            mount.eject_with_operation_finish(result)
+            success = ejector.eject_with_operation_finish(result)
         except GLib.Error as exc:
-            log.bind(action="eject", device=device.name).warning(
-                "Failed to eject %s: %s",
-                device.name,
-                exc,
-            )
-        self._refresh_devices()
+            self._removal_failed(target, exc)
+            return
+        if removal is not self._removal:
+            return
+        if success:
+            self._finish_removal(_("Ejected {name}").format(name=device.name))
+        else:
+            self._removal_failed(target)
 
-    def _on_drive_eject_finished(self, drive, result, device: MountedUsbDevice) -> None:
-        try:
-            drive.eject_with_operation_finish(result)
-        except GLib.Error as exc:
-            log.bind(action="eject", device=device.name).warning(
-                "Failed to eject %s: %s",
-                device.name,
-                exc,
-            )
+    def _removal_failed(
+        self,
+        target: tuple[MountedUsbDevice, Gio.Cancellable],
+        error: GLib.Error | None = None,
+    ) -> None:
+        device, removal = target
+        if removal is not self._removal:
+            return
+        log.bind(action="remove", device=device.name).warning(
+            "Failed to remove %s: %s", device.name, error
+        )
+        message = _("Could not safely remove {name}").format(name=device.name)
+        if error is not None:
+            message += "\n" + str(error)
+        self._finish_removal(message)
+
+    def _finish_removal(self, message: str) -> None:
+        self._removal = None
+        self._removal_status = message
         self._refresh_devices()

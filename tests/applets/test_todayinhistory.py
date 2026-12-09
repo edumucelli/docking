@@ -244,6 +244,40 @@ class TestTodayInHistoryApplet:
         applet.on_clicked()
         assert applet._current == ENTRY
 
+    def test_previous_event_reverses_navigation_and_wraps(self, monkeypatch):
+        second = HistoryEvent(1989, "World Wide Web proposal", "A new proposal.")
+        last = HistoryEvent(1990, "First web browser", "The first browser.")
+        monkeypatch.setattr(
+            today_applet_mod,
+            "fallback_today_in_history",
+            lambda **_: [ENTRY, second, last],
+        )
+        applet = TodayInHistoryApplet(48, config=Config())
+        items = {item.get_label(): item for item in applet.get_menu_items()}
+        previous = items["Previous Event"]
+
+        assert previous.get_sensitive()
+        items["Next Event"].activate()
+        assert applet.item.name == format_history_event(second)
+        previous.activate()
+        assert applet.item.name == format_history_event(ENTRY)
+        previous.activate()
+        assert applet.item.name == format_history_event(last)
+        items["Next Event"].activate()
+        assert applet.item.name == format_history_event(ENTRY)
+
+    @pytest.mark.parametrize("entries", [[], [ENTRY]])
+    def test_previous_event_is_disabled_without_multiple_events(
+        self, monkeypatch, entries
+    ):
+        monkeypatch.setattr(
+            today_applet_mod, "fallback_today_in_history", lambda **_: entries
+        )
+        applet = TodayInHistoryApplet(48, config=Config())
+        items = {item.get_label(): item for item in applet.get_menu_items()}
+
+        assert not items["Previous Event"].get_sensitive()
+
     def test_menu_contains_core_actions(self):
         applet = TodayInHistoryApplet(48, config=Config())
         applet._current = ENTRY
@@ -343,15 +377,19 @@ class TestTodayInHistoryApplet:
         applet._current_day = 20
         current = HistoryEvent(1, "Current", "Current summary")
         new = HistoryEvent(2, "New", "New summary")
+        last = HistoryEvent(3, "Last", "Last summary")
         applet._current = current
         applet._loading = True
         applet._loading_key = "07-20"
 
-        applet._on_fetch_result(month=7, day=20, entries=[new], show_first=False)
+        applet._on_fetch_result(month=7, day=20, entries=[new, last], show_first=False)
 
-        assert applet._events == [new]
+        assert applet._events == [new, last]
         assert applet._current == current
         assert applet._loading is False
+        items = {item.get_label(): item for item in applet.get_menu_items()}
+        items["Previous Event"].activate()
+        assert applet.item.name == format_history_event(last)
 
     def test_on_fetch_result_empty_keeps_existing_current(self, monkeypatch):
         applet = TodayInHistoryApplet(48, config=Config())

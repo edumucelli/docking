@@ -27,6 +27,7 @@ from gi.repository import Gdk, GdkPixbuf
 from docking.applets.base import draw_icon_label
 from docking.applets.temperature import TemperatureUnit, format_temperature_compact
 from docking.applets.thermals.state import (
+    SensorKey,
     ThermalSnapshot,
     thermal_color,
     thermal_level,
@@ -40,12 +41,14 @@ def render_icon(
     loading: bool = False,
     error: bool = False,
     temperature_unit: TemperatureUnit = TemperatureUnit.CELSIUS,
+    icon_sensor: SensorKey | None = None,
 ) -> GdkPixbuf.Pixbuf | None:
     """Render thermals icon with a shared bottom temperature label."""
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
     cr = cairo.Context(surface)
 
-    temp = snapshot.hottest.celsius if snapshot and snapshot.hottest else None
+    reading = snapshot.displayed_temperature(icon_sensor) if snapshot else None
+    temp = reading.celsius if reading is not None else None
     error = error or bool(snapshot and (not snapshot.available or snapshot.error))
     r, g, b = thermal_color(temp)
 
