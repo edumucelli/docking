@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import partial
 from typing import TYPE_CHECKING
 
@@ -61,6 +61,11 @@ class _Selection:
     handler_id: int = 0
     timer_id: int = 0
     generation: int = 0
+    removed_clip_ids: set[str] = field(default_factory=set)
+
+
+def _clip_id(key: ClipKey) -> str:
+    return hashlib.sha256(repr(key).encode("utf-8")).hexdigest()
 
 
 class ClippyApplet(Applet):
@@ -121,7 +126,7 @@ class ClippyApplet(Applet):
             entries.append(
                 StackEntry(
                     # Opaque IDs keep clipboard text out of stack diagnostics.
-                    key=hashlib.sha256(repr(clip.key).encode("utf-8")).hexdigest(),
+                    key=_clip_id(clip.key),
                     label=clip.label,
                     icon=preview
                     if preview is not None
@@ -333,7 +338,7 @@ class ClippyApplet(Applet):
             except ValueError:
                 pass
             else:
-                self._retain_clip(clip)
+                self._retain_clip(clip, selection=request[0])
                 return
         clipboard.request_text(self._on_text, request)
 
@@ -344,12 +349,18 @@ class ClippyApplet(Applet):
         request: tuple[_Selection, int],
     ) -> None:
         if self._eligible(*request) and text:
-            self.add_clip(text)
+            self.add_clip(text, selection=request[0])
 
-    def add_clip(self, text: str) -> None:
-        self._retain_clip(Clip(text=text))
+    def add_clip(self, text: str, *, selection: _Selection | None = None) -> None:
+        self._retain_clip(Clip(text=text), selection=selection)
 
-    def _retain_clip(self, clip: Clip) -> None:
+    def _retain_clip(self, clip: Clip, *, selection: _Selection | None = None) -> None:
+        if (
+            selection is not None
+            and selection.removed_clip_ids
+            and _clip_id(clip.key) in selection.removed_clip_ids
+        ):
+            return
         self._clips, self._cur_position = add_clip(
             clips=self._clips,
             clip=clip,
@@ -375,7 +386,9 @@ class ClippyApplet(Applet):
     def _remove_retained_clip(self, key: ClipKey) -> None:
         for index, clip in enumerate(self._clips):
             if clip.key == key:
-                self._invalidate_requests()
+                clip_id = _clip_id(key)
+                for selection in self._selections:
+                    selection.removed_clip_ids.add(clip_id)
                 self._clips.pop(index)
                 position = self._cur_position - (index + 1 < self._cur_position)
                 self._cur_position = min(position, len(self._clips))
@@ -393,6 +406,7 @@ class ClippyApplet(Applet):
 
     def _cancel_request(self, selection: _Selection) -> None:
         selection.generation += 1
+        selection.removed_clip_ids.clear()
         if selection.timer_id:
             GLib.source_remove(selection.timer_id)
             selection.timer_id = 0

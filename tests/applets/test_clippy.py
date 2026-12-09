@@ -163,8 +163,12 @@ class TestClipMenu:
         assert applet._cur_position == 1
         assert clipboard.mock_calls == []
 
-        applet._on_text(clipboard, "later", (selection, selection.generation))
+        applet._on_text(clipboard, "later", pending)
         assert [clip.text for clip in applet._clips] == ["keep", "later"]
+
+        applet._on_owner_change(clipboard, None, selection)
+        applet._on_text(clipboard, "remove", (selection, selection.generation))
+        assert [clip.text for clip in applet._clips] == ["keep", "later", "remove"]
         applet.stop()
 
 

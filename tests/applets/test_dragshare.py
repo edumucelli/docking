@@ -20,6 +20,7 @@ from docking.applets.dragshare.state import (
     upload_file,
 )
 from docking.core.config import Config
+from docking.i18n import _
 
 
 class _Response:
@@ -235,9 +236,9 @@ class TestApplet:
         assert consumed is True
         dialog = applet._confirmation
         assert file_path.name in dialog.get_property("text")
-        assert dialog.get_property("secondary-text") == (
-            "The file will be sent to tmpfiles.org."
-        )
+        assert dialog.get_property("secondary-text") == _(
+            "The file will be sent to {host}."
+        ).format(host="tmpfiles.org")
         assert applet._upload_thread is None
         dialog.response(dragshare_applet_mod.Gtk.ResponseType.CANCEL)
         assert copied == saved == []

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: docking\n"
 "Report-Msgid-Bugs-To: edumucelli@gmail.com\n"
-"POT-Creation-Date: 2026-12-09 08:49+0100\n"
+"POT-Creation-Date: 2026-12-09 08:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1061,47 +1061,47 @@ msgstr ""
 msgid "Type city name..."
 msgstr ""
 
-#: docking/applets/clippy/applet.py:70
+#: docking/applets/clippy/applet.py:75
 msgid "Clippy"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:101
+#: docking/applets/clippy/applet.py:106
 msgid "Clipboard tracking paused"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:187
+#: docking/applets/clippy/applet.py:192
 msgid "Remove Entry"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:191
+#: docking/applets/clippy/applet.py:196
 msgid "Clipboard History"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:195
+#: docking/applets/clippy/applet.py:200
 msgid "Enable Clipboard Tracking"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:198
+#: docking/applets/clippy/applet.py:203
 msgid "Track Mouse Selections"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:202
+#: docking/applets/clippy/applet.py:207
 msgid "Mouse selection tracking requires X11"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:204
+#: docking/applets/clippy/applet.py:209
 msgid "Track Images"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:209
+#: docking/applets/clippy/applet.py:214
 msgid "Maximum Entries"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:210 docking/ui/dock_import.py:150
+#: docking/applets/clippy/applet.py:215 docking/ui/dock_import.py:150
 msgid "Disabled"
 msgstr ""
 
-#: docking/applets/clippy/applet.py:216 docking/ui/launcher_shortcut.py:333
+#: docking/applets/clippy/applet.py:221 docking/ui/launcher_shortcut.py:333
 msgid "Clear"
 msgstr ""
 
