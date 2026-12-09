@@ -11,6 +11,9 @@ Docking versions are listed in descending version order. Dates are in UTC.
   files it could not move.
 - Mark an individual RSS headline read from the inbox without opening it.
   Choose the capture mode used by Screenshot clicks and pinned shortcuts.
+- Go back to the previous event from the Today in History applet menu.
+- Search common coin presets when adding a Crypto asset.
+- Choose a named temperature sensor for the Thermals icon.
 - Find applications by description, generic name, or keywords. Desktop
   shows toggle failures, and Window Killer confirms the selected window
   before force-closing it.

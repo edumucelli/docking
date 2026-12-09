@@ -100,6 +100,10 @@ class TodayInHistoryApplet(Applet):
             open_item.connect("activate", lambda _w: self._open_current_article())
             primary.append(open_item)
 
+        previous_item = Gtk.MenuItem(label=_("Previous Event"))
+        previous_item.set_sensitive(len(self._events) > 1)
+        previous_item.connect("activate", lambda _w: self._show_previous_event())
+
         next_item = Gtk.MenuItem(label=_("Next Event"))
         next_item.connect("activate", lambda _w: self.on_clicked())
 
@@ -109,7 +113,7 @@ class TodayInHistoryApplet(Applet):
         return menu_sections(
             status=status,
             primary=primary,
-            navigation=[next_item],
+            navigation=[previous_item, next_item],
             refresh=[refresh_item],
         )
 
@@ -154,12 +158,21 @@ class TodayInHistoryApplet(Applet):
         self._load_fallback_for(month=month, day=day)
         return True
 
-    def _advance_event(self) -> None:
+    def _show_previous_event(self) -> None:
+        if len(self._events) < 2:
+            return
+        self._advance_event(step=-1)
+        self.present()
+
+    def _advance_event(self, *, step: int = 1) -> None:
         if not self._events:
             self._index = -1
             self._current = None
             return
-        self._index = (self._index + 1) % len(self._events)
+        if self._index == -1:
+            self._index = 0 if step > 0 else len(self._events) - 1
+        else:
+            self._index = (self._index + step) % len(self._events)
         self._current = self._events[self._index]
         self.refresh_tooltip()
 

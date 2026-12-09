@@ -688,15 +688,18 @@ native menu. Explorer's notification area continues to work when Docking closes.
 
 ### Thermals
 
-Shows the highest available temperature and fastest fan speed. The thermometer
-icon displays the temperature; the tooltip identifies the readings.
+Shows the highest available temperature and fastest fan speed. The icon shows
+the hottest reading by default and can display a named temperature sensor.
 
 **Right-click options:**
 
+- **Icon Temperature** -- choose **Hottest Reading** or a named sensor when
+  sensor readings are available. The icon shows `--` if the selected sensor stops
+  reporting, and resumes displaying it when the sensor returns.
 - **Temperature Unit** -- Celsius or Fahrenheit
 - **Refresh Now**
 
-**Tooltip:** Highest temperature, fastest fan speed, and sensor names
+**Tooltip:** Highest temperature, selected sensor reading, and fastest fan speed
 
 ### Trash
 
@@ -831,7 +834,8 @@ the image is unavailable.
 
 Tracks selected cryptocurrency prices with compact dock display and refresh actions.
 
-**Click:** Add an asset
+**Click:** Add an asset. Search **Coin Preset** by name, symbol, or CoinGecko
+ID to fill the form, or enter a coin or NFT manually.
 **Scroll:** Switch tracked assets
 **Right-click:** Refresh, chart interval, switch, add, or remove assets
 
@@ -986,8 +990,8 @@ selection is available without an internet connection.
 **Click:** Show the next historical event for today
 **Right-click options:**
 
-- **Next Event**
-- **Refresh from Web**
+- **Previous Event** and **Next Event** -- browse today's events in either direction
+- **Refresh Now**
 - **Open Article** -- open the current event's Wikipedia page when available
 
 ### Weather

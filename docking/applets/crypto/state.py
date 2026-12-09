@@ -77,6 +77,25 @@ class CryptoAsset:
     name: str
 
 
+DEFAULT_ASSETS = (
+    CryptoAsset(AssetType.COIN, "bitcoin", "BTC", "Bitcoin"),
+    CryptoAsset(AssetType.COIN, "ethereum", "ETH", "Ethereum"),
+    CryptoAsset(AssetType.COIN, "solana", "SOL", "Solana"),
+)
+COIN_PRESETS = (
+    *DEFAULT_ASSETS,
+    CryptoAsset(AssetType.COIN, "binancecoin", "BNB", "BNB"),
+    CryptoAsset(AssetType.COIN, "cardano", "ADA", "Cardano"),
+    CryptoAsset(AssetType.COIN, "chainlink", "LINK", "Chainlink"),
+    CryptoAsset(AssetType.COIN, "dogecoin", "DOGE", "Dogecoin"),
+    CryptoAsset(AssetType.COIN, "litecoin", "LTC", "Litecoin"),
+    CryptoAsset(AssetType.COIN, "monero", "XMR", "Monero"),
+    CryptoAsset(AssetType.COIN, "tether", "USDT", "Tether"),
+    CryptoAsset(AssetType.COIN, "usd-coin", "USDC", "USDC"),
+    CryptoAsset(AssetType.COIN, "ripple", "XRP", "XRP"),
+)
+
+
 @dataclass(frozen=True, slots=True)
 class CryptoPoint:
     """One chartable price or floor-price point."""
@@ -101,11 +120,7 @@ class CryptoSnapshot:
 class CryptoPrefs:
     """Persisted Crypto applet preferences."""
 
-    assets: tuple[CryptoAsset, ...] = (
-        CryptoAsset(AssetType.COIN, "bitcoin", "BTC", "Bitcoin"),
-        CryptoAsset(AssetType.COIN, "ethereum", "ETH", "Ethereum"),
-        CryptoAsset(AssetType.COIN, "solana", "SOL", "Solana"),
-    )
+    assets: tuple[CryptoAsset, ...] = DEFAULT_ASSETS
     active_index: int = 0
     chart_interval: ChartInterval = ChartInterval.DAY
     vs_currency: str = DEFAULT_VS_CURRENCY

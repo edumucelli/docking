@@ -88,23 +88,11 @@ class SysfsThermalsBackend(ThermalsBackend):
 
     def get_snapshot(self) -> ThermalSnapshot:
         """Read thermal state directly from kernel sysfs."""
-        hottest: ThermalReading | None = None
-        fastest_fan: FanReading | None = None
-
-        for reading in self._read_hwmon_temperatures():
-            if hottest is None or reading.celsius > hottest.celsius:
-                hottest = reading
-        for reading in self._read_thermal_zone_temperatures():
-            if hottest is None or reading.celsius > hottest.celsius:
-                hottest = reading
-        for reading in self._read_hwmon_fans():
-            if fastest_fan is None or reading.rpm > fastest_fan.rpm:
-                fastest_fan = reading
-
-        return ThermalSnapshot(
-            available=True,
-            hottest=hottest,
-            fan=fastest_fan,
+        return ThermalSnapshot.from_readings(
+            self._read_hwmon_temperatures() + self._read_thermal_zone_temperatures(),
+            fan=max(
+                self._read_hwmon_fans(), key=lambda reading: reading.rpm, default=None
+            ),
         )
 
     def _read_hwmon_temperatures(self) -> list[ThermalReading]:

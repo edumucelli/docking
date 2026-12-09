@@ -5,6 +5,8 @@ from __future__ import annotations
 import datetime as dt
 from unittest.mock import patch
 
+import pytest
+
 import docking.applets.crypto.applet as crypto_applet_mod
 import docking.applets.crypto.state as crypto_state_mod
 from docking.applets.crypto.applet import CryptoApplet
@@ -179,6 +181,51 @@ class TestCryptoFetch:
 
 
 class TestCryptoApplet:
+    @pytest.mark.parametrize(
+        "expected", [CryptoAsset(AssetType.COIN, "ripple", "XRP", "XRP"), PUNK]
+    )
+    def test_asset_dialog_accepts_preset_and_manual_asset(self, monkeypatch, expected):
+        gtk = crypto_applet_mod.Gtk
+        combo_factory = crypto_applet_mod.entry_completion_combo
+
+        def verify_search(*, matches):
+            assert matches("  xrp ", "XRP (XRP)")
+            assert matches("ripple", "XRP (XRP)")
+            assert matches("doge", "Dogecoin (DOGE)")
+            assert not matches("ripple", "Dogecoin (DOGE)")
+            return combo_factory(matches=matches)
+
+        def run(dialog):
+            fields = [
+                widget
+                for widget in dialog.get_content_area().get_children()
+                if isinstance(widget, (gtk.ComboBoxText, gtk.Entry))
+            ]
+            preset, asset_type, asset_id, symbol, name = fields
+            if expected.asset_type is AssetType.COIN:
+                completion = preset.get_child().get_completion()
+                model = completion.get_model()
+                row = next(row for row in model if row[0] == "XRP (XRP)")
+                completion.emit("match-selected", model, row.iter)
+                assert asset_id.get_text() == "ripple"
+            else:
+                asset_type.set_active(1)
+                asset_id.set_text(expected.asset_id)
+                symbol.set_text(expected.symbol)
+                name.set_text(expected.name)
+            return gtk.ResponseType.OK
+
+        monkeypatch.setattr(gtk.Dialog, "run", run)
+        monkeypatch.setattr(crypto_applet_mod, "entry_completion_combo", verify_search)
+        config = Config()
+        applet = CryptoApplet(icon_size=48, config=config)
+        monkeypatch.setattr(applet, "_fetch_async", lambda: None)
+
+        applet._show_asset_dialog()
+
+        assert applet._active_asset == expected
+        assert prefs_from_mapping(config.applet_prefs["crypto"]).assets[-1] == expected
+
     def test_applet_presents_snapshot_tooltip(self, monkeypatch):
         monkeypatch.setattr(
             crypto_applet_mod,

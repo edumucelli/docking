@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: docking\n"
 "Report-Msgid-Bugs-To: edumucelli@gmail.com\n"
-"POT-Creation-Date: 2026-12-09 08:35+0100\n"
+"POT-Creation-Date: 2026-12-09 08:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -332,12 +332,12 @@ msgid "Checks"
 msgstr ""
 
 #: docking/applets/apod/applet.py:129 docking/applets/certwatch/applet.py:140
-#: docking/applets/crypto/applet.py:151
+#: docking/applets/crypto/applet.py:157
 #: docking/applets/currencyfx/applet.py:202
 #: docking/applets/hackernews/applet.py:185
 #: docking/applets/lastfm/applet.py:168 docking/applets/news/applet.py:272
 #: docking/applets/reddit/applet.py:193 docking/applets/speedtest/applet.py:114
-#: docking/applets/thermals/applet.py:152 docking/applets/tooltip.py:46
+#: docking/applets/thermals/applet.py:163 docking/applets/tooltip.py:46
 #: docking/applets/weather/applet.py:165 docking/applets/weather/applet.py:479
 #, python-brace-format
 msgid "Error: {msg}"
@@ -354,7 +354,7 @@ msgstr ""
 #: docking/applets/apod/applet.py:140 docking/applets/bluetooth/applet.py:247
 #: docking/applets/camshield/applet.py:154
 #: docking/applets/capslock/applet.py:102
-#: docking/applets/certwatch/applet.py:155 docking/applets/crypto/applet.py:153
+#: docking/applets/certwatch/applet.py:155 docking/applets/crypto/applet.py:159
 #: docking/applets/currencyfx/applet.py:209 docking/applets/docker/applet.py:96
 #: docking/applets/hackernews/applet.py:205
 #: docking/applets/kdeconnect/applet.py:271
@@ -363,8 +363,8 @@ msgstr ""
 #: docking/applets/plantcare/applet.py:128 docking/applets/quote/applet.py:103
 #: docking/applets/reddit/applet.py:212 docking/applets/rss/applet.py:126
 #: docking/applets/systemtray/applet.py:218
-#: docking/applets/thermals/applet.py:160
-#: docking/applets/todayinhistory/applet.py:106
+#: docking/applets/thermals/applet.py:171
+#: docking/applets/todayinhistory/applet.py:110
 #: docking/applets/trivia/applet.py:124 docking/applets/weather/applet.py:171
 msgid "Refresh Now"
 msgstr ""
@@ -759,7 +759,7 @@ msgstr ""
 
 #: docking/applets/brightness/applet.py:84
 #: docking/applets/caffeine/applet.py:93 docking/applets/caffeine/applet.py:120
-#: docking/applets/crypto/state.py:559 docking/applets/currencyfx/state.py:725
+#: docking/applets/crypto/state.py:574 docking/applets/currencyfx/state.py:725
 #: docking/applets/live_state.py:93 docking/applets/music/applet.py:138
 #: docking/applets/music/applet.py:253 docking/applets/music/applet.py:349
 #: docking/applets/network/implementations/windows/connections.py:85
@@ -1173,101 +1173,109 @@ msgstr ""
 msgid "Show Hex"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:80
+#: docking/applets/crypto/applet.py:86
 msgid "Crypto"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:158
+#: docking/applets/crypto/applet.py:164
 #: docking/applets/currencyfx/applet.py:215
 msgid "Chart Interval"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:160
+#: docking/applets/crypto/applet.py:166
 #: docking/applets/currencyfx/applet.py:217
 #: docking/applets/sunrise/state.py:366
 msgid "Day"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:161
+#: docking/applets/crypto/applet.py:167
 #: docking/applets/currencyfx/applet.py:218
 msgid "Week"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:162
+#: docking/applets/crypto/applet.py:168
 #: docking/applets/currencyfx/applet.py:219
 msgid "Month"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:174
+#: docking/applets/crypto/applet.py:180
 msgid "Selected Assets"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:186
+#: docking/applets/crypto/applet.py:192
 msgid "Add Asset..."
 msgstr ""
 
-#: docking/applets/crypto/applet.py:191
+#: docking/applets/crypto/applet.py:197
 msgid "Remove Current Asset"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:273
+#: docking/applets/crypto/applet.py:279
 msgid "No price data"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:365
+#: docking/applets/crypto/applet.py:372
 #, python-brace-format
 msgid "{asset}: {price} ({change})"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:385
+#: docking/applets/crypto/applet.py:392
 msgid "Add Crypto Asset"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:403
+#: docking/applets/crypto/applet.py:410
 msgid "bitcoin or cryptopunks"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:405
+#: docking/applets/crypto/applet.py:412
 msgid "BTC"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:407
+#: docking/applets/crypto/applet.py:414
 msgid "Bitcoin"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:410
+#: docking/applets/crypto/applet.py:426
+msgid "Search by coin name or symbol"
+msgstr ""
+
+#: docking/applets/crypto/applet.py:439
+msgid "Coin Preset"
+msgstr ""
+
+#: docking/applets/crypto/applet.py:440
 msgid "Type"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:411
+#: docking/applets/crypto/applet.py:441
 msgid "CoinGecko ID"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:412
+#: docking/applets/crypto/applet.py:442
 msgid "Symbol"
 msgstr ""
 
-#: docking/applets/crypto/applet.py:413 docking/applets/plantcare/applet.py:490
+#: docking/applets/crypto/applet.py:443 docking/applets/plantcare/applet.py:490
 #: docking/ui/folder/browser.py:38
 msgid "Name"
 msgstr ""
 
-#: docking/applets/crypto/state.py:579 docking/applets/currencyfx/state.py:752
+#: docking/applets/crypto/state.py:594 docking/applets/currencyfx/state.py:752
 #, python-brace-format
 msgid "Interval: {interval}"
 msgstr ""
 
-#: docking/applets/crypto/state.py:582 docking/applets/currencyfx/state.py:753
+#: docking/applets/crypto/state.py:597 docking/applets/currencyfx/state.py:753
 #, python-brace-format
 msgid "Change: {change}"
 msgstr ""
 
-#: docking/applets/crypto/state.py:586
+#: docking/applets/crypto/state.py:601
 #, python-brace-format
 msgid "{price}"
 msgstr ""
 
-#: docking/applets/crypto/state.py:602
+#: docking/applets/crypto/state.py:617
 #, python-brace-format
 msgid "{name} NFT"
 msgstr ""
@@ -3972,7 +3980,7 @@ msgid "Civil"
 msgstr ""
 
 #: docking/applets/sunrise/state.py:373
-#: docking/applets/todayinhistory/applet.py:103
+#: docking/applets/todayinhistory/applet.py:107
 msgid "Next Event"
 msgstr ""
 
@@ -4044,7 +4052,7 @@ msgid "Show Disk Usage"
 msgstr ""
 
 #: docking/applets/systemmonitor/applet.py:114
-#: docking/applets/thermals/applet.py:165 docking/applets/weather/applet.py:182
+#: docking/applets/thermals/applet.py:176 docking/applets/weather/applet.py:182
 msgid "Temperature Unit"
 msgstr ""
 
@@ -4313,35 +4321,52 @@ msgstr ""
 msgid "Celsius"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:68 docking/applets/thermals/state.py:176
-#: docking/applets/thermals/state.py:189 docking/applets/thermals/state.py:201
-#: docking/applets/thermals/state.py:235
+#: docking/applets/thermals/applet.py:71 docking/applets/thermals/state.py:216
+#: docking/applets/thermals/state.py:229 docking/applets/thermals/state.py:241
+#: docking/applets/thermals/state.py:290
 msgid "Thermals"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:118
+#: docking/applets/thermals/applet.py:122
+msgid "Could not save the selected temperature sensor."
+msgstr ""
+
+#: docking/applets/thermals/applet.py:129
 #: docking/applets/thermals/implementations/linux/readers.py:44
-#: docking/applets/thermals/state.py:196
+#: docking/applets/thermals/state.py:236
 msgid "lm-sensors not installed"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:126 docking/applets/thermals/state.py:215
+#: docking/applets/thermals/applet.py:137 docking/applets/thermals/state.py:255
 #, python-brace-format
 msgid "Hot: {label} {temp}"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:139 docking/applets/thermals/state.py:227
+#: docking/applets/thermals/applet.py:150 docking/applets/thermals/state.py:282
 #, python-brace-format
 msgid "Fan: {label} {rpm}"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:156 docking/applets/thermals/state.py:182
-#: docking/applets/thermals/state.py:194 docking/applets/thermals/state.py:206
-#: docking/applets/thermals/state.py:242
+#: docking/applets/thermals/applet.py:167 docking/applets/thermals/state.py:222
+#: docking/applets/thermals/state.py:234 docking/applets/thermals/state.py:246
+#: docking/applets/thermals/state.py:297
 msgid "Samples"
 msgstr ""
 
-#: docking/applets/thermals/applet.py:256
+#: docking/applets/thermals/applet.py:195
+#, python-brace-format
+msgid "{sensor} (unavailable)"
+msgstr ""
+
+#: docking/applets/thermals/applet.py:205
+msgid "Icon Temperature"
+msgstr ""
+
+#: docking/applets/thermals/applet.py:206
+msgid "Hottest Reading"
+msgstr ""
+
+#: docking/applets/thermals/applet.py:314
 msgid "Thermal readings unavailable"
 msgstr ""
 
@@ -4353,17 +4378,27 @@ msgstr ""
 msgid "No thermal readings"
 msgstr ""
 
-#: docking/applets/thermals/state.py:223
+#: docking/applets/thermals/state.py:263
 msgid "Hot: unavailable"
 msgstr ""
 
-#: docking/applets/thermals/state.py:233
+#: docking/applets/thermals/state.py:269
+#, python-brace-format
+msgid "Icon sensor unavailable: {label}"
+msgstr ""
+
+#: docking/applets/thermals/state.py:272
+#, python-brace-format
+msgid "Icon: {label} {temp}"
+msgstr ""
+
+#: docking/applets/thermals/state.py:288
 msgid "Fan: unavailable"
 msgstr ""
 
 #: docking/applets/todayinhistory/applet.py:54
-#: docking/applets/todayinhistory/applet.py:124
-#: docking/applets/todayinhistory/applet.py:136
+#: docking/applets/todayinhistory/applet.py:128
+#: docking/applets/todayinhistory/applet.py:140
 msgid "Today in History"
 msgstr ""
 
@@ -4371,7 +4406,11 @@ msgstr ""
 msgid "Open Article"
 msgstr ""
 
-#: docking/applets/todayinhistory/applet.py:119
+#: docking/applets/todayinhistory/applet.py:103
+msgid "Previous Event"
+msgstr ""
+
+#: docking/applets/todayinhistory/applet.py:123
 msgid "Today in History: loading..."
 msgstr ""
 
