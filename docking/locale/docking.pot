@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: docking\n"
 "Report-Msgid-Bugs-To: edumucelli@gmail.com\n"
-"POT-Creation-Date: 2026-12-09 08:31+0100\n"
+"POT-Creation-Date: 2026-12-09 08:35+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3760,7 +3760,7 @@ msgid "Full Screen in {delay}s"
 msgstr ""
 
 #: docking/applets/screenshot/applet.py:176
-msgid "Primary Capture"
+msgid "Left-click action"
 msgstr ""
 
 #: docking/applets/search/applet.py:25 docking/applets/search/applet.py:38

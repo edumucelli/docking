@@ -173,7 +173,7 @@ class ScreenshotApplet(PlatformServicesApplet):
             )
             manage.append(mi)
         primary_capture = radio_submenu(
-            label=_("Primary Capture"),
+            label=_("Left-click action"),
             choices=_MODE_OPTIONS,
             active_value=self._primary_capture,
             on_selected=lambda _widget, mode: self._set_primary_capture(mode),

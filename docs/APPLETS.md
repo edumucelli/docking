@@ -619,14 +619,14 @@ Power profile applet for quick laptop/handheld mode switching.
 
 Capture screenshots with the available screenshot tool on your system.
 
-**Click:** Capture using **Primary Capture**. The default is Full Screen.
-A pinned applet shortcut uses the same mode.
+**Click:** Take a full-screen screenshot by default. Change the mode in
+**Left-click action**. The pinned applet shortcut uses the selected mode.
 **Right-click options:**
 
 - **Full Screen** -- capture entire screen
 - **Window** -- capture active window
 - **Region** -- interactive area selection
-- **Primary Capture** -- choose Full Screen, Window, or Region for clicks and shortcuts
+- **Left-click action** -- choose Full Screen, Window, or Region
 - **Full Screen in 3s/5s/7s/9s** -- delayed full-screen capture
 
 ### Session

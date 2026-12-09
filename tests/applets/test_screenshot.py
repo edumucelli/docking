@@ -493,7 +493,7 @@ class TestScreenshotApplet:
             "Full Screen in 5s",
             "Full Screen in 7s",
             "Full Screen in 9s",
-            "Primary Capture",
+            "Left-click action",
         ]
 
     def test_primary_capture_preference_drives_click(self, monkeypatch):
