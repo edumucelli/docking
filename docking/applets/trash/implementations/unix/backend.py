@@ -29,7 +29,7 @@ from pathlib import Path
 
 import gi
 
-from ...backend import TrashBackend, TrashEmptyResult
+from ...backend import TrashBackend, TrashDropResult, TrashEmptyResult
 
 gi.require_version("Gio", "2.0")
 gi.require_version("GLib", "2.0")
@@ -321,31 +321,30 @@ def _file_from_drop_uri(uri: str) -> Gio.File | None:
 
 
 class UnixTrashWatch:
-    def trash_uris(self, uris: list[str]) -> bool:
-        moved = False
-        failed = False
+    def trash_uris(self, uris: list[str]) -> TrashDropResult:
+        moved = 0
+        failed: list[str] = []
         for uri in uris:
             file = _file_from_drop_uri(uri)
             if file is None:
-                failed = True
+                failed.append(uri)
                 continue
             try:
                 if file.trash(None):
-                    moved = True
-                else:
-                    failed = True
+                    moved += 1
+                    continue
             except GLib.Error as exc:
-                failed = True
                 log.bind(action="drop_to_trash").warning(
                     "Failed to move dropped item to trash: %s",
                     exc,
                 )
+            failed.append(uri)
 
         if not moved and failed:
             log.bind(action="drop_to_trash").debug(
                 "Drop did not contain a local trashable file"
             )
-        return moved
+        return TrashDropResult(moved, tuple(failed))
 
     def monitor_files(self) -> tuple[Gio.File, ...]:
         raise NotImplementedError

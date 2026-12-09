@@ -18,6 +18,7 @@ from __future__ import annotations
 import threading
 from pathlib import Path
 from typing import TYPE_CHECKING
+from urllib.parse import urlsplit
 
 import gi
 
@@ -30,6 +31,7 @@ from docking.applets.base import Applet
 from docking.applets.dragshare import meta
 from docking.applets.dragshare.render import render_icon
 from docking.applets.dragshare.state import (
+    UPLOAD_ENDPOINT,
     DragshareStatus,
     UploadError,
     UploadResult,
@@ -60,6 +62,7 @@ class DragshareApplet(Applet):
         self._file_name = ""
         self._error = ""
         self._upload_thread: threading.Thread | None = None
+        self._confirmation: Gtk.MessageDialog | None = None
 
         super().__init__(icon_size=icon_size, config=config)
         self.present()
@@ -102,6 +105,9 @@ class DragshareApplet(Applet):
         return True
 
     def on_drop_uris(self, uris: list[str]) -> bool:
+        if self._confirmation is not None:
+            self._confirmation.present()
+            return True
         if self._upload_thread is not None:
             self._set_error(_("Upload already in progress"))
             return True
@@ -111,7 +117,33 @@ class DragshareApplet(Applet):
             self._set_error(_("Drop a local file to upload"))
             return True
 
-        self._start_upload(path)
+        dialog = Gtk.MessageDialog(
+            transient_for=self.popup_anchor.parent if self.popup_anchor else None,
+            modal=True,
+            destroy_with_parent=True,
+            message_type=Gtk.MessageType.QUESTION,
+            text=_("Upload {file}?").format(file=path.name),
+        )
+        dialog.format_secondary_text(
+            _("The file will be sent to {host}.").format(
+                host=urlsplit(UPLOAD_ENDPOINT).netloc,
+            )
+        )
+        dialog.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
+        dialog.add_button(_("Upload"), Gtk.ResponseType.ACCEPT)
+        dialog.set_default_response(Gtk.ResponseType.CANCEL)
+        self._confirmation = dialog
+        dialog.connect("destroy", lambda _: setattr(self, "_confirmation", None))
+
+        def respond(_dialog: Gtk.MessageDialog, response: int) -> None:
+            if self._confirmation is not dialog:
+                return
+            dialog.destroy()
+            if response == Gtk.ResponseType.ACCEPT and self._upload_thread is None:
+                self._start_upload(path)
+
+        dialog.connect("response", respond)
+        dialog.present()
         return True
 
     def on_clicked(self) -> None:
@@ -125,6 +157,8 @@ class DragshareApplet(Applet):
         return [copy]
 
     def stop(self) -> None:
+        if self._confirmation is not None:
+            self._confirmation.destroy()
         self._upload_thread = None
         super().stop()
 

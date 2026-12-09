@@ -211,6 +211,7 @@ def test_repeated_drops_do_not_replace_the_upload_in_progress(
     applet = share_mod.DragshareApplet(48, Config())
     try:
         applet.on_drop_uris([paths[0].as_uri()])
+        applet._confirmation.response(Gtk.ResponseType.ACCEPT)
         original_thread = applet._upload_thread
         reply = posted_results.get(timeout=2)
 

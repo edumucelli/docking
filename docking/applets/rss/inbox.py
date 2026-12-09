@@ -8,8 +8,9 @@ from typing import cast
 import gi
 
 gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
 gi.require_version("Pango", "1.0")
-from gi.repository import Gtk, Pango
+from gi.repository import Gdk, Gtk, Pango
 
 from docking.applets.freshness import publication_age
 from docking.applets.popup import prepare_dialog_content
@@ -23,6 +24,7 @@ class Inbox(Gtk.Dialog):
         *,
         parent: Gtk.Window | None,
         open_headline: Callable[[str, str], None],
+        mark_read: Callable[[str, str], None],
         mark_all_read: Callable[[], None],
         remove_feed: Callable[[str], None],
         add_url: Callable[[Gtk.Window], None],
@@ -37,6 +39,8 @@ class Inbox(Gtk.Dialog):
         self._unread, self._unread_status = self._headlines_page(
             _("Unread"), open_headline
         )
+        self._unread.connect("button-press-event", self._unread_context_menu, mark_read)
+        self._unread.connect("popup-menu", self._show_read_menu, mark_read)
         self._recent, self._recent_status = self._headlines_page(
             _("Recent"), open_headline
         )
@@ -91,6 +95,47 @@ class Inbox(Gtk.Dialog):
     def select_page(self, *, manage: bool, unread: bool) -> None:
         self._tabs.set_current_page(2 if manage else 0 if unread else 1)
         self._mark.set_visible(not manage)
+
+    def _unread_context_menu(
+        self,
+        view: Gtk.TreeView,
+        event: Gdk.EventButton,
+        mark_read: Callable[[str, str], None],
+    ) -> bool:
+        if event.button != Gdk.BUTTON_SECONDARY:
+            return False
+        hit = view.get_path_at_pos(int(event.x), int(event.y))
+        if hit is None or hit[0] is None:
+            return False
+        view.set_cursor(hit[0])
+        return self._show_read_menu(view, mark_read, event)
+
+    @staticmethod
+    def _show_read_menu(
+        view: Gtk.TreeView,
+        mark_read: Callable[[str, str], None],
+        event: Gdk.EventButton | None = None,
+    ) -> bool:
+        store, row = view.get_selection().get_selected()
+        if store is None or row is None:
+            return False
+        url, entry_id = store.get_value(row, 3), store.get_value(row, 4)
+        menu = Gtk.Menu()
+        action = Gtk.MenuItem(label=_("Mark as Read"))
+        action.connect("activate", lambda _: mark_read(url, entry_id))
+        menu.append(action)
+        menu.connect("selection-done", lambda widget: widget.destroy())
+        menu.show_all()
+        if event is not None:
+            menu.popup_at_pointer(event)
+        else:
+            menu.popup_at_widget(
+                view,
+                Gdk.Gravity.NORTH_WEST,
+                Gdk.Gravity.NORTH_WEST,
+                Gtk.get_current_event(),
+            )
+        return True
 
     def _remove_selected(self, remove_feed: Callable[[str], None]) -> None:
         store, row = self._feeds.get_selection().get_selected()

@@ -20,8 +20,9 @@ from typing import TYPE_CHECKING
 import gi
 
 gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
 gi.require_version("GdkPixbuf", "2.0")
-from gi.repository import GdkPixbuf, Gtk
+from gi.repository import Gdk, GdkPixbuf, Gtk
 
 from docking.applets.base import Applet
 from docking.applets.menu import menu_sections
@@ -76,7 +77,15 @@ class QuickNoteApplet(Applet):
         clear = Gtk.MenuItem(label=_("Clear Note"))
         clear.connect("activate", lambda _: self._clear_note())
 
-        return menu_sections(manage=[edit], destructive=[clear])
+        copy = Gtk.MenuItem(label=_("Copy Note"))
+        copy.set_sensitive(bool(self._note))
+        copy.connect("activate", lambda _: self._copy_note())
+        return menu_sections(manage=[edit, copy], destructive=[clear])
+
+    def _copy_note(self) -> None:
+        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        clipboard.set_text(self._note, -1)
+        clipboard.store()
 
     def _show_edit_dialog(self) -> None:
         dialog = Gtk.Dialog(

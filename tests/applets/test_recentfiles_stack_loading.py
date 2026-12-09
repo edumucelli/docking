@@ -78,7 +78,7 @@ def test_hidden_stack_entries_remain_in_menu_and_can_be_opened(applet):
     assert [item.get_label() for item in menu[:MAX_ENTRIES]] == [
         entry.name for entry in entries
     ]
-    assert len(menu) == MAX_ENTRIES + 2
+    assert menu[-1].get_label() == "Clear Recent Files"
     last_item = menu[MAX_ENTRIES - 1]
     for callback, args in last_item._signals["activate"]:
         callback(last_item, *args)

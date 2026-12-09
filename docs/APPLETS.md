@@ -61,7 +61,8 @@ Browse installed applications by category, such as Multimedia, Development,
 and Internet.
 
 **Click:** Open the categorized launcher menu. Its search field filters
-applications as you type.
+applications by name, generic name, description, and keywords. Name matches
+appear first.
 
 **Drag:** Drag an application from the menu directly into the dock to pin it.
 The application icon remains beside the pointer during the drag.
@@ -75,7 +76,8 @@ shortcut also works after you remove the applet.
 
 ### Desktop
 
-Click to minimize all windows. Click again to restore them.
+Click to minimize all windows. Click again to restore them. The tooltip shows
+when the session cannot toggle the desktop or a request fails.
 
 ### Run Application
 
@@ -86,6 +88,7 @@ command and description.
 **Click:** Open the Run Application dialog
 
 Recent commands remain available to run again.
+Right-click and choose **Clear Command History** to erase the saved list.
 
 **Dialog options:**
 
@@ -193,6 +196,7 @@ Bookmarks launcher for pinned URLs.
 
 - **Add Bookmark...** -- save a name + URL pair
 - individual bookmark entries -- open that bookmark directly
+- **Manage Bookmarks** -- edit or remove a saved bookmark
 - **Remove All** -- clear the saved bookmark list
 
 **Tooltip:** summary of the saved bookmark set
@@ -222,7 +226,8 @@ Click an item's text to edit it in place. Press Enter to save or Escape to
 cancel. Checking an item strikes through its text and moves it to the end.
 Unchecking it moves it back above the completed items.
 
-**Clear Completed** removes the checked items.
+Use the delete button on a row to remove that item, or **Clear Completed**
+to remove every checked item.
 
 ### Clippy
 
@@ -240,7 +245,8 @@ close the stack. Empty history does not open a stack.
 **Right-click:** Use the keyboard-accessible **Clipboard History** submenu,
 pause or resume tracking, enable image capture, and change **Maximum Entries**. **Disabled**
 stops retention and clears the history. Pausing preserves existing clips for
-copying. **Clear** empties history without changing the system clipboard.
+copying. Choose **Clipboard History** → **Remove Entry** to remove one clip,
+or **Clear** to empty the history. Both actions preserve the system clipboard.
 
 **Track Mouse Selections** optionally captures X11 PRIMARY selections and is
 disabled on other backends. Clipboard access on native Wayland and Windows
@@ -273,15 +279,16 @@ The applet updates the icon swatch and copies the hex color to the clipboard.
 **Right-click options:**
 
 - **Copy #RRGGBB** -- copy current sampled value
+- **Copy RGB** -- copy the sample as `rgb(r, g, b)`
 - **Show Hex** -- toggle hex label overlay on icon
 
 **Tooltip:** Current sampled hex value
 
 ### Drag Share
 
-Drop a local file onto the applet to upload it to tmpfiles.org and copy the returned URL to the clipboard. Files are temporary and expire automatically.
+Drop a local file onto the applet and confirm the filename and upload
+destination. After you confirm, Docking uploads it and copies the share URL.
 
-**Drop:** Upload file and copy URL
 **Click:** Copy last uploaded URL again
 
 ### Pomodoro
@@ -305,6 +312,7 @@ Keep one text note in the dock.
 **Right-click options:**
 
 - **Edit Note** -- open the editor
+- **Copy Note** -- copy the full note
 - **Clear Note** -- empty the note
 
 **Tooltip:** Note preview, or a message when the note is empty
@@ -317,6 +325,7 @@ Launcher for the most recently opened files.
 **Right-click options:**
 
 - recent file entries -- open the selected file
+- **Open Containing Folder** -- open the folder for a local file
 - **Clear Recent Files** -- purge the recent-files list
 
 **Tooltip:** Most recent file name, or a message when there are no recent files
@@ -324,6 +333,8 @@ Launcher for the most recently opened files.
 ### Unit Converter
 
 Convert between units directly from the dock popup. Supports length, weight, temperature, volume, speed, and data categories.
+Unit Converter uses your locale's decimal and grouping separators for input
+and results.
 
 **Click:** Toggle converter popup
 
@@ -333,6 +344,8 @@ Shorten URLs with one click. Paste a URL, hit Shorten, and copy the result to th
 
 **Click:** Toggle URL shortener dialog
 **Keyboard:** Paste URL, press Enter to shorten
+**Right-click:** **Copy Last Short Link** copies the last successful result
+from this session.
 
 
 ## System & Power
@@ -569,6 +582,7 @@ down-arrow 1.2 MB/s  up-arrow 350 KB/s
 **Right-click options:**
 
 - **Available Networks** -- choose a visible Wi-Fi network to connect to
+- **Copy IP Address** -- copy the address of the selected interface
 - **Connect to Hidden Wi-Fi Network...** -- open the desktop network editor/settings flow for hidden Wi-Fi setup
 - **Create New Wi-Fi Network...** -- open the desktop network editor/settings flow for creating a new Wi-Fi network
 - **VPN Connections** -- open a submenu of saved VPN profiles and toggle them on or off
@@ -605,12 +619,14 @@ Power profile applet for quick laptop/handheld mode switching.
 
 Capture screenshots with the available screenshot tool on your system.
 
-**Click:** Full-screen capture
+**Click:** Take a full-screen screenshot by default. Change the mode in
+**Left-click action**. The pinned applet shortcut uses the selected mode.
 **Right-click options:**
 
 - **Full Screen** -- capture entire screen
 - **Window** -- capture active window
 - **Region** -- interactive area selection
+- **Left-click action** -- choose Full Screen, Window, or Region
 - **Full Screen in 3s/5s/7s/9s** -- delayed full-screen capture
 
 ### Session
@@ -672,15 +688,18 @@ native menu. Explorer's notification area continues to work when Docking closes.
 
 ### Thermals
 
-Shows the highest available temperature and fastest fan speed. The thermometer
-icon displays the temperature; the tooltip identifies the readings.
+Shows the highest available temperature and fastest fan speed. The icon shows
+the hottest reading by default and can display a named temperature sensor.
 
 **Right-click options:**
 
+- **Icon Temperature** -- choose **Hottest Reading** or a named sensor when
+  sensor readings are available. The icon shows `--` if the selected sensor stops
+  reporting, and resumes displaying it when the sensor returns.
 - **Temperature Unit** -- Celsius or Fahrenheit
 - **Refresh Now**
 
-**Tooltip:** Highest temperature, fastest fan speed, and sensor names
+**Tooltip:** Highest temperature, selected sensor reading, and fastest fan speed
 
 ### Trash
 
@@ -692,6 +711,9 @@ Shows the current state of the system trash. Icon switches between empty and ful
 - **Open Trash** -- open in file manager
 - **Empty Trash** -- permanently delete all trashed items
 
+When a dropped file cannot be moved, the icon shows a warning. Right-click
+and open **Items Not Moved to Trash** to see which items failed.
+
 ### USB Watch
 
 View USB storage devices and safely remove them without opening a file manager.
@@ -700,6 +722,9 @@ View USB storage devices and safely remove them without opening a file manager.
 **Right-click options:**
 
 - **Safely Remove _device_** -- prepare a USB drive for unplugging
+
+The tooltip and menu report whether Docking unmounted a volume, ejected
+the media, or encountered a removal failure.
 
 ### Volume
 
@@ -714,7 +739,7 @@ System volume control. The icon switches between muted, low, medium, and high ba
 
 ### Window Killer
 
-Click the applet, then click any window to force-close it.
+Click the applet, select a window, and confirm **Force Close**.
 
 **Click:** Enter kill mode (cursor changes to crosshair)
 
@@ -809,7 +834,8 @@ the image is unavailable.
 
 Tracks selected cryptocurrency prices with compact dock display and refresh actions.
 
-**Click:** Add an asset
+**Click:** Add an asset. Search **Coin Preset** by name, symbol, or CoinGecko
+ID to fill the form, or enter a coin or NFT manually.
 **Scroll:** Switch tracked assets
 **Right-click:** Refresh, chart interval, switch, add, or remove assets
 
@@ -908,7 +934,9 @@ badge. Docking checks subscriptions every 10 minutes and keeps up to 25
 headlines per feed available offline, prioritizing unread headlines.
 
 **Click** to view **Unread** and **Recent** headlines. Activate a headline to
-open it in your browser and mark it read, or choose **Mark All Read**. Recent
+open it in your browser and mark it read. In **Unread**, right-click a row or
+press Shift+F10 on it and choose **Mark as Read** to dismiss one headline.
+Choose **Mark All Read** to clear the unread list. Recent
 headlines from a newly added feed appear after the first refresh. Its unread
 count starts with posts found on later refreshes.
 
@@ -962,8 +990,8 @@ selection is available without an internet connection.
 **Click:** Show the next historical event for today
 **Right-click options:**
 
-- **Next Event**
-- **Refresh from Web**
+- **Previous Event** and **Next Event** -- browse today's events in either direction
+- **Refresh Now**
 - **Open Article** -- open the current event's Wikipedia page when available
 
 ### Weather

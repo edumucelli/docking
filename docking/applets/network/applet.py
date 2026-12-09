@@ -25,8 +25,9 @@ import gi
 from docking.applets.platform import AppletPlatformServices
 
 gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
 gi.require_version("GdkPixbuf", "2.0")
-from gi.repository import GLib, Gtk
+from gi.repository import Gdk, GLib, Gtk
 
 from docking.applets.base import PlatformServicesApplet
 from docking.applets.menu import disabled_menu_item, menu_sections, radio_menu_items
@@ -95,6 +96,7 @@ class NetworkApplet(PlatformServicesApplet):
         """Show connection info and common network actions."""
         state = self._state
         status: list[Gtk.MenuItem] = []
+        primary: list[Gtk.MenuItem] = []
         if state.ssid and state.signal_strength is not None:
             status.append(
                 disabled_menu_item(
@@ -118,6 +120,9 @@ class NetworkApplet(PlatformServicesApplet):
 
         if state.ip_address:
             status.append(disabled_menu_item(_("IP: {ip}").format(ip=state.ip_address)))
+            copy = Gtk.MenuItem(label=_("Copy IP Address"))
+            copy.connect("activate", lambda _: self._copy_address(state.ip_address))
+            primary.append(copy)
 
         if state.is_connected:
             down = format_speed(bps=state.rx_speed)
@@ -210,10 +215,17 @@ class NetworkApplet(PlatformServicesApplet):
 
         return menu_sections(
             status=status,
+            primary=primary,
             display=display,
             manage=manage,
             settings=settings,
         )
+
+    @staticmethod
+    def _copy_address(address: str) -> None:
+        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        clipboard.set_text(address, -1)
+        clipboard.store()
 
     def _save_preferences(self) -> None:
         self.save_prefs(

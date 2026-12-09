@@ -493,7 +493,22 @@ class TestScreenshotApplet:
             "Full Screen in 5s",
             "Full Screen in 7s",
             "Full Screen in 9s",
+            "Left-click action",
         ]
+
+    def test_primary_capture_preference_drives_click(self, monkeypatch):
+        config = Config()
+        applet = ScreenshotApplet(48, config, platform_services=make_applet_platform())
+        applet._set_primary_capture("window")
+        reloaded = ScreenshotApplet(
+            48, config, platform_services=make_applet_platform()
+        )
+        capture = MagicMock()
+        monkeypatch.setattr(reloaded, "_run_mode", capture)
+
+        reloaded.on_clicked()
+
+        capture.assert_called_once_with(mode="window")
 
     def test_unavailable_backend_does_not_capture(self):
         self.backend.available.return_value = False

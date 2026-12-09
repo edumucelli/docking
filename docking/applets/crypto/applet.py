@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import datetime as dt
 from collections.abc import Callable
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import gi
 
@@ -29,6 +29,7 @@ from docking.applets.base import Applet
 from docking.applets.crypto import meta
 from docking.applets.crypto.render import render_icon
 from docking.applets.crypto.state import (
+    COIN_PRESETS,
     REFRESH_INTERVAL_S,
     STARTUP_FETCH_DELAY_S,
     AssetType,
@@ -37,6 +38,7 @@ from docking.applets.crypto.state import (
     CryptoSnapshot,
     append_local_sample,
     asset_key,
+    asset_label,
     build_tooltip,
     fetch_crypto_snapshot,
     format_change,
@@ -54,7 +56,11 @@ from docking.applets.live_state import (
     resolve_live_status,
 )
 from docking.applets.menu import disabled_menu_item, menu_sections, radio_submenu
-from docking.applets.popup import add_cancel_ok_buttons, prepare_dialog_content
+from docking.applets.popup import (
+    add_cancel_ok_buttons,
+    entry_completion_combo,
+    prepare_dialog_content,
+)
 from docking.applets.timer import OneShotTimer
 from docking.applets.worker import BackgroundWorker
 from docking.core.math import clamp_index
@@ -315,7 +321,8 @@ class CryptoApplet(Applet):
         for index, current in enumerate(self._assets):
             if asset_key(current) == key:
                 self._assets[index] = asset
-                self._activate_asset_index(index)
+                self._active_index = index
+                self._asset_changed()
                 return
         self._assets.append(asset)
         self._active_index = len(self._assets) - 1
@@ -406,17 +413,42 @@ class CryptoApplet(Applet):
         name_entry = Gtk.Entry()
         name_entry.set_placeholder_text(_("Bitcoin"))
 
+        presets = {asset_label(asset): asset for asset in COIN_PRESETS}
+        preset_combo = entry_completion_combo(
+            matches=lambda text, label: (
+                text.strip().casefold()
+                in f"{label} {presets[label].asset_id}".casefold()
+            ),
+        )
+        for label in sorted(presets, key=str.casefold):
+            preset_combo.append_text(label)
+        preset_entry = cast("Gtk.Entry", preset_combo.get_child())
+        preset_entry.set_placeholder_text(_("Search by coin name or symbol"))
+
+        def on_preset_selected(entry: Gtk.Entry) -> None:
+            asset = presets.get(entry.get_text())
+            if asset is not None:
+                type_combo.set_active(0)
+                id_entry.set_text(asset.asset_id)
+                symbol_entry.set_text(asset.symbol)
+                name_entry.set_text(asset.name)
+
+        preset_entry.connect("changed", on_preset_selected)
+
         for label, widget in (
+            (_("Coin Preset"), preset_combo),
             (_("Type"), type_combo),
             (_("CoinGecko ID"), id_entry),
             (_("Symbol"), symbol_entry),
             (_("Name"), name_entry),
         ):
-            box.pack_start(Gtk.Label(label=label), False, False, 0)
+            field_label = Gtk.Label(label=label)
+            field_label.set_mnemonic_widget(widget)
+            box.pack_start(field_label, False, False, 0)
             box.pack_start(widget, False, False, 0)
 
         dialog.show_all()
-        id_entry.grab_focus()
+        preset_entry.grab_focus()
         response = dialog.run()
         if response == Gtk.ResponseType.OK:
             asset = normalize_asset(

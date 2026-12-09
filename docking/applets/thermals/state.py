@@ -17,7 +17,8 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-from collections.abc import Mapping
+from collections import Counter
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -56,15 +57,20 @@ _FAN_RE = re.compile(
     r"^\s*([^:]+):\s*(\d+(?:\.\d+)?)\s*RPM\b",
     re.IGNORECASE,
 )
+SensorKey = tuple[str, str]
 
 
 @dataclass(frozen=True, slots=True)
 class ThermalReading:
-    """One temperature reading from lm-sensors."""
+    """One temperature reading from a supported sensor backend."""
 
     chip: str
     label: str
     celsius: float
+
+    @property
+    def key(self) -> SensorKey:
+        return self.chip, self.label
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,12 +84,39 @@ class FanReading:
 
 @dataclass(frozen=True, slots=True)
 class ThermalSnapshot:
-    """Current hottest temperature plus fastest fan."""
+    """Current temperatures and fastest fan."""
 
     available: bool
     hottest: ThermalReading | None = None
     fan: FanReading | None = None
     error: str = ""
+    temperatures: tuple[ThermalReading, ...] = ()
+
+    @classmethod
+    def from_readings(
+        cls, temperatures: Iterable[ThermalReading], *, fan: FanReading | None = None
+    ) -> ThermalSnapshot:
+        readings = tuple(temperatures)
+        return cls(
+            available=True,
+            hottest=max(readings, key=lambda reading: reading.celsius, default=None),
+            fan=fan,
+            temperatures=readings,
+        )
+
+    def named_sensors(self) -> dict[SensorKey, ThermalReading]:
+        """Find sensors whose reported names identify one reading."""
+        counts = Counter(reading.key for reading in self.temperatures)
+        return {
+            reading.key: reading
+            for reading in self.temperatures
+            if reading.label and counts[reading.key] == 1
+        }
+
+    def displayed_temperature(self, sensor: SensorKey | None) -> ThermalReading | None:
+        if sensor is None:
+            return self.hottest
+        return self.named_sensors().get(sensor)
 
 
 @dataclass(frozen=True, slots=True)
@@ -91,14 +124,22 @@ class ThermalsPrefs:
     """Persisted Thermals applet preferences."""
 
     temperature_unit: TemperatureUnit = TemperatureUnit.CELSIUS
+    icon_sensor: SensorKey | None = None
 
 
 def prefs_from_mapping(prefs: Mapping[str, Any] | None) -> ThermalsPrefs:
     """Build preferences from persisted values."""
     if not prefs:
         return ThermalsPrefs()
+    sensor = prefs.get("icon_sensor")
+    icon_sensor = None
+    if isinstance(sensor, (list, tuple)) and len(sensor) == 2:
+        chip, label = sensor
+        if isinstance(chip, str) and isinstance(label, str) and label:
+            icon_sensor = (chip, label)
     return ThermalsPrefs(
         temperature_unit=normalize_temperature_unit(prefs.get("temperature_unit")),
+        icon_sensor=icon_sensor,
     )
 
 
@@ -110,12 +151,10 @@ def prefs_payload(*, temperature_unit: TemperatureUnit) -> dict[str, object]:
 def parse_sensors_output(text: str) -> ThermalSnapshot:
     """Parse human-readable ``sensors`` output.
 
-    The applet cares about the hottest displayed temperature and the highest
-    reported fan RPM. It does not try to infer CPU-only labels; the goal is to
-    mirror lm-sensors' current view of the machine.
+    Keep the named temperatures and the highest reported fan RPM.
     """
     current_chip = ""
-    hottest: ThermalReading | None = None
+    temperatures: list[ThermalReading] = []
     fastest_fan: FanReading | None = None
 
     for line in text.splitlines():
@@ -131,13 +170,13 @@ def parse_sensors_output(text: str) -> ThermalSnapshot:
 
         temp_match = _TEMP_RE.match(stripped)
         if temp_match:
-            reading = ThermalReading(
-                chip=current_chip,
-                label=clean_label(temp_match.group(1)),
-                celsius=float(temp_match.group(2)),
+            temperatures.append(
+                ThermalReading(
+                    chip=current_chip,
+                    label=clean_label(temp_match.group(1)),
+                    celsius=float(temp_match.group(2)),
+                )
             )
-            if hottest is None or reading.celsius > hottest.celsius:
-                hottest = reading
             continue
 
         fan_match = _FAN_RE.match(stripped)
@@ -150,7 +189,7 @@ def parse_sensors_output(text: str) -> ThermalSnapshot:
             if fastest_fan is None or reading.rpm > fastest_fan.rpm:
                 fastest_fan = reading
 
-    return ThermalSnapshot(available=True, hottest=hottest, fan=fastest_fan)
+    return ThermalSnapshot.from_readings(temperatures, fan=fastest_fan)
 
 
 def build_tooltip(
@@ -159,6 +198,7 @@ def build_tooltip(
     loading: bool = False,
     error: str | None = None,
     temperature_unit: TemperatureUnit = TemperatureUnit.CELSIUS,
+    icon_sensor: SensorKey | None = None,
     updated_at: dt.datetime | str | None = None,
     cadence_seconds: int | None = None,
 ) -> str:
@@ -222,6 +262,21 @@ def build_tooltip(
     else:
         primary = _("Hot: unavailable")
 
+    if icon_sensor is not None:
+        pinned = snapshot.displayed_temperature(icon_sensor)
+        label = sensor_label(icon_sensor)
+        if pinned is None:
+            details.append(_("Icon sensor unavailable: {label}").format(label=label))
+        else:
+            details.append(
+                _("Icon: {label} {temp}").format(
+                    label=label,
+                    temp=format_temperature(
+                        pinned.celsius, temperature_unit=temperature_unit
+                    ),
+                )
+            )
+
     if snapshot.fan is not None:
         details.append(
             _("Fan: {label} {rpm}").format(
@@ -248,9 +303,11 @@ def build_tooltip(
 
 def reading_label(reading: ThermalReading | FanReading) -> str:
     """Return a compact label that keeps chip context when useful."""
-    if reading.chip:
-        return f"{reading.chip} {reading.label}"
-    return reading.label
+    return sensor_label((reading.chip, reading.label))
+
+
+def sensor_label(sensor: SensorKey) -> str:
+    return " ".join(part for part in sensor if part)
 
 
 def format_temperature(

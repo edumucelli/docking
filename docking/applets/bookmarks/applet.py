@@ -84,6 +84,26 @@ class BookmarksApplet(Applet):
 
         add_item = Gtk.MenuItem(label=_("Add Bookmark..."))
         add_item.connect("activate", lambda _: self._show_add_dialog())
+        manage = [add_item]
+        if self._bookmarks:
+            menu = Gtk.Menu()
+            for bookmark in self._bookmarks:
+                actions = Gtk.Menu()
+                edit = Gtk.MenuItem(label=_("Edit Bookmark..."))
+                edit.connect("activate", lambda _, b=bookmark: self._show_add_dialog(b))
+                actions.append(edit)
+                remove = Gtk.MenuItem(label=_("Remove Bookmark"))
+                remove.connect(
+                    "activate", lambda _, b=bookmark: self._update_bookmark(b, None)
+                )
+                actions.append(remove)
+                item = Gtk.MenuItem(label=truncate_label(text=bookmark.name))
+                item.set_tooltip_text(bookmark.url)
+                item.set_submenu(actions)
+                menu.append(item)
+            manage_bookmarks = Gtk.MenuItem(label=_("Manage Bookmarks"))
+            manage_bookmarks.set_submenu(menu)
+            manage.append(manage_bookmarks)
 
         remove_all = Gtk.MenuItem(label=_("Remove All"))
         remove_all.connect("activate", lambda _: self._remove_all())
@@ -91,16 +111,16 @@ class BookmarksApplet(Applet):
 
         return menu_sections(
             primary=primary,
-            manage=[add_item],
+            manage=manage,
             destructive=[remove_all],
         )
 
     def _open_url(self, url: str) -> None:
         targets.open_target(url)
 
-    def _show_add_dialog(self) -> None:
+    def _show_add_dialog(self, bookmark: Bookmark | None = None) -> None:
         dialog = Gtk.Dialog(
-            title=_("Add Bookmark"),
+            title=_("Edit Bookmark") if bookmark is not None else _("Add Bookmark"),
             modal=True,
             destroy_with_parent=True,
         )
@@ -122,6 +142,9 @@ class BookmarksApplet(Applet):
         url_entry.set_placeholder_text(_("https://..."))
         url_entry.set_activates_default(True)
         box.pack_start(url_entry, False, False, 0)
+        if bookmark is not None:
+            name_entry.set_text(bookmark.name)
+            url_entry.set_text(bookmark.url)
 
         dialog.show_all()
         name_entry.grab_focus()
@@ -131,10 +154,26 @@ class BookmarksApplet(Applet):
             name = name_entry.get_text().strip()
             url = url_entry.get_text().strip()
             if name and url:
-                self._bookmarks.append(Bookmark(name=name, url=url))
-                self._save_prefs()
-                self.present()
+                updated = Bookmark(name=name, url=url)
+                if bookmark is None:
+                    self._bookmarks.append(updated)
+                    self._save_prefs()
+                    self.present()
+                else:
+                    self._update_bookmark(bookmark, updated)
         dialog.destroy()
+
+    def _update_bookmark(self, bookmark: Bookmark, updated: Bookmark | None) -> None:
+        for index, saved in enumerate(self._bookmarks):
+            if saved is not bookmark:
+                continue
+            if updated is None:
+                self._bookmarks.pop(index)
+            else:
+                self._bookmarks[index] = updated
+            self._save_prefs()
+            self.present()
+            return
 
     def _remove_all(self) -> None:
         self._bookmarks.clear()

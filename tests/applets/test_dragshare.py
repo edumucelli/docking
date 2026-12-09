@@ -20,6 +20,7 @@ from docking.applets.dragshare.state import (
     upload_file,
 )
 from docking.core.config import Config
+from docking.i18n import _
 
 
 class _Response:
@@ -228,9 +229,24 @@ class TestApplet:
             ),
         )
 
-        consumed = applet.on_drop_uris([file_path.as_uri()])
+        other_file = file_path.with_name("another.txt")
+        other_file.write_text("another file")
+        consumed = applet.on_drop_uris([file_path.as_uri(), other_file.as_uri()])
 
         assert consumed is True
+        dialog = applet._confirmation
+        assert file_path.name in dialog.get_property("text")
+        assert dialog.get_property("secondary-text") == _(
+            "The file will be sent to {host}."
+        ).format(host="tmpfiles.org")
+        assert applet._upload_thread is None
+        dialog.response(dragshare_applet_mod.Gtk.ResponseType.CANCEL)
+        assert copied == saved == []
+        assert applet._confirmation is None
+
+        assert applet.on_drop_uris([file_path.as_uri(), other_file.as_uri()])
+        applet._confirmation.response(dragshare_applet_mod.Gtk.ResponseType.ACCEPT)
+
         assert copied == ["https://tmpfiles.org/share.txt"]
         assert applet._last_url == "https://tmpfiles.org/share.txt"
         assert saved == [True]

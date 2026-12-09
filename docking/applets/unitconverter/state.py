@@ -41,7 +41,9 @@ its dynamic behavior explicit.
 from __future__ import annotations
 
 import json
+import locale
 import math
+import re
 import urllib.request
 from enum import Enum
 from typing import Any, NamedTuple
@@ -273,15 +275,60 @@ def convert(
     return scale_ratio(value, from_unit.factor, to_unit.factor)
 
 
-def format_result(value: float) -> str:
+def parse_number(text: str) -> float:
+    """Parse a finite number with the current locale's decimal and grouping rules."""
+    conventions = locale.localeconv()
+    decimal = conventions["decimal_point"]
+    separator = conventions["thousands_sep"]
+    match = re.fullmatch(r"([+-]?)([^eE]*)([eE][+-]?\d+)?", text.strip())
+    if not match:
+        raise ValueError("Invalid number")
+    sign, mantissa, exponent = match.groups()
+    whole, point, fraction = mantissa.partition(decimal)
+    if separator and separator in whole:
+        groups = whole.split(separator)
+        if not all(group.isdecimal() for group in groups):
+            raise ValueError("Invalid digit grouping")
+        sizes = conventions["grouping"]
+        index = 0
+        size = sizes[0] if sizes else locale.CHAR_MAX
+        for group in reversed(groups[1:]):
+            if size == locale.CHAR_MAX or len(group) != size:
+                raise ValueError("Invalid digit grouping")
+            if index + 1 == len(sizes):
+                size = locale.CHAR_MAX
+            elif sizes[index + 1]:
+                index += 1
+                size = sizes[index]
+        if size != locale.CHAR_MAX and len(groups[0]) > size:
+            raise ValueError("Invalid leading digit group")
+        whole = "".join(groups)
+    if (
+        not (whole or fraction)
+        or not re.fullmatch(r"\d*", whole)
+        or not re.fullmatch(r"\d*", fraction)
+    ):
+        raise ValueError("Invalid number")
+    normalized = whole + ("." + fraction if point else "")
+    value = float(sign + normalized + (exponent or ""))
+    if not math.isfinite(value):
+        raise ValueError("Number out of range")
+    return value
+
+
+def format_result(value: float, *, localized: bool = False) -> str:
     """Format conversion result with smart decimal handling."""
     if abs(value) >= 100:
+        if localized:
+            return locale.format_string("%.2f", value, grouping=True)
         return f"{value:,.2f}"
     if abs(value) >= 1:
-        return f"{value:.4f}".rstrip("0").rstrip(".")
-    if abs(value) >= 0.0001:
-        return f"{value:.6f}".rstrip("0").rstrip(".")
-    return f"{value:.10g}"
+        result = f"{value:.4f}".rstrip("0").rstrip(".")
+    elif abs(value) >= 0.0001:
+        result = f"{value:.6f}".rstrip("0").rstrip(".")
+    else:
+        result = f"{value:.10g}"
+    return locale.localize(result) if localized else result
 
 
 def prefs_payload(

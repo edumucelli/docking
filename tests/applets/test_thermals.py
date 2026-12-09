@@ -95,6 +95,11 @@ class TestThermalsState:
         assert snapshot.hottest is not None
         assert snapshot.hottest.label == "Core 0"
         assert snapshot.hottest.celsius == pytest.approx(74.2)
+        assert set(snapshot.named_sensors()) == {
+            ("acpitz-acpi-0", "temp1"),
+            ("coretemp-isa-0000", "Package id 0"),
+            ("coretemp-isa-0000", "Core 0"),
+        }
         assert snapshot.fan is not None
         assert snapshot.fan.label == "fan1"
         assert snapshot.fan.rpm == 2987
@@ -143,6 +148,10 @@ class TestThermalsState:
         assert snapshot.hottest.chip == "thermal_zone0"
         assert snapshot.hottest.label == "x86_pkg_temp"
         assert snapshot.hottest.celsius == pytest.approx(94.0)
+        assert set(snapshot.named_sensors()) == {
+            ("coretemp", "Package id 0"),
+            ("thermal_zone0", "x86_pkg_temp"),
+        }
         assert snapshot.fan is not None
         assert snapshot.fan.chip == "coretemp"
         assert snapshot.fan.label == "CPU fan"
@@ -298,6 +307,60 @@ class TestThermalsRender:
 
 
 class TestThermalsApplet:
+    def test_icon_sensor_is_persisted_and_resumes_when_it_returns(self, monkeypatch):
+        config = Config(applet_prefs={"thermals": {"temperature_unit": "fahrenheit"}})
+        applet = _make_applet(config=config)
+        cpu = ThermalReading("coretemp", "Package", 74.2)
+        gpu = ThermalReading("amdgpu", "Edge", 51.0)
+        temp_label = MagicMock()
+        monkeypatch.setattr(
+            "docking.applets.thermals.render.draw_icon_label", temp_label
+        )
+
+        def refresh(thermals_applet, readings):
+            thermals_applet._on_fetch_result(
+                request_id=0, snapshot=ThermalSnapshot.from_readings(readings)
+            )
+
+        def radio_items(thermals_applet):
+            root = next(
+                item
+                for item in thermals_applet.get_menu_items()
+                if item.get_label() == "Icon Temperature"
+            )
+            return {
+                item.get_label(): item for item in root.get_submenu().get_children()
+            }
+
+        def select(item):
+            item.set_active(True)
+            callback, args = item._signals["toggled"][0]
+            callback(item, *args)
+
+        refresh(applet, [cpu, gpu])
+        assert temp_label.call_args.kwargs["text"] == "166°"
+        items = radio_items(applet)
+        assert items["Hottest Reading"].get_active()
+        select(items["amdgpu Edge"])
+        assert temp_label.call_args.kwargs["text"] == "124°"
+        assert "Icon: amdgpu Edge 123.8°F" in applet.item.name
+        assert "Hot: coretemp Package 165.6°F" in applet.item.name
+        assert config.applet_prefs["thermals"] == {
+            "temperature_unit": "fahrenheit",
+            "icon_sensor": ["amdgpu", "Edge"],
+        }
+
+        applet = _make_applet(config=config)
+        refresh(applet, [cpu])
+        assert temp_label.call_args.kwargs["text"] == "--"
+        assert "Icon sensor unavailable: amdgpu Edge" in applet.item.name
+        assert radio_items(applet)["amdgpu Edge (unavailable)"].get_active()
+        refresh(applet, [gpu, cpu])
+        assert temp_label.call_args.kwargs["text"] == "124°"
+        select(radio_items(applet)["Hottest Reading"])
+        assert temp_label.call_args.kwargs["text"] == "166°"
+        assert config.applet_prefs["thermals"]["icon_sensor"] is None
+
     def test_initial_tooltip(self):
         applet = _make_applet()
 
@@ -315,6 +378,7 @@ class TestThermalsApplet:
         assert any(label.startswith("Fan:") for label in labels)
         assert "Samples every 5 seconds" in labels
         assert "Temperature Unit" in labels
+        assert "Icon Temperature" not in labels
         assert "Refresh Now" in labels
 
     def test_loads_and_saves_temperature_unit_pref(self):

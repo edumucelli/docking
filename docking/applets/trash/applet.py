@@ -32,7 +32,8 @@ from docking.applets.base import PlatformServicesApplet
 from docking.applets.menu import disabled_menu_item, menu_sections
 from docking.applets.trash import meta
 from docking.core.icons import IconSource
-from docking.i18n import _
+from docking.core.paths import local_path_from_uri_or_path
+from docking.i18n import _, ngettext
 from docking.log import get_logger, with_context
 from docking.platform.environment import detect_desktop
 
@@ -67,12 +68,13 @@ class TrashApplet(PlatformServicesApplet):
         self._stop_watch: Callable[[], None] | None = None
         self._action_error = ""
         self._empty_attention = False
+        self._failed_drop_uris: tuple[str, ...] = ()
         super().__init__(icon_size, config, platform_services=platform_services)
         self.present()
 
     def create_icon(self, size: int) -> GdkPixbuf.Pixbuf | None:
         icon = super().create_icon(size=size)
-        if icon is not None and self._empty_attention:
+        if icon is not None and (self._empty_attention or self._failed_drop_uris):
             return add_trash_warning_badge(icon)
         return icon
 
@@ -88,6 +90,13 @@ class TrashApplet(PlatformServicesApplet):
         text = trash_tooltip(item_count=self._item_count)
         if self._action_error:
             text = f"{text}\n{self._action_error}"
+        if self._failed_drop_uris:
+            count = len(self._failed_drop_uris)
+            text += "\n" + ngettext(
+                "Could not move {count} item to Trash.",
+                "Could not move {count} items to Trash.",
+                count,
+            ).format(count=count)
         self.item.name = text
 
     def on_clicked(self) -> None:
@@ -100,17 +109,26 @@ class TrashApplet(PlatformServicesApplet):
 
     def on_drop_uris(self, uris: list[str]) -> bool:
         """Move dropped files through the selected native trash backend."""
-        moved = self._backend.trash_uris(uris)
-        if moved:
+        result = self._backend.trash_uris(uris)
+        self._failed_drop_uris = result.failed_uris
+        if result.moved:
             self._item_count = self._backend.count_items()
-            self.present()
-        return moved
+        self.present()
+        return result.moved > 0
 
     def get_menu_items(self) -> list[Gtk.MenuItem]:
         """Return 'Open Trash' and 'Empty Trash' menu items."""
         status: list[Gtk.MenuItem] = []
         if self._action_error:
             status.append(disabled_menu_item(self._action_error))
+        if self._failed_drop_uris:
+            failures = Gtk.Menu()
+            for uri in self._failed_drop_uris:
+                path = local_path_from_uri_or_path(uri)
+                failures.append(disabled_menu_item(str(path) if path else uri))
+            failed = Gtk.MenuItem(label=_("Items Not Moved to Trash"))
+            failed.set_submenu(failures)
+            status.append(failed)
 
         open_item = Gtk.MenuItem(label=_("Open Trash"))
         open_item.connect("activate", lambda _: self.on_clicked())

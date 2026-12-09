@@ -18,9 +18,7 @@ def temperatures() -> list[tuple[str, float]]:
 
 class BsdThermalsBackend(ThermalsBackend):
     def get_snapshot(self) -> ThermalSnapshot:
-        readings = temperatures()
-        hottest = max(readings, key=lambda reading: reading[1]) if readings else None
-        return ThermalSnapshot(
-            available=True,
-            hottest=ThermalReading("", hottest[0], hottest[1]) if hottest else None,
+        return ThermalSnapshot.from_readings(
+            ThermalReading(chip="", label=label, celsius=celsius)
+            for label, celsius in temperatures()
         )

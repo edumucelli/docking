@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import gi
@@ -24,6 +25,7 @@ gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import GdkPixbuf, Gtk
 
 from docking.applets.base import ApplicationServicesApplet
+from docking.applets.menu import menu_sections
 from docking.applets.popup import prepare_dialog_content
 from docking.applets.runcommand import meta
 from docking.applets.runcommand.render import create_icon
@@ -39,6 +41,7 @@ from docking.applets.runcommand.state import (
 )
 from docking.core.icons import IconSource
 from docking.i18n import _
+from docking.log import get_logger, with_context
 from docking.platform import commands
 from docking.platform.applications.launcher import ApplicationLauncher
 from docking.platform.applications.listing import (
@@ -59,6 +62,7 @@ RUN_DIALOG_SPACING_PX = 6
 LEFT_ICON_PX = 48
 APP_LIST_HEIGHT_PX = 140
 COMMAND_WIDTH_CHARS = 48
+log = with_context(get_logger(name="runcommand"), applet_id=meta.id)
 
 
 class _ApplicationRow(Gtk.ListBoxRow):
@@ -88,6 +92,7 @@ class RunCommandApplet(ApplicationServicesApplet):
     ) -> None:
         prefs = config.applet_prefs.get(meta.id, {})
         self._history = normalize_history(prefs.get("history"))
+        self._history_clear_failed = False
         self._dialog: Gtk.Dialog | None = None
         self._entry_combo: Gtk.ComboBoxText | None = None
         self._entry: Gtk.Entry | None = None
@@ -112,8 +117,37 @@ class RunCommandApplet(ApplicationServicesApplet):
     def create_docking_icon(self, size: int) -> GdkPixbuf.Pixbuf | None:
         return create_icon(size=size)
 
+    def get_menu_items(self) -> list[Gtk.MenuItem]:
+        clear = Gtk.MenuItem(label=_("Clear Command History"))
+        clear.set_sensitive(bool(self._history))
+        clear.connect("activate", lambda _: self._clear_history())
+        return menu_sections(destructive=[clear])
+
+    def _clear_history(self) -> None:
+        prefs = self.load_prefs() | prefs_payload(history=[])
+        try:
+            self._config.save_replacement(
+                replace(
+                    self._config,
+                    applet_prefs=self._config.applet_prefs | {self.id: prefs},
+                )
+            )
+        except (OSError, ValueError) as exc:
+            log.warning("Could not clear command history: %s", exc)
+            self._history_clear_failed = True
+            self.present()
+            return
+        self._history.clear()
+        self._history_clear_failed = False
+        self._sync_entry_history()
+        self.present()
+
     def refresh_tooltip(self) -> None:
-        self.item.name = _("Run Application")
+        self.item.name = (
+            _("Could not clear command history.")
+            if self._history_clear_failed
+            else self.name
+        )
 
     def on_clicked(self) -> None:
         if self._dialog and self._dialog.get_visible():

@@ -19,3 +19,10 @@ def test_openbsd_sensors_ignore_voltages_and_fans(monkeypatch):
         ("hw.sensors.cpu0.temp0", 47.0),
         ("hw.sensors.acpitz0.temp0", 45.0),
     ]
+    snapshot = bsd.BsdThermalsBackend().get_snapshot()
+    assert snapshot.hottest is not None
+    assert snapshot.hottest.label == "hw.sensors.cpu0.temp0"
+    assert set(snapshot.named_sensors()) == {
+        ("", "hw.sensors.cpu0.temp0"),
+        ("", "hw.sensors.acpitz0.temp0"),
+    }
