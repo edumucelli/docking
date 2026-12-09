@@ -4,7 +4,8 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
-- Unit Converter reads decimals and digit grouping using the current locale.
+- Unit Converter reads and displays decimals and digit grouping using the
+  current locale.
 - Drag Share confirms the file and upload destination before sending it.
   USB Watch shows unmount, eject, and removal failures, and Trash lists
   files it could not move.

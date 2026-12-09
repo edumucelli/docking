@@ -333,7 +333,8 @@ Launcher for the most recently opened files.
 ### Unit Converter
 
 Convert between units directly from the dock popup. Supports length, weight, temperature, volume, speed, and data categories.
-Enter numbers using your locale's decimal and grouping separators.
+Unit Converter uses your locale's decimal and grouping separators for input
+and results.
 
 **Click:** Toggle converter popup
 

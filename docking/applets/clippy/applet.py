@@ -375,6 +375,7 @@ class ClippyApplet(Applet):
     def _remove_retained_clip(self, key: ClipKey) -> None:
         for index, clip in enumerate(self._clips):
             if clip.key == key:
+                self._invalidate_requests()
                 self._clips.pop(index)
                 position = self._cur_position - (index + 1 < self._cur_position)
                 self._cur_position = min(position, len(self._clips))

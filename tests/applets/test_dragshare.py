@@ -235,7 +235,9 @@ class TestApplet:
         assert consumed is True
         dialog = applet._confirmation
         assert file_path.name in dialog.get_property("text")
-        assert "tmpfiles.org" in dialog.get_property("secondary-text")
+        assert dialog.get_property("secondary-text") == (
+            "The file will be sent to tmpfiles.org."
+        )
         assert applet._upload_thread is None
         dialog.response(dragshare_applet_mod.Gtk.ResponseType.CANCEL)
         assert copied == saved == []

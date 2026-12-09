@@ -142,19 +142,30 @@ class TestClipMenu:
         assert d._clips == []
         assert d._cur_position == 0
 
-    def test_remove_entry_keeps_other_clips_and_clipboard(self):
+    def test_remove_entry_keeps_other_clips_and_clipboard(self, monkeypatch):
         applet = ClippyApplet(48, config=Config())
+        clipboard = MagicMock()
+        monkeypatch.setattr(clippy_mod.Gtk.Clipboard, "get", lambda _: clipboard)
+        monkeypatch.setattr(clippy_mod.Gdk.Display, "get_default", lambda: None)
+        applet.start(lambda: None)
+        clipboard.reset_mock()
         applet.add_clip("keep")
         applet.add_clip("remove")
-        applet._clipboard = MagicMock()
+        (selection,) = applet._selections
+        pending = (selection, selection.generation)
         history = applet.get_menu_items()[0].get_submenu()
         remove = history.get_children()[-1].get_submenu()
 
         remove.get_children()[0].activate()
+        applet._on_text(clipboard, "remove", pending)
 
         assert [clip.text for clip in applet._clips] == ["keep"]
         assert applet._cur_position == 1
-        assert applet._clipboard.mock_calls == []
+        assert clipboard.mock_calls == []
+
+        applet._on_text(clipboard, "later", (selection, selection.generation))
+        assert [clip.text for clip in applet._clips] == ["keep", "later"]
+        applet.stop()
 
 
 class TestClipRendering:

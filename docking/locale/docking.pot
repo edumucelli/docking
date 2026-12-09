@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: docking\n"
 "Report-Msgid-Bugs-To: edumucelli@gmail.com\n"
-"POT-Creation-Date: 2026-12-08 20:41+0100\n"
+"POT-Creation-Date: 2026-12-09 08:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -122,8 +122,8 @@ msgstr ""
 #: docking/applets/plantcare/applet.py:471
 #: docking/applets/quicknote/applet.py:96 docking/applets/reddit/applet.py:402
 #: docking/applets/rss/subscriptions.py:137
-#: docking/applets/runcommand/applet.py:162
-#: docking/applets/runcommand/applet.py:383 docking/applets/trash/applet.py:217
+#: docking/applets/runcommand/applet.py:184
+#: docking/applets/runcommand/applet.py:405 docking/applets/trash/applet.py:217
 #: docking/applets/webapp/applet.py:178
 #: docking/applets/webapp/implementations/windows/companion/downloads.py:97
 #: docking/applets/windowkiller/applet.py:154 docking/ui/diagnostics.py:387
@@ -3647,7 +3647,7 @@ msgid "Choose OPML File"
 msgstr ""
 
 #: docking/applets/rss/subscriptions.py:136
-#: docking/applets/runcommand/applet.py:384
+#: docking/applets/runcommand/applet.py:406
 #: docking/applets/systemtray/applet.py:638
 #: docking/search/providers/applications.py:159
 #: docking/search/providers/dock.py:80 docking/search/providers/recent.py:70
@@ -3685,47 +3685,50 @@ msgstr ""
 msgid "Could not read the OPML file."
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:77
-#: docking/applets/runcommand/applet.py:128
-#: docking/applets/runcommand/applet.py:158
-#: docking/applets/runcommand/applet.py:302
+#: docking/applets/runcommand/applet.py:80
+#: docking/applets/runcommand/applet.py:180
+#: docking/applets/runcommand/applet.py:324
 msgid "Run Application"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:117
+#: docking/applets/runcommand/applet.py:121
 msgid "Clear Command History"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:161
+#: docking/applets/runcommand/applet.py:147
+msgid "Could not clear command history."
+msgstr ""
+
+#: docking/applets/runcommand/applet.py:183
 msgid "Help"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:163
+#: docking/applets/runcommand/applet.py:185
 msgid "Run"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:208
+#: docking/applets/runcommand/applet.py:230
 msgid "Run in terminal"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:210
+#: docking/applets/runcommand/applet.py:232
 msgid "Run with file..."
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:215
+#: docking/applets/runcommand/applet.py:237
 msgid "Show list of known applications"
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:221
-#: docking/applets/runcommand/applet.py:326
+#: docking/applets/runcommand/applet.py:243
+#: docking/applets/runcommand/applet.py:348
 msgid "Select an application to view its description."
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:305
+#: docking/applets/runcommand/applet.py:327
 msgid "Type a command or select an application to launch it."
 msgstr ""
 
-#: docking/applets/runcommand/applet.py:379
+#: docking/applets/runcommand/applet.py:401
 msgid "Run with file"
 msgstr ""
 

@@ -292,6 +292,49 @@ class TestUsbWatchApplet:
         assert "mount-added" in monitor.connected
         assert monitor.disconnected == list(range(1, len(monitor.connected) + 1))
 
+    def test_late_removal_after_restart_cannot_complete_the_new_request(
+        self, monkeypatch
+    ):
+        self._fake_gtk(monkeypatch)
+        mount, drive = _usb_mount()
+        monitor = _FakeMonitor([mount])
+        monkeypatch.setattr(
+            usbwatch_applet_mod.Gio.VolumeMonitor, "get", lambda: monitor
+        )
+        unmount = MagicMock()
+        monkeypatch.setattr(mount, "unmount_with_operation", unmount)
+
+        applet = UsbWatchApplet(48, config=Config())
+        notify = MagicMock()
+        applet.start(notify)
+        device = applet._devices[0]
+        applet._safe_remove(device=device)
+        _, _, first, callback, target = unmount.call_args.args
+        remove = next(
+            item
+            for item in applet.get_menu_items()
+            if item.get_label().startswith("Safely Remove")
+        )
+        assert not remove.get_sensitive()
+
+        applet.stop()
+        assert first.is_cancelled()
+        applet.start(notify)
+        applet._safe_remove(device=device)
+        _, _, second, second_callback, second_target = unmount.call_args.args
+        assert first is not second
+        status = applet._removal_status
+
+        callback(mount, object(), target)
+
+        assert drive.eject_calls == 0
+        assert applet._removal is second
+        assert applet._removal_status == status
+        second_callback(mount, object(), second_target)
+        assert drive.eject_calls == 1
+        assert applet._removal is None
+        applet.stop()
+
     def test_safe_remove_surfaces_unmount_failure(self, monkeypatch):
         self._fake_gtk(monkeypatch)
         mount, _drive = _usb_mount()

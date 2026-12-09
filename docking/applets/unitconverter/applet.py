@@ -372,7 +372,7 @@ class UnitConverterApplet(Applet):
             to_unit=units[ti],
             category=cat,
         )
-        formatted = format_result(result)
+        formatted = format_result(result, localized=True)
         symbol = units[ti].symbol
         self._result_label.set_markup(
             f'<span size="large" weight="bold">{formatted} {symbol}</span>'

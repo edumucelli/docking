@@ -479,6 +479,33 @@ class TestFormatResult:
         result = format_result(0.0000001)
         assert "1" in result
 
+    @pytest.mark.parametrize(
+        ("decimal", "separator", "groups", "value", "expected"),
+        [
+            (",", ".", [3, 0], 0.001, "0,001"),
+            (",", ".", [3, 0], -1234.56, "-1.234,56"),
+            (".", ",", [3, 0], 1234.56, "1,234.56"),
+            (".", ",", [3, 2, 0], 1234567.5, "12,34,567.50"),
+            (".", "", [], 1234.56, "1234.56"),
+        ],
+    )
+    def test_localized_output_can_be_pasted_back(
+        self, monkeypatch, decimal, separator, groups, value, expected
+    ):
+        monkeypatch.setattr(
+            uc_state.locale,
+            "localeconv",
+            lambda: {
+                "decimal_point": decimal,
+                "thousands_sep": separator,
+                "grouping": groups,
+            },
+        )
+        result = format_result(value, localized=True)
+
+        assert result == expected
+        assert uc_state.parse_number(result) == value
+
 
 class TestPrefsPayload:
     def test_round_trip(self):
@@ -1016,7 +1043,12 @@ class TestAppletPopup:
 
         assert applet._result_label.get_text() == "No units available"
 
-    def test_update_result_formats_conversion_output(self):
+    def test_update_result_formats_conversion_output(self, monkeypatch):
+        monkeypatch.setattr(
+            uc_state.locale,
+            "localeconv",
+            lambda: {"decimal_point": ",", "thousands_sep": ".", "grouping": [3, 0]},
+        )
         applet = _make_applet()
         _seed_popup_widgets(applet)
         assert applet._entry is not None
@@ -1026,12 +1058,13 @@ class TestAppletPopup:
         assert applet._to_combo is not None
         applet._cat_combo.set_active(get_categories().index(Category.LENGTH))
         applet._on_category_changed(applet._cat_combo)
-        applet._entry.set_text("2")
-        applet._from_combo.set_active(0)
-        applet._to_combo.set_active(1)
+        applet._entry.set_text("1")
+        units = get_units(Category.LENGTH)
+        applet._from_combo.set_active(units.index(_unit(Category.LENGTH, "mm")))
+        applet._to_combo.set_active(units.index(_unit(Category.LENGTH, "m")))
         applet._on_unit_changed(applet._from_combo)
 
-        assert applet._result_label.get_text()
+        assert applet._result_label.get_text() == "0,001 m"
         assert applet._popup is None
 
     def test_update_result_does_not_force_white_text_on_themed_popup(self):

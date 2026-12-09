@@ -10,19 +10,20 @@ translations, and native checks. [Development guide](DEVELOPMENT.md)
 
 ## Step 1. Prevent mistakes and shorten common actions
 
-- [x] Teach **Unit Converter** to read decimals and grouping according to the
-  user's locale. It currently removes commas, turning `1,5` into `15`. Verify
+- [x] Teach **Unit Converter** to read and display decimals and grouping
+  according to the user's locale. It previously removed commas, turning
+  `1,5` into `15`. Verify that numbers can be copied back into the input in
   decimal-comma and decimal-point locales. Reject malformed grouping.
   [Number parsing](../docking/applets/unitconverter/applet.py#L344)
 - [x] Have **Drag Share** confirm the selected filename and upload destination
-  before sending. Drops currently upload the first eligible file immediately.
+  before sending. Drops previously uploaded the first eligible file immediately.
   Verify that Cancel sends nothing and that a multi-file drop clearly identifies
   which file would be sent.
   [Drop handler](../docking/applets/dragshare/applet.py#L107)
 - [x] Make **USB Watch** show the outcome of safe removal. Surface busy and
-  other failures, which currently go to the log. Verify that success for a
-  single-volume unmount reads **Unmounted**, and reserve **Ejected** for
-  a successful drive or media eject.
+  other failures, which previously appeared only in the log. Verify that a
+  successful single-volume unmount reads **Unmounted**. Reserve **Ejected**
+  for a successful drive or media eject.
   [Removal callbacks](../docking/applets/usbwatch/applet.py#L162)
 - [x] Let **RSS** mark one headline read from a row action and the keyboard,
   without opening the browser. Verify that other items stay unread and that
@@ -45,7 +46,7 @@ translations, and native checks. [Development guide](DEVELOPMENT.md)
   [Desktop action](../docking/applets/desktop/applet.py#L76)
 - [x] Add **Clear Command History** to **Run Application** so users can erase
   retained commands that contain private paths or arguments.
-  [History save](../docking/applets/runcommand/applet.py#L122)
+  [History save](../docking/applets/runcommand/applet.py#L126)
 - [x] Let **Bookmarks** edit or remove a single entry. The current menu can
   launch or add entries and clear the whole list.
   [Bookmark menu](../docking/applets/bookmarks/applet.py#L74)
@@ -71,7 +72,7 @@ translations, and native checks. [Development guide](DEVELOPMENT.md)
   menu already displays the available address in a disabled row.
   [Network menu](../docking/applets/network/applet.py#L95)
 - [x] Have **Trash** report which files failed when a batch is dropped onto
-  it. The current batch result only says whether any item moved.
+  it. The applet previously reported only whether any item moved.
   [Unix batch handling](../docking/applets/trash/implementations/unix/backend.py#L324) and
   [Windows batch handling](../docking/applets/trash/implementations/windows/backend.py#L183)
 - [x] Make **Window Killer** confirm the selected window by title before

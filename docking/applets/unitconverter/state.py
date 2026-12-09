@@ -316,15 +316,19 @@ def parse_number(text: str) -> float:
     return value
 
 
-def format_result(value: float) -> str:
+def format_result(value: float, *, localized: bool = False) -> str:
     """Format conversion result with smart decimal handling."""
     if abs(value) >= 100:
+        if localized:
+            return locale.format_string("%.2f", value, grouping=True)
         return f"{value:,.2f}"
     if abs(value) >= 1:
-        return f"{value:.4f}".rstrip("0").rstrip(".")
-    if abs(value) >= 0.0001:
-        return f"{value:.6f}".rstrip("0").rstrip(".")
-    return f"{value:.10g}"
+        result = f"{value:.4f}".rstrip("0").rstrip(".")
+    elif abs(value) >= 0.0001:
+        result = f"{value:.6f}".rstrip("0").rstrip(".")
+    else:
+        result = f"{value:.10g}"
+    return locale.localize(result) if localized else result
 
 
 def prefs_payload(
