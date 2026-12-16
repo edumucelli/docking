@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docking"
-version = "2.37.0"
+version = "2.38.0"
 description = "A lightweight, feature-rich dock for Linux and BSD written in Python with GTK 3 and Cairo"
 requires-python = ">=3.10"
 license = {text = "GPL-3.0-or-later"}
@@ -35,7 +35,7 @@ dev = [
     "setuptools>=64.0",
     "wheel>=0.38.2",
     "ruff==0.17.6",
-    "ty==1.0.0",
+    "ty==1.1.0",
     "vulture>=2.16",
 ]
 
