@@ -370,14 +370,35 @@ def test_configure_before_realize_assigns_layer_shell_role():
     layer_shell.set_namespace.assert_called_once_with(window, "docking")
     layer_shell.set_layer.assert_called_once_with(window, "top-layer")
     layer_shell.set_keyboard_mode.assert_called_once_with(window, "no-keyboard")
-    # Anchors are deliberately left alone here. gtk-layer-shell decides which
-    # axis of the committed size to leave to the compositor -- sending 0 -- from
-    # the anchors in effect when it first configures the surface. A bottom
-    # placeholder made it zero the width, which is a protocol error once
-    # placement re-anchors to left/right: niri kills the client for it, and sway
-    # and labwc accept it. Placement always runs before the surface is mapped,
-    # so the real anchors are set before the first commit.
+    # A window that does not expose a dock position gets no placeholder anchor.
     layer_shell.set_anchor.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("position", "anchored"),
+    [
+        (Position.BOTTOM, {"left", "right", "bottom"}),
+        (Position.TOP, {"left", "right", "top"}),
+        (Position.LEFT, {"top", "bottom", "left"}),
+        (Position.RIGHT, {"top", "bottom", "right"}),
+    ],
+)
+def test_configure_before_realize_anchors_the_configured_edge(position, anchored):
+    # Muffin fixes the surface size at the first configure, which gtk-layer-shell
+    # sends on realize. Anchors set later leave a bottom dock 200px wide.
+    layer_shell = _layer_shell()
+    window = MagicMock()
+    window.config.pos = position
+    service = WaylandLayerShellSurfaceService(layer_shell=layer_shell)
+
+    service.configure_before_realize(window, keep_above=True)
+
+    applied = {
+        call.args[1]: call.args[2] for call in layer_shell.set_anchor.call_args_list
+    }
+    assert applied == {
+        edge: edge in anchored for edge in ("top", "bottom", "left", "right")
+    }
 
 
 def test_position_or_anchor_maps_placement_to_layer_shell():
