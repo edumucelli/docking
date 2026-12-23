@@ -90,6 +90,7 @@ COIN_PRESETS = (
     CryptoAsset(AssetType.COIN, "dogecoin", "DOGE", "Dogecoin"),
     CryptoAsset(AssetType.COIN, "litecoin", "LTC", "Litecoin"),
     CryptoAsset(AssetType.COIN, "monero", "XMR", "Monero"),
+    CryptoAsset(AssetType.COIN, "nano", "XNO", "Nano"),
     CryptoAsset(AssetType.COIN, "tether", "USDT", "Tether"),
     CryptoAsset(AssetType.COIN, "usd-coin", "USDC", "USDC"),
     CryptoAsset(AssetType.COIN, "ripple", "XRP", "XRP"),
