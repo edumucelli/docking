@@ -157,15 +157,17 @@ class WaylandLayerShellSurfaceService(SurfaceService):
             window,
             enum_member(layer_shell, "KeyboardMode", "NONE"),
         )
-        # Anchors are set by position_or_anchor, not here, and the ordering is
-        # load-bearing. gtk-layer-shell decides which axis of the committed size
-        # to leave to the compositor -- sending 0 for it -- from the anchors in
-        # effect when it first configures the surface. Anchoring here, before the
-        # position is known, fixes that choice to the wrong axis for a left or
-        # right dock, which then commits width 0: legal only on an axis anchored
-        # at both ends, and a protocol error otherwise. Placement always runs
-        # before the surface is mapped, so the real anchors reach the first
-        # commit.
+        # The configured edge is anchored here, before realize. gtk-layer-shell
+        # sends its first configure on realize and decides from the anchors then
+        # in effect which axis it leaves to the compositor (size 0). Muffin never
+        # re-stretches the surface after a later anchor change, so a bottom dock
+        # anchored only in position_or_anchor stays at the 200px default width.
+        # The real edge is used, never a placeholder: a placeholder bottom anchor
+        # zeroes the width of a left/right dock, a protocol error on niri.
+        config = getattr(window, "config", None)
+        position = getattr(config, "pos", None)
+        if isinstance(position, Position):
+            self._set_anchors(position)
 
     def on_realize(self, window: object) -> None:
         """Remember the realized GTK window."""
