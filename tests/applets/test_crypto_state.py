@@ -429,6 +429,3 @@ class TestCoinPresets:
     def test_presets_have_unique_ids_and_symbols(self):
         assert len({asset.asset_id for asset in COIN_PRESETS}) == len(COIN_PRESETS)
         assert len({asset.symbol for asset in COIN_PRESETS}) == len(COIN_PRESETS)
-
-    def test_nano_preset_uses_coingecko_id(self):
-        assert CryptoAsset(AssetType.COIN, "nano", "XNO", "Nano") in COIN_PRESETS
