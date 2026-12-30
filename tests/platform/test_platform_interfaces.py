@@ -9,6 +9,7 @@ import subprocess
 import sys
 import threading
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -39,8 +40,15 @@ def test_quit_handler_cleanup_removes_only_live_signal_sources(monkeypatch, keep
         installed[signum] = (source, callback, args)
         return source
 
-    monkeypatch.setattr(lifecycle.GLib, "unix_signal_add", install)
-    monkeypatch.setattr(lifecycle.GLib, "source_remove", removed.append)
+    monkeypatch.setattr(
+        lifecycle,
+        "GLib",
+        SimpleNamespace(
+            PRIORITY_HIGH=lifecycle.GLib.PRIORITY_HIGH,
+            unix_signal_add=install,
+            source_remove=removed.append,
+        ),
+    )
     cleanup = lifecycle.install_quit_handlers(lambda: keep)
     _source, callback, args = installed[signal.SIGTERM]
 

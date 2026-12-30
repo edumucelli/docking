@@ -4,6 +4,8 @@ Docking versions are listed in descending version order. Dates are in UTC.
 
 ## Unreleased
 
+- Add TRON, Zcash, Hyperliquid, LEO Token, USDS, WhiteBIT Coin, Ethena USDe,
+  Dai, and Canton to the Crypto applet's coin presets.
 - Unit Converter reads and displays decimals and digit grouping using the
   current locale.
 - Drag Share confirms the file and upload destination before sending it.
@@ -12,7 +14,8 @@ Docking versions are listed in descending version order. Dates are in UTC.
 - Mark an individual RSS headline read from the inbox without opening it.
   Choose the capture mode used by Screenshot clicks and pinned shortcuts.
 - Go back to the previous event from the Today in History applet menu.
-- Search common coin presets when adding a Crypto asset.
+- Search common coin presets when adding a Crypto asset. Nano (XNO) is
+  available as a preset.
 - Choose a named temperature sensor for the Thermals icon.
 - Find applications by description, generic name, or keywords. Desktop
   shows toggle failures, and Window Killer confirms the selected window
