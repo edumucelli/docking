@@ -85,14 +85,24 @@ DEFAULT_ASSETS = (
 COIN_PRESETS = (
     *DEFAULT_ASSETS,
     CryptoAsset(AssetType.COIN, "binancecoin", "BNB", "BNB"),
+    CryptoAsset(AssetType.COIN, "canton-network", "CC", "Canton"),
     CryptoAsset(AssetType.COIN, "cardano", "ADA", "Cardano"),
     CryptoAsset(AssetType.COIN, "chainlink", "LINK", "Chainlink"),
+    CryptoAsset(AssetType.COIN, "dai", "DAI", "Dai"),
     CryptoAsset(AssetType.COIN, "dogecoin", "DOGE", "Dogecoin"),
+    CryptoAsset(AssetType.COIN, "ethena-usde", "USDE", "Ethena USDe"),
+    CryptoAsset(AssetType.COIN, "hyperliquid", "HYPE", "Hyperliquid"),
+    CryptoAsset(AssetType.COIN, "leo-token", "LEO", "LEO Token"),
     CryptoAsset(AssetType.COIN, "litecoin", "LTC", "Litecoin"),
     CryptoAsset(AssetType.COIN, "monero", "XMR", "Monero"),
+    CryptoAsset(AssetType.COIN, "nano", "XNO", "Nano"),
     CryptoAsset(AssetType.COIN, "tether", "USDT", "Tether"),
+    CryptoAsset(AssetType.COIN, "tron", "TRX", "TRON"),
     CryptoAsset(AssetType.COIN, "usd-coin", "USDC", "USDC"),
+    CryptoAsset(AssetType.COIN, "usds", "USDS", "USDS"),
+    CryptoAsset(AssetType.COIN, "whitebit", "WBT", "WhiteBIT Coin"),
     CryptoAsset(AssetType.COIN, "ripple", "XRP", "XRP"),
+    CryptoAsset(AssetType.COIN, "zcash", "ZEC", "Zcash"),
 )
 
 
