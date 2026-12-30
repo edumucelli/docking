@@ -35,6 +35,7 @@ if [ ! -x /usr/X11R7/bin/Xvfb ]; then
     done
 fi
 
-pkg_add python312 py312-gobject3 py312-cairo py312-test py312-psutil py312-pip \
+# Refresh packages preinstalled in the VM when a dependency requires a newer version.
+pkg_add -u python312 py312-gobject3 py312-cairo py312-test py312-psutil py312-pip \
     py312-numpy gtk3+ libwnck3 xfce4-wm xfce4-conf dbus gettext-tools polkit \
     librsvg adwaita-icon-theme dejavu-ttf xterm
